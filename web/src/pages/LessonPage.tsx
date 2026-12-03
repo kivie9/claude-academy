@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { MarkdownView } from '../components/MarkdownView';
 import { fetchCourse } from '../lib/data';
+import { usePageMeta } from '../lib/usePageMeta';
 import {
   getLessonState,
   getPreferences,
@@ -77,6 +78,12 @@ export const LessonPage: React.FC = () => {
   const prevRef = currentIdx > 0 ? flatLessons[currentIdx - 1] : null;
   const nextRef =
     currentIdx >= 0 && currentIdx < flatLessons.length - 1 ? flatLessons[currentIdx + 1] : null;
+
+
+  usePageMeta(
+    lesson && course ? `${lesson.titleVi || lesson.title} – ${course.titleVi || course.title}` : null,
+    course ? course.taglineVi || course.tagline : null
+  );
 
   useEffect(() => {
     if (!course || !lesson) return;

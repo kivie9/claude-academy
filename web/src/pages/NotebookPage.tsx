@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Upload } from 'lucide-react';
 import { fetchCatalog } from '../lib/data';
+import { usePageMeta } from '../lib/usePageMeta';
 import {
   exportStudyBackup,
   getAllLessonStates,
@@ -15,6 +16,8 @@ export const NotebookPage: React.FC = () => {
   const [allStates, setAllStates] = useState<Record<string, LessonUserState>>(getAllLessonStates);
   const [statusMsg, setStatusMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  usePageMeta('Sổ tay học tập', 'Ghi chú và tiến độ học tập cá nhân, lưu cục bộ trên trình duyệt.');
 
   useEffect(() => {
     fetchCatalog().then(setCatalog);

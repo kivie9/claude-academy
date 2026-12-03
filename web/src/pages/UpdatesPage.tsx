@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { fetchCatalog, fetchUpdatesIndex } from '../lib/data';
+import { usePageMeta } from '../lib/usePageMeta';
 import type { CatalogData, UpdatesIndexItem } from '../types/academy';
 import { MarkdownView } from '../components/MarkdownView';
 
@@ -9,6 +10,8 @@ export const UpdatesPage: React.FC = () => {
   const [catalog, setCatalog] = useState<CatalogData | null>(null);
   const [updates, setUpdates] = useState<UpdatesIndexItem[]>([]);
   const [filterText, setFilterText] = useState('');
+
+  usePageMeta('Cập nhật SDK & Model', 'Tổng hợp breaking changes về model mặc định và phiên bản SDK mới so với bài giảng gốc của Claude Academy.');
 
   useEffect(() => {
     fetchCatalog().then(setCatalog);

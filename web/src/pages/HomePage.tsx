@@ -9,6 +9,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { fetchCatalog, prefetchCourse } from '../lib/data';
+import { usePageMeta } from '../lib/usePageMeta';
 import {
   getAllLessonStates,
   getCourseProgressCounts,
@@ -26,6 +27,8 @@ export const HomePage: React.FC = () => {
 
   const [allStates, setAllStates] = useState<Record<string, LessonUserState>>(getAllLessonStates);
   const [prefs, setPrefs] = useState(getPreferences);
+
+  usePageMeta(null);
 
   useEffect(() => {
     fetchCatalog()

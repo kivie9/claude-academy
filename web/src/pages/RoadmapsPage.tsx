@@ -2,12 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { fetchCatalog, prefetchCourse } from '../lib/data';
+import { usePageMeta } from '../lib/usePageMeta';
 import { getAllLessonStates, getCourseProgressCounts, subscribeStore } from '../lib/storage';
 import type { CatalogData, CourseSummary, LessonUserState } from '../types/academy';
 
 export const RoadmapsPage: React.FC = () => {
   const [catalog, setCatalog] = useState<CatalogData | null>(null);
   const [allStates, setAllStates] = useState<Record<string, LessonUserState>>(getAllLessonStates);
+
+  usePageMeta('Lộ trình học', 'Lộ trình học 5 nhánh: người dùng hằng ngày, lập trình viên Claude Code, kỹ sư AI, quản trị Enterprise và AI Fluency theo lĩnh vực.');
 
   useEffect(() => {
     fetchCatalog().then(setCatalog);

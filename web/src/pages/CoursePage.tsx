@@ -12,6 +12,7 @@ import {
   Video,
 } from 'lucide-react';
 import { fetchCourse } from '../lib/data';
+import { usePageMeta } from '../lib/usePageMeta';
 import {
   getAllLessonStates,
   getCourseProgressCounts,
@@ -35,6 +36,12 @@ export const CoursePage: React.FC = () => {
       })
       .catch((err) => setError(err.message));
   }, [courseId]);
+
+
+  usePageMeta(
+    course ? course.titleVi || course.title : null,
+    course ? course.taglineVi || course.tagline : null
+  );
 
   useEffect(() => {
     return subscribeStore(() => {
