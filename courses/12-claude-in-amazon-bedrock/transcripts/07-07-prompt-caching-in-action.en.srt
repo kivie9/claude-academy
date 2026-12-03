@@ -1,0 +1,687 @@
+1
+00:00:00,000 --> 00:00:02,400
+ Let's get our hands dirty with prompt caching
+
+2
+00:00:02,400 --> 00:00:04,600
+ and just write out a little bit of code to play around with it
+
+3
+00:00:04,600 --> 00:00:06,280
+ and understand how it works.
+
+4
+00:00:06,280 --> 00:00:09,960
+ I'm inside of a new notebook called 003_caching.
+
+5
+00:00:09,960 --> 00:00:11,680
+ I have a lot of the very same setup code
+
+6
+00:00:11,680 --> 00:00:13,360
+ that we've used several times before,
+
+7
+00:00:13,360 --> 00:00:15,920
+ but I've added in two new sections here.
+
+8
+00:00:15,920 --> 00:00:19,680
+ First, I've added in a cell with a rather long prompt.
+
+9
+00:00:19,680 --> 00:00:22,840
+ It's got about 6,000 tokens inside of it.
+
+10
+00:00:22,840 --> 00:00:25,400
+ I've also got a set of tool schemas.
+
+11
+00:00:25,400 --> 00:00:27,440
+ These are the same schemas we worked on earlier
+
+12
+00:00:27,440 --> 00:00:28,560
+ on inside the course.
+
+13
+00:00:28,560 --> 00:00:31,080
+ So I've got add duration to date time,
+
+14
+00:00:31,080 --> 00:00:32,480
+ the set reminder schema,
+
+15
+00:00:32,480 --> 00:00:35,320
+ and the get current date time schema as well.
+
+16
+00:00:35,320 --> 00:00:37,280
+ In total, all of those schemas put together
+
+17
+00:00:37,280 --> 00:00:40,000
+ are about 1,200 tokens.
+
+18
+00:00:40,000 --> 00:00:42,440
+ So both the prompt and the schemas,
+
+19
+00:00:42,440 --> 00:00:44,640
+ total up to definitely being above
+
+20
+00:00:44,640 --> 00:00:46,760
+ the minimum threshold for prompt caching,
+
+21
+00:00:46,760 --> 00:00:49,600
+ which again is 1,024.
+
+22
+00:00:49,600 --> 00:00:51,520
+ The first thing I wanna do to change this notebook
+
+23
+00:00:51,520 --> 00:00:53,480
+ is open up our helper functions.
+
+24
+00:00:53,480 --> 00:00:56,600
+ And I want to make a change to our chat function.
+
+25
+00:00:56,600 --> 00:01:00,680
+ In particular, I want to enable caching by default
+
+26
+00:01:00,680 --> 00:01:02,080
+ for our system prompt.
+
+27
+00:01:02,080 --> 00:01:03,640
+ So if we ever pass in a system prompt,
+
+28
+00:01:03,640 --> 00:01:05,680
+ I just wanna cache it no matter what,
+
+29
+00:01:05,680 --> 00:01:07,920
+ because again, we usually don't change
+
+30
+00:01:07,920 --> 00:01:09,200
+ the system prompt too often,
+
+31
+00:01:09,200 --> 00:01:11,640
+ and it's usually consistent between requests.
+
+32
+00:01:11,640 --> 00:01:12,840
+ And then for a similar reason,
+
+33
+00:01:12,840 --> 00:01:15,880
+ I always want to cache the list of tools as well,
+
+34
+00:01:15,880 --> 00:01:17,520
+ or specifically the tool schemas.
+
+35
+00:01:17,520 --> 00:01:21,600
+ And then finally, on our return statement down here,
+
+36
+00:01:21,600 --> 00:01:23,640
+ I want to include the usage field
+
+37
+00:01:23,640 --> 00:01:25,760
+ from the response object that we get back
+
+38
+00:01:25,760 --> 00:01:27,320
+ whenever we make our request.
+
+39
+00:01:27,320 --> 00:01:29,960
+ This usage object that we're going to include in here
+
+40
+00:01:29,960 --> 00:01:32,360
+ returns some information related to prompt caching.
+
+41
+00:01:32,360 --> 00:01:33,960
+ So we can use it to inspect and figure out
+
+42
+00:01:33,960 --> 00:01:36,560
+ whether or not we are successfully caching input
+
+43
+00:01:36,560 --> 00:01:38,480
+ that we're feeding into Claude or not.
+
+44
+00:01:38,480 --> 00:01:39,600
+ All right, so let's get to it.
+
+45
+00:01:39,600 --> 00:01:41,320
+ We'll start off first by making sure
+
+46
+00:01:41,320 --> 00:01:44,080
+ that we always cache our system prompt.
+
+47
+00:01:44,080 --> 00:01:48,040
+ So to do so, all we have to do is expand this list of parts,
+
+48
+00:01:48,040 --> 00:01:50,240
+ and we're going to add in a new part here,
+
+49
+00:01:50,240 --> 00:01:51,960
+ our cache point part.
+
+50
+00:01:53,360 --> 00:01:56,800
+ And that's going to have a type of default.
+
+51
+00:01:56,800 --> 00:01:58,600
+ And that's pretty much it for the first to do.
+
+52
+00:01:58,600 --> 00:02:00,880
+ So I'm going to mark that one as complete.
+
+53
+00:02:00,880 --> 00:02:04,200
+ Second, for caching our list of tools,
+
+54
+00:02:04,200 --> 00:02:06,360
+ I'm going to make a new variable here,
+
+55
+00:02:06,360 --> 00:02:08,520
+ tools with cache.
+
+56
+00:02:08,520 --> 00:02:10,160
+ And that's going to be our list of tools,
+
+57
+00:02:10,160 --> 00:02:14,680
+ and I'm going to concatenate in a new part
+
+58
+00:02:14,680 --> 00:02:19,680
+ of cache point type default.
+
+59
+00:02:19,680 --> 00:02:22,760
+ And then I'll make sure that I pass off tools with cache
+
+60
+00:02:22,760 --> 00:02:23,920
+ as our list of tools.
+
+61
+00:02:23,920 --> 00:02:26,960
+ So make sure we update that right there.
+
+62
+00:02:26,960 --> 00:02:29,080
+ Okay, that's all we have to do to enable caching
+
+63
+00:02:29,080 --> 00:02:31,240
+ for our tool list.
+
+64
+00:02:31,240 --> 00:02:34,640
+ And then finally down here at the bottom with my response,
+
+65
+00:02:34,640 --> 00:02:36,520
+ I'm going to add in a new usage.
+
+66
+00:02:36,520 --> 00:02:42,080
+ That'll be just this plain exact usage property
+
+67
+00:02:42,080 --> 00:02:42,920
+ from the response.
+
+68
+00:02:42,920 --> 00:02:45,960
+ So we're just going to essentially pass that right through.
+
+69
+00:02:45,960 --> 00:02:48,800
+ Okay, so that's really it for enabling prompt caching
+
+70
+00:02:48,800 --> 00:02:50,840
+ across a huge part of our application.
+
+71
+00:02:50,840 --> 00:02:53,320
+ So now both our system prompt and our list of tools
+
+72
+00:02:53,320 --> 00:02:54,800
+ are going to be cached.
+
+73
+00:02:54,800 --> 00:02:56,840
+ So I'm going to rerun that cell,
+
+74
+00:02:56,840 --> 00:02:59,080
+ and then we'll go down here to the bottom.
+
+75
+00:02:59,080 --> 00:03:00,640
+ And then after I get back a response,
+
+76
+00:03:00,640 --> 00:03:04,480
+ I'm going to print out the responses usage.
+
+77
+00:03:04,480 --> 00:03:07,880
+ Next up, I'm going to provide a system prompt right here.
+
+78
+00:03:07,880 --> 00:03:09,880
+ I'm going to use the prompt that I had included
+
+79
+00:03:09,880 --> 00:03:11,920
+ on that earlier cell, so code prompt.
+
+80
+00:03:11,920 --> 00:03:14,760
+ I want to include that as my system prompt.
+
+81
+00:03:14,760 --> 00:03:17,680
+ So I'll pass that in like so.
+
+82
+00:03:17,680 --> 00:03:20,400
+ And then I will put in a very simple text message here.
+
+83
+00:03:20,400 --> 00:03:22,080
+ So I'm just going to say something like
+
+84
+00:03:22,080 --> 00:03:25,800
+ summarize the design spec in one sentence.
+
+85
+00:03:25,800 --> 00:03:28,080
+ So the intent here is to just pretty much summarize
+
+86
+00:03:28,080 --> 00:03:30,560
+ everything that's inside of that giant code prompt.
+
+87
+00:03:30,560 --> 00:03:32,800
+ I don't really care about the text prompt here at all.
+
+88
+00:03:32,800 --> 00:03:34,360
+ All I really care about right now
+
+89
+00:03:34,360 --> 00:03:36,240
+ is demonstrating prompt caching to you.
+
+90
+00:03:36,240 --> 00:03:40,120
+ So again, I just really care about the usage field here.
+
+91
+00:03:40,120 --> 00:03:41,160
+ Okay, I'm going to run this,
+
+92
+00:03:41,160 --> 00:03:43,360
+ and I'm going to see something interesting.
+
+93
+00:03:43,360 --> 00:03:46,800
+ The usage field is going to have a cache read input tokens
+
+94
+00:03:46,800 --> 00:03:49,200
+ and a cache write input tokens.
+
+95
+00:03:49,200 --> 00:03:51,360
+ Because this is our very first request
+
+96
+00:03:51,360 --> 00:03:52,400
+ where we have never submitted
+
+97
+00:03:52,400 --> 00:03:54,480
+ this particular system message before,
+
+98
+00:03:54,480 --> 00:03:57,520
+ we are going to write some information to the cache.
+
+99
+00:03:57,520 --> 00:04:00,280
+ So Claude did a lot of work to analyze all the text
+
+100
+00:04:00,280 --> 00:04:02,440
+ inside this giant system prompt right here
+
+101
+00:04:02,440 --> 00:04:05,000
+ that we are providing, and then it stored the result
+
+102
+00:04:05,000 --> 00:04:06,960
+ of all that work into the cache,
+
+103
+00:04:06,960 --> 00:04:10,640
+ and it took up 6,322 tokens.
+
+104
+00:04:10,640 --> 00:04:12,800
+ So if we now make a followup request,
+
+105
+00:04:12,800 --> 00:04:14,560
+ within the next five minutes,
+
+106
+00:04:14,560 --> 00:04:16,640
+ my expectation would be that we're not going to see
+
+107
+00:04:16,640 --> 00:04:20,240
+ a cache write, and instead we're going to see a cache read,
+
+108
+00:04:20,240 --> 00:04:22,400
+ because now we're going to try to use all that work
+
+109
+00:04:22,400 --> 00:04:24,200
+ that we already did ahead of time
+
+110
+00:04:24,200 --> 00:04:26,760
+ in analyzing that system message.
+
+111
+00:04:26,760 --> 00:04:27,840
+ Okay, so I'm going to run this,
+
+112
+00:04:27,840 --> 00:04:30,120
+ and again, hopefully we're going to see a cache read,
+
+113
+00:04:30,120 --> 00:04:32,520
+ because we are consuming something out of the cache,
+
+114
+00:04:32,520 --> 00:04:34,480
+ and sure enough, there we go.
+
+115
+00:04:34,480 --> 00:04:36,040
+ And we're going to continue to see
+
+116
+00:04:36,040 --> 00:04:38,040
+ something from cache read right here,
+
+117
+00:04:38,040 --> 00:04:40,600
+ as long as we do not change our system message,
+
+118
+00:04:40,600 --> 00:04:43,400
+ so the content before our cache point,
+
+119
+00:04:43,400 --> 00:04:46,520
+ and as long as we don't go for a gap of five minutes,
+
+120
+00:04:46,520 --> 00:04:48,120
+ because as soon as we go over five minutes
+
+121
+00:04:48,120 --> 00:04:49,360
+ without making a request,
+
+122
+00:04:49,360 --> 00:04:52,080
+ that cache entry is going to be automatically cleared.
+
+123
+00:04:52,080 --> 00:04:54,960
+ So now the next thing I would like to do
+
+124
+00:04:54,960 --> 00:04:58,560
+ is just try changing our input text right here really quick.
+
+125
+00:04:58,560 --> 00:05:00,360
+ So I'm going to say, summarize the design spec
+
+126
+00:05:00,360 --> 00:05:03,920
+ in one sentence, period, it's only change I'm going to make.
+
+127
+00:05:03,920 --> 00:05:06,480
+ Now at this point in time, the system message
+
+128
+00:05:06,480 --> 00:05:10,240
+ occurs semantically above this text part right here.
+
+129
+00:05:10,240 --> 00:05:12,440
+ So even though I changed the text part,
+
+130
+00:05:12,440 --> 00:05:14,520
+ the cache point that we have for our system message
+
+131
+00:05:14,520 --> 00:05:17,280
+ is above this piece of text.
+
+132
+00:05:17,280 --> 00:05:20,000
+ So I should continue to see a cache read,
+
+133
+00:05:20,000 --> 00:05:22,560
+ even though I changed part of this user message,
+
+134
+00:05:22,560 --> 00:05:24,360
+ 'cause I am reading the cache version
+
+135
+00:05:24,360 --> 00:05:26,960
+ of the system prompt, and there we go.
+
+136
+00:05:26,960 --> 00:05:30,400
+ Next up, if we go and change our system prompt in some way,
+
+137
+00:05:30,400 --> 00:05:32,800
+ so maybe I count this very first line right here,
+
+138
+00:05:32,800 --> 00:05:35,040
+ and just put a period at the end.
+
+139
+00:05:35,040 --> 00:05:37,360
+ Now I have a very different system prompt
+
+140
+00:05:37,360 --> 00:05:38,880
+ in the eyes of Claude.
+
+141
+00:05:38,880 --> 00:05:42,600
+ So if I run this, and then run the bottom cell again,
+
+142
+00:05:42,600 --> 00:05:45,000
+ now that I am feeding in different content
+
+143
+00:05:45,000 --> 00:05:47,400
+ for the system prompt, no more cache read.
+
+144
+00:05:47,400 --> 00:05:49,800
+ Instead, it turns into a cache right
+
+145
+00:05:49,800 --> 00:05:51,520
+ because that content has changed.
+
+146
+00:05:51,520 --> 00:05:56,520
+ If I run it again, now we're going to have a cache read
+
+147
+00:05:56,520 --> 00:06:00,200
+ because we cached the change version of that prompt.
+
+148
+00:06:00,200 --> 00:06:01,960
+ Now I know this is going really quickly,
+
+149
+00:06:01,960 --> 00:06:03,560
+ and I'm using a lot of terms here
+
+150
+00:06:03,560 --> 00:06:06,760
+ of in very quick succession, but I think if you personally
+
+151
+00:06:06,760 --> 00:06:08,680
+ play around with the caching system a little bit,
+
+152
+00:06:08,680 --> 00:06:11,560
+ you're going to get a sense of what's going on really quickly.
+
+153
+00:06:11,560 --> 00:06:15,200
+ Now the last thing I want to show you is caching tool use.
+
+154
+00:06:15,200 --> 00:06:17,280
+ So with the change we made to our chat function,
+
+155
+00:06:17,280 --> 00:06:20,400
+ all we really have to do is add in a list of tools,
+
+156
+00:06:20,400 --> 00:06:23,600
+ and remember we have some of those different schemas
+
+157
+00:06:23,600 --> 00:06:27,160
+ like add duration to date time schema.
+
+158
+00:06:27,160 --> 00:06:31,800
+ We have set reminder schema
+
+159
+00:06:31,800 --> 00:06:36,640
+ and get current date time schema.
+
+160
+00:06:36,640 --> 00:06:38,680
+ So once again, if we send this off,
+
+161
+00:06:39,680 --> 00:06:42,440
+ now we're going to see an even larger cache write
+
+162
+00:06:42,440 --> 00:06:45,360
+ because now we are caching both our schemas
+
+163
+00:06:45,360 --> 00:06:47,560
+ and the system prompt as well.
+
+164
+00:06:47,560 --> 00:06:49,760
+ All right, so that is prompt caching.
+
+165
+00:06:49,760 --> 00:06:52,400
+ Again, we are going to very often want to cache
+
+166
+00:06:52,400 --> 00:06:54,960
+ our system prompt and our tool schemas
+
+167
+00:06:54,960 --> 00:06:56,720
+ because they are very often going to be longer
+
+168
+00:06:56,720 --> 00:06:59,360
+ than that 1024 token cutoff.
+
+169
+00:06:59,360 --> 00:07:01,280
+ And by enabling prompt caching,
+
+170
+00:07:01,280 --> 00:07:03,480
+ we're going to pay less for our generation
+
+171
+00:07:03,480 --> 00:07:05,920
+ and the text generation is most often going to run
+
+172
+00:07:05,920 --> 00:07:07,080
+ a little bit faster.

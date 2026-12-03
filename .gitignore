@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build & generated data (re-generated from courses/ during prebuild)
+web/dist/
+web/.wrangler/
+web/public/data/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db

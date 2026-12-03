@@ -1,0 +1,443 @@
+1
+00:00:00,000 --> 00:00:03,600
+Let's try out an exercise to improve our prompt evaluation workflow.
+
+2
+00:00:03,600 --> 00:00:05,760
+So here's the task I'm going to give you.
+
+3
+00:00:05,760 --> 00:00:09,920
+I want to improve our model grader a little bit by providing it with
+
+4
+00:00:09,920 --> 00:00:10,160
+more
+
+5
+00:00:10,160 --> 00:00:13,400
+context on what a good solution should actually look like.
+
+6
+00:00:13,400 --> 00:00:16,320
+Now, at first glance, that might sound a little bit challenging, but
+
+7
+00:00:16,320 --> 00:00:16,760
+it turns out
+
+8
+00:00:16,760 --> 00:00:19,380
+you only really have to go through two steps to add in this
+
+9
+00:00:19,380 --> 00:00:20,600
+additional context.
+
+10
+00:00:20,600 --> 00:00:24,280
+So in step one, I would encourage you to go back to the prompt where
+
+11
+00:00:24,280 --> 00:00:24,960
+we generate
+
+12
+00:00:24,960 --> 00:00:29,120
+our data set and inside that prompt, try asking it for some solution
+
+13
+00:00:29,120 --> 00:00:29,840
+criteria
+
+14
+00:00:30,000 --> 00:00:32,160
+to be included in every test case.
+
+15
+00:00:32,160 --> 00:00:36,200
+So ideally, our test cases that could output should now have some
+
+16
+00:00:36,200 --> 00:00:36,680
+additional
+
+17
+00:00:36,680 --> 00:00:40,200
+solution criteria key, which might look like what you see right here.
+
+18
+00:00:40,200 --> 00:00:43,400
+So it might say something about what a good solution would look like.
+
+19
+00:00:43,400 --> 00:00:46,040
+Maybe you say, well, a good solution would include this
+
+20
+00:00:46,040 --> 00:00:46,720
+characteristic
+
+21
+00:00:46,720 --> 00:00:48,720
+and this characteristic and this characteristic.
+
+22
+00:00:48,720 --> 00:00:52,880
+Once we have this additional solution criteria, we can then insert
+
+23
+00:00:52,880 --> 00:00:53,080
+that
+
+24
+00:00:53,080 --> 00:00:55,720
+into our grade by model prompt.
+
+25
+00:00:56,280 --> 00:00:59,990
+So you might find the existing area of that prompt where we put in
+
+26
+00:00:59,990 --> 00:01:00,160
+our
+
+27
+00:01:00,160 --> 00:01:03,920
+solution to evaluate and then right after it, you might add in that
+
+28
+00:01:03,920 --> 00:01:04,280
+newly
+
+29
+00:01:04,280 --> 00:01:06,080
+generated solution criteria.
+
+30
+00:01:06,080 --> 00:01:09,920
+And that's all it would really take to give our model grader, a
+
+31
+00:01:09,920 --> 00:01:10,280
+little bit
+
+32
+00:01:10,280 --> 00:01:13,120
+better idea of what a good solution would actually look like.
+
+33
+00:01:13,120 --> 00:01:17,200
+As usual, I would encourage you to pause the video right now and give
+
+34
+00:01:17,200 --> 00:01:18,480
+this exercise a shot.
+
+35
+00:01:18,480 --> 00:01:21,520
+Otherwise, we're going to go through a solution right now.
+
+36
+00:01:21,520 --> 00:01:25,160
+So the solution really is just going to be these two separate steps.
+
+37
+00:01:25,160 --> 00:01:27,760
+Should be pretty straightforward to get started.
+
+38
+00:01:27,760 --> 00:01:30,820
+Back inside my notebook, I'm going to find our generate data set
+
+39
+00:01:30,820 --> 00:01:31,200
+function.
+
+40
+00:01:31,200 --> 00:01:33,920
+And inside there, I'll find the really big prompt we put in.
+
+41
+00:01:33,920 --> 00:01:37,440
+And then when we ask for each of these different test cases, I'm
+
+42
+00:01:37,440 --> 00:01:37,880
+going to say,
+
+43
+00:01:37,880 --> 00:01:42,420
+in addition to a task and the output format, I also want to get some
+
+44
+00:01:42,420 --> 00:01:43,160
+solution
+
+45
+00:01:43,160 --> 00:01:47,320
+criteria and then I'll put in a string right here just to give our
+
+46
+00:01:47,320 --> 00:01:47,880
+model an
+
+47
+00:01:47,880 --> 00:01:50,160
+indication of what this key should actually be.
+
+48
+00:01:50,680 --> 00:01:57,120
+So I'm going to ask for some key criteria for evaluating the solution.
+
+49
+00:01:57,120 --> 00:02:00,120
+And that's pretty much it.
+
+50
+00:02:00,120 --> 00:02:02,960
+So I'm going to rerun the cell.
+
+51
+00:02:02,960 --> 00:02:08,120
+I'm going to go to the cell underneath it and regenerate the data set.
+
+52
+00:02:08,120 --> 00:02:12,840
+Okay, just a couple of seconds.
+
+53
+00:02:12,840 --> 00:02:13,640
+It should be done.
+
+54
+00:02:13,640 --> 00:02:14,320
+There we go.
+
+55
+00:02:14,320 --> 00:02:18,000
+So now we should have an updated data set dot JSON file.
+
+56
+00:02:18,040 --> 00:02:21,120
+I'm going to open that file up and I should now see some updated
+
+57
+00:02:21,120 --> 00:02:21,800
+tasks in here,
+
+58
+00:02:21,800 --> 00:02:25,120
+still with the format, but now I've also got some solution criteria.
+
+59
+00:02:25,120 --> 00:02:28,080
+So the solution criteria, we can read over.
+
+60
+00:02:28,080 --> 00:02:30,680
+Of course, yours is going to look different than mine, but it's going
+
+61
+00:02:30,680 --> 00:02:31,080
+to get
+
+62
+00:02:31,080 --> 00:02:34,480
+going to give some idea on again, what a good solution will actually
+
+63
+00:02:34,480 --> 00:02:34,960
+look like.
+
+64
+00:02:34,960 --> 00:02:39,210
+Next up is step number two, we're going to find our grade by model
+
+65
+00:02:39,210 --> 00:02:39,640
+function
+
+66
+00:02:39,640 --> 00:02:41,720
+and specifically the prompt inside there.
+
+67
+00:02:41,720 --> 00:02:45,620
+And we're going to include this newly generated solution criteria,
+
+68
+00:02:45,620 --> 00:02:45,920
+again,
+
+69
+00:02:45,960 --> 00:02:49,120
+just to tell the model grader, what a good solution looks like.
+
+70
+00:02:49,120 --> 00:02:51,560
+So for that, I will go back to the notebook.
+
+71
+00:02:51,560 --> 00:02:55,800
+I will scroll down and find that grade by model function.
+
+72
+00:02:55,800 --> 00:02:57,080
+Here it is right here.
+
+73
+00:02:57,080 --> 00:02:58,880
+So I'm going to find the prompt.
+
+74
+00:02:58,880 --> 00:03:02,900
+We are already putting in the original task, the output that was
+
+75
+00:03:02,900 --> 00:03:03,400
+generated.
+
+76
+00:03:03,400 --> 00:03:06,800
+And then right after that, I'm going to put in some note to the model
+
+77
+00:03:06,800 --> 00:03:07,040
+and just
+
+78
+00:03:07,040 --> 00:03:09,720
+say, here's some criteria that you should use to evaluate the
+
+79
+00:03:09,720 --> 00:03:10,360
+solution.
+
+80
+00:03:11,200 --> 00:03:17,680
+So criteria, you should use to evaluate the solution.
+
+81
+00:03:17,680 --> 00:03:20,000
+I'm going to put in some tags.
+
+82
+00:03:20,000 --> 00:03:24,320
+And I'll tell you why we were adding in these tags very shortly as we
+
+83
+00:03:24,320 --> 00:03:24,680
+start to
+
+84
+00:03:24,680 --> 00:03:26,440
+discuss prompt engineering.
+
+85
+00:03:26,440 --> 00:03:32,910
+And then I'm going to interpolate in from the test case, our solution
+
+86
+00:03:32,910 --> 00:03:33,480
+criteria.
+
+87
+00:03:33,480 --> 00:03:37,320
+And that key right there, remember, our test case is really these
+
+88
+00:03:37,320 --> 00:03:38,080
+objects, each
+
+89
+00:03:38,080 --> 00:03:40,880
+these objects, one by one, so we know because we see it right here
+
+90
+00:03:40,880 --> 00:03:41,320
+inside this
+
+91
+00:03:41,320 --> 00:03:44,720
+file, there is a key inside that dictionary of solution criteria.
+
+92
+00:03:44,720 --> 00:03:48,800
+So we're taking that sentence right there and putting it right here.
+
+93
+00:03:48,800 --> 00:03:53,040
+All right, so now time to run the cell.
+
+94
+00:03:53,040 --> 00:03:57,240
+And we're going to rerun our pipeline and see how everything is
+
+95
+00:03:57,240 --> 00:03:58,160
+working.
+
+96
+00:03:58,160 --> 00:04:03,640
+So I'll go down to the run eval function.
+
+97
+00:04:03,640 --> 00:04:06,360
+And then right after that is where we actually execute everything.
+
+98
+00:04:06,920 --> 00:04:10,080
+So I'm going to run that and then we get our updated score back.
+
+99
+00:04:10,080 --> 00:04:12,800
+Now I want to print out the results really quickly.
+
+100
+00:04:12,800 --> 00:04:16,240
+Just so we can see how this is going to affect the actual output.
+
+101
+00:04:16,240 --> 00:04:21,880
+So we'll do another print of JSON dumps results with an indent of two.
+
+102
+00:04:21,880 --> 00:04:27,400
+So now we can see the output from our model.
+
+103
+00:04:27,400 --> 00:04:29,000
+So that's the actual produced output.
+
+104
+00:04:29,000 --> 00:04:30,600
+Here's our test case.
+
+105
+00:04:30,600 --> 00:04:32,800
+So we can take a look at the task and the solution criteria.
+
+106
+00:04:32,800 --> 00:04:35,160
+Here's the score in this case, it was nine.
+
+107
+00:04:35,520 --> 00:04:38,300
+And now hopefully our reasoning section, which is produced by the
+
+108
+00:04:38,300 --> 00:04:38,600
+model
+
+109
+00:04:38,600 --> 00:04:41,370
+grader, is going to be a little bit more fleshed out than it was
+
+110
+00:04:41,370 --> 00:04:41,880
+before
+
+111
+00:04:41,880 --> 00:04:44,280
+because we are including that solution criteria.

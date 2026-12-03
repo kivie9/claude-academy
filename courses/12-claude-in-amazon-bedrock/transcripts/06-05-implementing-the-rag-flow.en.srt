@@ -1,0 +1,511 @@
+1
+00:00:00,000 --> 00:00:03,630
+ Now that we understand the entire rag flow, we're going to walk
+
+2
+00:00:03,630 --> 00:00:04,640
+ through an example inside
+
+3
+00:00:04,640 --> 00:00:09,040
+ of another notebook called 003 vector DB.
+
+4
+00:00:09,040 --> 00:00:12,530
+ So in this notebook, I've provided a sample implementation of a
+
+5
+00:00:12,530 --> 00:00:13,840
+ vector database, and I've
+
+6
+00:00:13,840 --> 00:00:17,200
+ called it class vector index right here.
+
+7
+00:00:17,200 --> 00:00:19,580
+ If you want to, feel free to take a glance at it, but I'll walk
+
+8
+00:00:19,580 --> 00:00:20,520
+ through everything you
+
+9
+00:00:20,520 --> 00:00:22,120
+ need to understand about it.
+
+10
+00:00:22,120 --> 00:00:24,740
+ Now, in this notebook, we're going to walk through the entire rag
+
+11
+00:00:24,740 --> 00:00:25,680
+ flow by implementing
+
+12
+00:00:25,680 --> 00:00:29,390
+ five different steps, the same five steps we just spoke about in the
+
+13
+00:00:29,390 --> 00:00:30,200
+ last video.
+
+14
+00:00:30,200 --> 00:00:31,920
+ So let's get to it.
+
+15
+00:00:31,920 --> 00:00:34,870
+ Step number one, I have already opened up the file and read the text
+
+16
+00:00:34,870 --> 00:00:35,940
+ from it specifically
+
+17
+00:00:35,940 --> 00:00:39,910
+ our report.MD file, which should be in the same directory as this
+
+18
+00:00:39,910 --> 00:00:40,720
+ notebook.
+
+19
+00:00:40,720 --> 00:00:44,640
+ So in step one, we're going to chunk the text by section.
+
+20
+00:00:44,640 --> 00:00:47,200
+ I've already added in a function to help with that.
+
+21
+00:00:47,200 --> 00:00:50,440
+ So the same chunk by section function we had previously.
+
+22
+00:00:50,440 --> 00:00:55,390
+ So to do our chunking process, I'll say chunks is chunk by section
+
+23
+00:00:55,390 --> 00:00:58,280
+ and pass in all that text.
+
+24
+00:00:58,280 --> 00:01:01,480
+ And now just to test things out and make sure I've got everything
+
+25
+00:01:01,480 --> 00:01:02,640
+ working correctly, I'll
+
+26
+00:01:02,640 --> 00:01:08,580
+ try printing out chunks at about two, and I should see a printout of
+
+27
+00:01:08,580 --> 00:01:10,720
+ the table of contents.
+
+28
+00:01:10,720 --> 00:01:14,660
+ And then if I go to three, I should see the next section down and
+
+29
+00:01:14,660 --> 00:01:16,080
+ then the next section
+
+30
+00:01:16,080 --> 00:01:19,920
+ and so on.
+
+31
+00:01:19,920 --> 00:01:21,880
+ Next up, let's take care of step two.
+
+32
+00:01:21,880 --> 00:01:24,780
+ So in step two, we're going to loop through all the different chunks
+
+33
+00:01:24,780 --> 00:01:25,760
+ that we just created
+
+34
+00:01:25,760 --> 00:01:28,240
+ and generate an embedding for each one.
+
+35
+00:01:28,240 --> 00:01:33,780
+ So for that, I'll say embeddings is generate embedding and I'll pass
+
+36
+00:01:33,780 --> 00:01:35,560
+ in the chunk for chunk
+
+37
+00:01:35,560 --> 00:01:37,720
+ in chunks.
+
+38
+00:01:37,720 --> 00:01:40,760
+ We already saw the generate embedding function a moment ago.
+
+39
+00:01:40,760 --> 00:01:43,130
+ All that function is going to do is take in a little bit of text and
+
+40
+00:01:43,130 --> 00:01:43,880
+ generate embedding
+
+41
+00:01:43,880 --> 00:01:45,200
+ for it.
+
+42
+00:01:45,200 --> 00:01:48,890
+ So if I run this, it's going to take a little bit to actually execute
+
+43
+00:01:48,890 --> 00:01:49,880
+ because we are making
+
+44
+00:01:49,880 --> 00:01:53,500
+ a API request for each chunk of text.
+
+45
+00:01:53,500 --> 00:01:56,760
+ And if I wanted to, I could of course also print out embeddings at
+
+46
+00:01:56,760 --> 00:01:57,840
+ zero just to verify
+
+47
+00:01:57,840 --> 00:02:00,400
+ that yes, we did in fact get the embeddings.
+
+48
+00:02:00,400 --> 00:02:03,720
+ Yep, there they are right there.
+
+49
+00:02:03,720 --> 00:02:06,690
+ Now in step three, we're going to create our vector store and store
+
+50
+00:02:06,690 --> 00:02:07,680
+ all these different
+
+51
+00:02:07,680 --> 00:02:09,440
+ embeddings inside of it.
+
+52
+00:02:09,440 --> 00:02:16,920
+ So I'm going to make an instance of the vector index, like so.
+
+53
+00:02:16,920 --> 00:02:19,370
+ And that I'm going to loop through all the embeddings that we just
+
+54
+00:02:19,370 --> 00:02:20,240
+ created and add each
+
+55
+00:02:20,240 --> 00:02:22,720
+ them one by one to this store.
+
+56
+00:02:22,720 --> 00:02:27,630
+ So we'll say for embedding and chunk, and I'm going to zip together
+
+57
+00:02:27,630 --> 00:02:30,880
+ embeddings and chunks.
+
+58
+00:02:30,880 --> 00:02:36,170
+ And then for each those, I'm going to add a vector of the embedding
+
+59
+00:02:36,170 --> 00:02:37,680
+ and then a dictionary
+
+60
+00:02:37,680 --> 00:02:39,800
+ with content of chunk.
+
+61
+00:02:39,800 --> 00:02:42,520
+ So let me explain why I'm doing this exactly.
+
+62
+00:02:42,520 --> 00:02:46,010
+ Why are we doing the zip operation, why are we including this extra
+
+63
+00:02:46,010 --> 00:02:47,200
+ dictionary on here?
+
+64
+00:02:47,200 --> 00:02:49,580
+ As we just discussed, eventually at some point in time, we're going
+
+65
+00:02:49,580 --> 00:02:50,520
+ to reach out to our vector
+
+66
+00:02:50,520 --> 00:02:54,610
+ database and give back a list of all the different related embeddings
+
+67
+00:02:54,610 --> 00:02:55,600
+ to the input.
+
+68
+00:02:55,600 --> 00:02:58,770
+ Now when we get back this list right here, just getting the number by
+
+69
+00:02:58,770 --> 00:02:59,920
+ itself, just getting
+
+70
+00:02:59,920 --> 00:03:03,150
+ the embedding is not really useful to us because the embedding, it
+
+71
+00:03:03,150 --> 00:03:04,160
+ doesn't really have a lot
+
+72
+00:03:04,160 --> 00:03:06,440
+ of meaning to you and I as developers.
+
+73
+00:03:06,440 --> 00:03:10,480
+ What we really care about is the text associated with that embedding.
+
+74
+00:03:10,480 --> 00:03:13,350
+ So usually whenever you store these different embeddings inside of
+
+75
+00:03:13,350 --> 00:03:14,420
+ your vector database,
+
+76
+00:03:14,420 --> 00:03:17,630
+ you're also going to include either the text from the chunk that the
+
+77
+00:03:17,630 --> 00:03:18,800
+ embedding was generated
+
+78
+00:03:18,800 --> 00:03:21,720
+ from, or at least the ID of the chunk.
+
+79
+00:03:21,720 --> 00:03:25,840
+ Something to at least point you back to the original chunk text.
+
+80
+00:03:25,840 --> 00:03:29,760
+ So in this case, I'm going to include the original chunk text along
+
+81
+00:03:29,760 --> 00:03:31,280
+ with each embedding.
+
+82
+00:03:31,280 --> 00:03:34,130
+ Again, just so when we do the lookup later on, and I get back the
+
+83
+00:03:34,130 --> 00:03:35,240
+ most similar chunks,
+
+84
+00:03:35,240 --> 00:03:37,720
+ I've got the actual text that I'm looking for.
+
+85
+00:03:37,720 --> 00:03:43,140
+ All right, I'm going to run that and it should take just a moment.
+
+86
+00:03:43,140 --> 00:03:46,730
+ And now step four, so this will be some time later, eventually a user
+
+87
+00:03:46,730 --> 00:03:48,120
+ is going to ask a
+
+88
+00:03:48,120 --> 00:03:49,120
+ question.
+
+89
+00:03:49,120 --> 00:03:51,480
+ So now we want to generate an embedding for it.
+
+90
+00:03:51,480 --> 00:03:58,320
+ So we'll say user embedding will be generate embedding.
+
+91
+00:03:58,320 --> 00:04:00,520
+ And my question here, I'm going to pass in as a plain string.
+
+92
+00:04:00,520 --> 00:04:07,860
+ I'll say something like, what did the software engineering dept do last
+
+93
+00:04:07,860 --> 00:04:08,800
+ year?
+
+94
+00:04:08,800 --> 00:04:10,960
+ So run that get the embedding.
+
+95
+00:04:10,960 --> 00:04:14,680
+ And now finally, here's what we go and find our relevant documents.
+
+96
+00:04:14,680 --> 00:04:17,120
+ So I want to search the store with the embedding.
+
+97
+00:04:17,120 --> 00:04:20,440
+ And I want to find the two most relevant chunks, not just the most
+
+98
+00:04:20,440 --> 00:04:21,200
+ relevant.
+
+99
+00:04:21,200 --> 00:04:24,830
+ I want to get the two chunks that seem to be most relevant to this
+
+100
+00:04:24,830 --> 00:04:26,280
+ question right here.
+
+101
+00:04:26,280 --> 00:04:33,800
+ So for that, I'll do a results store dot search, I'm going to pass in
+
+102
+00:04:33,800 --> 00:04:36,040
+ the user embedding.
+
+103
+00:04:36,040 --> 00:04:38,340
+ And I'm going to pass in another argument here of two, because I want
+
+104
+00:04:38,340 --> 00:04:39,040
+ to find the two
+
+105
+00:04:39,040 --> 00:04:41,560
+ most relevant chunks.
+
+106
+00:04:41,560 --> 00:04:47,890
+ And then I will print out for doc and distance in results, I'm going
+
+107
+00:04:47,890 --> 00:04:50,520
+ to print out the distance,
+
+108
+00:04:50,520 --> 00:04:55,820
+ a new line, and then the documents content, and because each chunk
+
+109
+00:04:55,820 --> 00:04:57,000
+ here is really, really
+
+110
+00:04:57,000 --> 00:05:00,740
+ large, I'm going to print out just the first 200 characters, and then
+
+111
+00:05:00,740 --> 00:05:01,680
+ another new line
+
+112
+00:05:01,680 --> 00:05:02,680
+ like so.
+
+113
+00:05:02,680 --> 00:05:06,760
+ And I'll run this, and there's our result.
+
+114
+00:05:06,760 --> 00:05:09,880
+ So we get back section two as our best result.
+
+115
+00:05:09,880 --> 00:05:12,200
+ We also see the cosine distance here.
+
+116
+00:05:12,200 --> 00:05:14,400
+ So it's 0.71.
+
+117
+00:05:14,400 --> 00:05:18,920
+ And the next closest chunk is at 0.72, and that was the methodology
+
+118
+00:05:18,920 --> 00:05:19,760
+ section.
+
+119
+00:05:19,760 --> 00:05:22,700
+ So these were the two chunks that were found most relevant for the
+
+120
+00:05:22,700 --> 00:05:23,840
+ user query that we just
+
+121
+00:05:23,840 --> 00:05:24,840
+ submitted.
+
+122
+00:05:24,840 --> 00:05:27,400
+ All right, so that is our entire rag workflow.
+
+123
+00:05:27,400 --> 00:05:30,430
+ Now all this works, but there is one or two scenarios where
+
+124
+00:05:30,430 --> 00:05:32,120
+ everything doesn't quite work
+
+125
+00:05:32,120 --> 00:05:33,120
+ as expected.
+
+126
+00:05:33,120 --> 00:05:35,910
+ So there are still a couple of improvements that we could add into
+
+127
+00:05:35,910 --> 00:05:36,840
+ our workflow, and
+
+128
+00:05:36,840 --> 00:05:38,640
+ let's start to discuss those in just a moment.

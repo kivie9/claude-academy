@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,280
+ You might recall that the original goal of this project was to add in
+
+2
+00:00:03,280 --> 00:00:04,320
+ three separate tools,
+
+3
+00:00:04,320 --> 00:00:08,150
+ and right now we have only done one, just the get current date time.
+
+4
+00:00:08,150 --> 00:00:08,880
+ So now in this video,
+
+5
+00:00:08,880 --> 00:00:12,500
+ we're going to add in those two remaining tools, add duration to date
+
+6
+00:00:12,500 --> 00:00:14,240
+ time and set a reminder.
+
+7
+00:00:14,240 --> 00:00:17,560
+ Now I have already provided implementations of these other two
+
+8
+00:00:17,560 --> 00:00:18,560
+ functions for you,
+
+9
+00:00:18,560 --> 00:00:22,450
+ along with JSON schema specs, just to save us a lot of time with a
+
+10
+00:00:22,450 --> 00:00:23,520
+ lot of typing that we would
+
+11
+00:00:23,520 --> 00:00:26,400
+ need. So let's take a look at how we would wire up these additional
+
+12
+00:00:26,400 --> 00:00:27,600
+ functions along with their
+
+13
+00:00:27,600 --> 00:00:31,100
+ accompanying JSON schema specs. Now as a reminder, I've already got
+
+14
+00:00:31,100 --> 00:00:32,640
+ these implemented inside of
+
+15
+00:00:32,640 --> 00:00:36,700
+ one of the earlier code cells. So right here is add duration to date
+
+16
+00:00:36,700 --> 00:00:38,080
+ time. And then if you scroll
+
+17
+00:00:38,080 --> 00:00:42,230
+ down a little bit, there is set reminder. All it does is print out
+
+18
+00:00:42,230 --> 00:00:43,840
+ the timestamp and some content.
+
+19
+00:00:43,840 --> 00:00:46,840
+ So there's not an actual reminder system here, but you can kind of
+
+20
+00:00:46,840 --> 00:00:47,840
+ imagine a couple of different
+
+21
+00:00:47,840 --> 00:00:52,140
+ ways in which we might implement that. And then underneath that, the
+
+22
+00:00:52,140 --> 00:00:54,000
+ existing schema,
+
+23
+00:00:54,000 --> 00:00:58,530
+ here is the add duration to date time schema. And then finally, the
+
+24
+00:00:58,530 --> 00:01:00,000
+ set reminders schema.
+
+25
+00:01:00,000 --> 00:01:03,620
+ So again, all we really have to do is touch a couple of places to add
+
+26
+00:01:03,620 --> 00:01:04,640
+ in these schemas
+
+27
+00:01:04,640 --> 00:01:09,200
+ and wire the actual tool functions up to our run tools function. So
+
+28
+00:01:09,200 --> 00:01:09,920
+ let's get to it.
+
+29
+00:01:09,920 --> 00:01:14,200
+ Step one, I'm going to find the run conversation function. Here it is
+
+30
+00:01:14,200 --> 00:01:14,880
+ right here,
+
+31
+00:01:14,880 --> 00:01:18,640
+ and I'm going to add in those two additional schema that we just saw.
+
+32
+00:01:18,640 --> 00:01:21,600
+ So I have add duration
+
+33
+00:01:21,600 --> 00:01:27,760
+ to date time schema and set reminder schema.
+
+34
+00:01:27,760 --> 00:01:35,280
+ Then in the cell right above it, which is where we have all the tool
+
+35
+00:01:35,280 --> 00:01:36,080
+ running code,
+
+36
+00:01:36,080 --> 00:01:40,880
+ I will find the run tool function. And we need to add in two
+
+37
+00:01:40,880 --> 00:01:43,360
+ additional cases to this if statement
+
+38
+00:01:43,360 --> 00:01:46,240
+ to handle the case where Claude asked to use those two additional
+
+39
+00:01:46,240 --> 00:01:47,280
+ functions that we were just
+
+40
+00:01:47,280 --> 00:01:55,220
+ looking at. So one will be L if tool name is set reminder. And if
+
+41
+00:01:55,220 --> 00:01:56,720
+ that's the case,
+
+42
+00:01:56,720 --> 00:02:03,200
+ then I'm going to return a call to set reminder. And then L if tool
+
+43
+00:02:03,200 --> 00:02:07,520
+ name, add duration to date
+
+44
+00:02:07,520 --> 00:02:11,840
+ time. And if that's the case, we will call the appropriate function.
+
+45
+00:02:14,480 --> 00:02:18,240
+ And that should be it. So now I'm going to make sure I rerun the cell
+
+46
+00:02:18,240 --> 00:02:20,400
+. I will scroll down.
+
+47
+00:02:20,400 --> 00:02:25,850
+ I'll make sure I run run conversation. And now we should be able to
+
+48
+00:02:25,850 --> 00:02:27,520
+ test out the entire process
+
+49
+00:02:27,520 --> 00:02:31,850
+ of setting a reminder. So I'm going to say set a reminder to go to
+
+50
+00:02:31,850 --> 00:02:34,880
+ the doctor. The appointment
+
+51
+00:02:34,880 --> 00:02:42,960
+ is in 100 days. And run it. Now I might run into a rate limit here
+
+52
+00:02:42,960 --> 00:02:43,680
+ rather quickly,
+
+53
+00:02:43,680 --> 00:02:46,860
+ because at present, I have a rather low service quota. But I should
+
+54
+00:02:46,860 --> 00:02:47,840
+ at least be able to see a
+
+55
+00:02:47,840 --> 00:02:51,420
+ couple of steps here. Notice how right away Claude is giving us a
+
+56
+00:02:51,420 --> 00:02:53,600
+ great plan of what it needs to do.
+
+57
+00:02:53,600 --> 00:02:56,600
+ So it's going to try to get today's date. And that kind of like
+
+58
+00:02:56,600 --> 00:02:57,920
+ happens in between these two
+
+59
+00:02:57,920 --> 00:03:00,750
+ messages. We don't see it printed, but it does happen. Then Claude
+
+60
+00:03:00,750 --> 00:03:02,480
+ says, I need to add 100 days.
+
+61
+00:03:02,480 --> 00:03:06,070
+ So it's going to use the add duration to date time. And then finally,
+
+62
+00:03:06,070 --> 00:03:08,080
+ it calls the set reminder
+
+63
+00:03:08,080 --> 00:03:11,280
+ function as well. And so we see correctly right here, setting the
+
+64
+00:03:11,280 --> 00:03:13,440
+ following reminder for 100 days
+
+65
+00:03:13,440 --> 00:03:17,480
+ from my current date. Go to the doctor appointment. And that's it. So
+
+66
+00:03:17,480 --> 00:03:19,200
+ as you can see, once we write
+
+67
+00:03:19,200 --> 00:03:22,840
+ out all that kind of base code for implementing tool use, adding
+
+68
+00:03:22,840 --> 00:03:24,480
+ additional tools is really,
+
+69
+00:03:24,480 --> 00:03:27,620
+ really easy and straightforward. It's just that first little bit is a
+
+70
+00:03:27,620 --> 00:03:28,800
+ little bit challenging.
+
+71
+00:03:28,800 --> 00:03:31,610
+ And I hope you didn't lose your patience with me earlier on inside this
+
+72
+00:03:31,610 --> 00:03:32,640
+ module when we had to go
+
+73
+00:03:32,640 --> 00:03:36,720
+ over all that different message and part handling stuff.

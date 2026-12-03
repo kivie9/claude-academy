@@ -1,0 +1,394 @@
+{
+  "course": {
+    "titleVi": "Giới thiệu về Model Context Protocol",
+    "taglineVi": "Tìm hiểu cách xây dựng ứng dụng AI mô-đun hóa với MCP để kết nối Claude với các công cụ và nguồn dữ liệu bên ngoài",
+    "aboutVi": [
+      "Khóa học này trình bày về MCP — giao thức kết nối Claude với các dịch vụ và nguồn dữ liệu bên ngoài mà không cần viết tool schema thủ công. Bạn sẽ học cách xây dựng cả MCP server để cung cấp tool, resource và prompt, lẫn MCP client để khai thác chúng. Khóa học cũng bao gồm một dự án thực hành, nơi bạn triển khai hệ thống quản lý tài liệu bằng MCP."
+    ],
+    "learningObjectivesVi": [
+      "Sau khi hoàn thành khóa học này, bạn sẽ có thể:",
+      "Hiểu rõ kiến trúc MCP và mô hình giao tiếp client-server",
+      "Xây dựng các MCP server cung cấp tool bằng Python SDK",
+      "Triển khai các MCP client để kết nối ứng dụng của bạn với MCP server",
+      "Tạo resource để cung cấp dữ liệu và prompt cho các quy trình làm việc định sẵn",
+      "Kiểm thử và gỡ lỗi MCP server bằng MCP Inspector",
+      "Lựa chọn giữa tool, resource và prompt dựa trên mô hình kiểm soát",
+      "Xử lý việc dọn dẹp tài nguyên và giao tiếp bất đồng bộ trong các bản triển khai MCP"
+    ],
+    "prerequisitesVi": [
+      "Có kinh nghiệm lập trình Python cơ bản",
+      "Hiểu về mô hình async/await",
+      "Quen thuộc với các khái niệm về API"
+    ],
+    "audienceVi": [
+      "Các kỹ sư muốn tích hợp Claude với công cụ và dịch vụ bên ngoài mà không phải viết quá nhiều mã tích hợp lặp lại (boilerplate)"
+    ]
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Giới thiệu",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Thực hành với MCP server",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Kết nối với MCP client",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Đánh giá và tổng kết",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-welcome-to-the-course": {
+      "titleVi": "Chào mừng đến với khóa học",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "- Liên kết trực tiếp đến hướng dẫn cài đặt UV: [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/)",
+        "b-1": "- Giới thiệu về Model Context Protocol: [https://modelcontextprotocol.io/introduction](https://modelcontextprotocol.io/introduction)"
+      },
+      "transcript": {}
+    },
+    "01-02-introducing-mcp": {
+      "titleVi": "Giới thiệu về MCP",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Model Context Protocol (MCP) là một lớp giao tiếp giúp cung cấp ngữ cảnh và các công cụ cho Claude mà không đòi hỏi bạn phải viết hàng loạt mã tích hợp rườm rà. Hãy hình dung đây là cách chuyển gánh nặng định nghĩa và thực thi công cụ từ server của bạn sang các MCP server chuyên biệt.",
+        "b-1": "Khi mới tiếp cận MCP, bạn sẽ thấy các sơ đồ mô tả kiến trúc cơ bản: một MCP client (server của bạn) kết nối tới các MCP server chứa tools, prompts và resources. Mỗi MCP server đóng vai trò như một giao diện kết nối tới một dịch vụ bên ngoài nào đó.",
+        "b-2": "## Vấn đề mà MCP giải quyết",
+        "b-3": "Giả sử bạn đang xây dựng một giao diện chat nơi người dùng có thể hỏi Claude về dữ liệu GitHub của họ. Một người dùng có thể hỏi: \"Có những pull request nào đang mở trên tất cả các repository của tôi?\" Để xử lý yêu cầu này, Claude cần có các công cụ để truy cập API của GitHub.",
+        "b-4": "GitHub có lượng tính năng khổng lồ — từ repository, pull request, issue, project cho đến vô số tính năng khác. Nếu không có MCP, bạn sẽ phải tự tạo ra một lượng lớn tool schema và hàm để xử lý toàn bộ các tính năng đó của GitHub.",
+        "b-5": "Điều này đồng nghĩa với việc bạn phải tự viết, kiểm thử và bảo trì toàn bộ mã tích hợp đó. Đó là một khối lượng công việc lớn cùng gánh nặng bảo trì liên tục.",
+        "b-6": "## Cách MCP hoạt động",
+        "b-7": "MCP giảm tải gánh nặng này bằng cách chuyển việc định nghĩa và thực thi công cụ từ server của bạn sang các MCP server chuyên dụng. Thay vì bạn phải tự viết toàn bộ các công cụ cho GitHub, một MCP server dành cho GitHub sẽ đảm nhận việc đó.",
+        "b-8": "MCP server đóng gói hàng loạt tính năng xoay quanh GitHub và cung cấp chúng dưới dạng một bộ công cụ được chuẩn hóa. Ứng dụng của bạn chỉ cần kết nối tới MCP server này thay vì tự triển khai mọi thứ từ đầu.",
+        "b-9": "## Giải thích về MCP Server",
+        "b-10": "MCP server cung cấp quyền truy cập vào dữ liệu hoặc tính năng được triển khai bởi các dịch vụ bên ngoài. Chúng đóng vai trò như những giao diện chuyên biệt, cung cấp tools, prompts và resources theo một cách thức chuẩn hóa.",
+        "b-11": "Trong ví dụ về GitHub của chúng ta, MCP server cho GitHub chứa các công cụ như `get_repos()` và kết nối trực tiếp tới API của GitHub. Server của bạn sẽ giao tiếp với MCP server, và MCP server này sẽ xử lý toàn bộ các chi tiết triển khai đặc thù của GitHub.",
+        "b-12": "## Các câu hỏi thường gặp",
+        "b-13": "### Ai là người viết các MCP Server?",
+        "b-14": "Bất kỳ ai cũng có thể tự tạo một bản triển khai MCP server. Thông thường, chính các nhà cung cấp dịch vụ sẽ phát hành MCP server chính thức của riêng họ. Ví dụ, AWS có thể phát hành một MCP server chính thức tích hợp sẵn các công cụ cho nhiều dịch vụ của họ.",
+        "b-15": "### Điều này khác gì so với việc gọi API trực tiếp?",
+        "b-16": "MCP server cung cấp sẵn cho bạn các tool schema và hàm đã được định nghĩa trước. Nếu muốn gọi API trực tiếp, bạn sẽ phải tự viết toàn bộ các định nghĩa công cụ đó. MCP giúp bạn tiết kiệm công sức triển khai này.",
+        "b-17": "### Chẳng phải MCP cũng giống như tool use sao?",
+        "b-18": "Đây là một hiểu lầm khá phổ biến. MCP server và tool use là hai khái niệm bổ trợ cho nhau nhưng hoàn toàn khác nhau. MCP server cung cấp các tool schema và hàm đã được định nghĩa sẵn cho bạn, trong khi tool use đề cập đến cách Claude thực sự gọi các công cụ đó. Điểm khác biệt cốt lõi nằm ở việc ai là người làm — với MCP, đã có người khác triển khai sẵn các công cụ đó cho bạn rồi.",
+        "b-19": "Lợi ích là rất rõ ràng: thay vì phải tự mình bảo trì một hệ thống tích hợp phức tạp, bạn có thể tận dụng các MCP server để gánh vác phần việc nặng nhọc khi kết nối với các dịch vụ bên ngoài."
+      },
+      "transcript": {}
+    },
+    "01-03-mcp-clients": {
+      "titleVi": "Các MCP client",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "MCP client đóng vai trò là cầu nối giao tiếp giữa server của bạn và các MCP server. Đây là điểm truy cập vào toàn bộ các tool mà một MCP server cung cấp, giúp xử lý việc trao đổi thông điệp và các chi tiết giao thức để ứng dụng của bạn không phải tự lo liệu phần này.",
+        "b-1": "## Giao tiếp không phụ thuộc tầng truyền tải (Transport Agnostic)",
+        "b-2": "Một trong những thế mạnh cốt lõi của MCP là khả năng không phụ thuộc vào giao thức truyền tải (transport agnostic) — cách nói ngắn gọn để chỉ việc client và server có thể giao tiếp qua nhiều giao thức khác nhau tùy vào thiết lập của bạn.",
+        "b-3": "Thiết lập phổ biến nhất là chạy cả MCP client và server trên cùng một máy, giao tiếp qua luồng nhập/xuất chuẩn (standard input/output). Tuy nhiên, bạn cũng có thể kết nối chúng qua:",
+        "b-4": "- HTTP",
+        "b-5": "- WebSockets",
+        "b-6": "- Nhiều giao thức mạng khác",
+        "b-7": "## Các loại thông điệp MCP",
+        "b-8": "Sau khi kết nối, client và server sẽ trao đổi các loại thông điệp cụ thể được định nghĩa trong đặc tả MCP. Những loại chính bạn sẽ làm việc cùng gồm:",
+        "b-9": "**ListToolsRequest/ListToolsResult:** Client hỏi server \"bạn cung cấp những tool nào?\" và nhận lại danh sách các tool khả dụng.",
+        "b-10": "**CallToolRequest/CallToolResult:** Client yêu cầu server chạy một tool cụ thể với các tham số cho trước, sau đó nhận về kết quả.",
+        "b-11": "## Cách mọi thứ phối hợp với nhau",
+        "b-12": "Dưới đây là một ví dụ hoàn chỉnh minh họa cách một truy vấn của người dùng đi xuyên suốt toàn bộ hệ thống — từ server của bạn, qua MCP client, đến các dịch vụ bên ngoài như GitHub, rồi quay trở lại Claude.",
+        "b-13": "Giả sử người dùng hỏi \"Tôi đang có những repository nào?\". Luồng xử lý từng bước sẽ diễn ra như sau:",
+        "b-14": "- **Truy vấn từ người dùng:** Người dùng gửi câu hỏi đến server của bạn",
+        "b-15": "- **Khám phá tool:** Server của bạn cần biết có những tool nào khả dụng để gửi cho Claude",
+        "b-16": "- **Trao đổi danh sách tool:** Server của bạn yêu cầu MCP client cung cấp các tool khả dụng",
+        "b-17": "- **Giao tiếp MCP:** MCP client gửi một `ListToolsRequest` đến MCP server và nhận về `ListToolsResult`",
+        "b-18": "- **Gửi yêu cầu đến Claude:** Server của bạn gửi câu hỏi của người dùng kèm các tool khả dụng cho Claude",
+        "b-19": "- **Quyết định dùng tool:** Claude quyết định cần gọi một tool để trả lời câu hỏi",
+        "b-20": "- **Yêu cầu thực thi tool:** Server của bạn yêu cầu MCP client chạy tool mà Claude đã chỉ định",
+        "b-21": "- **Gọi API bên ngoài:** MCP client gửi một `CallToolRequest` đến MCP server, nơi trực tiếp thực hiện lệnh gọi GitHub API",
+        "b-22": "- **Trả kết quả về:** GitHub phản hồi dữ liệu repository, sau đó dữ liệu này đi ngược lại qua MCP server dưới dạng `CallToolResult`",
+        "b-23": "- **Gửi kết quả tool cho Claude:** Server của bạn gửi kết quả từ tool trở lại cho Claude",
+        "b-24": "- **Phản hồi cuối cùng:** Claude tổng hợp câu trả lời hoàn chỉnh dựa trên dữ liệu repository",
+        "b-25": "- **Người dùng nhận câu trả lời:** Server của bạn chuyển phản hồi của Claude về cho người dùng",
+        "b-26": "Đúng là luồng xử lý này gồm nhiều bước, nhưng mỗi thành phần đều có trách nhiệm rõ ràng. MCP client đóng gói và ẩn đi sự phức tạp của việc giao tiếp với server, giúp bạn tập trung vào logic ứng dụng của mình mà vẫn tiếp cận được các tool và nguồn dữ liệu bên ngoài mạnh mẽ.",
+        "b-27": "Việc nắm vững luồng hoạt động này rất quan trọng vì bạn sẽ bắt gặp tất cả những thành phần này khi tự xây dựng các MCP client và server trong các phần tiếp theo."
+      },
+      "transcript": {}
+    },
+    "02-01-project-setup": {
+      "titleVi": "Thiết lập dự án",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "#### Tải xuống",
+        "b-1": "- [cli_project.zip](https://anthropic.skilljar.com/introduction-to-model-context-protocol/296694) *(tải từ trang bài học)*",
+        "b-2": "- [cli_project_COMPLETE.zip](https://anthropic.skilljar.com/introduction-to-model-context-protocol/296694) *(tải từ trang bài học)*"
+      },
+      "transcript": {}
+    },
+    "02-02-defining-tools-with-mcp": {
+      "titleVi": "Định nghĩa tool với MCP",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Việc xây dựng một MCP server trở nên đơn giản hơn rất nhiều khi bạn sử dụng Python SDK chính thức. Thay vì phải tự tay viết các JSON schema phức tạp, bạn có thể định nghĩa các tool bằng decorator và để SDK lo phần việc nặng nhọc.",
+        "b-1": "Trong ví dụ này, chúng ta sẽ tạo một server quản lý tài liệu với hai tool cốt lõi: một tool để đọc tài liệu và một tool khác để cập nhật chúng. Tất cả tài liệu đều được lưu trong bộ nhớ dưới dạng một dictionary đơn giản, trong đó key là ID tài liệu và value là nội dung.",
+        "b-2": "## Thiết lập MCP Server",
+        "b-3": "Python MCP SDK giúp việc tạo server trở nên đơn giản. Bạn có thể khởi tạo một server chỉ với một dòng:",
+        "b-5": "Các tài liệu của bạn có thể được lưu trữ trong một cấu trúc dictionary đơn giản:",
+        "b-7": "## Định nghĩa Tool bằng Decorator",
+        "b-8": "SDK sử dụng các decorator để định nghĩa tool. Thay vì tự viết JSON schema thủ công, bạn có thể sử dụng type hint của Python và phần mô tả trường (field description). SDK sẽ tự động tạo ra schema chuẩn xác để Claude có thể hiểu được.",
+        "b-9": "## Tạo Tool đọc tài liệu",
+        "b-10": "Tool đầu tiên đọc nội dung tài liệu theo ID. Dưới đây là phần triển khai hoàn chỉnh:",
+        "b-12": "Decorator chỉ định tên và mô tả của tool, trong khi các tham số của hàm định nghĩa những đối số bắt buộc. Class `Field` từ Pydantic cung cấp mô tả cho từng đối số, giúp Claude hiểu rõ mỗi tham số cần nhận giá trị gì.",
+        "b-13": "## Xây dựng Tool chỉnh sửa tài liệu",
+        "b-14": "Tool thứ hai thực hiện các thao tác tìm và thay thế đơn giản trên tài liệu:",
+        "b-16": "Tool này nhận ba tham số: ID tài liệu, đoạn văn bản cần tìm và đoạn văn bản thay thế. Phần triển khai có xử lý lỗi cho trường hợp không tìm thấy tài liệu và thực hiện thay thế chuỗi một cách trực tiếp.",
+        "b-17": "## Những lợi ích chính của hướng tiếp cận bằng SDK",
+        "b-18": "- Không cần tự viết JSON schema thủ công",
+        "b-19": "- Type hint hỗ trợ kiểm tra hợp lệ (validation) tự động",
+        "b-20": "- Mô tả tham số rõ ràng giúp Claude hiểu cách sử dụng tool",
+        "b-21": "- Việc xử lý lỗi tích hợp tự nhiên với các exception của Python",
+        "b-22": "- Việc đăng ký tool diễn ra tự động thông qua các decorator",
+        "b-23": "MCP Python SDK biến việc tạo tool từ một quy trình viết schema phức tạp thành việc định nghĩa các hàm Python đơn giản. Hướng tiếp cận này giúp bạn dễ dàng xây dựng và bảo trì các MCP server hơn rất nhiều, đồng thời đảm bảo Claude nhận được các đặc tả tool đúng định dạng."
+      },
+      "transcript": {}
+    },
+    "02-03-the-server-inspector": {
+      "titleVi": "Trình kiểm tra server",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Khi xây dựng các MCP server, bạn cần một cách để kiểm thử chức năng mà không phải kết nối với một ứng dụng hoàn chỉnh. Python MCP SDK tích hợp sẵn một trình kiểm tra chạy trên trình duyệt, cho phép bạn debug và kiểm thử server theo thời gian thực.",
+        "b-1": "## Khởi động Inspector",
+        "b-2": "Trước tiên, hãy đảm bảo môi trường Python của bạn đã được kích hoạt (kiểm tra file README của dự án để xem lệnh chính xác). Sau đó, chạy inspector bằng lệnh:",
+        "b-4": "Lệnh này sẽ khởi động một development server và cung cấp cho bạn một URL cục bộ, thường có dạng như `http://127.0.0.1:6274`. Mở URL này trong trình duyệt để truy cập MCP Inspector.",
+        "b-5": "## Sử dụng giao diện Inspector",
+        "b-6": "Giao diện của inspector đang được tích cực phát triển nên có thể trông hơi khác khi bạn sử dụng. Tuy nhiên, các chức năng cốt lõi vẫn giữ nguyên. Hãy tìm các thành phần chính sau:",
+        "b-7": "- Nút **Connect** để khởi động MCP server của bạn",
+        "b-8": "- Các tab điều hướng cho **Resources**, **Tools**, **Prompts** và các tính năng khác",
+        "b-9": "- Bảng liệt kê và kiểm thử các tool",
+        "b-10": "Trước tiên, hãy nhấp vào nút Connect để khởi tạo server. Bạn sẽ thấy trạng thái kết nối chuyển từ \"Disconnected\" sang \"Connected\".",
+        "b-11": "## Kiểm thử các tool của bạn",
+        "b-12": "Chuyển đến mục Tools và nhấp vào \"List Tools\" để xem tất cả các tool khả dụng từ server của bạn. Khi bạn chọn một tool, bảng bên phải sẽ hiển thị thông tin chi tiết và các trường đầu vào của tool đó.",
+        "b-13": "Ví dụ, để kiểm thử một tool đọc tài liệu:",
+        "b-14": "- Chọn tool `read_doc_contents`",
+        "b-15": "- Nhập ID tài liệu (chẳng hạn như \"deposition.md\")",
+        "b-16": "- Nhấp vào \"Run Tool\"",
+        "b-17": "- Kiểm tra kết quả xem có thành công và trả về đúng đầu ra mong đợi hay không",
+        "b-18": "Inspector hiển thị cả trạng thái thành công lẫn dữ liệu thực tế được trả về, giúp bạn dễ dàng xác minh tool của mình hoạt động chính xác.",
+        "b-19": "## Kiểm thử sự tương tác giữa các tool",
+        "b-20": "Bạn có thể kiểm thử tuần tự nhiều tool để xác minh các quy trình phức tạp. Chẳng hạn, sau khi dùng tool chỉnh sửa để thay đổi nội dung một tài liệu, hãy kiểm thử ngay tool đọc để xác nhận các thay đổi đã được áp dụng chính xác.",
+        "b-21": "Inspector duy trì trạng thái server của bạn giữa các tool call, vì vậy các chỉnh sửa vẫn được lưu lại và bạn có thể kiểm chứng toàn bộ chức năng của MCP server.",
+        "b-22": "## Quy trình phát triển",
+        "b-23": "MCP Inspector trở thành một phần thiết yếu trong quy trình phát triển của bạn. Thay vì phải viết các script kiểm thử riêng biệt hoặc kết nối với các ứng dụng hoàn chỉnh, bạn có thể:",
+        "b-24": "- Nhanh chóng lặp lại và cải tiến phần cài đặt các tool",
+        "b-25": "- Kiểm thử các trường hợp biên (edge case) và điều kiện lỗi",
+        "b-26": "- Xác minh sự tương tác giữa các tool và việc quản lý trạng thái",
+        "b-27": "- Debug các sự cố theo thời gian thực",
+        "b-28": "Vòng phản hồi tức thì này giúp việc phát triển MCP server hiệu quả hơn rất nhiều và hỗ trợ phát hiện sớm các lỗi trong quá trình phát triển."
+      },
+      "transcript": {}
+    },
+    "02-04-course-satisfaction-survey": {
+      "titleVi": "Khảo sát mức độ hài lòng về khóa học",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "**",
+        "b-1": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "03-01-implementing-a-client": {
+      "titleVi": "Triển khai client",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Giờ thì MCP server đã hoạt động ổn định, đã đến lúc chúng ta xây dựng phía client. Client là thành phần giúp mã nguồn ứng dụng giao tiếp với MCP server và truy cập các chức năng của nó.",
+        "b-1": "## Tìm hiểu kiến trúc Client",
+        "b-2": "Trong hầu hết dự án thực tế, bạn sẽ chỉ triển khai MCP client hoặc MCP server — chứ không phải cả hai. Trong dự án này, chúng ta xây dựng cả hai chỉ để bạn thấy được cách chúng phối hợp với nhau.",
+        "b-3": "MCP client gồm hai thành phần chính:",
+        "b-4": "- **MCP Client** - Một lớp tùy chỉnh do chúng ta tạo để việc sử dụng session dễ dàng hơn",
+        "b-5": "- **Client Session** - Kết nối thực tế tới server (thuộc MCP Python SDK)",
+        "b-6": "Client session đòi hỏi quản lý tài nguyên cẩn thận — chúng ta cần dọn dẹp kết nối đúng cách sau khi dùng xong. Đó là lý do chúng ta bọc nó trong một lớp riêng để tự động xử lý toàn bộ việc dọn dẹp.",
+        "b-7": "## Vai trò của Client trong ứng dụng",
+        "b-8": "Bạn còn nhớ sơ đồ luồng ứng dụng của chúng ta chứ? Client chính là thành phần giúp mã nguồn tương tác với MCP server tại hai điểm then chốt:",
+        "b-9": "Mã nguồn CLI của chúng ta sử dụng client để:",
+        "b-10": "- Lấy danh sách các tool khả dụng để gửi cho Claude",
+        "b-11": "- Thực thi các tool khi Claude yêu cầu",
+        "b-12": "## Triển khai các hàm cốt lõi của Client",
+        "b-13": "Chúng ta cần triển khai hai hàm thiết yếu: `list_tools()` và `call_tool()`.",
+        "b-14": "### Hàm List Tools",
+        "b-15": "Hàm này lấy toàn bộ các tool khả dụng từ MCP server:",
+        "b-17": "Cách hoạt động rất đơn giản — chúng ta truy cập vào session (kết nối tới server), gọi phương thức tích hợp sẵn `list_tools()`, rồi trả về các tool từ kết quả.",
+        "b-18": "### Hàm Call Tool",
+        "b-19": "Hàm này thực thi một tool cụ thể trên server:",
+        "b-21": "Chúng ta truyền tên tool và các tham số đầu vào (do Claude cung cấp) tới server rồi trả về kết quả.",
+        "b-22": "## Kiểm thử Client",
+        "b-23": "Tệp client có sẵn một bộ kiểm thử đơn giản ở cuối tệp. Bạn có thể chạy trực tiếp để xác nhận mọi thứ hoạt động bình thường:",
+        "b-25": "Lệnh này sẽ kết nối tới MCP server của bạn và in ra các tool khả dụng. Bạn sẽ thấy đầu ra hiển thị các định nghĩa tool, bao gồm mô tả và input schema.",
+        "b-26": "## Ghép nối toàn bộ luồng",
+        "b-27": "Sau khi triển khai xong các hàm của client, bạn có thể kiểm thử toàn bộ luồng bằng cách chạy ứng dụng chính:",
+        "b-29": "Hãy thử hỏi: \"Nội dung của tài liệu report.pdf là gì?\"",
+        "b-30": "Đây là những gì diễn ra ở hậu trường:",
+        "b-31": "- Ứng dụng của bạn dùng client để lấy các tool khả dụng",
+        "b-32": "- Các tool này được gửi tới Claude cùng với câu hỏi của bạn",
+        "b-33": "- Claude quyết định sử dụng tool read_doc_contents",
+        "b-34": "- Ứng dụng của bạn dùng client để thực thi tool đó",
+        "b-35": "- Kết quả được trả về cho Claude, rồi Claude phản hồi lại bạn",
+        "b-36": "Client đóng vai trò là cầu nối giữa logic ứng dụng của bạn và các chức năng của MCP server, giúp bạn dễ dàng tích hợp những tool mạnh mẽ vào các quy trình AI của mình."
+      },
+      "transcript": {}
+    },
+    "03-02-defining-resources": {
+      "titleVi": "Định nghĩa resources",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Resources (tài nguyên) trong MCP server cho phép bạn cung cấp dữ liệu cho client, tương tự như các handler xử lý request GET trong một HTTP server thông thường. Chúng rất phù hợp cho những tình huống bạn cần lấy thông tin thay vì thực hiện hành động.",
+        "b-1": "## Tìm hiểu Resources qua một ví dụ",
+        "b-2": "Giả sử bạn muốn xây dựng tính năng nhắc đến tài liệu (document mention), nơi người dùng có thể gõ `@document_name` để tham chiếu tới các tệp. Tính năng này cần hai thao tác:",
+        "b-3": "- Lấy danh sách tất cả các tài liệu hiện có (để phục vụ tự động gợi ý)",
+        "b-4": "- Lấy nội dung của một tài liệu cụ thể (khi được nhắc đến)",
+        "b-5": "Khi người dùng nhắc đến một tài liệu, hệ thống của bạn sẽ tự động chèn nội dung tài liệu đó vào prompt gửi cho Claude, giúp Claude không cần phải sử dụng tool để tự đi lấy thông tin.",
+        "b-6": "## Cách Resources hoạt động",
+        "b-7": "Resources hoạt động theo mô hình request-response (yêu cầu - phản hồi). Khi client cần dữ liệu, nó sẽ gửi một `ReadResourceRequest` kèm theo URI để xác định resource muốn lấy. MCP server sẽ xử lý yêu cầu này và trả về dữ liệu trong một `ReadResourceResult`.",
+        "b-8": "Luồng xử lý diễn ra như sau: mã nguồn của bạn yêu cầu một resource từ MCP client, sau đó client chuyển tiếp yêu cầu đó đến MCP server. Server xử lý URI, chạy hàm tương ứng và trả về kết quả.",
+        "b-9": "## Các loại Resources",
+        "b-10": "Có hai loại resources:",
+        "b-11": "### Direct Resources",
+        "b-12": "Direct resources có URI tĩnh và không bao giờ thay đổi. Chúng rất phù hợp cho các thao tác không cần tham số.",
+        "b-14": "### Templated Resources",
+        "b-15": "Templated resources (resources theo mẫu) có chứa các tham số ngay trong URI. Python SDK sẽ tự động phân tích các tham số này và truyền chúng dưới dạng keyword argument vào hàm của bạn.",
+        "b-17": "## Chi tiết triển khai",
+        "b-18": "Resources có thể trả về bất kỳ kiểu dữ liệu nào — chuỗi, JSON, dữ liệu nhị phân, v.v. Hãy sử dụng tham số `mime_type` để gợi ý cho client biết loại dữ liệu bạn đang trả về:",
+        "b-19": "- `\"application/json\"` cho dữ liệu có cấu trúc",
+        "b-20": "- `\"text/plain\"` cho văn bản thuần túy",
+        "b-21": "- `\"application/pdf\"` cho các tệp nhị phân",
+        "b-22": "MCP Python SDK tự động tuần tự hóa (serialize) các giá trị trả về của bạn. Bạn không cần phải tự chuyển đổi đối tượng sang chuỗi JSON theo cách thủ công — chỉ cần trả về cấu trúc dữ liệu và để SDK lo phần serialization.",
+        "b-23": "## Kiểm thử Resources của bạn",
+        "b-24": "Bạn có thể kiểm thử resources bằng MCP Inspector. Khởi động server của bạn bằng lệnh:",
+        "b-26": "Sau đó kết nối với inspector trên trình duyệt. Bạn sẽ thấy hai mục:",
+        "b-27": "- **Resources** - Liệt kê các direct/static resource của bạn",
+        "b-28": "- **Resource Templates** - Liệt kê các templated resource của bạn",
+        "b-29": "Nhấp vào bất kỳ resource nào để kiểm thử. Đối với templated resources, bạn sẽ cần cung cấp giá trị cho các tham số. Inspector sẽ hiển thị chính xác cấu trúc phản hồi mà client của bạn sẽ nhận được, bao gồm kiểu MIME và dữ liệu đã được serialize.",
+        "b-30": "Resources mang lại một cách gọn gàng để cung cấp dữ liệu chỉ đọc từ MCP server, giúp client dễ dàng lấy thông tin mà không phải xử lý sự phức tạp của các tool call."
+      },
+      "transcript": {}
+    },
+    "03-03-accessing-resources": {
+      "titleVi": "Truy cập resources",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Resources (tài nguyên) trong MCP cho phép server cung cấp thông tin để đưa trực tiếp vào prompt, thay vì phải thực hiện các tool call để truy xuất dữ liệu. Cách này giúp truyền ngữ cảnh cho các mô hình AI hiệu quả hơn.",
+        "b-1": "Sơ đồ trên minh họa cách resources hoạt động: khi người dùng nhập nội dung như \"What's in the @...\", mã nguồn của chúng ta nhận diện đây là một yêu cầu truy cập resource, gửi ReadResourceRequest tới MCP server và nhận về ReadResourceResult kèm nội dung thực tế.",
+        "b-2": "## Triển khai chức năng đọc resource",
+        "b-3": "Để hỗ trợ truy cập resource trong MCP client, bạn cần triển khai hàm `read_resource`. Trước tiên, hãy thêm các lệnh import cần thiết:",
+        "b-5": "Hàm cốt lõi này gửi yêu cầu tới MCP server và xử lý phản hồi dựa trên MIME type của nội dung:",
+        "b-7": "## Tìm hiểu cấu trúc phản hồi",
+        "b-8": "Khi bạn yêu cầu một resource, server sẽ trả về kết quả gồm danh sách `contents`. Chúng ta truy cập phần tử đầu tiên vì thông thường chỉ cần lấy một resource tại một thời điểm. Phản hồi bao gồm:",
+        "b-9": "- Nội dung thực tế (văn bản hoặc dữ liệu)",
+        "b-10": "- MIME type cho biết cách phân tích cú pháp (parse) nội dung",
+        "b-11": "- Các metadata khác về resource",
+        "b-12": "## Xử lý các loại nội dung",
+        "b-13": "Hàm sẽ kiểm tra MIME type để xác định cách xử lý nội dung:",
+        "b-14": "- Nếu là `application/json`, phân tích văn bản dưới dạng JSON và trả về đối tượng đã parse",
+        "b-15": "- Ngược lại, trả về nội dung văn bản thô",
+        "b-16": "Cách tiếp cận này xử lý mượt mà cả dữ liệu có cấu trúc (như JSON) lẫn tài liệu văn bản thuần (plain text).",
+        "b-17": "## Kiểm thử truy cập resource",
+        "b-18": "Sau khi triển khai xong, bạn có thể kiểm thử tính năng resource qua ứng dụng CLI của mình. Khi bạn nhập \"@\" theo sau là tên resource, hệ thống sẽ:",
+        "b-19": "- Hiển thị các resource khả dụng trong danh sách tự động hoàn thành (autocomplete)",
+        "b-20": "- Cho phép bạn chọn một resource bằng các phím mũi tên và phím cách (space)",
+        "b-21": "- Đưa trực tiếp nội dung resource vào trong prompt của bạn",
+        "b-22": "- Gửi toàn bộ dữ liệu tới mô hình AI mà không cần thêm bất kỳ tool call nào",
+        "b-23": "Điều này mang lại trải nghiệm người dùng mượt mà hơn nhiều so với việc để mô hình AI phải thực hiện các tool call riêng lẻ để truy cập nội dung tài liệu. Nội dung resource trở thành một phần của ngữ cảnh ban đầu, giúp mô hình phản hồi ngay lập tức về dữ liệu đó."
+      },
+      "transcript": {}
+    },
+    "03-04-defining-prompts": {
+      "titleVi": "Định nghĩa prompt",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Prompt trong MCP server cho phép bạn định nghĩa sẵn các chỉ dẫn chất lượng cao để client sử dụng thay vì phải tự viết prompt từ đầu. Hãy hình dung chúng như những template (mẫu) được thiết kế tỉ mỉ, mang lại kết quả tốt hơn so với những gì người dùng tự nghĩ ra.",
+        "b-1": "## Vì sao nên dùng Prompt?",
+        "b-2": "Điểm mấu chốt là: người dùng vốn dĩ có thể yêu cầu Claude thực hiện trực tiếp hầu hết các tác vụ. Ví dụ, người dùng có thể gõ \"định dạng lại report.pdf sang markdown\" và nhận được kết quả khá ổn. Nhưng họ sẽ đạt được kết quả tốt hơn nhiều nếu bạn cung cấp một prompt chuyên biệt đã được kiểm thử kỹ lưỡng, xử lý được các trường hợp biên (edge case) và tuân thủ các nguyên tắc thực hành tốt nhất.",
+        "b-3": "Với tư cách là tác giả của MCP server, bạn có thể dành thời gian tinh chỉnh, kiểm thử và đánh giá các prompt để chúng hoạt động nhất quán trong nhiều tình huống khác nhau. Người dùng sẽ được hưởng lợi từ chuyên môn này mà không cần phải tự trở thành chuyên gia prompt engineering.",
+        "b-4": "## Xây dựng lệnh Format",
+        "b-5": "Hãy cùng triển khai một ví dụ thực tế: lệnh format giúp chuyển đổi tài liệu sang markdown. Người dùng sẽ gõ `/format doc_id` và nhận lại phiên bản markdown được định dạng chuyên nghiệp của tài liệu đó.",
+        "b-6": "Quy trình hoạt động như sau:",
+        "b-7": "- Người dùng gõ `/` để xem các lệnh hiện có",
+        "b-8": "- Họ chọn `format` và chỉ định ID tài liệu",
+        "b-9": "- Claude sử dụng prompt dựng sẵn của bạn để đọc và định dạng lại tài liệu",
+        "b-10": "- Kết quả là nội dung markdown sạch sẽ với các tiêu đề, danh sách và định dạng chuẩn chỉnh",
+        "b-11": "## Định nghĩa Prompt",
+        "b-12": "Prompt sử dụng mẫu decorator tương tự như tool và resource:",
+        "b-14": "Hàm trả về một danh sách các tin nhắn được gửi trực tiếp đến Claude. Bạn có thể đưa vào nhiều tin nhắn của user và assistant để tạo ra các luồng hội thoại phức tạp hơn.",
+        "b-15": "## Kiểm thử Prompt của bạn",
+        "b-16": "Hãy sử dụng MCP Inspector để kiểm thử prompt trước khi triển khai:",
+        "b-17": "Inspector sẽ hiển thị chính xác những tin nhắn nào sẽ được gửi đến Claude, bao gồm cách các biến được nội suy vào prompt template của bạn. Nhờ đó, bạn có thể xác minh rằng prompt hiển thị đúng như mong muốn trước khi người dùng bắt đầu sử dụng.",
+        "b-18": "## Lợi ích chính",
+        "b-19": "- **Tính nhất quán** - Người dùng luôn nhận được kết quả đáng tin cậy mỗi lần sử dụng",
+        "b-20": "- **Chuyên môn sâu** - Bạn có thể đóng gói kiến thức chuyên ngành vào trong prompt",
+        "b-21": "- **Tính tái sử dụng** - Nhiều ứng dụng client khác nhau có thể dùng chung các prompt này",
+        "b-22": "- **Dễ bảo trì** - Chỉ cần cập nhật prompt tại một nơi để cải thiện cho tất cả các client",
+        "b-23": "Prompt phát huy hiệu quả tốt nhất khi được thiết kế chuyên biệt cho lĩnh vực của MCP server. Một server quản lý tài liệu có thể có các prompt để định dạng, tóm tắt hoặc phân tích tài liệu. Một server phân tích dữ liệu có thể có các prompt để tạo báo cáo hoặc trực quan hóa dữ liệu.",
+        "b-24": "Mục tiêu là cung cấp những prompt được trau chuốt và kiểm thử kỹ lưỡng đến mức người dùng ưu tiên chọn dùng chúng thay vì tự viết chỉ dẫn từ đầu."
+      },
+      "transcript": {}
+    },
+    "03-05-prompts-in-the-client": {
+      "titleVi": "Prompt trong client",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Bước cuối cùng trong việc xây dựng MCP client là triển khai chức năng prompt. Điều này cho phép chúng ta liệt kê tất cả các prompt hiện có từ server và lấy về từng prompt cụ thể với các biến đã được điền giá trị.",
+        "b-1": "## Triển khai liệt kê prompt",
+        "b-2": "Phương thức `list_prompts` khá đơn giản. Nó gọi hàm liệt kê prompt của session và trả về danh sách các prompt:",
+        "b-4": "## Lấy từng prompt cụ thể",
+        "b-5": "Phương thức `get_prompt` thú vị hơn vì nó xử lý việc nội suy biến (variable interpolation). Khi yêu cầu một prompt, bạn cung cấp các đối số và chúng sẽ được truyền vào hàm prompt dưới dạng keyword argument:",
+        "b-7": "Ví dụ, nếu server của bạn có một prompt `format_document` yêu cầu tham số `doc_id`, dictionary đối số sẽ chứa `{\"doc_id\": \"plan.md\"}`. Giá trị này sẽ được nội suy vào trong template của prompt.",
+        "b-8": "## Kiểm thử prompt trong thực tế",
+        "b-9": "Sau khi triển khai, bạn có thể kiểm thử prompt thông qua CLI. Khi gõ dấu gạch chéo (`/`), các prompt hiện có sẽ xuất hiện dưới dạng câu lệnh. Việc chọn một prompt như \"format\" sẽ nhắc bạn chọn từ danh sách các tài liệu hiện có.",
+        "b-10": "Sau khi chọn tài liệu, hệ thống sẽ gửi prompt hoàn chỉnh tới Claude. AI sẽ nhận được cả chỉ dẫn định dạng lẫn ID tài liệu, sau đó sử dụng các tool hiện có để lấy và xử lý nội dung.",
+        "b-11": "## Cách thức hoạt động của prompt",
+        "b-12": "Prompt định nghĩa một tập hợp các tin nhắn giữa user và assistant mà client có thể sử dụng. Chúng cần có chất lượng cao, được kiểm thử kỹ lưỡng và phù hợp với mục đích của MCP server. Quy trình hoạt động như sau:",
+        "b-13": "- Viết và đánh giá một prompt phù hợp với chức năng của server",
+        "b-14": "- Định nghĩa prompt trong MCP server bằng decorator `@mcp.prompt`",
+        "b-15": "- Client có thể yêu cầu prompt bất cứ lúc nào",
+        "b-16": "- Các đối số do client cung cấp sẽ trở thành keyword argument trong hàm prompt của bạn",
+        "b-17": "- Hàm sẽ trả về các tin nhắn đã được định dạng sẵn sàng cho mô hình AI",
+        "b-18": "Hệ thống này tạo ra các prompt có thể tái sử dụng và tham số hóa, vừa duy trì tính nhất quán vừa cho phép tùy biến thông qua biến. Điều này đặc biệt hữu ích cho các quy trình phức tạp, nơi bạn muốn đảm bảo AI luôn nhận được chỉ dẫn có cấu trúc chuẩn xác mỗi lần thực thi."
+      },
+      "transcript": {}
+    },
+    "04-01-final-assessment-on-mcp": {
+      "titleVi": "Bài đánh giá cuối khóa về MCP",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "**",
+        "b-1": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "04-02-mcp-review": {
+      "titleVi": "Ôn tập MCP",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Sau khi đã xây dựng xong MCP server, hãy cùng ôn lại ba thành phần cốt lõi (primitive) của server và hiểu rõ khi nào nên dùng từng thành phần. Điểm mấu chốt là mỗi thành phần này được kiểm soát bởi một lớp khác nhau trong kiến trúc ứng dụng của bạn.",
+        "b-1": "## Tools: Do model kiểm soát",
+        "b-2": "Tools được kiểm soát hoàn toàn bởi Claude. Model AI sẽ tự quyết định khi nào cần gọi các hàm này, và kết quả trả về được Claude sử dụng trực tiếp để hoàn thành tác vụ.",
+        "b-3": "Tools rất phù hợp để trang bị cho Claude những khả năng bổ sung mà nó có thể tự chủ sử dụng. Khi bạn yêu cầu Claude \"tính căn bậc hai của 3 bằng JavaScript\", chính Claude sẽ quyết định gọi tool thực thi JavaScript để chạy phép tính đó.",
+        "b-4": "## Resources: Do ứng dụng kiểm soát",
+        "b-5": "Resources được kiểm soát bởi mã nguồn ứng dụng của bạn. Ứng dụng sẽ quyết định khi nào cần lấy dữ liệu từ resource và sử dụng chúng ra sao — thường là để hiển thị trên UI hoặc bổ sung ngữ cảnh cho cuộc hội thoại.",
+        "b-6": "Trong dự án vừa rồi, chúng ta đã sử dụng resources theo hai cách:",
+        "b-7": "- Lấy dữ liệu để điền vào các tùy chọn tự động hoàn thành (autocomplete) trên UI",
+        "b-8": "- Truy xuất nội dung để bổ sung thêm ngữ cảnh cho prompt",
+        "b-9": "Hãy hình dung tính năng \"Add from Google Drive\" trên giao diện của Claude — mã nguồn ứng dụng sẽ xác định những tài liệu nào được hiển thị và xử lý việc đưa nội dung của chúng vào ngữ cảnh trò chuyện.",
+        "b-10": "## Prompts: Do người dùng kiểm soát",
+        "b-11": "Prompts được kích hoạt bởi thao tác của người dùng. Người dùng quyết định khi nào chạy các quy trình (workflow) định sẵn này thông qua tương tác UI như nhấn nút, chọn từ menu, hoặc gõ slash command.",
+        "b-12": "Prompts là lựa chọn lý tưởng để triển khai các workflow mà người dùng có thể kích hoạt theo nhu cầu. Trên giao diện của Claude, các nút workflow nằm bên dưới khung nhập liệu chính là ví dụ về prompts — những quy trình được tối ưu và thiết lập sẵn để người dùng khởi chạy chỉ với một cú nhấp chuột.",
+        "b-13": "## Lựa chọn thành phần phù hợp",
+        "b-14": "Dưới đây là hướng dẫn chọn nhanh:",
+        "b-15": "- **Cần cung cấp thêm khả năng mới cho Claude?** Hãy dùng tools",
+        "b-16": "- **Cần đưa dữ liệu vào ứng dụng cho UI hoặc làm ngữ cảnh?** Hãy dùng resources",
+        "b-17": "- **Muốn tạo các workflow định sẵn cho người dùng?** Hãy dùng prompts",
+        "b-18": "Bạn có thể thấy cả ba thành phần này hoạt động ngay trên giao diện chính thức của Claude. Các nút workflow thể hiện prompts, tính năng tích hợp Google Drive minh họa cho resources, và khi Claude thực thi mã hay tính toán, đó chính là lúc nó sử dụng tools ở phía sau.",
+        "b-19": "Đây là những nguyên tắc tổng quan giúp bạn chọn đúng thành phần cho từng trường hợp sử dụng cụ thể. Mỗi thành phần phục vụ một phần khác nhau trong kiến trúc ứng dụng của bạn — tools phục vụ model, resources phục vụ ứng dụng, và prompts phục vụ người dùng."
+      },
+      "transcript": {}
+    }
+  }
+}

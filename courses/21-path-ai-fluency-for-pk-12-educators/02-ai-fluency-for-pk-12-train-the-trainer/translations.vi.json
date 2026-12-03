@@ -1,0 +1,154 @@
+{
+  "course": {
+    "titleVi": "Năng lực AI cho bậc pK-12: Đào tạo giảng viên",
+    "taglineVi": "Khóa học này trao quyền cho các nhà giáo dục bậc pK–12 chủ trì đào tạo năng lực AI cho đồng nghiệp — trang bị cho họ bộ tài liệu workshop sẵn sàng triển khai dựa trên Khung 4D, đồng thời vẫn giữ vững sứ mệnh và giá trị cốt lõi của người làm giáo dục. Khóa học là kết quả hợp tác giữa Anthropic và Liên đoàn Giáo viên Hoa Kỳ (AFT), được xây dựng bởi các nhà giáo dục, dành cho các nhà giáo dục.",
+    "aboutVi": [
+      "Tại Anthropic, chúng tôi tin rằng việc trang bị cho mọi người kỹ năng sử dụng AI một cách có trách nhiệm và đảm bảo AI đóng góp an toàn cho xã hội đòi hỏi phải tiếp thu đa dạng góc nhìn cũng như trải nghiệm của con người. Các nhà giáo dục giữ một vị thế đặc biệt để tận dụng AI vì lợi ích xã hội — đồng thời dẫn dắt đồng nghiệp cùng thực hiện điều đó.",
+      "Khóa học Đào tạo giảng viên (Train the Trainer) này chuẩn bị cho các nhà giáo dục bậc pK–12 khả năng điều phối hoạt động học tập về năng lực AI cho các đồng nghiệp. Khóa học cung cấp cho bạn mọi thứ cần thiết để tự tổ chức workshop — gồm bộ slide thuyết trình, tài liệu hướng dẫn dành cho người điều phối và các bài tập theo từng cấp lớp — được xây dựng xoay quanh Khung 4D (Delegation — Ủy thác, Description — Mô tả, Discernment — Nhận định và Diligence — Cẩn trọng). Trong khóa học này, chúng ta sẽ cùng khám phá cách đưa khung năng lực này vào lớp học dành cho giáo viên, từ việc mở đầu một cuộc trao đổi thẳng thắn về AI cho đến cam kết thực hiện một nhiệm vụ thực tế.",
+      "Nội dung này được phát triển tiếp nối từ khóa học Năng lực AI cho nhà giáo dục pK–12 (AI Fluency for pK–12 Educators), được điều chỉnh sang hình thức đào tạo giảng viên để các nhà giáo dục có thể chủ động dẫn dắt quá trình chuyển đổi này tại chính trường học và học khu của mình theo cách riêng."
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [
+      "Trước khi đứng lớp điều phối, chúng tôi khuyến nghị bạn nên tự hoàn thành khóa học Năng lực AI cho nhà giáo dục pK–12 (AI Fluency for pK–12 Educators) để tự mình nắm vững Khung 4D trước khi hướng dẫn người khác. Để hiểu sâu hơn về mặt nền tảng, người tham gia cũng có thể hoàn thành khóa Năng lực AI: Khung năng lực & Nền tảng (AI Fluency: Framework & Foundations).",
+      "Người học cũng được khuyến nghị chuẩn bị quyền truy cập vào một công cụ AI để thực hành trực tiếp. Các ví dụ trong khóa học này sẽ sử dụng Claude.ai, nhưng bạn có thể dùng bất kỳ công cụ AI nào."
+    ],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Các bài học của khóa học",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Bộ tài liệu Đào tạo giảng viên pK-12",
+      "summaryVi": "Mọi thứ bạn cần để tổ chức workshop: hướng dẫn sử dụng bộ tài liệu, bộ slide thuyết trình kèm tài liệu hướng dẫn cho người điều phối, cùng sổ tay học viên với các bài tập theo từng cấp lớp được xây dựng xoay quanh Khung 4D."
+    }
+  },
+  "lessons": {
+    "01-01-introduction-from-learner-to-trainer": {
+      "titleVi": "Giới thiệu: Từ người học đến người đào tạo",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Bạn sẽ học được gì",
+        "b-10": "## Bước tiếp theo",
+        "b-12": "#### Ghi nhận và giấy phép",
+        "b-1": "*Thời lượng ước tính: ~5 phút*",
+        "b-2": "Bài học ngắn này sẽ giúp bạn sẵn sàng để đứng lớp hướng dẫn. Sau khi hoàn thành, bạn sẽ có thể:",
+        "b-3": "- Hiểu cách bộ tài liệu Train the Trainer này kết nối với khóa *AI Fluency for pK-12 Educators*",
+        "b-4": "- Hiểu lý do tiếng nói của nhà giáo dục cần nằm ở trung tâm của các quyết định về AI",
+        "b-5": "- Nắm được các thành phần trong bộ tài liệu và cách sử dụng để tự tổ chức buổi đào tạo của riêng bạn",
+        "b-6": "## Từ người học đến người đào tạo",
+        "b-7": "Nếu bạn đã hoàn thành khóa học [AI Fluency for pK-12 Educators](https://www.claude.com/courses), bạn đã có sẵn nền tảng: Khung 4D (4D Framework), các nguyên tắc bảo vệ (guardrails) và khả năng đánh giá để sử dụng AI hiệu quả trong thực tế giảng dạy của mình. Khóa học này giúp bạn lan tỏa nền tảng đó ra xung quanh, cung cấp cho bạn bộ slide sẵn sàng trình bày, tài liệu hướng dẫn điều phối viên và các bài tập theo từng cấp lớp để dẫn dắt đồng nghiệp đi qua chính hành trình ấy bằng giọng nói và phong cách của riêng bạn.",
+        "b-8": "AI đang định hình lại giáo dục ngay lúc này, và những quyết định được đưa ra hôm nay sẽ ảnh hưởng đến lớp học trong nhiều năm tới. Nhà giáo dục phải là người trực tiếp tham gia khi những quyết định đó được đưa ra: bạn là người ở gần tác động thực tế nhất, và không thuật toán nào có thể thay thế được sự kết nối mang tính con người vốn là cốt lõi của việc dạy học. Đó chính là *lý do* đằng sau mọi nội dung bạn sẽ hướng dẫn trong bộ tài liệu này.",
+        "b-9": "*Bạn chưa học khóa chính? Hãy bắt đầu từ khóa học đó trước; bộ tài liệu này mặc định rằng bạn đã xây dựng được nền tảng thành thạo AI cho riêng mình.*",
+        "b-11": "Bài học tiếp theo, **Bộ tài liệu Train the Trainer**, trình bày chi tiết toàn bộ các thành phần đi kèm và cách sử dụng: bộ slide workshop sẵn sàng trình chiếu, tài liệu hướng dẫn điều phối viên kèm gợi ý trình bày và phân bổ thời gian cho từng slide (được tích hợp sẵn dưới dạng ghi chú diễn giả để bạn bật/tắt tùy ý), cùng sổ tay học viên để phát cho các giáo viên của bạn.",
+        "b-13": "*Bản quyền 2026 thuộc về Anthropic và Liên đoàn Giáo viên Hoa Kỳ (American Federation of Teachers). Dựa trên Khung AI Fluency do GS. Rick Dakan (Ringling College of Art and Design) và GS. Joseph Feller (University College Cork) phát triển. Phát hành theo giấy phép CC BY-NC-SA 4.0.*"
+      },
+      "transcript": {}
+    },
+    "02-01-how-to-use-the-kit": {
+      "titleVi": "Cách sử dụng bộ tài liệu",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-13": "#### Ghi nhận và giấy phép",
+        "b-0": "## Bộ tài liệu Train the Trainer của bạn",
+        "b-1": "*Thời lượng ước tính: ~10 phút để xem qua*",
+        "b-2": "Tất cả những gì bạn cần để tổ chức một buổi tập huấn AI Fluency cho giáo viên pK-12, gói gọn tại một nơi. Bộ tài liệu gồm ba phần sẵn sàng sử dụng:",
+        "b-3": "- **Bộ slide trình chiếu:** toàn bộ nội dung buổi tập huấn theo từng slide, sẵn sàng để trình chiếu.",
+        "b-4": "- **Tài liệu hướng dẫn điều phối:** các điểm chính và cách tổ chức hoạt động cho từng slide, giúp bạn tự tin dẫn dắt buổi tập huấn.",
+        "b-5": "- **Sổ tay học viên:** tài liệu thực hành đi kèm để phát cho giáo viên, giúp họ tự tay thực hành 4D.",
+        "b-6": "## Cách sử dụng bộ slide và tài liệu hướng dẫn điều phối",
+        "b-7": "Bộ slide và tài liệu hướng dẫn điều phối nằm chung trong bài học tiếp theo, **Bộ slide và tài liệu hướng dẫn điều phối (Deck and facilitator guide)**. Hãy mở bài học đó để:",
+        "b-8": "- **Trình chiếu.** Chuyển qua các slide bằng nút Back và Next, các phím mũi tên, hoặc menu “Jump to section”. Bạn có thể cá nhân hóa slide “Meet your facilitator” và thay đổi sẽ được lưu ngay trên trình duyệt của bạn.",
+        "b-9": "- **Bật ghi chú diễn giả.** Bật phần ghi chú để xem tài liệu hướng dẫn điều phối, các điểm chính và cách thiết lập hoạt động cho mỗi slide ngay bên dưới slide khi bạn đang trình chiếu.",
+        "b-10": "- **Tải xuống.** Dùng menu Download để lưu bộ slide và tài liệu hướng dẫn điều phối dưới dạng tệp PDF hoặc HTML, giúp bạn có thể trình chiếu ngoại tuyến hoặc in thành tài liệu phát tay.",
+        "b-11": "## Cách sử dụng sổ tay học viên",
+        "b-12": "Sổ tay học viên nằm ở bài học cuối cùng; hãy gửi cho người tham gia để họ theo dõi xuyên suốt buổi học. Họ sẽ ôn lại các điểm chính, làm bài tập ngay trong quá trình học, và có thể tải xuống hoặc in câu trả lời của mình để lưu giữ sau buổi tập huấn.",
+        "b-14": "*Bản quyền 2026 thuộc về Anthropic và American Federation of Teachers. Dựa trên Khung năng lực AI Fluency do GS. Rick Dakan (Ringling College of Art and Design) và GS. Joseph Feller (University College Cork) phát triển. Phát hành theo giấy phép CC BY-NC-SA 4.0.*"
+      },
+      "transcript": {}
+    },
+    "02-02-deck-and-facilitator-guide": {
+      "titleVi": "Slide bài giảng và hướng dẫn điều phối",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "[Embed: /view/wp/html/1h4xyuxchzvn7/2t774cl10m9re]"
+      },
+      "transcript": {}
+    },
+    "02-03-learner-workbook": {
+      "titleVi": "Sổ tay người học",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-5": "Trước khi bắt đầu",
+        "b-63": "## Bước tiếp theo",
+        "b-65": "#### Ghi nhận và giấy phép",
+        "b-0": "## Sổ tay người học",
+        "b-1": "**Tài liệu để gửi cho người học của bạn.** Khác với bộ slide bài giảng và hướng dẫn dành cho người điều phối vốn phục vụ riêng cho bạn, cuốn sổ tay này dành cho chính những người bạn đào tạo. Tài liệu biến buổi workshop thành trải nghiệm thực hành trực tiếp: phần khởi động tự chiêm nghiệm, các hoạt động cốt lõi theo khung 4D, ma trận ủy thác (delegation matrix) và phần cam kết cuối buổi.",
+        "b-2": "**Cách sử dụng.** Trước tiên, bạn hãy tự trải nghiệm cuốn sổ tay dưới đây. Sau đó, dùng các nút ở cuối trang để tải về dưới dạng tệp HTML (bản có thể điền trực tiếp để gửi email hoặc đăng tải) hoặc tệp PDF (bản dùng để in). Câu trả lời của mỗi người học sẽ được lưu giữ riêng trên thiết bị của họ.",
+        "b-3": "Sổ tay người học",
+        "b-4": "Tài liệu đồng hành thực hành dành cho buổi workshop AI Fluency. Bạn có thể làm trực tiếp theo tiến trình buổi học hoặc tự hoàn thành sau đó. Câu trả lời của bạn được lưu ngay trên trình duyệt. Khi hoàn tất, hãy dùng các nút ở cuối trang để lưu bản sao, in hoặc chia sẻ.",
+        "b-6": "Ba nguyên tắc an toàn",
+        "b-7": "- **Không cần kiến thức nền trước.** Bạn không cần phải là chuyên gia công nghệ mới có thể sử dụng AI hiệu quả.",
+        "b-8": "- **Sử dụng công cụ được học khu/cơ sở giáo dục của bạn phê duyệt.** Hãy kiểm tra những công cụ được phép dùng trước khi bắt đầu.",
+        "b-9": "- **Tuyệt đối không nhập bất kỳ thông tin nào định danh học sinh.** Không bao gồm tên, mã số hay thông tin cá nhân trong mọi trường hợp.",
+        "b-10": "Khởi động",
+        "b-11": "Bạn đã bao giờ...?",
+        "b-12": "Hãy đánh dấu những mục đúng với trải nghiệm của bạn. Mục tiêu là sự nhận thức, không phải sự hoàn hảo.",
+        "b-13": "Dùng công cụ AI để soạn bài kiểm tra hoặc giáo án\\n Cảm thấy không chắc chắn liệu tài liệu do AI tạo ra có chính xác hay không\\n Tự hỏi liệu học sinh có đang nộp bài làm do AI viết hay không\\n Sao chép kết quả từ AI mà không kiểm tra lại\\n Muốn sử dụng AI nhưng không biết bắt đầu từ đâu",
+        "b-14": "Một tình huống sử dụng AI mà tôi muốn cải thiện hơn",
+        "b-15": "Khung 4D (4D Framework)",
+        "b-16": "Tổng quan về 4D",
+        "b-17": "Gồm hai vòng lặp. Vòng lặp bên trong là cách bạn làm việc với AI. Vòng lặp bên ngoài là việc bạn có nên dùng AI hay không và dùng ở mức độ nào.",
+        "b-18": "Description (Mô tả)",
+        "b-19": "Nêu rõ cho AI biết bạn cần gì. Một prompt hiệu quả gồm năm phần: **Role (Vai trò), Task (Nhiệm vụ), Context (Ngữ cảnh), Format (Định dạng), Constraint (Giới hạn).**",
+        "b-20": "Discernment (Nhận định)",
+        "b-21": "Đánh giá kết quả trả về. Áp dụng quy tắc **CHECK**: Correct (Chính xác), Human (Nhân văn), Equitable (Công bằng), Curriculum-aligned (Phù hợp chương trình học), Kid-safe (An toàn cho trẻ).",
+        "b-22": "Delegation (Ủy thác)",
+        "b-23": "Quyết định phần việc nào sẽ giao cho AI và phần việc nào cần giữ lại vì chính quá trình tự thực hiện mới là giá trị cốt lõi.",
+        "b-24": "Diligence (Cẩn trọng)",
+        "b-25": "Chịu trách nhiệm hoàn toàn với kết quả cuối cùng. Kiểm chứng thông tin và minh bạch việc sử dụng AI ở những chỗ cần thiết. Tên của bạn gắn liền với sản phẩm đó.",
+        "b-26": "Hoạt động 1 · Vòng lặp bên trong",
+        "b-27": "Mô tả yêu cầu, sau đó áp dụng CHECK",
+        "b-28": "Chọn một nhiệm vụ thực tế có mức độ rủi ro thấp. Xây dựng một prompt chặt chẽ, thử nghiệm trong công cụ được phê duyệt, rồi đánh giá kết quả.",
+        "b-29": "Nhiệm vụ",
+        "b-30": "Role — Vai trò (AI nên đóng vai ai?)",
+        "b-31": "Task — Nhiệm vụ (AI cần làm gì?)",
+        "b-32": "Context — Ngữ cảnh (AI cần biết thông tin gì?)",
+        "b-33": "Format — Định dạng (Kết quả nên trình bày như thế nào?)",
+        "b-34": "Constraint — Giới hạn (Các ràng buộc cần tuân thủ là gì?)",
+        "b-35": "Bây giờ hãy áp dụng CHECK cho kết quả đầu ra",
+        "b-36": "**C**orrect (Chính xác)\\n **H**uman (Nhân văn)\\n **E**quitable (Công bằng)\\n **C**urriculum-aligned (Phù hợp chương trình học)\\n **K**id-safe (An toàn cho trẻ)",
+        "b-37": "Bạn sẽ chỉnh sửa gì trước khi đưa vào sử dụng?",
+        "b-38": "Hoạt động 2 · Vòng lặp bên ngoài",
+        "b-39": "Ma trận ủy thác",
+        "b-40": "Phân loại từng nhiệm vụ theo **tác động (impact)** và **rủi ro AI (AI risk)**. Chạm vào một nhiệm vụ để chọn, rồi chạm vào ô tương ứng. Chạm vào nhiệm vụ đã đặt để nhấc lên lại.",
+        "b-41": "Viết bản nháp đầu tiên cho thang điểm (rubric)\\n Soạn bản tin lớp học\\n Xác định những học sinh cần hỗ trợ thêm\\n Đưa ra nhận xét cho bản nháp bài luận\\n Xây dựng mối quan hệ với học sinh\\n Lên kế hoạch cho một cuộc trao đổi khó khăn",
+        "b-42": "Ủy thác hoàn toàn",
+        "b-43": "Tác động cao, rủi ro AI thấp",
+        "b-44": "Ủy thác có rà soát",
+        "b-45": "Tác động cao, rủi ro AI cao",
+        "b-46": "Ủy thác tùy lúc",
+        "b-47": "Tác động thấp, rủi ro AI thấp",
+        "b-48": "Giữ cho con người làm",
+        "b-49": "Tác động thấp, rủi ro AI cao",
+        "b-50": "Hoạt động 3 · Vòng lặp bên ngoài",
+        "b-51": "Áp dụng các bước kiểm soát cho một nhiệm vụ thực tế",
+        "b-52": "Trước khi mở công cụ, hãy quyết định phần việc cần ủy thác. Sau khi có kết quả, hãy xác định cách bạn chịu trách nhiệm với sản phẩm đó.",
+        "b-53": "Nhiệm vụ",
+        "b-54": "Delegation (Ủy thác): phần việc AI tham gia và phần việc bạn giữ lại",
+        "b-55": "Diligence (Cẩn trọng): cách bạn kiểm chứng và công bố minh bạch việc sử dụng AI",
+        "b-56": "Cam kết và tổng kết",
+        "b-57": "Một nhiệm vụ thực tế trong tuần tới",
+        "b-58": "Hãy chọn việc cụ thể, không phải giả định. Nêu một nhiệm vụ bạn sẽ áp dụng AI trong tuần này bằng hai vòng lặp vừa thực hành.",
+        "b-59": "Trong tuần này tôi sẽ...",
+        "b-60": "Cảm nhận của tôi khi rời phòng học? (tự tin giảng dạy lại / học được điều mới / vẫn còn băn khoăn)",
+        "b-61": "Lưu lại bài làm của bạn. Tải về một bản sao để lưu giữ, in ấn hoặc chia sẻ với người học của bạn.",
+        "b-62": "Tải xuống dạng HTML\\n Tải xuống dạng PDF",
+        "b-64": "Đó là trọn bộ tài liệu Đào tạo Giảng viên (Train the Trainer): bộ slide bài giảng, hướng dẫn dành cho người điều phối và sổ tay người học. Hãy mang các tài liệu này về đơn vị của bạn, điều chỉnh cho phù hợp với bối cảnh lớp tập huấn và dẫn dắt đồng nghiệp tiếp cận Khung 4D theo chính phong cách của bạn. Bạn có thể quay lại khóa học **AI Fluency for pK-12 Educators** bất cứ lúc nào để tiếp tục đào sâu thực hành của riêng mình.",
+        "b-66": "*Bản quyền 2026 thuộc về Anthropic và American Federation of Teachers. Dựa trên AI Fluency Framework do GS. Rick Dakan (Ringling College of Art and Design) và GS. Joseph Feller (University College Cork) phát triển. Phát hành theo giấy phép CC BY-NC-SA 4.0.*"
+      },
+      "transcript": {}
+    }
+  }
+}

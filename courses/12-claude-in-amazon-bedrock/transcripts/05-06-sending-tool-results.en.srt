@@ -1,0 +1,307 @@
+1
+00:00:00,000 --> 00:00:02,080
+ On to the very last step.
+
+2
+00:00:02,080 --> 00:00:04,240
+ We are going to take that list of tool result parts
+
+3
+00:00:04,240 --> 00:00:07,400
+ that we just generated, add them all into a user message,
+
+4
+00:00:07,400 --> 00:00:09,560
+ and then take the entire conversation history
+
+5
+00:00:09,560 --> 00:00:11,680
+ and send it all off to Claude.
+
+6
+00:00:11,680 --> 00:00:13,160
+ So let's go back over to our notebooks
+
+7
+00:00:13,160 --> 00:00:15,400
+ and test this out really quickly.
+
+8
+00:00:15,400 --> 00:00:18,520
+ First, I'm going to scroll up to the cell right above.
+
+9
+00:00:18,520 --> 00:00:20,280
+ Now right up here, we called chat,
+
+10
+00:00:20,280 --> 00:00:21,800
+ and we got our list of parts,
+
+11
+00:00:21,800 --> 0 প্রে0:00:24,920
+ but we never actually added them into our message history.
+
+12
+00:00:24,920 --> 00:00:26,600
+ So in other words, right now,
+
+13
+00:00:26,600 --> 00:00:28,880
+ we do not have this part of the conversation
+
+14
+00:00:28,880 --> 00:00:30,840
+ inside of our list of messages.
+
+15
+00:00:30,840 --> 00:00:32,520
+ So I'm going to fix that really quickly.
+
+16
+00:00:32,520 --> 00:00:36,840
+ I will add in a add assistant message
+
+17
+00:00:36,840 --> 00:00:41,200
+ and put in the big list of parts.
+
+18
+00:00:41,200 --> 00:00:43,080
+ I'm then going to rerun that cell.
+
+19
+00:00:43,080 --> 00:00:47,320
+ Okay, next up, I'm going to go down.
+
+20
+00:00:47,320 --> 00:00:51,240
+ In the cell that we were just working in a moment ago,
+
+21
+00:00:51,240 --> 00:00:53,400
+ we had a call to run tools.
+
+22
+00:00:53,400 --> 00:00:54,960
+ Now it's totally fine to leave that in there,
+
+23
+00:00:54,960 --> 00:00:57,600
+ but I only have it in there for debug purposes.
+
+24
+00:00:57,600 --> 00:00:59,680
+ So I'm going to remove that call
+
+25
+00:00:59,680 --> 00:01:01,960
+ just to clean up my code in here.
+
+26
+00:01:01,960 --> 00:01:05,000
+ And then underneath, I'm going to take a look at messages
+
+27
+00:01:05,000 --> 00:01:06,920
+ and just to verify that I do in fact,
+
+28
+00:01:06,920 --> 00:01:08,920
+ have the original user message
+
+29
+00:01:08,920 --> 00:01:10,880
+ along with the follow-up assistant
+
+30
+00:01:10,880 --> 00:01:13,240
+ that has the tool use request.
+
+31
+00:01:13,240 --> 00:01:14,120
+ And there it is right there.
+
+32
+00:01:14,120 --> 00:01:16,160
+ So that definitely looks good.
+
+33
+00:01:16,160 --> 00:01:18,960
+ Next up, I'm going to add in a new code cell
+
+34
+00:01:18,960 --> 00:01:21,360
+ and call add user message.
+
+35
+00:01:21,360 --> 00:01:22,560
+ And to my list of messages,
+
+36
+00:01:22,560 --> 00:01:25,720
+ I'm going to pass in run tools
+
+37
+00:01:25,720 --> 00:01:29,040
+ with all the parts we got out of our initial response.
+
+38
+00:01:29,040 --> 00:01:30,040
+ So this is where we are going
+
+39
+00:01:30,040 --> 00:01:32,040
+ to run all those individual tools.
+
+40
+00:01:32,040 --> 00:01:34,760
+ And it's going to generate our list of tool result parts.
+
+41
+00:01:34,760 --> 00:01:37,000
+ And we're going to add those all into our conversation history
+
+42
+00:01:37,000 --> 00:01:39,160
+ inside of a user message.
+
+43
+00:01:39,160 --> 00:01:41,480
+ So once again, I'm going to run the cell
+
+44
+00:01:41,480 --> 00:01:43,480
+ and print out messages.
+
+45
+00:01:43,480 --> 00:01:45,840
+ So now I should see I've got my user,
+
+46
+00:01:45,840 --> 00:01:47,920
+ the assistant and user.
+
+47
+00:01:47,920 --> 00:01:48,920
+ And inside the assistant,
+
+48
+00:01:48,920 --> 00:01:51,400
+ I have my tool use requests.
+
+49
+00:01:51,400 --> 00:01:52,560
+ And inside the user message,
+
+50
+00:01:52,560 --> 00:01:55,680
+ I have my tool result responses.
+
+51
+00:01:55,680 --> 00:01:57,120
+ So now the very last thing we have to do is
+
+52
+00:01:57,120 --> 00:01:58,800
+ just take this list of messages
+
+53
+00:01:58,800 --> 00:02:01,320
+ and send it all off to Claude.
+
+54
+00:02:01,320 --> 00:02:04,680
+ So I'm going to add one more cell down here.
+
+55
+00:02:04,680 --> 00:02:09,200
+ And I'll get text and parts from calling chat with messages.
+
+56
+00:02:09,200 --> 00:02:10,520
+ And when we do this follow-up,
+
+57
+00:02:10,520 --> 00:02:15,120
+ we do have to include all the original tool schemas as well.
+
+58
+00:02:15,120 --> 00:02:17,400
+ If we don't include those tool schemas,
+
+59
+00:02:17,400 --> 00:02:19,320
+ Claude will end up being really confused and say,
+
+60
+00:02:19,320 --> 00:02:20,320
+ hey, wait a minute,
+
+61
+00:02:20,320 --> 00:02:24,120
+ I tried to call some tool named getCurrentDateTime,
+
+62
+00:02:24,120 --> 00:02:26,640
+ but where's the actual definition for that?
+
+63
+00:02:26,640 --> 00:02:28,440
+ So we need to make sure that we include
+
+64
+00:02:28,440 --> 00:02:30,840
+ that same list of schemas.
+
+65
+00:02:30,840 --> 00:02:33,040
+ So in other words, this right here.
+
+66
+00:02:33,040 --> 00:02:35,240
+ I'm going to copy that
+
+67
+00:02:35,240 --> 00:02:38,280
+ and just make sure that I added in.
+
+68
+00:02:38,280 --> 00:02:43,320
+ And then finally, I will print out text and run this
+
+69
+00:02:43,320 --> 00:02:44,640
+ and we'll see what we get.
+
+70
+00:02:44,640 --> 00:02:48,400
+ And hey, it worked.
+
+71
+00:02:48,400 --> 00:02:52,080
+ So I was able to print out the current date and time.
+
+72
+00:02:52,080 --> 00:02:55,680
+ Now, as we said at the very start of the series of videos,
+
+73
+00:02:55,680 --> 00:02:57,440
+ well, Claude already knows the current date,
+
+74
+00:02:57,440 --> 00:02:58,600
+ but it doesn't know the time.
+
+75
+00:02:58,600 --> 00:03:00,440
+ And so this is evidence that our tool is working
+
+76
+00:03:00,440 --> 00:03:01,800
+ absolutely correctly.
+
+77
+00:03:01,800 --> 00:03:04,320
+ We are 100% getting our time in there.
