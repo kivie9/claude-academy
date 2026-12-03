@@ -196,10 +196,12 @@ export const CoursePage: React.FC = () => {
       {(course.about.length > 0 ||
         course.learningObjectives.length > 0 ||
         course.prerequisites.length > 0) && (
-        <section className="grid gap-6 border-b py-7 md:grid-cols-2" style={{ borderColor: 'var(--border)' }}>
+        <section className="grid gap-5 py-7 md:grid-cols-2">
           {course.about.length > 0 && (
-            <div className="space-y-2.5">
-              <h2 className="font-serif-editorial text-xl font-medium">Giới thiệu khóa học (About)</h2>
+            <div className="card-elevated p-5 sm:p-6 space-y-2.5">
+              <h2 className="font-serif-editorial text-xl font-medium" style={{ color: 'var(--ink)' }}>
+                Giới thiệu khóa học (About)
+              </h2>
               {(course.aboutVi.length ? course.aboutVi : course.about).map((p, idx) => (
                 <p key={idx} className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                   {p}
@@ -208,38 +210,44 @@ export const CoursePage: React.FC = () => {
             </div>
           )}
 
-          <div className="space-y-5">
-            {course.learningObjectives.length > 0 && (
-              <div>
-                <h2 className="font-serif-editorial text-xl font-medium">Mục tiêu học tập</h2>
-                <ul className="mt-2 space-y-1.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                  {(course.learningObjectivesVi.length
-                    ? course.learningObjectivesVi
-                    : course.learningObjectives
-                  ).map((obj, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
-                      <span>{obj}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          {(course.learningObjectives.length > 0 || course.prerequisites.length > 0) && (
+            <div className="card-elevated p-5 sm:p-6 space-y-5">
+              {course.learningObjectives.length > 0 && (
+                <div>
+                  <h2 className="font-serif-editorial text-xl font-medium" style={{ color: 'var(--ink)' }}>
+                    Mục tiêu học tập
+                  </h2>
+                  <ul className="mt-2 space-y-1.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>
+                    {(course.learningObjectivesVi.length
+                      ? course.learningObjectivesVi
+                      : course.learningObjectives
+                    ).map((obj, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
+                        <span>{obj}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {course.prerequisites.length > 0 && (
-              <div>
-                <h3 className="text-sm font-semibold">Yêu cầu kiến thức (Prerequisites)</h3>
-                <ul className="mt-1.5 space-y-1 text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                  {(course.prerequisitesVi.length
-                    ? course.prerequisitesVi
-                    : course.prerequisites
-                  ).map((pre, idx) => (
-                    <li key={idx}>• {pre}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+              {course.prerequisites.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+                    Yêu cầu kiến thức (Prerequisites)
+                  </h3>
+                  <ul className="mt-1.5 space-y-1 text-sm" style={{ color: 'var(--ink-secondary)' }}>
+                    {(course.prerequisitesVi.length
+                      ? course.prerequisitesVi
+                      : course.prerequisites
+                    ).map((pre, idx) => (
+                      <li key={idx}>• {pre}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
 
@@ -258,19 +266,18 @@ export const CoursePage: React.FC = () => {
           {course.sections.map((sec) => (
             <div
               key={sec.index}
-              className="overflow-hidden rounded-xl border"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+              className="card-elevated overflow-hidden"
             >
               <div
                 className="border-b px-5 py-3.5"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-serif-editorial text-lg font-medium">
                     Chương {sec.index}: {sec.titleVi || sec.title}
                     {sec.titleVi && sec.titleVi !== sec.title && (
                       <span className="ml-2 text-xs font-normal" style={{ color: 'var(--ink-muted)' }}>
-                        ({sec.title})
+                        ({sec.title.replace(/&amp;/g, '&')})
                       </span>
                     )}
                   </h3>

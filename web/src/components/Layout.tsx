@@ -58,9 +58,9 @@ export const Layout: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg)', color: 'var(--ink)' }}>
       <header
-        className="sticky top-0 z-40 border-b"
+        className="sticky top-0 z-40 border-b backdrop-blur-md"
         style={{
-          backgroundColor: 'var(--bg)',
+          backgroundColor: 'var(--header-bg)',
           borderColor: 'var(--border)',
         }}
       >
@@ -265,6 +265,114 @@ export const Layout: React.FC = () => {
       <main className="flex-1">
         <Outlet />
       </main>
+
+      <footer
+        className="border-t"
+        style={{
+          backgroundColor: 'var(--footer-bg)',
+          color: 'var(--footer-ink)',
+          borderColor: 'var(--border)',
+        }}
+      >
+        <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-2.5">
+              <div className="font-serif-editorial text-xl font-semibold tracking-tight">
+                Claude Academy
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--footer-muted)' }}>
+                Nền tảng tự học song ngữ Anh – Việt trọn bộ 29 khóa học và 530 bài giảng từ Anthropic & Claude Academy.
+              </p>
+            </div>
+
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--footer-ink)' }}>
+                Khám phá
+              </div>
+              <ul className="mt-3 space-y-2 text-xs">
+                <li>
+                  <Link to="/" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    29 Khóa học
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/roadmaps" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    Lộ trình 5 nhánh
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/updates" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    Cập nhật SDK & Model
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/notebook" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    Sổ tay & Sao lưu
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--footer-ink)' }}>
+                Khóa học nổi bật
+              </div>
+              <ul className="mt-3 space-y-2 text-xs">
+                <li>
+                  <Link to="/course/01-claude-101" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    Claude 101
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/course/02-claude-code-101" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    Claude Code 101
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/course/03-claude-platform-101" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    Claude Platform 101
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/course/06-ai-fluency-framework-foundations" className="no-underline hover:underline" style={{ color: 'var(--footer-muted)' }}>
+                    AI Fluency Foundations
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--footer-ink)' }}>
+                Nguồn gốc
+              </div>
+              <ul className="mt-3 space-y-2 text-xs">
+                <li>
+                  <a
+                    href="https://academy.claude.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline hover:underline"
+                    style={{ color: 'var(--footer-muted)' }}
+                  >
+                    academy.claude.com ↗
+                  </a>
+                </li>
+                <li style={{ color: 'var(--footer-muted)' }}>
+                  Bản dịch & ghi chú lưu cục bộ trên trình duyệt.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-xs"
+            style={{ borderColor: 'rgba(255,255,255,0.1)', color: 'var(--footer-muted)' }}
+          >
+            <span>Claude Academy VN · Song ngữ EN / VI</span>
+            <span>{completedTotal}/530 bài đã hoàn thành</span>
+          </div>
+        </div>
+      </footer>
 
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>

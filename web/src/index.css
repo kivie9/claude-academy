@@ -22,20 +22,35 @@
 }
 
 :root {
-  --bg: #FAF9F5;
-  --bg-subtle: #F2F0E8;
+  --bg: #F7F6F2;
+  --bg-subtle: #ECE9E0;
   --surface: #FFFFFF;
-  --border: #E5E1D5;
-  --border-strong: #D1CCC0;
-  --ink: #141413;
-  --ink-secondary: #575652;
-  --ink-muted: #787670;
+  --surface-subtle: #EFECE4;
+  --surface-tint: #FAF7F2;
+  --border: rgba(20, 20, 19, 0.09);
+  --border-strong: rgba(20, 20, 19, 0.16);
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.03), 0 0 0 1px rgba(20, 20, 19, 0.08);
+  --shadow-card-hover: 0 4px 14px rgba(20, 20, 19, 0.06), 0 0 0 1px rgba(20, 20, 19, 0.14);
+  --ink: #111110;
+  --ink-prose: #3E3D39;
+  --ink-secondary: #5B5954;
+  --ink-muted: #7C7A73;
   --accent: #C96442;
   --accent-hover: #B35334;
-  --accent-soft: #F7EBE5;
-  --callout-bg: #FDF6E7;
+  --accent-soft: #F7EAE3;
+  --reflection-bg: linear-gradient(120deg, #FBF1EB 0%, #FAF7F2 100%);
+  --reflection-border: rgba(201, 100, 66, 0.22);
+  --tip-bg: #F3F7F4;
+  --tip-border: rgba(46, 111, 64, 0.22);
+  --tip-ink: #1F4E2C;
+  --callout-bg: #FEF8EC;
   --callout-border: #D4942A;
-  --callout-ink: #5C3D08;
+  --callout-ink: #6A460B;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --toolbar-bg: rgba(239, 236, 228, 0.92);
+  --footer-bg: #141413;
+  --footer-ink: #ECEAE3;
+  --footer-muted: #9C9990;
   --success: #2E6F40;
   --success-soft: #E9F3EC;
   --code-bg: #181817;
@@ -47,21 +62,36 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-[data-theme="dark"] {
-  --bg: #141413;
-  --bg-subtle: #1C1B19;
-  --surface: #21201D;
-  --border: #2F2E2A;
-  --border-strong: #45433D;
-  --ink: #EEECE6;
-  --ink-secondary: #B0AEA6;
-  --ink-muted: #8B8981;
-  --accent: #DF7C59;
-  --accent-hover: #EA8F6E;
-  --accent-soft: #2C1F1A;
-  --callout-bg: #261F12;
+:root[data-theme="dark"] {
+  --bg: #0E0E0D;
+  --bg-subtle: #201F1C;
+  --surface: #171715;
+  --surface-subtle: #121210;
+  --surface-tint: #1B1A17;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --ink: #F2F1EC;
+  --ink-prose: #C6C4BC;
+  --ink-secondary: #A6A49C;
+  --ink-muted: #828078;
+  --accent: #E0815E;
+  --accent-hover: #EB9372;
+  --accent-soft: rgba(224, 129, 94, 0.15);
+  --reflection-bg: linear-gradient(120deg, rgba(168, 88, 58, 0.18) 0%, rgba(23, 23, 21, 0.95) 100%);
+  --reflection-border: rgba(224, 129, 94, 0.28);
+  --tip-bg: rgba(82, 168, 105, 0.1);
+  --tip-border: rgba(82, 168, 105, 0.28);
+  --tip-ink: #A7DFB6;
+  --callout-bg: rgba(212, 148, 42, 0.1);
   --callout-border: #C78B28;
-  --callout-ink: #F3DEC0;
+  --callout-ink: #F3D9AD;
+  --header-bg: rgba(14, 14, 13, 0.9);
+  --toolbar-bg: rgba(18, 18, 16, 0.92);
+  --footer-bg: #090908;
+  --footer-ink: #ECEAE3;
+  --footer-muted: #8D8A82;
   --success: #52A869;
   --success-soft: #19291E;
   --code-bg: #0D0D0C;
@@ -108,11 +138,32 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.card-elevated {
+  background-color: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-interactive {
+  background-color: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.card-interactive:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+[data-section-anchor] {
+  scroll-margin-top: 120px;
+}
+
 /* Editorial Markdown Prose */
 .prose-editorial {
-  color: var(--ink);
+  color: var(--ink-prose);
   font-family: var(--font-sans);
-  line-height: 1.75;
+  line-height: 1.72;
   overflow-wrap: break-word;
 }
 
@@ -156,11 +207,17 @@ body {
 .prose-editorial ol { list-style-type: decimal; }
 
 .prose-editorial li {
-  margin: 0.3em 0;
+  margin: 0.52em 0;
 }
 
 .prose-editorial li::marker {
-  color: var(--accent);
+  color: var(--ink-muted);
+}
+
+.prose-editorial hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.6em 0;
 }
 
 .prose-editorial a {
@@ -175,11 +232,11 @@ body {
 }
 
 .prose-editorial blockquote {
-  margin: 0.9em 0;
-  padding: 0.55em 1em;
-  border-left: 3px solid var(--accent);
-  background: var(--bg-subtle);
-  border-radius: 0 6px 6px 0;
+  margin: 1em 0;
+  padding: 0.7em 1.05em;
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-tint);
+  border-radius: 0 10px 10px 0;
   color: var(--ink-secondary);
 }
 

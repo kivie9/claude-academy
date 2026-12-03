@@ -1,12 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "claude-academy-vn",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   // Đổi thành false sau khi đã gắn Custom Domain để tránh index trùng bản *.workers.dev
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/data/*",
+      "!/og-image.png",
+      "!/apple-touch-icon.png",
+      "!/favicon.svg",
+      "!/robots.txt"
+    ]
   }
   // Nếu muốn quản lý Custom Domain bằng code thay vì Cloudflare Dashboard, bỏ comment khối dưới:
   // "routes": [

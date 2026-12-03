@@ -129,10 +129,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-            <div
-              className="rounded-lg border px-4 py-3"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-            >
+            <div className="card-elevated px-4 py-3">
               <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Khóa học
               </div>
@@ -140,10 +137,7 @@ export const HomePage: React.FC = () => {
                 {catalog.totalCourses}
               </div>
             </div>
-            <div
-              className="rounded-lg border px-4 py-3"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-            >
+            <div className="card-elevated px-4 py-3">
               <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Đã học xong
               </div>
@@ -154,10 +148,7 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
             </div>
-            <div
-              className="rounded-lg border px-4 py-3"
-              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
-            >
+            <div className="card-elevated px-4 py-3">
               <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Bài đã dịch VI
               </div>
@@ -321,10 +312,8 @@ export const HomePage: React.FC = () => {
                 key={course.id}
                 to={`/course/${course.id}`}
                 onMouseEnter={() => prefetchCourse(course.id)}
-                className="group flex flex-col justify-between rounded-xl border p-5 no-underline transition-colors"
+                className="card-interactive group flex flex-col justify-between p-5 no-underline"
                 style={{
-                  borderColor: 'var(--border)',
-                  backgroundColor: 'var(--surface)',
                   color: 'var(--ink)',
                 }}
               >
