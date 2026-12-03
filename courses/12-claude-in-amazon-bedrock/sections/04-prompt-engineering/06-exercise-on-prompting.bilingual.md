@@ -1,24 +1,18 @@
 # 4.6 — Exercise on prompting
-**Tiêu đề (VI):** *(Chưa dịch)*
-
-- **Khóa học:** [Claude with Amazon Bedrock](../../overview.bilingual.md) · **Chương 4:** Prompt engineering
+**Tiêu đề (VI):** Bài tập về prompting
+- **Khóa học:** Claude with Amazon Bedrock · **Chương 4:** Prompt engineering
 - **Link bài học gốc:** https://anthropic.skilljar.com/claude-in-amazon-bedrock/276746
 - **Bản tiếng Anh nguyên gốc:** [`06-exercise-on-prompting.en.md`](./06-exercise-on-prompting.en.md)
-- **Video bài giảng:** Video Player - 07 - 006 - Exercise on Prompting.mp4
-- **File phụ đề (.srt):** [`04-06-exercise-on-prompting.en.srt`](../../transcripts/04-06-exercise-on-prompting.en.srt)
-- **Tệp đính kèm trên trang bài học:** [003_exercise.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276746)
-
 ---
-
 ## Nội dung bài học (Song ngữ EN / VI)
 
 #### Downloads
-*(VI: Chưa dịch tiêu đề)*
+#### Tải xuống
 
 > **EN:**
 > - [003_exercise.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276746) *(tải từ trang bài học)*
 
-**VI:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI:** - [003_exercise.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276746) *(tải từ trang bài học)*
 
 ---
 
@@ -26,31 +20,24 @@
 
 > **EN [00:00]:** Let's test your knowledge of prompt engineering by going through a quick exercise now for this exercise I made a new notebook called zero zero three underscore exercise You do not have to download this one all I did was replace the task description the prompt input spec and Then I just did some of the extra criteria down here so if you want to you could manually change all the stuff in the notebook you're working out of or I'll generally just download this zero zero three exercise and get caught up with exactly where I am Your goal in this exercise is to improve an existing prompt using all the prompt engineering topics We've learned about inside this module the data set you're going to be working with is going to create a series of passages of text from a scholarly article The goal of your prompt is to take in that passage of text and extract all the topics from it into a JSON array of strings And when I say topic, I really just mean well What does this article talk about so if it's our article about say solar panels?
 
-**VI [00:00]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:00]:** Hãy cùng kiểm tra kiến thức prompt engineering của bạn qua một bài tập nhanh. Cho bài tập này, tôi đã tạo một notebook mới có tên `003_exercise`. Bạn không bắt buộc phải tải file này về — tất cả những gì tôi làm là thay phần mô tả tác vụ, đặc tả đầu vào của prompt, rồi chỉnh thêm một vài tiêu chí bổ sung ở phía dưới. Vì vậy, bạn có thể tự sửa thủ công mọi thứ trong notebook bạn đang làm, hoặc tải `003_exercise` về để bắt kịp đúng vị trí hiện tại của tôi. Mục tiêu của bạn trong bài tập này là cải thiện một prompt có sẵn bằng cách áp dụng toàn bộ các chủ đề prompt engineering mà chúng ta đã học trong học phần này. Tập dữ liệu bạn sẽ làm việc cùng sẽ tạo ra một loạt đoạn văn bản trích từ một bài báo học thuật. Mục tiêu của prompt là nhận đoạn văn bản đó và trích xuất tất cả các chủ đề trong đó thành một mảng chuỗi JSON (JSON array of strings). Khi nói đến "chủ đề" (topic), ý tôi chỉ đơn giản là bài viết đó nói về điều gì — ví dụ, nếu bài viết nói về tấm pin mặt trời,
 
 > **EN [00:57]:** I would want to get back a JSON ray strings that contains solar panels inside of it only with any other topics mentioned inside that text The only input to the prompt is going to be a content property. So that's going to be one paragraph of text Now in my notebook that I've opened right now I have already executed the cell and generated a data set I have already put together a Starter prompt for you and right now, it's a very poor prompt that can definitely be improved quite a bit So go ahead and play around with this prompt and use some of the different techniques We have learned about in order to evaluate your progress go ahead and run the cell down here I've already included a couple of extra criteria to make sure that you're kind of achieving the correct result Remember whenever you run the evaluation you can always open up that report.html file and get a better understanding of what's going on By default with that really simple prompt. I've got a average score of 2.8 And so I'm hoping we can at least get that average score over maybe seven or so as Usual I would encourage you to pause the video right here and go
 
-**VI [00:57]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:57]:** tôi sẽ muốn nhận về một mảng chuỗi JSON có chứa "solar panels" (tấm pin mặt trời) cùng với mọi chủ đề khác được đề cập trong đoạn văn bản đó. Đầu vào duy nhất của prompt sẽ là thuộc tính `content`, tức là một đoạn văn bản. Hiện tại, trong notebook tôi đang mở, tôi đã chạy sẵn cell và tạo xong tập dữ liệu. Tôi cũng đã chuẩn bị sẵn cho bạn một prompt khởi đầu, và hiện tại nó là một prompt rất sơ sài, chắc chắn có thể cải thiện lên rất nhiều. Vì vậy, bạn hãy thử tinh chỉnh prompt này và áp dụng các kỹ thuật khác nhau mà chúng ta đã học. Để đánh giá tiến độ của mình, hãy chạy cell ở phía dưới — tôi đã thêm sẵn một vài tiêu chí bổ sung để đảm bảo bạn đạt được kết quả đúng như mong đợi. Hãy nhớ rằng mỗi khi chạy đánh giá, bạn luôn có thể mở file `report.html` lên để hiểu rõ hơn chuyện gì đang diễn ra. Mặc định với prompt cực kỳ đơn giản đó, tôi chỉ đạt điểm trung bình là 2,8. Vì vậy, tôi hy vọng chúng ta có thể nâng điểm trung bình lên ít nhất khoảng trên 7. Như thường lệ, tôi khuyến khích bạn tạm dừng video ngay tại đây và
 
 > **EN [02:01]:** ahead and give this exercise a shot Otherwise if you want to stick around I'm going to go over a solution right away Alright, so to solve this we know without a doubt all the work we're going to be doing is focused on this variable right here We need to improve this prompt in some way to get back some better output The first thing we might do here is make sure you run the evaluation at least one time to generate that output.html file And then once you have created that file I would encourage you to open it up and take a look at some of the reasoning on why the output has been graded so poorly You'll notice a common theme between each of these a real common theme right away that we can see is that well It doesn't like the fact that we are not returning a JSON array of strings To solve this problem Let's make use of that technique of being simple and direct inside of our prompt If we expect to get back a JSON array of strings that contains all the topics out of this content Well, we need to be very simple and direct with Claude and tell it exactly what we want So I'm going to update the first line of the prompt right here And I'll say extract key topics mentioned from a passage of text from a scholarly
 
-**VI [02:01]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [02:01]:** bắt tay vào làm thử bài tập này nhé. Còn nếu bạn muốn xem tiếp, tôi sẽ đi thẳng vào hướng dẫn giải ngay bây giờ. Được rồi, để giải quyết bài này, chắc chắn toàn bộ phần việc của chúng ta sẽ tập trung vào biến ngay tại đây. Chúng ta cần cải thiện prompt này theo cách nào đó để nhận được kết quả đầu ra tốt hơn. Việc đầu tiên cần làm là đảm bảo bạn đã chạy đánh giá ít nhất một lần để tạo ra file `output.html`. Sau khi tạo xong file đó, tôi khuyến khích bạn mở nó lên và xem phần lập luận giải thích vì sao đầu ra bị chấm điểm thấp như vậy. Bạn sẽ nhận ra một điểm chung lặp đi lặp lại giữa các trường hợp — một điểm chung thấy ngay được — là hệ thống chấm điểm không hài lòng vì chúng ta không trả về một mảng chuỗi JSON. Để khắc phục vấn đề này, hãy áp dụng kỹ thuật viết ngắn gọn, trực diện trong prompt. Nếu chúng ta kỳ vọng nhận về một mảng chuỗi JSON chứa toàn bộ các chủ đề từ phần nội dung này, chúng ta cần nói thật đơn giản, trực tiếp với Claude và nêu chính xác những gì mình muốn. Vì vậy, tôi sẽ cập nhật dòng đầu tiên của prompt ngay tại đây thành: trích xuất các chủ đề chính được đề cập trong một đoạn văn bản trích từ một
 
 > **EN [03:07]:** Journal into a JSON array of strings as simple as I can phrase it and as direct as I can possibly make it and right away if I rerun the prompt with the evaluation I will see that I get up to a kind of shocking 9.5 almost immediately So I kind of didn't really expect it to go that well because there are still some other techniques We might want to try out here But if we take a look at the report now, I'm definitely getting back this JSON containing all the different topics mentioned and it looks like the model grader is extremely happy with this output Now, I don't really want to leave it here So obviously there are some other techniques we can add in to make sure that we get the correct kind of output So the next technique we might add in is structuring our prompt a little bit better by using some XML tags Before and after the content that we're going to interpolate in right here I'm going to add in some XML tags and I'm going to give them the name of simply text Now in this case I'm choosing to call these tags text because I earlier referred to some text inside of the first line of the prompt
 
-**VI [03:07]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [03:07]:** tạp chí học thuật thành một mảng chuỗi JSON — diễn đạt đơn giản và trực diện hết mức có thể. Ngay lập tức, khi tôi chạy lại prompt cùng với phần đánh giá, tôi thấy điểm nhảy vọt lên tận 9,5 một cách khá bất ngờ. Thực ra tôi cũng không ngờ kết quả lại tốt ngay như vậy, vì vẫn còn một số kỹ thuật khác mà chúng ta có thể thử áp dụng ở đây. Nhưng nếu xem báo cáo lúc này, rõ ràng tôi đã nhận lại được JSON chứa đầy đủ các chủ đề khác nhau được đề cập, và có vẻ như model grader cực kỳ hài lòng với đầu ra này. Tuy nhiên, tôi không muốn dừng lại ở đây — hiển nhiên vẫn còn những kỹ thuật khác chúng ta có thể bổ sung để đảm bảo nhận được đúng định dạng đầu ra mong muốn. Kỹ thuật tiếp theo chúng ta có thể thêm vào là cấu trúc lại prompt gọn gàng hơn bằng cách sử dụng các thẻ XML (XML tags). Ngay trước và sau phần nội dung sẽ được chèn (interpolate) vào tại đây, tôi sẽ thêm cặp thẻ XML và đặt tên thật đơn giản là `text`. Trong trường hợp này, tôi chọn đặt tên thẻ là `text` vì ở dòng đầu tiên của prompt trước đó tôi đã nhắc đến "đoạn văn bản" (text).
 
 > **EN [04:12]:** So now we have just a little bit more clear connection between us talking about a passage of text right here and us providing the text right here Another improvement that we might add in is to be very specific in what we want Claude to do So I could put in a series of steps for Claude to follow. Let's try that out I might say follow these steps and then list out exactly what I want Claude to do step by step so we might say closely examine the provided text Identify each topic mentioned add each topic to a JSON array and then finally respond with the JSON array Do not provide any other text or commentary Now if you wanted to also add in an example using one shot or multi shot prompting Absolutely feel free to do so, but we already have some pretty good scores So I think this is probably enough. I'm going to rerun this prompt I'll then run the evaluation again and I end up getting a 9.5 again So I would say this is a pretty strong prompt and I would definitely
 
-**VI [04:12]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [04:12]:** Nhờ vậy, giữa việc chúng ta nhắc tới đoạn văn bản ở trên và phần văn bản cung cấp bên dưới đã có sự liên kết rõ ràng hơn một chút. Một cải tiến khác chúng ta có thể bổ sung là nêu thật cụ thể những gì muốn Claude thực hiện. Tôi có thể đưa vào một chuỗi các bước để Claude làm theo. Hãy thử cách đó nhé: tôi có thể viết "hãy làm theo các bước sau" rồi liệt kê chính xác từng bước muốn Claude thực hiện, chẳng hạn: xem xét kỹ văn bản được cung cấp, xác định từng chủ đề được đề cập, thêm từng chủ đề vào một mảng JSON, và cuối cùng chỉ phản hồi bằng mảng JSON đó — không kèm theo bất kỳ văn bản hay bình luận nào khác. Nếu bạn muốn thêm cả ví dụ minh họa bằng kỹ thuật one-shot hoặc multi-shot prompting thì hoàn toàn cứ làm, nhưng hiện tại điểm số đã khá tốt rồi nên tôi nghĩ như vậy có lẽ là đủ. Tôi sẽ chạy lại prompt này, rồi chạy lại phần đánh giá, và kết quả lại đạt 9,5. Vì thế, tôi có thể nói đây là một prompt khá vững và tôi hoàn toàn
 
 > **EN [05:18]:** trust it to extract a list of topics from an article
 
-**VI [05:18]:** *(Nhập bản dịch tiếng Việt tại đây)*
-
----
-
-## Ghi chú cá nhân & Từ vựng (Personal Notes)
-
-- **Thuật ngữ / Cụm từ hay:**
-- **Ý chính cần nhớ:**
+**VI [05:18]:** tin tưởng dùng nó để trích xuất danh sách các chủ đề từ một bài viết.

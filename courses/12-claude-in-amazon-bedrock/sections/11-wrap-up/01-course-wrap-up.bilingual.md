@@ -1,13 +1,10 @@
 # 11.1 — Course wrap up
-**Tiêu đề (VI):** *(Chưa dịch)*
-
-- **Khóa học:** [Claude with Amazon Bedrock](../../overview.bilingual.md) · **Chương 11:** Wrap up
+**Tiêu đề (VI):** Tổng kết khóa học
+- **Khóa học:** Claude with Amazon Bedrock · **Chương 11:** Wrap up
 - **Link bài học gốc:** https://anthropic.skilljar.com/claude-in-amazon-bedrock/276827
 - **Bản tiếng Anh nguyên gốc:** [`01-course-wrap-up.en.md`](./01-course-wrap-up.en.md)
-- **Video bài giảng:** Video Player - 07_course_wrap_up.mp4
-- **File phụ đề (.srt):** [`11-01-course-wrap-up.en.srt`](../../transcripts/11-01-course-wrap-up.en.srt)
-
 ---
+## Nội dung bài học (Song ngữ EN / VI)
 
 ---
 
@@ -15,23 +12,16 @@
 
 > **EN [00:00]:** Welcome to the final video. We've covered a ton of information in this course. We really just have two goals in this video. We want to review, recap some of the things we talked about, and then explore some next steps. So as a recap, we covered a lot. We learned about Anthropic and some of the research we do. We talked about the family of models and various use cases. We covered fundamental topics in the world of generative AI. And then we covered working with the API to actually send requests to the model. And we covered things like sending basic text prompts, parameters, like max tokens, what stop sequences are, what stop reason means, what temperature does, what system prompts do. We covered prompt engineering. We talked about tool use and computer use and some agentic workflow basics. We talked about writing emails.
 
-**VI [00:00]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:00]:** Chào mừng bạn đến với video cuối cùng. Chúng ta đã cùng nhau đi qua rất nhiều kiến thức trong khóa học này. Video này chỉ có hai mục tiêu chính: ôn lại, tóm tắt những nội dung đã trao đổi và khám phá một số bước tiếp theo. Nhìn lại thì chúng ta đã học được rất nhiều: tìm hiểu về Anthropic và một số nghiên cứu mà chúng tôi thực hiện, trao đổi về dòng các model cùng nhiều use case khác nhau, cũng như nắm bắt các chủ đề nền tảng trong thế giới AI tạo sinh (generative AI). Sau đó, chúng ta đã tìm hiểu cách làm việc với API để thực sự gửi request tới model, bao gồm việc gửi text prompt cơ bản và các tham số như max tokens, stop sequences là gì, stop reason có ý nghĩa ra sao, temperature hoạt động thế nào và vai trò của system prompt. Chúng ta cũng đã học về prompt engineering, nói về tool use, computer use, một số kiến thức cơ bản về agentic workflow, và cả việc viết email.
 
 > **EN [00:47]:** Really, really critical. I know I've said that a million times, but I'm going to use this video to highlight the importance of evaluations again. Do not forget them. Do not let customers skip them or try and convince you to skip them. They are critical. And then we talked about some more advanced topics, including rag and fine tuning. A lot of information here. So what is there left? Where to go next? There are some topics that we recommend you look into as next steps. Always stay up to date with the latest in Anthropic's research. We published quite a bit. And then moving beyond that to more specific actionable topics, large language model orchestration. Basically, workflows involving more than one model, different models, maybe just from the Anthropic family, orchestrating Haiku alongside Sonnet as an example. We hinted at some of this when we talked about agents and agentic workflows.
 
-**VI [00:47]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:47]:** Điều này thực sự, thực sự rất quan trọng. Tôi biết mình đã nhắc lại cả triệu lần rồi, nhưng tôi vẫn muốn dùng video này để nhấn mạnh lại tầm quan trọng của các bài đánh giá (eval). Đừng bao giờ quên chúng. Đừng để khách hàng bỏ qua hay cố thuyết phục bạn bỏ qua bước này. Chúng đóng vai trò then chốt. Sau đó, chúng ta đã trao đổi về một số chủ đề nâng cao hơn, bao gồm RAG và fine-tuning. Có rất nhiều thông tin ở đây. Vậy còn điều gì nữa và bạn nên đi tiếp theo hướng nào? Có một số chủ đề chúng tôi khuyên bạn nên tìm hiểu ở các bước tiếp theo. Hãy luôn cập nhật những nghiên cứu mới nhất của Anthropic — chúng tôi công bố khá nhiều công trình nghiên cứu. Tiếp theo, đi sâu hơn vào các chủ đề cụ thể có thể áp dụng ngay là điều phối mô hình ngôn ngữ lớn (large language model orchestration). Về cơ bản, đây là các workflow kết hợp nhiều hơn một model — những model khác nhau, có thể chỉ trong cùng hệ sinh thái của Anthropic, chẳng hạn như điều phối Haiku cùng với Sonnet. Chúng ta cũng đã thoáng nhắc đến điều này khi bàn về agent và agentic workflow.
 
 > **EN [01:41]:** We can have a slower but smarter model dispatch actions to a whole bunch of, you know, a team of cheaper Haiku models or something like that. Explore rag alternatives and then explore agentic workflows. This is still very much an emerging field that is changing constantly, but we expect this to be the big trend going forward. The thing that companies are most interested in and that customers are probably also going to be most interested in implementing. The trouble is that it's still a new field. There's a lot of exploration to be done, a lot of research that's being done and experimentation that you can do yourself to decide and understand which of these workflows work. Are there novel approaches? I showed a slide with seven or eight different possible agentic workflows. There are many, many others out there.
 
-**VI [01:41]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [01:41]:** Chúng ta có thể để một model chậm hơn nhưng thông minh hơn điều phối tác vụ cho cả một nhóm các model Haiku có chi phí rẻ hơn chẳng hạn. Hãy khám phá các giải pháp thay thế cho RAG và tìm hiểu sâu hơn về agentic workflow. Đây vẫn là một lĩnh vực rất mới nổi và đang thay đổi liên tục, nhưng chúng tôi kỳ vọng đây sẽ là xu hướng lớn trong thời gian tới — điều mà các doanh nghiệp quan tâm nhất và có lẽ khách hàng cũng sẽ muốn triển khai nhiều nhất. Vấn đề là lĩnh vực này vẫn còn rất mới. Vẫn còn nhiều điều cần khám phá, nhiều nghiên cứu đang được tiến hành, và bạn cũng có thể tự thử nghiệm để hiểu và xác định xem những workflow nào hoạt động hiệu quả, cũng như liệu có cách tiếp cận mới mẻ nào hay không. Tôi đã trình bày một slide với bảy hoặc tám agentic workflow khả thi khác nhau, nhưng ngoài kia vẫn còn rất nhiều phương án khác nữa.
 
 > **EN [02:30]:** There are libraries and frameworks out there to help you build agent ic workflows. This is an emerging field and again, something we expect to be a big trend going forward. So thanks for joining us. I hope you learned something. I know it's a lot of content and this slide alone is three or four separate courses easily worth of content. All right.
 
-**VI [02:30]:** *(Nhập bản dịch tiếng Việt tại đây)*
-
----
-
-## Ghi chú cá nhân & Từ vựng (Personal Notes)
-
-- **Thuật ngữ / Cụm từ hay:**
-- **Ý chính cần nhớ:**
+**VI [02:30]:** Hiện đã có sẵn nhiều thư viện và framework hỗ trợ bạn xây dựng các agentic workflow. Đây là một lĩnh vực đang nổi lên và một lần nữa, là điều chúng tôi kỳ vọng sẽ trở thành xu hướng lớn sắp tới. Cảm ơn bạn đã đồng hành cùng chúng tôi. Hy vọng bạn đã học được nhiều điều hữu ích. Tôi biết khối lượng kiến thức là rất lớn — riêng slide này thôi cũng đủ nội dung để tách thành ba hoặc bốn khóa học riêng biệt rồi. Vậy nhé.

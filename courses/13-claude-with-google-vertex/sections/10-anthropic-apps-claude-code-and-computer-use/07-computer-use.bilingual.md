@@ -1,13 +1,10 @@
 # 10.7 — Computer use
-**Tiêu đề (VI):** *(Chưa dịch)*
-
-- **Khóa học:** [Claude on Google Cloud](../../overview.bilingual.md) · **Chương 10:** Anthropic apps - Claude Code and computer use
+**Tiêu đề (VI):** Computer use (Sử dụng máy tính)
+- **Khóa học:** Claude on Google Cloud · **Chương 10:** Anthropic apps - Claude Code and computer use
 - **Link bài học gốc:** https://anthropic.skilljar.com/claude-with-google-vertex/289233
 - **Bản tiếng Anh nguyên gốc:** [`07-computer-use.en.md`](./07-computer-use.en.md)
-- **Video bài giảng:** Video Player - 10 - 007 - Computer Use.mp4
-- **File phụ đề (.srt):** [`10-07-computer-use.en.srt`](../../transcripts/10-07-computer-use.en.srt)
-
 ---
+## Nội dung bài học (Song ngữ EN / VI)
 
 ---
 
@@ -15,23 +12,16 @@
 
 > **EN [00:00]:** Let's take a look at the computer use feature inside of Claude. We're going to cover this in three different parts. I'm going to first give you a quick demonstration of computer use and help you understand why it's useful. We'll then take a look at some behind the scenes stuff and understand how computer use works, and then I'll show you how to set up the reference implementation so you can test out computer use on your own. So let's get to it. Let's first go over a quick demonstration of computer use. For this demonstration, I've put together a very small web application. All it does is show a text area that supports the ability to mention a file or some kind of resource using the at symbol. So if I enter test and then at, I can scroll through a bunch of different options and eventually hit enter to select that particular option.
 
-**VI [00:00]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:00]:** Hãy cùng tìm hiểu tính năng computer use (sử dụng máy tính) trong Claude. Chúng ta sẽ đi qua nội dung này theo ba phần. Đầu tiên, tôi sẽ trình diễn nhanh tính năng computer use và giúp bạn hiểu lý do vì sao nó hữu ích. Tiếp theo, chúng ta sẽ tìm hiểu các cơ chế đằng sau để nắm được cách computer use hoạt động, và cuối cùng tôi sẽ hướng dẫn bạn cách thiết lập bản cài đặt tham chiếu để bạn tự mình thử nghiệm computer use. Bắt đầu thôi. Trước hết, hãy cùng xem nhanh phần trình diễn computer use. Để minh họa, tôi đã dựng một ứng dụng web rất nhỏ. Ứng dụng này chỉ hiển thị một ô nhập văn bản hỗ trợ gắn thẻ (mention) file hoặc một loại tài nguyên nào đó bằng ký hiệu @. Vì vậy, nếu tôi nhập test rồi gõ @, tôi có thể cuộn qua nhiều tùy chọn khác nhau và nhấn Enter để chọn tùy chọn đó.
 
 > **EN [00:41]:** Now, first glance, this thing appears to be working just fine. I can add in as many different mentions as I want. But if we use it a little bit more, we'll start to see a lot of janky behavior. For example, if I add in two mentions and then press the backspace key, I'll see that I suddenly get a pop-up on the top left-hand side of the screen. So it's clear that this thing doesn't quite work as expected. Now, I could spend my time as a software engineer to sit here and figure out all the different cases in which this component fails. Or, alternatively, I can delegate this task off to Claude's computer use. Let me show you how we would do that. Now I have already set up a computer use environment in this window.
 
-**VI [00:41]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:41]:** Thoạt nhìn, thành phần này có vẻ hoạt động hoàn toàn bình thường. Tôi có thể thêm bao nhiêu mention khác nhau tùy thích. Nhưng nếu dùng kỹ hơn một chút, ta sẽ bắt đầu thấy nhiều hành vi lỗi khá khó chịu. Chẳng hạn, nếu tôi thêm hai mention rồi nhấn phím Backspace, một cửa sổ pop-up bỗng nhiên xuất hiện ở góc trên bên trái màn hình. Rõ ràng thứ này không hoạt động đúng như mong đợi. Là một kỹ sư phần mềm, tôi có thể tự ngồi đây và dò ra tất cả các trường hợp khiến component này gặp lỗi. Hoặc cách khác, tôi có thể giao việc đó cho tính năng computer use của Claude. Để tôi chỉ cho bạn cách thực hiện. Hiện tại tôi đã thiết lập sẵn một môi trường computer use ngay trong cửa sổ này.
 
 > **EN [01:21]:** So this is a demo that you and I are going to eventually set up on your computer a little bit later on inside this section. On the right hand side is a browser that is running inside of a Docker container. So this browser is completely isolated from the rest of my system. And then on the left hand side, I have a chat interface where I can give direct instructions to Claude and get Claude to interact with this browser in some particular way. Inside of that chat interface, I'm going to enter in a rather large prompt to Claude. I'm going to tell Claude that it's going to do some QA testing on a React component hosted at some particular address. I then outline some testing process for Claude, and then some different test cases to go through. And at the very end, I'm asking Claude to write out a concise report that summarizes the output of all these different tests. So again, I'm using Claude computer use here to automate some QA testing just to save myself some time.
 
-**VI [01:21]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [01:21]:** Đây chính là bản demo mà bạn và tôi sẽ cùng thiết lập trên máy tính của bạn ở phần sau của chương này. Ở phía bên phải là một trình duyệt đang chạy bên trong Docker container. Nhờ vậy, trình duyệt này hoàn toàn tách biệt với phần còn lại của hệ thống. Còn ở phía bên trái, tôi có một giao diện chat nơi tôi có thể đưa ra chỉ dẫn trực tiếp cho Claude và để Claude tương tác với trình duyệt này theo một cách cụ thể. Trong giao diện chat đó, tôi sẽ nhập một prompt khá dài cho Claude. Tôi sẽ yêu cầu Claude thực hiện kiểm thử QA trên một React component đang được host tại một địa chỉ nhất định. Sau đó, tôi phác thảo quy trình kiểm thử cùng các test case khác nhau để Claude lần lượt thực hiện. Và ở cuối prompt, tôi yêu cầu Claude viết một báo cáo ngắn gọn tổng hợp kết quả của tất cả các bài kiểm thử đó. Như vậy, tôi đang dùng Claude computer use ở đây để tự động hóa việc kiểm thử QA nhằm tiết kiệm thời gian cho bản thân.
 
 > **EN [02:11]:** I want to take this big prompt, enter it into this chat interface, and then Claude is immediately going to spring into action. Claude is going to follow us in the instructions I listed inside there, so it's going to try to navigate to that site where I hosted this application, and then go through each of those different test cases. The first test case will just verify that the autocomplete options appear. The second test case will verify that pressing Enter will insert a mention. And the third will make sure that pressing that Backspace key shows the autocomplete options underneath the mention itself and not on the top left-hand side. After all the test cases run, we'll see some output in the chat window. So it tells me that the first test and the second test passed, but the third one failed. So again, this is assigned to me that I probably need to go and investigate this test case myself and figure out how to fix this. Either way, Claude's computer use functionality saved me the developer a lot of time on this QA process.
 
-**VI [02:11]:** *(Nhập bản dịch tiếng Việt tại đây)*
-
----
-
-## Ghi chú cá nhân & Từ vựng (Personal Notes)
-
-- **Thuật ngữ / Cụm từ hay:**
-- **Ý chính cần nhớ:**
+**VI [02:11]:** Tôi sẽ lấy prompt dài này, nhập vào giao diện chat, và ngay lập tức Claude sẽ bắt tay vào hành động. Claude sẽ làm theo các hướng dẫn tôi đã liệt kê bên trong: truy cập vào trang web nơi tôi đang host ứng dụng này, rồi lần lượt thực hiện từng test case. Test case đầu tiên chỉ kiểm tra xem các tùy chọn tự động hoàn thành (autocomplete) có hiển thị hay không. Test case thứ hai kiểm tra xem việc nhấn Enter có chèn được mention hay không. Và test case thứ ba đảm bảo rằng khi nhấn phím Backspace, danh sách autocomplete sẽ hiện ra ngay bên dưới chính mention đó chứ không phải ở góc trên bên trái. Sau khi toàn bộ test case chạy xong, chúng ta sẽ thấy kết quả trong cửa sổ chat. Kết quả báo rằng bài kiểm thử thứ nhất và thứ hai đã đạt (passed), nhưng bài thứ ba thất bại (failed). Đây là dấu hiệu cho tôi thấy có lẽ tôi cần tự mình kiểm tra kỹ test case này và tìm cách khắc phục. Dù thế nào đi nữa, tính năng computer use của Claude đã giúp một lập trình viên như tôi tiết kiệm rất nhiều thời gian trong quy trình QA này.

@@ -1,13 +1,10 @@
 # 10.8 — How computer use works
-**Tiêu đề (VI):** *(Chưa dịch)*
-
-- **Khóa học:** [Claude on Google Cloud](../../overview.bilingual.md) · **Chương 10:** Anthropic apps - Claude Code and computer use
+**Tiêu đề (VI):** Cách Computer Use hoạt động
+- **Khóa học:** Claude on Google Cloud · **Chương 10:** Anthropic apps - Claude Code and computer use
 - **Link bài học gốc:** https://anthropic.skilljar.com/claude-with-google-vertex/289234
 - **Bản tiếng Anh nguyên gốc:** [`08-how-computer-use-works.en.md`](./08-how-computer-use-works.en.md)
-- **Video bài giảng:** Video Player - 10 - 008 - How Computer Use Works.mp4
-- **File phụ đề (.srt):** [`10-08-how-computer-use-works.en.srt`](../../transcripts/10-08-how-computer-use-works.en.srt)
-
 ---
+## Nội dung bài học (Song ngữ EN / VI)
 
 ---
 
@@ -15,27 +12,20 @@
 
 > **EN [00:00]:** Now that we have seen a demonstration of computer use, let's get a better understanding of how computer use actually works behind the scenes. To help you understand computer use, we're going to first get a quick reminder on how tool use works with Claude. So whenever we want to use a tool, we will make a request off to Claude, including a user message and some tool schema. This tool schema describes some additional functionality that we want to expose to Claude. So in this example, I might send across a tool schema of something like GitWeather that would presumably allow Claude to fetch some weather in a particular location like Navy San Francisco. Claude is going to take a look at the user's message and realize that it can't really answer the question by itself. So it's going to decide to use that GitWeather tool. To use the tool, Claude will respond with a tool use part. So this will have a tool use ID, a name, and some input that it wants to feed into the tool. In this case, it would probably be a location of San Francisco.
 
-**VI [00:00]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:00]:** Sau khi đã xem bản minh họa về computer use, hãy cùng tìm hiểu kỹ hơn cách computer use thực sự hoạt động ở phía sau. Để giúp bạn hiểu rõ cơ chế này, trước tiên chúng ta sẽ ôn lại nhanh cách tool use hoạt động với Claude. Mỗi khi muốn sử dụng một tool, chúng ta sẽ gửi một request tới Claude, bao gồm tin nhắn của người dùng và một tool schema. Tool schema này mô tả một số chức năng bổ sung mà chúng ta muốn cung cấp cho Claude. Trong ví dụ này, tôi có thể gửi một tool schema đại loại như GitWeather, cho phép Claude lấy thông tin thời tiết tại một địa điểm cụ thể, chẳng hạn như San Francisco. Claude sẽ xem xét tin nhắn của người dùng và nhận ra mình không thể tự trả lời câu hỏi đó. Vì vậy, nó sẽ quyết định sử dụng tool GitWeather. Để gọi tool, Claude sẽ phản hồi bằng một phần tool use, bao gồm tool use ID, tên tool và dữ liệu đầu vào (input) mà nó muốn truyền vào tool. Trong trường hợp này, đầu vào đó có thể là địa điểm San Francisco.
 
 > **EN [00:52]:** Then our server is going to have some amount of code written by you and me that will receive that location and then return the current weather at that spot. We're going to take that result and send it back to Claude inside of a tool result part. So we can summarize this entire process in a diagram like this. We initially send Claude some kind of question and a list of tools, Claude decides to use a tool, we run some code or do something on Claude's behalf, and then send the result back to Claude. It turns out that Computer Use follows the exact same flow, because Computer Use itself is actually implemented with this exact same tool system. So here's how a computer use actually works. We send a request off to Claude that includes a very special tool schema. The schema we send is very small. It's exactly what you see on the left hand side. And it doesn't match the typical structure of a tool schema.
 
-**VI [00:52]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:52]:** Sau đó, server của chúng ta sẽ có một đoạn mã do bạn và tôi viết để tiếp nhận địa điểm đó rồi trả về thông tin thời tiết hiện tại tại nơi đó. Chúng ta sẽ lấy kết quả này và gửi lại cho Claude bên trong một phần tool result. Toàn bộ quy trình này có thể được tóm tắt qua sơ đồ như sau: ban đầu chúng ta gửi cho Claude một câu hỏi cùng danh sách các tool, Claude quyết định sử dụng một tool, chúng ta chạy mã hoặc thực hiện tác vụ thay cho Claude, rồi gửi kết quả ngược lại cho Claude. Hóa ra Computer Use cũng tuân theo đúng luồng xử lý y hệt như vậy, bởi bản thân Computer Use thực chất được xây dựng dựa trên chính hệ thống tool này. Cụ thể, cách computer use hoạt động như sau: chúng ta gửi tới Claude một request kèm theo một tool schema rất đặc biệt. Schema mà chúng ta gửi rất nhỏ gọn — chính xác là phần bạn thấy ở phía bên trái — và nó không theo cấu trúc thông thường của một tool schema.
 
 > **EN [01:39]:** Behind the scenes, this schema will be expanded into a much, much larger structure, like the one you see on the right. And this larger structure is what actually gets fed into Claude. This large schema tells Claude that it can call an action function. And that the action function takes arguments like mouse move, left click, screenshot, and more. Claude might then decide to make use of that tool in some way. So it will send a tool use part back to us. Remember what we saw a moment ago with the git weather function. Whenever Claude decides to use a tool, it is up to us, the developers, to actually fulfill Claude's tool use request in some way. So to simulate a computing environment for Claude, we can set up a Docker container, running some program that can programmatically execute key presses and mouse movements. Once we execute the requested key press or mouse movement, we then send a response back to Claude. So to summarize, this is exactly what's going on behind the scenes with computer use.
 
-**VI [01:39]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [01:39]:** Ở phía sau, schema này sẽ được mở rộng thành một cấu trúc lớn hơn rất nhiều, giống như cấu trúc bạn thấy ở phía bên phải. Và cấu trúc lớn hơn này mới là thứ thực sự được đưa vào cho Claude. Schema lớn này cho Claude biết rằng nó có thể gọi một hàm action, và hàm action đó nhận các tham số như di chuyển chuột, nhấp chuột trái, chụp ảnh màn hình, v.v. Sau đó, Claude có thể quyết định sử dụng tool đó theo một cách nào đó và gửi lại cho chúng ta một phần tool use. Hãy nhớ lại ví dụ với hàm git weather vừa rồi: mỗi khi Claude quyết định dùng một tool, chính các lập trình viên như chúng ta sẽ phải trực tiếp thực thi yêu cầu tool use của Claude bằng cách nào đó. Vì vậy, để mô phỏng một môi trường máy tính cho Claude, chúng ta có thể thiết lập một Docker container chạy chương trình có khả năng thực hiện các thao tác nhấn phím và di chuyển chuột bằng mã lệnh. Sau khi thực thi thao tác nhấn phím hoặc di chuyển chuột theo yêu cầu, chúng ta sẽ gửi phản hồi lại cho Claude. Tóm lại, đó chính xác là những gì diễn ra đằng sau computer use.
 
 > **EN [02:33]:** Claude isn't actually directly manipulating a computer. Instead, computer use is implemented using the tool system. And it is up to us to provide the actual computing environment. The last thing I'd like to do is tell you how you can get started with computer use on your own. Luckily, you do not have to create that Docker container from scratch on your own. Anthropic has already implemented a reference implementation. This is a Docker container that already contains code to receive tool request from Claude and execute programmatic mouse movements and key presses inside of the container. I've provided a link to the reference implementation on the left-hand side. Setting up this implementation is really easy. All you need to do is get a Docker implementation.
 
-**VI [02:33]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [02:33]:** Claude thực chất không trực tiếp điều khiển máy tính. Thay vào đó, computer use được triển khai thông qua hệ thống tool, và việc cung cấp môi trường máy tính thực tế hoàn toàn do chúng ta đảm nhiệm. Điều cuối cùng tôi muốn chia sẻ là cách bạn có thể tự mình bắt đầu sử dụng computer use. May mắn là bạn không cần phải tự tạo Docker container đó từ đầu. Anthropic đã xây dựng sẵn một bản triển khai tham chiếu (reference implementation). Đây là một Docker container đã có sẵn mã nguồn để tiếp nhận các yêu cầu tool từ Claude và thực thi thao tác di chuyển chuột, nhấn phím bằng mã lệnh ngay bên trong container. Tôi đã đặt liên kết tới bản triển khai tham chiếu này ở phía bên trái. Việc thiết lập bản triển khai này rất đơn giản: tất cả những gì bạn cần làm là cài đặt một môi trường Docker.
 
 > **EN [03:13]:** You might already have one installed. You'll execute a simple Docker command and that's going to give you access to the same interface I showed you just a moment ago. You can then chat directly with Claude on the left hand side of the screen and test out Claude's computer use functionality.
 
-**VI [03:13]:** *(Nhập bản dịch tiếng Việt tại đây)*
-
----
-
-## Ghi chú cá nhân & Từ vựng (Personal Notes)
-
-- **Thuật ngữ / Cụm từ hay:**
-- **Ý chính cần nhớ:**
+**VI [03:13]:** Có thể bạn đã cài sẵn trên máy rồi. Bạn chỉ cần chạy một câu lệnh Docker đơn giản để truy cập vào chính giao diện mà tôi vừa trình bày lúc nãy. Sau đó, bạn có thể trò chuyện trực tiếp với Claude ở phía bên trái màn hình và trải nghiệm thử tính năng computer use của Claude.

@@ -1,0 +1,19 @@
+# 10.7 — Computer use (Sử dụng máy tính)
+
+- **Khóa học:** Claude trên Google Cloud · **Chương 10:** Ứng dụng Anthropic - Claude Code và computer use
+- **Link bài học gốc:** https://anthropic.skilljar.com/claude-with-google-vertex/289233
+- **Bản tiếng Anh gốc:** [`07-computer-use.en.md`](./07-computer-use.en.md)
+
+---
+
+---
+
+## Phụ đề / Lời giảng Video
+
+**[00:00]** Hãy cùng tìm hiểu tính năng computer use (sử dụng máy tính) trong Claude. Chúng ta sẽ đi qua nội dung này theo ba phần. Đầu tiên, tôi sẽ trình diễn nhanh tính năng computer use và giúp bạn hiểu lý do vì sao nó hữu ích. Tiếp theo, chúng ta sẽ tìm hiểu các cơ chế đằng sau để nắm được cách computer use hoạt động, và cuối cùng tôi sẽ hướng dẫn bạn cách thiết lập bản cài đặt tham chiếu để bạn tự mình thử nghiệm computer use. Bắt đầu thôi. Trước hết, hãy cùng xem nhanh phần trình diễn computer use. Để minh họa, tôi đã dựng một ứng dụng web rất nhỏ. Ứng dụng này chỉ hiển thị một ô nhập văn bản hỗ trợ gắn thẻ (mention) file hoặc một loại tài nguyên nào đó bằng ký hiệu @. Vì vậy, nếu tôi nhập test rồi gõ @, tôi có thể cuộn qua nhiều tùy chọn khác nhau và nhấn Enter để chọn tùy chọn đó.
+
+**[00:41]** Thoạt nhìn, thành phần này có vẻ hoạt động hoàn toàn bình thường. Tôi có thể thêm bao nhiêu mention khác nhau tùy thích. Nhưng nếu dùng kỹ hơn một chút, ta sẽ bắt đầu thấy nhiều hành vi lỗi khá khó chịu. Chẳng hạn, nếu tôi thêm hai mention rồi nhấn phím Backspace, một cửa sổ pop-up bỗng nhiên xuất hiện ở góc trên bên trái màn hình. Rõ ràng thứ này không hoạt động đúng như mong đợi. Là một kỹ sư phần mềm, tôi có thể tự ngồi đây và dò ra tất cả các trường hợp khiến component này gặp lỗi. Hoặc cách khác, tôi có thể giao việc đó cho tính năng computer use của Claude. Để tôi chỉ cho bạn cách thực hiện. Hiện tại tôi đã thiết lập sẵn một môi trường computer use ngay trong cửa sổ này.
+
+**[01:21]** Đây chính là bản demo mà bạn và tôi sẽ cùng thiết lập trên máy tính của bạn ở phần sau của chương này. Ở phía bên phải là một trình duyệt đang chạy bên trong Docker container. Nhờ vậy, trình duyệt này hoàn toàn tách biệt với phần còn lại của hệ thống. Còn ở phía bên trái, tôi có một giao diện chat nơi tôi có thể đưa ra chỉ dẫn trực tiếp cho Claude và để Claude tương tác với trình duyệt này theo một cách cụ thể. Trong giao diện chat đó, tôi sẽ nhập một prompt khá dài cho Claude. Tôi sẽ yêu cầu Claude thực hiện kiểm thử QA trên một React component đang được host tại một địa chỉ nhất định. Sau đó, tôi phác thảo quy trình kiểm thử cùng các test case khác nhau để Claude lần lượt thực hiện. Và ở cuối prompt, tôi yêu cầu Claude viết một báo cáo ngắn gọn tổng hợp kết quả của tất cả các bài kiểm thử đó. Như vậy, tôi đang dùng Claude computer use ở đây để tự động hóa việc kiểm thử QA nhằm tiết kiệm thời gian cho bản thân.
+
+**[02:11]** Tôi sẽ lấy prompt dài này, nhập vào giao diện chat, và ngay lập tức Claude sẽ bắt tay vào hành động. Claude sẽ làm theo các hướng dẫn tôi đã liệt kê bên trong: truy cập vào trang web nơi tôi đang host ứng dụng này, rồi lần lượt thực hiện từng test case. Test case đầu tiên chỉ kiểm tra xem các tùy chọn tự động hoàn thành (autocomplete) có hiển thị hay không. Test case thứ hai kiểm tra xem việc nhấn Enter có chèn được mention hay không. Và test case thứ ba đảm bảo rằng khi nhấn phím Backspace, danh sách autocomplete sẽ hiện ra ngay bên dưới chính mention đó chứ không phải ở góc trên bên trái. Sau khi toàn bộ test case chạy xong, chúng ta sẽ thấy kết quả trong cửa sổ chat. Kết quả báo rằng bài kiểm thử thứ nhất và thứ hai đã đạt (passed), nhưng bài thứ ba thất bại (failed). Đây là dấu hiệu cho tôi thấy có lẽ tôi cần tự mình kiểm tra kỹ test case này và tìm cách khắc phục. Dù thế nào đi nữa, tính năng computer use của Claude đã giúp một lập trình viên như tôi tiết kiệm rất nhiều thời gian trong quy trình QA này.

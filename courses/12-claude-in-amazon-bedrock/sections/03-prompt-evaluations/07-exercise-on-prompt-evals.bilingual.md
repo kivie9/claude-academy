@@ -1,13 +1,10 @@
 # 3.7 — Exercise on prompt evals
-**Tiêu đề (VI):** *(Chưa dịch)*
-
-- **Khóa học:** [Claude with Amazon Bedrock](../../overview.bilingual.md) · **Chương 3:** Prompt evaluations
+**Tiêu đề (VI):** Bài tập về prompt evals
+- **Khóa học:** Claude with Amazon Bedrock · **Chương 3:** Prompt evaluations
 - **Link bài học gốc:** https://anthropic.skilljar.com/claude-in-amazon-bedrock/276734
 - **Bản tiếng Anh nguyên gốc:** [`07-exercise-on-prompt-evals.en.md`](./07-exercise-on-prompt-evals.en.md)
-- **Video bài giảng:** Video Player - 06 - 007 - Exercise on Prompt Evals.mp4
-- **File phụ đề (.srt):** [`03-07-exercise-on-prompt-evals.en.srt`](../../transcripts/03-07-exercise-on-prompt-evals.en.srt)
-
 ---
+## Nội dung bài học (Song ngữ EN / VI)
 
 ---
 
@@ -15,35 +12,28 @@
 
 > **EN [00:00]:** Let's try out an exercise to improve our prompt evaluation workflow. So here's the task I'm going to give you. I want to improve our model grader a little bit by providing it with more context on what a good solution should actually look like. Now, at first glance, that might sound a little bit challenging, but it turns out you only really have to go through two steps to add in this additional context. So in step one, I would encourage you to go back to the prompt where we generate our data set and inside that prompt, try asking it for some solution criteria to be included in every test case. So ideally, our test cases that could output should now have some additional solution criteria key, which might look like what you see right here.
 
-**VI [00:00]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:00]:** Hãy cùng làm một bài tập để cải thiện quy trình đánh giá prompt (prompt eval) của chúng ta. Đây là nhiệm vụ dành cho bạn: mình muốn cải thiện model grader một chút bằng cách cung cấp cho nó thêm ngữ cảnh về việc một giải pháp tốt thực sự trông như thế nào. Thoạt nghe thì có vẻ hơi thử thách một chút, nhưng hóa ra bạn chỉ cần đi qua đúng hai bước để bổ sung phần ngữ cảnh này thôi. Ở bước một, bạn hãy quay lại prompt dùng để tạo dataset, và bên trong prompt đó, hãy thử yêu cầu mô hình đưa thêm các tiêu chí giải pháp (solution criteria) vào mọi test case. Lý tưởng nhất là các test case được xuất ra giờ đây sẽ có thêm một key cho tiêu chí giải pháp, trông tương tự như những gì bạn thấy ngay tại đây.
 
 > **EN [00:40]:** So it might say something about what a good solution would look like. Maybe you say, well, a good solution would include this characteristic and this characteristic and this characteristic. Once we have this additional solution criteria, we can then insert that into our grade by model prompt. So you might find the existing area of that prompt where we put in our solution to evaluate and then right after it, you might add in that newly generated solution criteria. And that's all it would really take to give our model grader, a little bit better idea of what a good solution would actually look like. As usual, I would encourage you to pause the video right now and give this exercise a shot.
 
-**VI [00:40]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [00:40]:** Phần này có thể mô tả một giải pháp tốt sẽ như thế nào. Ví dụ như, một giải pháp tốt sẽ bao gồm đặc điểm này, đặc điểm kia và đặc điểm nọ. Khi đã có thêm tiêu chí giải pháp này, chúng ta có thể chèn nó vào trong prompt grade by model. Bạn có thể tìm đến phần hiện có trong prompt đó — nơi chúng ta đặt giải pháp cần đánh giá vào — rồi ngay phía sau, thêm phần tiêu chí giải pháp vừa được tạo ra. Chỉ cần vậy thôi là model grader của chúng ta đã có cái nhìn rõ hơn một chút về việc một giải pháp tốt thực sự trông như thế nào. Như thường lệ, mình khuyến khích bạn tạm dừng video ngay lúc này và tự thử sức với bài tập nhé.
 
 > **EN [01:18]:** Otherwise, we're going to go through a solution right now. So the solution really is just going to be these two separate steps. Should be pretty straightforward to get started. Back inside my notebook, I'm going to find our generate data set function. And inside there, I'll find the really big prompt we put in. And then when we ask for each of these different test cases, I'm going to say, in addition to a task and the output format, I also want to get some solution criteria and then I'll put in a string right here just to give our model an indication of what this key should actually be. So I'm going to ask for some key criteria for evaluating the solution. And that's pretty much it.
 
-**VI [01:18]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [01:18]:** Còn bây giờ, chúng ta sẽ cùng đi qua lời giải ngay sau đây. Phần lời giải thực ra chỉ gói gọn trong hai bước tách biệt này và khá dễ để bắt đầu. Quay lại bên trong notebook của mình, mình sẽ tìm đến hàm generate data set. Bên trong hàm đó, mình tìm đoạn prompt rất dài mà chúng ta đã đưa vào. Rồi ở chỗ yêu cầu tạo từng test case khác nhau, mình sẽ bổ sung thêm: bên cạnh task và định dạng đầu ra (output format), mình cũng muốn nhận về các tiêu chí giải pháp, sau đó mình điền một chuỗi (string) ngay tại đây để chỉ dẫn cho mô hình biết key này thực chất nên là gì. Cụ thể, mình sẽ yêu cầu các tiêu chí chính để đánh giá giải pháp. Và về cơ bản là xong bước này rồi.
 
 > **EN [02:00]:** So I'm going to rerun the cell. I'm going to go to the cell underneath it and regenerate the data set. Okay, just a couple of seconds. It should be done. There we go. So now we should have an updated data set dot JSON file. I'm going to open that file up and I should now see some updated tasks in here, still with the format, but now I've also got some solution criteria. So the solution criteria, we can read over. Of course, yours is going to look different than mine, but it's going to get going to give some idea on again, what a good solution will actually look like. Next up is step number two, we're going to find our grade by model function and specifically the prompt inside there.
 
-**VI [02:00]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [02:00]:** Giờ mình sẽ chạy lại cell này, rồi chuyển xuống cell bên dưới để tạo lại dataset. Được rồi, chỉ mất vài giây thôi là xong. Xong rồi đấy. Vậy là giờ chúng ta đã có một file dataset JSON được cập nhật. Mình sẽ mở file đó lên và lúc này sẽ thấy các task đã cập nhật bên trong, vẫn giữ nguyên định dạng, nhưng giờ đã có thêm phần tiêu chí giải pháp. Chúng ta có thể đọc lướt qua phần tiêu chí giải pháp này. Tất nhiên kết quả của bạn sẽ khác với của mình, nhưng một lần nữa, nó sẽ gợi ý rõ hơn về việc một giải pháp tốt thực sự trông như thế nào. Tiếp theo là bước thứ hai: chúng ta sẽ tìm đến hàm grade by model, cụ thể là phần prompt bên trong đó.
 
 > **EN [02:41]:** And we're going to include this newly generated solution criteria, again, just to tell the model grader, what a good solution looks like. So for that, I will go back to the notebook. I will scroll down and find that grade by model function. Here it is right here. So I'm going to find the prompt. We are already putting in the original task, the output that was generated. And then right after that, I'm going to put in some note to the model and just say, here's some criteria that you should use to evaluate the solution. So criteria, you should use to evaluate the solution. I'm going to put in some tags.
 
-**VI [02:41]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [02:41]:** Và chúng ta sẽ đưa phần tiêu chí giải pháp vừa tạo này vào, một lần nữa chỉ nhằm cho model grader biết một giải pháp tốt trông như thế nào. Để làm việc đó, mình sẽ quay lại notebook, cuộn xuống dưới và tìm hàm grade by model. Nó ở ngay đây rồi. Mình sẽ tìm đoạn prompt: hiện tại chúng ta đã đưa vào task ban đầu và kết quả đầu ra được tạo ra. Ngay sau phần đó, mình sẽ thêm một đoạn ghi chú cho mô hình, đại ý là: đây là các tiêu chí bạn nên dùng để đánh giá giải pháp. Mình cũng sẽ đặt thêm một số thẻ (tag) vào đây.
 
 > **EN [03:20]:** And I'll tell you why we were adding in these tags very shortly as we start to discuss prompt engineering. And then I'm going to interpolate in from the test case, our solution criteria. And that key right there, remember, our test case is really these objects, each these objects, one by one, so we know because we see it right here inside this file, there is a key inside that dictionary of solution criteria. So we're taking that sentence right there and putting it right here. All right, so now time to run the cell. And we're going to rerun our pipeline and see how everything is working.
 
-**VI [03:20]:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI [03:20]:** Và mình sẽ giải thích lý do chúng ta thêm các thẻ này ngay sau đây thôi, khi chúng ta bắt đầu thảo luận về prompt engineering. Sau đó, mình sẽ nội suy (interpolate) giá trị tiêu chí giải pháp lấy từ test case vào. Hãy nhớ rằng test case của chúng ta chính là từng object như thế này; nhìn ngay trong file này ta có thể thấy bên trong dictionary đó có một key dành cho tiêu chí giải pháp. Vì vậy, chúng ta sẽ lấy đúng câu văn ở đó và đưa vào ngay tại đây. Được rồi, giờ là lúc chạy cell này, rồi chúng ta sẽ chạy lại toàn bộ pipeline xem mọi thứ hoạt động ra sao.
 
 > **EN [03:58]:** So I'll go down to the run eval function. And then right after that is where we actually execute everything. So I'm going to run that and then we get our updated score back. Now I want to print out the results really quickly. Just so we can see how this is going to affect the actual output. So we'll do another print of JSON dumps results with an indent of two. So now we can see the output from our model. So that's the actual produced output. Here's our test case. So we can take a look at the task and the solution criteria. Here's the score in this case, it was nine. And now hopefully our reasoning section, which is produced by the model grader, is going to be a little bit more fleshed out than it was before because we are including that solution criteria.
 
-**VI [03:58]:** *(Nhập bản dịch tiếng Việt tại đây)*
-
----
-
-## Ghi chú cá nhân & Từ vựng (Personal Notes)
-
-- **Thuật ngữ / Cụm từ hay:**
-- **Ý chính cần nhớ:**
+**VI [03:58]:** Mình sẽ kéo xuống hàm run eval, và ngay bên dưới là chỗ chúng ta thực sự thực thi mọi thứ. Mình sẽ chạy đoạn đó và nhận lại điểm số đã được cập nhật. Giờ mình muốn in nhanh kết quả ra để xem thay đổi này ảnh hưởng thế nào đến đầu ra thực tế. Vì vậy, chúng ta sẽ thực hiện thêm một lệnh print với JSON dumps cho phần kết quả cùng indent bằng 2. Giờ thì ta có thể thấy đầu ra từ mô hình — đó là kết quả thực tế được tạo ra. Đây là test case của chúng ta, ta có thể xem lại task và các tiêu chí giải pháp. Đây là điểm số — trong trường hợp này là 9. Và giờ hy vọng là phần giải thích lập luận (reasoning) do model grader tạo ra sẽ chi tiết và đầy đặn hơn trước, bởi vì chúng ta đã đưa thêm các tiêu chí giải pháp đó vào rồi.

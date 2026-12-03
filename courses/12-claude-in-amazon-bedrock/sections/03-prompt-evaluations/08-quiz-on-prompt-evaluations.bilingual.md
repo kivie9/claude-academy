@@ -1,30 +1,20 @@
 # 3.8 — Quiz on prompt evaluations
-**Tiêu đề (VI):** *(Chưa dịch)*
-
-- **Khóa học:** [Claude with Amazon Bedrock](../../overview.bilingual.md) · **Chương 3:** Prompt evaluations
+**Tiêu đề (VI):** Bài kiểm tra về đánh giá prompt
+- **Khóa học:** Claude with Amazon Bedrock · **Chương 3:** Prompt evaluations
 - **Link bài học gốc:** https://anthropic.skilljar.com/claude-in-amazon-bedrock/289297
 - **Bản tiếng Anh nguyên gốc:** [`08-quiz-on-prompt-evaluations.en.md`](./08-quiz-on-prompt-evaluations.en.md)
-
 ---
-
 ## Nội dung bài học (Song ngữ EN / VI)
 
 # Quiz on Prompt Evaluations
-*(VI: Chưa dịch tiêu đề)*
+# Bài kiểm tra về đánh giá prompt
 
 > **EN:**
 > 7 questions
 
-**VI:** *(Nhập bản dịch tiếng Việt tại đây)*
+**VI:** 7 câu hỏi
 
 > **EN:**
 > Start
 
-**VI:** *(Nhập bản dịch tiếng Việt tại đây)*
-
----
-
-## Ghi chú cá nhân & Từ vựng (Personal Notes)
-
-- **Thuật ngữ / Cụm từ hay:**
-- **Ý chính cần nhớ:**
+**VI:** Bắt đầu
