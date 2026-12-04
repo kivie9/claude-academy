@@ -297,7 +297,7 @@ export const Layout: React.FC = () => {
 
         {isOpen && (
           <div
-            className="absolute left-0 top-full z-50 mt-1.5 w-80 max-h-[75vh] overflow-y-auto rounded-xl border p-1.5"
+            className="absolute left-0 top-full z-50 mt-1.5 w-80 max-h-[75vh] overflow-y-auto overflow-x-hidden whitespace-normal rounded-xl border p-1.5"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',
@@ -317,7 +317,7 @@ export const Layout: React.FC = () => {
                 style={idx === 0 ? { borderColor: 'var(--border)' } : undefined}
               >
                 <span className="mt-0.5">{item.icon}</span>
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1 break-words">
                   <span className="block text-[13px] font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
                     {item.label}
                   </span>
