@@ -31,6 +31,7 @@ import {
 } from '../hooks/useStudyStore';
 import { useAuthSync } from '../lib/AuthSyncProvider';
 import { downloadTextFile } from '../lib/download';
+import { resolvePinnedTrack } from '../lib/tracks';
 import {
   buildCourseProgressMap,
   computeStudyStreak,
@@ -87,14 +88,12 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
     setActiveTab(defaultTab);
   }, [defaultTab]);
 
-  const { courseMap, courseByCode } = useMemo(() => {
+  const courseMap = useMemo(() => {
     const byId = new Map<string, CourseSummary>();
-    const byCode = new Map<string, CourseSummary>();
     for (const c of catalog?.courses || []) {
       byId.set(c.id, c);
-      byCode.set(c.code, c);
     }
-    return { courseMap: byId, courseByCode: byCode };
+    return byId;
   }, [catalog]);
 
   const progressMap = useMemo(() => buildCourseProgressMap(allStates), [allStates]);
@@ -167,23 +166,10 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
     });
   }, [notedEntries, deferredNoteQuery, noteCourseFilter]);
 
-  const pinnedRoadmap = useMemo(() => {
-    if (!catalog || !prefs.activeRoadmapId) return null;
-    const rm = catalog.roadmaps.find((r) => r.id === prefs.activeRoadmapId);
-    if (!rm) return null;
-    const courses = rm.courseCodes
-      .map((code) => courseByCode.get(code))
-      .filter((c): c is CourseSummary => Boolean(c));
-    const totalLessons = courses.reduce((s, c) => s + c.totalLessons, 0);
-    const doneLessons = courses.reduce(
-      (s, c) => s + (progressMap.get(c.id)?.completedCount ?? 0),
-      0
-    );
-    const nextCourse = courses.find(
-      (c) => (progressMap.get(c.id)?.completedCount ?? 0) < c.totalLessons
-    );
-    return { rm, courses, totalLessons, doneLessons, nextCourse };
-  }, [catalog, prefs.activeRoadmapId, courseByCode, progressMap]);
+  const pinnedRoadmap = useMemo(
+    () => resolvePinnedTrack(catalog, prefs.activeRoadmapId, progressMap),
+    [catalog, prefs.activeRoadmapId, progressMap]
+  );
 
   const handleExportJson = (): void => {
     const payload = exportStudyBackup();
@@ -433,7 +419,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
                 <span>Lộ trình đang ghim</span>
               </div>
               <div className="font-serif-editorial text-xl font-medium">
-                {pinnedRoadmap.rm.title}
+                {pinnedRoadmap.title}
               </div>
               <div className="flex items-center gap-3">
                 <div
@@ -468,7 +454,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
                 </Link>
               )}
               <Link
-                to={ROUTES.ROADMAPS}
+                to={pinnedRoadmap.routeTo}
                 className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium no-underline"
                 style={{
                   borderColor: 'var(--border)',
@@ -487,8 +473,8 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
               <div>
                 <div className="text-sm font-semibold">Chưa ghim lộ trình học chính</div>
                 <p className="text-xs" style={{ color: 'var(--ink-secondary)' }}>
-                  Ghim 1 trong {catalog?.roadmaps.length || DEFAULT_STATS.TOTAL_ROADMAPS} lộ trình
-                  để trang chủ và bảng điều khiển tự động gợi ý bước học tiếp theo.
+                  Ghim 1 Chứng chỉ, Vai trò hoặc Lộ trình chuyên môn để trang chủ và bảng điều khiển
+                  tự động gợi ý bước học tiếp theo.
                 </p>
               </div>
             </div>

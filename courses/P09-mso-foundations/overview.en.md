@@ -3,7 +3,7 @@
 - **Code:** P09
 - **Source:** Anthropic Partner Academy (`https://anthropic-partners.skilljar.com/mso-foundations`)
 - **Category:** Partner Academy · Developer – Foundations
-- **Scale:** 6 sections · 9 lessons
+- **Scale:** 9 sections · 9 lessons
 
 ## Summary
 

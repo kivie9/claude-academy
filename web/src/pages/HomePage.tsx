@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
+  Award,
   Bookmark,
   Captions,
   CheckCircle2,
@@ -10,6 +11,7 @@ import {
   Filter,
   Flame,
   Pin,
+  Search,
 } from 'lucide-react';
 import { ErrorBanner } from '../components/ErrorBanner';
 import {
@@ -27,7 +29,14 @@ import {
 } from '../hooks/useStudyStore';
 import { prefetchCourse } from '../lib/data';
 import { buildCourseProgressMap, computeStudyStreak } from '../lib/storage';
-import type { CourseSummary } from '../types/academy';
+import {
+  resolvePinnedTrack,
+  shortCategoryLabel,
+  shortCertLabel,
+  shortRoleLabel,
+} from '../lib/tracks';
+
+type SourceScope = 'all' | 'public' | 'partner' | 'new';
 
 export const HomePage: React.FC = () => {
   const { catalog, error } = useCatalog();
@@ -35,53 +44,73 @@ export const HomePage: React.FC = () => {
   const prefs = useStudyPreferences();
   const dailyLogs = useDailyLogs();
 
+  const [sourceScope, setSourceScope] = useState<SourceScope>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>(FILTER_ALL);
-  const [sourceFilter, setSourceFilter] = useState<'all' | 'new'>('all');
+  const [trackFilter, setTrackFilter] = useState<string>(FILTER_ALL);
   const [progressFilter, setProgressFilter] = useState<'all' | 'active' | 'review' | 'done'>('all');
+  const [queryText, setQueryText] = useState('');
 
   usePageMeta(null);
 
   const progressMap = useMemo(() => buildCourseProgressMap(allStates), [allStates]);
   const streakStats = useMemo(() => computeStudyStreak(dailyLogs), [dailyLogs]);
 
-  const pinnedRoadmap = useMemo(() => {
-    if (!catalog || !prefs.activeRoadmapId) return null;
-    const rm = catalog.roadmaps.find((r) => r.id === prefs.activeRoadmapId);
-    if (!rm) return null;
-    const byCode = new Map<string, CourseSummary>(catalog.courses.map((c) => [c.code, c]));
-    const courses = rm.courseCodes
-      .map((code) => byCode.get(code))
-      .filter((c): c is CourseSummary => Boolean(c));
-    const totalLessons = courses.reduce((s, c) => s + c.totalLessons, 0);
-    const doneLessons = courses.reduce(
-      (s, c) => s + (progressMap.get(c.id)?.completedCount ?? 0),
-      0
-    );
-    const nextCourse = courses.find(
-      (c) => (progressMap.get(c.id)?.completedCount ?? 0) < c.totalLessons
-    );
-    return { rm, totalLessons, doneLessons, nextCourse };
-  }, [catalog, prefs.activeRoadmapId, progressMap]);
+  const pinnedTrack = useMemo(
+    () => resolvePinnedTrack(catalog, prefs.activeRoadmapId, progressMap),
+    [catalog, prefs.activeRoadmapId, progressMap]
+  );
+
+  const sourceCounts = useMemo(() => {
+    if (!catalog) return { total: 0, publicCount: 0, partnerCount: 0, newCount: 0 };
+    let publicCount = 0;
+    let partnerCount = 0;
+    let newCount = 0;
+    for (const c of catalog.courses) {
+      if (c.isPartner) partnerCount++;
+      else publicCount++;
+      if (c.isNewOnAcademy) newCount++;
+    }
+    return { total: catalog.courses.length, publicCount, partnerCount, newCount };
+  }, [catalog]);
+
+  const scopedCourses = useMemo(() => {
+    if (!catalog) return [];
+    return catalog.courses.filter((c) => {
+      if (sourceScope === 'public' && c.isPartner) return false;
+      if (sourceScope === 'partner' && !c.isPartner) return false;
+      if (sourceScope === 'new' && !c.isNewOnAcademy) return false;
+      return true;
+    });
+  }, [catalog, sourceScope]);
 
   const categories = useMemo(() => {
-    if (!catalog) return [];
     const counts = new Map<string, number>();
-    for (const c of catalog.courses) {
+    for (const c of scopedCourses) {
       counts.set(c.category, (counts.get(c.category) || 0) + 1);
     }
     return Array.from(counts.entries());
-  }, [catalog]);
-
-  const newCoursesCount = useMemo(() => {
-    if (!catalog) return 0;
-    return catalog.courses.filter((c) => c.isNewOnAcademy).length;
-  }, [catalog]);
+  }, [scopedCourses]);
 
   const filteredCourses = useMemo(() => {
-    if (!catalog) return [];
-    return catalog.courses.filter((c) => {
+    const q = queryText.trim().toLowerCase();
+    return scopedCourses.filter((c) => {
       if (selectedCategory !== FILTER_ALL && c.category !== selectedCategory) return false;
-      if (sourceFilter === 'new' && !c.isNewOnAcademy) return false;
+
+      if (trackFilter !== FILTER_ALL) {
+        if (trackFilter.startsWith('cert:')) {
+          const cid = trackFilter.slice(5);
+          if (!(c.certifications || []).includes(cid)) return false;
+        } else if (trackFilter.startsWith('role:')) {
+          const rid = trackFilter.slice(5);
+          if (!(c.roles || []).includes(rid)) return false;
+        }
+      }
+
+      if (q) {
+        const hay = `${c.code} ${c.title} ${c.titleVi} ${c.tagline} ${c.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
       const entry = progressMap.get(c.id);
       const completedCount = entry?.completedCount ?? 0;
       const inProgressCount = entry?.inProgressCount ?? 0;
@@ -92,15 +121,11 @@ export const HomePage: React.FC = () => {
       ) {
         return false;
       }
-      if (progressFilter === 'review' && reviewCount === 0) {
-        return false;
-      }
-      if (progressFilter === 'done' && completedCount < c.totalLessons) {
-        return false;
-      }
+      if (progressFilter === 'review' && reviewCount === 0) return false;
+      if (progressFilter === 'done' && completedCount < c.totalLessons) return false;
       return true;
     });
-  }, [catalog, selectedCategory, sourceFilter, progressFilter, progressMap]);
+  }, [scopedCourses, selectedCategory, trackFilter, queryText, progressFilter, progressMap]);
 
   const overallStats = useMemo(() => {
     const values = Object.values(allStates);
@@ -113,6 +138,11 @@ export const HomePage: React.FC = () => {
     const translated = Math.max(localTranslated, catalog?.totalPreTranslatedLessons || 0);
     return { completed, translated };
   }, [allStates, catalog]);
+
+  const handleScopeChange = (nextScope: SourceScope) => {
+    setSourceScope(nextScope);
+    setSelectedCategory(FILTER_ALL);
+  };
 
   if (error) {
     return <ErrorBanner message={`Lỗi tải dữ liệu khóa học: ${error}`} />;
@@ -138,6 +168,9 @@ export const HomePage: React.FC = () => {
     );
   }
 
+  const certs = catalog.certifications || [];
+  const roles = catalog.roles || [];
+
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 sm:py-10">
       <section className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
@@ -147,16 +180,16 @@ export const HomePage: React.FC = () => {
               className="text-xs font-medium uppercase tracking-[0.12em]"
               style={{ color: 'var(--accent)' }}
             >
-              Kho tự học cá nhân · Anthropic & Claude Academy
+              Kho tự học cá nhân · Anthropic & Partner Academy
             </p>
             <h1 className="font-serif-editorial mt-2 text-3xl font-medium sm:text-4xl">
-              Trọn bộ {catalog.totalCourses} khóa học AI, đọc song ngữ Anh – Việt.
+              Trọn bộ {catalog.totalCourses} khóa học AI, theo Chứng chỉ & Vai trò.
             </h1>
             <p className="mt-2.5 text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
-              Hợp nhất đầy đủ nội dung từ Skilljar và Claude Academy mới: {catalog.totalLessons} bài
-              giảng chi tiết,
-              {` ${catalog.totalTranscripts} `}bài có phụ đề/lời giảng video, và
-              {` ${catalog.totalUpdates} `}cảnh báo cập nhật SDK/Model mới nhất.
+              Hợp nhất {sourceCounts.publicCount} khóa song ngữ VI từ Claude Academy và{' '}
+              {sourceCounts.partnerCount} khóa Chứng chỉ & Vai trò từ Partner Academy:{' '}
+              {catalog.totalLessons} bài giảng, {catalog.totalTranscripts} transcript video và{' '}
+              {catalog.totalUpdates} cập nhật SDK/Model mới.
             </p>
           </div>
 
@@ -230,10 +263,10 @@ export const HomePage: React.FC = () => {
             </Link>
           )}
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
             {streakStats.currentStreak > 0 && (
               <Link
-                to="/dashboard"
+                to={ROUTES.DASHBOARD}
                 className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold no-underline"
                 style={{
                   borderColor: 'var(--border)',
@@ -246,37 +279,51 @@ export const HomePage: React.FC = () => {
               </Link>
             )}
             <Link
+              to={ROUTES.CERTIFICATIONS}
+              className="inline-flex items-center gap-1.5 text-sm font-medium no-underline hover:underline"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              <Award className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+              <span>{certs.length} Chứng chỉ & Badge</span>
+            </Link>
+            <Link
               to={ROUTES.ROADMAPS}
               className="inline-flex items-center gap-1.5 text-sm font-medium no-underline hover:underline"
               style={{ color: 'var(--ink-secondary)' }}
             >
               <Compass className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-              <span>
-                Xem gợi ý {catalog.roadmaps.length} lộ trình học
-              </span>
+              <span>{roles.length} Vai trò & {catalog.roadmaps.length} Lộ trình</span>
             </Link>
           </div>
         </div>
 
-        {pinnedRoadmap && (
+        {pinnedTrack && (
           <div
             className="mt-4 flex flex-col gap-2.5 rounded-xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
           >
             <div className="flex items-center gap-2.5 min-w-0 text-xs">
               <Pin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-              <span className="font-semibold truncate">{pinnedRoadmap.rm.title}</span>
+              <Link
+                to={pinnedTrack.routeTo}
+                className="font-semibold truncate no-underline hover:underline"
+                style={{ color: 'var(--ink)' }}
+              >
+                {pinnedTrack.title}
+              </Link>
               <span className="font-mono-tabular shrink-0" style={{ color: 'var(--ink-muted)' }}>
-                {pinnedRoadmap.doneLessons}/{pinnedRoadmap.totalLessons} bài
+                {pinnedTrack.doneLessons}/{pinnedTrack.totalLessons} bài
               </span>
             </div>
-            {pinnedRoadmap.nextCourse && (
+            {pinnedTrack.nextCourse && (
               <Link
-                to={ROUTES.coursePath(pinnedRoadmap.nextCourse.id)}
+                to={ROUTES.coursePath(pinnedTrack.nextCourse.id)}
                 className="inline-flex items-center gap-1 text-xs font-semibold no-underline hover:underline shrink-0"
                 style={{ color: 'var(--accent)' }}
               >
-                <span>Bước tiếp theo: {pinnedRoadmap.nextCourse.titleVi || pinnedRoadmap.nextCourse.title}</span>
+                <span>
+                  Bước tiếp theo: {pinnedTrack.nextCourse.titleVi || pinnedTrack.nextCourse.title}
+                </span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             )}
@@ -284,12 +331,124 @@ export const HomePage: React.FC = () => {
         )}
       </section>
 
-      <section className="py-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Tier 1: Source Scope + Quick Filters */}
+      <section className="py-5 space-y-3">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            className="inline-flex flex-wrap rounded-lg border p-1 gap-1 self-start"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
+            role="tablist"
+            aria-label="Nguồn khóa học"
+          >
+            {(
+              [
+                { id: 'all', label: `Tất cả (${sourceCounts.total})` },
+                { id: 'public', label: `Claude Academy · Song ngữ VI (${sourceCounts.publicCount})` },
+                { id: 'partner', label: `Partner Academy · Chứng chỉ (${sourceCounts.partnerCount})` },
+                { id: 'new', label: `Mới trên Academy (${sourceCounts.newCount})` },
+              ] as { id: SourceScope; label: string }[]
+            ).map((tab) => {
+              const active = sourceScope === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleScopeChange(tab.id)}
+                  className="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors"
+                  style={{
+                    backgroundColor: active ? 'var(--surface)' : 'transparent',
+                    color: active ? 'var(--accent)' : 'var(--ink-secondary)',
+                    boxShadow: active ? '0 1px 2px rgba(0,0,0,0.06)' : 'none',
+                  }}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+                style={{ color: 'var(--ink-muted)' }}
+              />
+              <input
+                type="text"
+                value={queryText}
+                onChange={(e) => setQueryText(e.target.value)}
+                placeholder="Lọc nhanh tên / mã khóa..."
+                aria-label="Lọc nhanh khóa học"
+                className="min-h-[34px] w-48 sm:w-52 rounded-md border pl-8 pr-2.5 py-1 text-xs outline-none"
+                style={{
+                  borderColor: 'var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--ink)',
+                }}
+              />
+            </div>
+
+            <select
+              aria-label="Lọc theo Chứng chỉ hoặc Vai trò"
+              value={trackFilter}
+              onChange={(e) => setTrackFilter(e.target.value)}
+              className="min-h-[34px] max-w-[210px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
+              style={{
+                borderColor: trackFilter !== FILTER_ALL ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: 'var(--surface)',
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              <option value={FILTER_ALL}>Tất cả Chứng chỉ & Vai trò</option>
+              <optgroup label="Chứng chỉ & Huy hiệu">
+                {certs.map((c) => (
+                  <option key={c.id} value={`cert:${c.id}`}>
+                    {shortCertLabel(c.id)} ({c.courseCount})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Vai trò (Roles)">
+                {roles.map((r) => (
+                  <option key={r.id} value={`role:${r.id}`}>
+                    Role: {shortRoleLabel(r.id)} ({r.courseCount})
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+
+            <select
+              aria-label="Lọc theo tiến độ học"
+              value={progressFilter}
+              onChange={(e) =>
+                setProgressFilter(e.target.value as 'all' | 'active' | 'review' | 'done')
+              }
+              className="min-h-[34px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--surface)',
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              <option value="all">Mọi trạng thái học</option>
+              <option value="active">Đang học dở</option>
+              <option value="review">Có bài cần ôn lại</option>
+              <option value="done">Đã hoàn thành</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Tier 2: Contextual Category Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
+          <span className="inline-flex items-center gap-1 mr-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
+            <Filter className="h-3.5 w-3.5" />
+            Nhóm:
+          </span>
           <button
             type="button"
             onClick={() => setSelectedCategory(FILTER_ALL)}
-            className="min-h-[36px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
+            className="min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
             style={{
               borderColor: selectedCategory === FILTER_ALL ? 'var(--accent)' : 'var(--border)',
               backgroundColor:
@@ -297,7 +456,7 @@ export const HomePage: React.FC = () => {
               color: selectedCategory === FILTER_ALL ? 'var(--accent)' : 'var(--ink-secondary)',
             }}
           >
-            Tất cả ({catalog.courses.length})
+            Tất cả ({scopedCourses.length})
           </button>
           {categories.map(([cat, count]) => {
             const active = selectedCategory === cat;
@@ -306,67 +465,48 @@ export const HomePage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className="min-h-[36px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
+                className="min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
                 style={{
                   borderColor: active ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: active ? 'var(--accent-soft)' : 'var(--surface)',
                   color: active ? 'var(--accent)' : 'var(--ink-secondary)',
                 }}
               >
-                {cat} ({count})
+                {shortCategoryLabel(cat)} ({count})
               </button>
             );
           })}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1" style={{ color: 'var(--ink-muted)' }}>
-            <Filter className="h-3.5 w-3.5" />
-            Lọc nhanh:
-          </span>
-          <button
-            type="button"
-            onClick={() => setSourceFilter((s) => (s === 'all' ? 'new' : 'all'))}
-            className="min-h-[34px] rounded-md border px-2.5 py-1 font-medium transition-colors"
-            style={{
-              borderColor: sourceFilter === 'new' ? 'var(--accent)' : 'var(--border)',
-              backgroundColor: sourceFilter === 'new' ? 'var(--accent-soft)' : 'var(--surface)',
-              color: sourceFilter === 'new' ? 'var(--accent)' : 'var(--ink-secondary)',
-            }}
-          >
-            {newCoursesCount} Khóa mới trên Academy
-          </button>
-          <select
-            aria-label="Lọc theo tiến độ học"
-            value={progressFilter}
-            onChange={(e) =>
-              setProgressFilter(e.target.value as 'all' | 'active' | 'review' | 'done')
-            }
-            className="min-h-[34px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
-            style={{
-              borderColor: 'var(--border)',
-              backgroundColor: 'var(--surface)',
-              color: 'var(--ink-secondary)',
-            }}
-          >
-            <option value="all">Mọi trạng thái học</option>
-            <option value="active">Đang học dở</option>
-            <option value="review">Có bài cần ôn lại</option>
-            <option value="done">Đã hoàn thành</option>
-          </select>
         </div>
       </section>
 
       {filteredCourses.length === 0 ? (
         <div
-          className="rounded-xl border p-12 text-center text-sm"
+          className="rounded-xl border p-12 text-center text-sm space-y-3"
           style={{
             borderColor: 'var(--border)',
             backgroundColor: 'var(--surface)',
             color: 'var(--ink-secondary)',
           }}
         >
-          Không có khóa học nào khớp bộ lọc hiện tại.
+          <p>Không có khóa học nào khớp bộ lọc hiện tại.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSourceScope('all');
+              setSelectedCategory(FILTER_ALL);
+              setTrackFilter(FILTER_ALL);
+              setProgressFilter('all');
+              setQueryText('');
+            }}
+            className="rounded-md border px-3 py-1.5 text-xs font-medium"
+            style={{
+              borderColor: 'var(--border-strong)',
+              backgroundColor: 'var(--bg)',
+              color: 'var(--ink)',
+            }}
+          >
+            Đặt lại bộ lọc
+          </button>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -386,6 +526,7 @@ export const HomePage: React.FC = () => {
             );
             const summary =
               course.taglineVi || course.aboutVi?.[0] || course.tagline || course.about[0] || '';
+            const courseCerts = course.certifications || [];
 
             return (
               <Link
@@ -412,11 +553,11 @@ export const HomePage: React.FC = () => {
                         className="truncate text-xs font-medium"
                         style={{ color: 'var(--ink-muted)' }}
                       >
-                        {course.category}
+                        {shortCategoryLabel(course.category)}
                       </span>
                     </div>
 
-                    {course.isNewOnAcademy && (
+                    {course.isNewOnAcademy ? (
                       <span
                         className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
                         style={{
@@ -426,7 +567,18 @@ export const HomePage: React.FC = () => {
                       >
                         Mới
                       </span>
-                    )}
+                    ) : course.isPartner ? (
+                      <span
+                        className="shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                        style={{
+                          borderColor: 'var(--border)',
+                          backgroundColor: 'var(--bg-subtle)',
+                          color: 'var(--ink-secondary)',
+                        }}
+                      >
+                        Partner
+                      </span>
+                    ) : null}
                   </div>
 
                   <h2 className="font-serif-editorial mt-3 text-xl font-medium leading-snug group-hover:underline decoration-1 underline-offset-4">
@@ -445,6 +597,30 @@ export const HomePage: React.FC = () => {
                     >
                       {summary}
                     </p>
+                  )}
+
+                  {courseCerts.length > 0 && (
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      {courseCerts.slice(0, 2).map((cid) => (
+                        <span
+                          key={cid}
+                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-medium"
+                          style={{
+                            backgroundColor: 'var(--surface-tint)',
+                            border: '1px solid var(--border)',
+                            color: 'var(--ink-secondary)',
+                          }}
+                        >
+                          <Award className="h-2.5 w-2.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                          <span>{shortCertLabel(cid)}</span>
+                        </span>
+                      ))}
+                      {courseCerts.length > 2 && (
+                        <span className="text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
+                          +{courseCerts.length - 2}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
 
@@ -514,7 +690,11 @@ export const HomePage: React.FC = () => {
                       style={{ color: 'var(--ink-muted)' }}
                     >
                       {completedCount}/{course.totalLessons}
-                      {effectiveTranslatedCount > 0 ? ` · ${effectiveTranslatedCount} VI` : ''}
+                      {effectiveTranslatedCount > 0
+                        ? ` · ${effectiveTranslatedCount} VI`
+                        : course.isPartner
+                          ? ' · EN'
+                          : ''}
                     </span>
                   </div>
                 </div>

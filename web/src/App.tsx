@@ -9,6 +9,9 @@ import { HomePage } from './pages/HomePage';
 const AccountPage = lazy(() =>
   import('./pages/AccountPage').then((m) => ({ default: m.AccountPage }))
 );
+const CertificationsPage = lazy(() =>
+  import('./pages/CertificationsPage').then((m) => ({ default: m.CertificationsPage }))
+);
 const CoursePage = lazy(() =>
   import('./pages/CoursePage').then((m) => ({ default: m.CoursePage }))
 );
@@ -33,6 +36,7 @@ export const App: React.FC = () => {
           <Routes>
             <Route element={<Layout />}>
               <Route path={ROUTES.HOME} element={<HomePage />} />
+              <Route path={ROUTES.CERTIFICATIONS} element={<CertificationsPage />} />
               <Route path={ROUTES.ROADMAPS} element={<RoadmapsPage />} />
               <Route path={ROUTES.UPDATES} element={<UpdatesPage />} />
               <Route path={ROUTES.DASHBOARD} element={<NotebookPage />} />

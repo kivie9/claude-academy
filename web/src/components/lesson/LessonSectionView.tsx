@@ -40,6 +40,16 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
     const preferVi = readingMode === 'vi' || readingMode === 'peek';
     const isSideBySide = readingMode === 'side-by-side';
 
+    const hasAnyVi = React.useMemo(() => {
+      for (const sec of sections) {
+        for (const item of sec.items) {
+          if (item.kind === 'block' && item.block.vi?.trim()) return true;
+          if (item.kind === 'pro-tip' && item.bodyBlock.vi?.trim()) return true;
+        }
+      }
+      return false;
+    }, [sections]);
+
     const renderRawBlockByMode = (block: LessonBlock, promptBadge?: boolean): React.ReactNode => {
       if (block.type === 'hr') {
         return <hr key={block.id} className="my-6" style={{ borderColor: 'var(--border)' }} />;
@@ -84,6 +94,14 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
       }
 
       if (readingMode === 'vi' || readingMode === 'peek') {
+        if (!hasAnyVi) {
+          return (
+            <div key={block.id}>
+              {badge}
+              <MarkdownView content={block.en} fontSize={fontSize} />
+            </div>
+          );
+        }
         return (
           <BilingualPeekBlock
             key={block.id}
@@ -656,7 +674,19 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
 
     return (
       <div className="mt-4">
-        {readingMode === 'peek' && (
+        {preferVi && !hasAnyVi && (
+          <div
+            className="mt-4 mb-3 rounded-lg border px-4 py-2.5 text-xs leading-relaxed"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface-tint)',
+              color: 'var(--ink-secondary)',
+            }}
+          >
+            Bài học này hiện đang hiển thị <strong>bản gốc tiếng Anh (EN)</strong> từ Anthropic Partner Academy — bản dịch tiếng Việt sẽ được cập nhật sau.
+          </div>
+        )}
+        {readingMode === 'peek' && hasAnyVi && (
           <div
             className="mt-4 mb-2 rounded-lg border px-3.5 py-2 text-xs"
             style={{

@@ -3,7 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
+  Award,
   Bookmark,
+  Briefcase,
   Captions,
   CheckCircle2,
   Circle,
@@ -15,10 +17,12 @@ import {
 import { ErrorBanner } from '../components/ErrorBanner';
 import { PageSkeleton } from '../components/PageSkeleton';
 import { DEFAULT_STATS, ROUTES } from '../constants/academy';
+import { useCatalog } from '../hooks/useCatalog';
 import { useCourse } from '../hooks/useCourse';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useAllLessonStates } from '../hooks/useStudyStore';
 import { decodeHtmlAmp, isTranslatableBlock } from '../lib/markdown';
+import { shortCertLabel, shortRoleLabel } from '../lib/tracks';
 import {
   deriveLessonStatus,
   getCourseProgressCounts,
@@ -29,6 +33,7 @@ import {
 
 export const CoursePage: React.FC = () => {
   const { courseId = '' } = useParams();
+  const { catalog } = useCatalog();
   const { course, error } = useCourse(courseId);
   const allStates = useAllLessonStates();
 
@@ -122,7 +127,7 @@ export const CoursePage: React.FC = () => {
           className="no-underline hover:underline"
           style={{ color: 'var(--ink-secondary)' }}
         >
-          {DEFAULT_STATS.TOTAL_COURSES} Khóa học
+          {catalog?.totalCourses || DEFAULT_STATS.TOTAL_COURSES} Khóa học
         </Link>
         <span>/</span>
         <span className="font-mono-tabular">{course.code}</span>
@@ -144,6 +149,18 @@ export const CoursePage: React.FC = () => {
               style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
             >
               Mới trên Claude Academy
+            </span>
+          )}
+          {course.isPartner && (
+            <span
+              className="rounded border px-2 py-0.5 text-xs font-medium"
+              style={{
+                borderColor: 'var(--border-strong)',
+                backgroundColor: 'var(--bg-subtle)',
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              Partner Academy
             </span>
           )}
           {course.pathTitle && (
@@ -173,6 +190,42 @@ export const CoursePage: React.FC = () => {
           >
             {course.taglineVi || course.tagline}
           </p>
+        )}
+
+        {((course.certifications && course.certifications.length > 0) ||
+          (course.roles && course.roles.length > 0)) && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            {(course.certifications || []).map((cid) => (
+              <Link
+                key={cid}
+                to={`${ROUTES.CERTIFICATIONS}#${cid}`}
+                className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-medium no-underline hover:underline"
+                style={{
+                  borderColor: 'var(--border)',
+                  backgroundColor: 'var(--accent-soft)',
+                  color: 'var(--accent)',
+                }}
+              >
+                <Award className="h-3.5 w-3.5" />
+                <span>Chứng chỉ: {shortCertLabel(cid)}</span>
+              </Link>
+            ))}
+            {(course.roles || []).map((rid) => (
+              <Link
+                key={rid}
+                to={`${ROUTES.ROADMAPS}?tab=roles#${rid}`}
+                className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-medium no-underline hover:underline"
+                style={{
+                  borderColor: 'var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <Briefcase className="h-3.5 w-3.5" />
+                <span>Vai trò: {shortRoleLabel(rid)}</span>
+              </Link>
+            ))}
+          </div>
         )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -209,7 +262,15 @@ export const CoursePage: React.FC = () => {
               Hoàn thành: <strong>{progress.completedCount}/{course.totalLessons}</strong>
             </span>
             <span>
-              Đã dịch VI: <strong>{effectiveTranslatedCount}/{course.totalLessons}</strong>
+              {effectiveTranslatedCount > 0 ? (
+                <>
+                  Đã dịch VI: <strong>{effectiveTranslatedCount}/{course.totalLessons}</strong>
+                </>
+              ) : (
+                <>
+                  Ngôn ngữ: <strong>Bản gốc EN</strong>
+                </>
+              )}
             </span>
           </div>
         </div>

@@ -1,0 +1,16 @@
+# Chương 1: Course Modules
+
+- 1.1 [Orientation: what you will be able to do by the end](./01-orientation-what-you-will-be-able-to-do-by-the-end.bilingual.md) ([EN](./01-orientation-what-you-will-be-able-to-do-by-the-end.en.md))
+- 1.2 [A discovery call is a structured elicitation, not a conversation](./02-a-discovery-call-is-a-structured-elicitation-not-a-conversation.bilingual.md) ([EN](./02-a-discovery-call-is-a-structured-elicitation-not-a-conversation.en.md))
+- 1.3 [Checkpoint: find the undocumented assumption](./03-checkpoint-find-the-undocumented-assumption.bilingual.md) ([EN](./03-checkpoint-find-the-undocumented-assumption.en.md))
+- 1.4 [Present a tradeoff so the stakeholder can act on it, and design a demo that advances the deal](./04-present-a-tradeoff-so-the-stakeholder-can-act-on-it-and-design-a-demo-that-advan.bilingual.md) ([EN](./04-present-a-tradeoff-so-the-stakeholder-can-act-on-it-and-design-a-demo-that-advan.en.md))
+- 1.5 [Checkpoint: recommend the option and name the missing element](./05-checkpoint-recommend-the-option-and-name-the-missing-element.bilingual.md) ([EN](./05-checkpoint-recommend-the-option-and-name-the-missing-element.en.md))
+- 1.6 [The feedback loop decides which signals reach a stakeholder, and the SLA names what you owe when one breaks](./06-the-feedback-loop-decides-which-signals-reach-a-stakeholder-and-the-sla-names-wh.bilingual.md) ([EN](./06-the-feedback-loop-decides-which-signals-reach-a-stakeholder-and-the-sla-names-wh.en.md))
+- 1.7 [Checkpoint: triage the production signals](./07-checkpoint-triage-the-production-signals.bilingual.md) ([EN](./07-checkpoint-triage-the-production-signals.en.md))
+- 1.8 [Documentation that survives your absence serves the handoff recipient, the auditor, and the returning Architect](./08-documentation-that-survives-your-absence-serves-the-handoff-recipient-the-audito.bilingual.md) ([EN](./08-documentation-that-survives-your-absence-serves-the-handoff-recipient-the-audito.en.md))
+- 1.9 [Checkpoint: place the documentation artifacts](./09-checkpoint-place-the-documentation-artifacts.bilingual.md) ([EN](./09-checkpoint-place-the-documentation-artifacts.en.md))
+- 1.10 [Entry point selection returns with the full production picture, and the outcome document turns the work into reusable IP](./10-entry-point-selection-returns-with-the-full-production-picture-and-the-outcome-d.bilingual.md) ([EN](./10-entry-point-selection-returns-with-the-full-production-picture-and-the-outcome-d.en.md))
+- 1.11 [Checkpoint: pick the platform and the required outcome fields](./11-checkpoint-pick-the-platform-and-the-required-outcome-fields.bilingual.md) ([EN](./11-checkpoint-pick-the-platform-and-the-required-outcome-fields.en.md))
+- 1.12 [Cumulative: architect a regulated multi-platform deployment end to end](./12-cumulative-architect-a-regulated-multi-platform-deployment-end-to-end.bilingual.md) ([EN](./12-cumulative-architect-a-regulated-multi-platform-deployment-end-to-end.en.md))
+- 1.13 [Glossary](./13-glossary.bilingual.md) ([EN](./13-glossary.en.md))
+- 1.14 [Recap: five things that hold across everything here](./14-recap-five-things-that-hold-across-everything-here.bilingual.md) ([EN](./14-recap-five-things-that-hold-across-everything-here.en.md))

@@ -4,10 +4,11 @@ export const SITE_META = {
   NAME: 'Claude Academy',
   DEFAULT_TITLE: 'Claude Academy · Học & Dịch Song ngữ EN / VI',
   DEFAULT_DESCRIPTION:
-    'Nền tảng tự học song ngữ Anh - Việt trọn bộ 29 khóa học và 530 bài giảng từ Anthropic / Claude Academy.',
+    'Nền tảng tự học trọn bộ 80 khóa học (995 bài giảng) từ Anthropic & Partner Academy, sắp xếp theo 6 Chứng chỉ, 5 Vai trò và đọc song ngữ EN / VI.',
   META_DESCRIPTION_MAX_LENGTH: 160,
   OG_IMAGE_PATH: '/og-image.png',
   ACADEMY_ORIGIN_URL: 'https://academy.claude.com',
+  PARTNER_ACADEMY_URL: 'https://anthropic-partners.skilljar.com',
 } as const;
 
 export const STORAGE_KEYS = {
@@ -21,9 +22,11 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const DEFAULT_STATS = {
-  TOTAL_COURSES: 29,
-  TOTAL_LESSONS: 530,
+  TOTAL_COURSES: 80,
+  TOTAL_LESSONS: 995,
   TOTAL_ROADMAPS: 5,
+  TOTAL_CERTIFICATIONS: 6,
+  TOTAL_ROLES: 5,
   QUICK_START_COURSE_ID: '02-claude-code-101',
 } as const;
 
@@ -76,6 +79,7 @@ export const READING_MODE_OPTIONS: readonly { id: ReadingMode; label: string }[]
 
 export const ROUTES = {
   HOME: '/',
+  CERTIFICATIONS: '/certifications',
   ROADMAPS: '/roadmaps',
   UPDATES: '/updates',
   DASHBOARD: '/dashboard',
@@ -91,15 +95,22 @@ export const ROUTES = {
 export const NAV_ITEMS = [
   {
     to: ROUTES.HOME,
-    label: '29 Khóa học',
-    mobileLabel: '29 Khóa học',
+    label: 'Khóa học',
+    mobileLabel: 'Kho 80 Khóa học',
     end: true,
     iconKey: 'courses',
   },
   {
+    to: ROUTES.CERTIFICATIONS,
+    label: 'Chứng chỉ',
+    mobileLabel: 'Chứng chỉ & Huy hiệu',
+    end: false,
+    iconKey: 'certifications',
+  },
+  {
     to: ROUTES.ROADMAPS,
-    label: 'Lộ trình',
-    mobileLabel: 'Lộ trình 5 nhánh',
+    label: 'Lộ trình & Vai trò',
+    mobileLabel: 'Lộ trình theo Vai trò & Chủ đề',
     end: false,
     iconKey: 'roadmaps',
   },

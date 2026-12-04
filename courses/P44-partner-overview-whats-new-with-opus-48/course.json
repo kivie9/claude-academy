@@ -1,0 +1,65 @@
+{
+  "code": "P44",
+  "slug": "partner-overview-whats-new-with-opus-48",
+  "source_platform": "anthropic-partners.skilljar.com",
+  "access_tier": "partner",
+  "folder_name": "P44-partner-overview-whats-new-with-opus-48",
+  "title": "What's New with Opus 4.8",
+  "title_vi": "",
+  "category": "Partner Academy · Model Briefings",
+  "certifications": [],
+  "roles": [],
+  "url": "https://anthropic-partners.skilljar.com/partner-overview-whats-new-with-opus-48",
+  "stats": {
+    "price": "FREE",
+    "lectures": 1
+  },
+  "tagline": "Find out what's new in with Opus 4.8",
+  "tagline_vi": "",
+  "about": [],
+  "about_vi": [],
+  "learning_objectives": [],
+  "learning_objectives_vi": [],
+  "prerequisites": [],
+  "prerequisites_vi": [],
+  "audience": [],
+  "audience_vi": [],
+  "total_sections": 1,
+  "total_lessons": 1,
+  "total_srt_transcripts": 0,
+  "status": "complete_full_lessons",
+  "sections": [
+    {
+      "index": 1,
+      "slug": "course-content",
+      "folder": "sections/01-course-content",
+      "title": "Course Content",
+      "title_vi": "",
+      "summary": "",
+      "summary_vi": "",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "index": 1,
+          "global_index": 1,
+          "slug": "what-s-new-with-opus-4-8",
+          "title": "What's New with Opus 4.8",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/partner-overview-whats-new-with-opus-48/486157",
+          "is_quiz": false,
+          "en_file": "sections/01-course-content/01-what-s-new-with-opus-4-8.en.md",
+          "bilingual_file": "sections/01-course-content/01-what-s-new-with-opus-4-8.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "Find out what's new in with Opus 4.8",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        }
+      ]
+    }
+  ]
+}

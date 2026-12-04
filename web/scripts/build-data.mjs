@@ -496,6 +496,35 @@ function main() {
   }
   const masterCatalog = JSON.parse(fs.readFileSync(masterCatalogPath, 'utf8'));
 
+  const taxonomyPath = path.join(COURSES_ROOT, 'taxonomy.json');
+  const rawTaxonomy = fs.existsSync(taxonomyPath)
+    ? JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'))
+    : { certifications: [], roles: [], role_guides: [] };
+
+  const courseCertsBySlug = new Map();
+  const courseRolesBySlug = new Map();
+  const registerSlugAlias = (map, slug, id) => {
+    if (!map.has(slug)) map.set(slug, []);
+    const arr = map.get(slug);
+    if (!arr.includes(id)) arr.push(id);
+  };
+  for (const cert of rawTaxonomy.certifications || []) {
+    for (const ref of cert.courses || []) {
+      registerSlugAlias(courseCertsBySlug, ref.slug, cert.id);
+      if (ref.slug === 'deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout') {
+        registerSlugAlias(courseCertsBySlug, 'deploying-claude-enterprise-with-confidence', cert.id);
+      }
+    }
+  }
+  for (const role of rawTaxonomy.roles || []) {
+    for (const ref of role.courses || []) {
+      registerSlugAlias(courseRolesBySlug, ref.slug, role.id);
+      if (ref.slug === 'deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout') {
+        registerSlugAlias(courseRolesBySlug, 'deploying-claude-enterprise-with-confidence', role.id);
+      }
+    }
+  }
+
   fs.rmSync(OUT_DATA_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_COURSES_DIR, { recursive: true });
 
@@ -706,6 +735,10 @@ function main() {
           hasTranscript: transcript.length > 0,
           hasUpdates: academyUpdates.length > 0,
           isQuiz: normalizedLesson.isQuiz,
+          isPartner: Boolean(
+            rawCourse.access_tier === 'partner' ||
+              rawCourse.source_platform === 'anthropic-partners.skilljar.com'
+          ),
         });
       }
 
@@ -732,6 +765,11 @@ function main() {
     const firstLessonSlug =
       normalizedSections[0]?.lessons[0]?.slug || '';
 
+    const isPartner = Boolean(
+      rawCourse.access_tier === 'partner' ||
+        rawCourse.source_platform === 'anthropic-partners.skilljar.com'
+    );
+
     const normalizedCourse = {
       id: spec.courseId,
       code: spec.code,
@@ -741,6 +779,10 @@ function main() {
       category: rawCourse.category,
       pathTitle: spec.pathTitle,
       isNewOnAcademy: spec.isNewOnAcademy,
+      sourcePlatform: rawCourse.source_platform || 'anthropic.skilljar.com',
+      isPartner,
+      certifications: courseCertsBySlug.get(rawCourse.slug) || [],
+      roles: courseRolesBySlug.get(rawCourse.slug) || [],
       url: rawCourse.url,
       stats: rawCourse.stats || {},
       tagline: rawCourse.tagline || '',
@@ -794,6 +836,72 @@ function main() {
     catalogCourses.push(courseSummary);
   }
 
+  const courseBySlug = new Map(catalogCourses.map((c) => [c.slug, c]));
+  if (courseBySlug.has('deploying-claude-enterprise-with-confidence')) {
+    courseBySlug.set(
+      'deploying-claude-enterprise-with-confidence-the-five-decisions-that-shape-your-rollout',
+      courseBySlug.get('deploying-claude-enterprise-with-confidence')
+    );
+  }
+  const resolveTrackCourses = (refs) =>
+    (refs || [])
+      .map((ref) => {
+        const c = courseBySlug.get(ref.slug);
+        if (!c) return null;
+        return {
+          courseId: c.id,
+          code: c.code,
+          slug: c.slug,
+          title: c.title,
+          titleVi: c.titleVi || '',
+          isPartner: Boolean(c.isPartner),
+        };
+      })
+      .filter(Boolean);
+
+  const cleanTaxonomyDesc = (desc) => (desc && desc !== 'Header Navigation' ? desc : '');
+
+  const certifications = (rawTaxonomy.certifications || []).map((cert) => {
+    const courses = resolveTrackCourses(cert.courses);
+    return {
+      id: cert.id,
+      title: cert.title,
+      titleVi: cert.title_vi || cert.title,
+      role: cert.role,
+      level: cert.level,
+      url: cert.url,
+      examUrl: cert.exam_url || null,
+      description: cleanTaxonomyDesc(cert.description),
+      descriptionVi: cert.description_vi || '',
+      courseCount: courses.length,
+      courses,
+    };
+  });
+
+  const roles = (rawTaxonomy.roles || []).map((role) => {
+    const courses = resolveTrackCourses(role.courses);
+    return {
+      id: role.id,
+      title: role.title,
+      titleVi: role.title_vi || role.title,
+      url: role.url,
+      description: cleanTaxonomyDesc(role.description),
+      descriptionVi: role.description_vi || '',
+      targetCertifications: Array.isArray(role.target_certifications) ? role.target_certifications : [],
+      courseCount: courses.length,
+      courses,
+    };
+  });
+
+  const roleGuides = (rawTaxonomy.role_guides || []).map((g) => ({
+    id: g.id,
+    title: g.title,
+    titleVi: g.title_vi || g.title,
+    url: g.url,
+    recommendedRole: g.recommended_role,
+    descriptionVi: g.description_vi || '',
+  }));
+
   const outCatalog = {
     generatedAt: new Date().toISOString(),
     totalCourses: catalogCourses.length,
@@ -802,6 +910,9 @@ function main() {
     totalUpdates,
     totalPreTranslatedLessons,
     roadmaps: ROADMAPS,
+    certifications,
+    roles,
+    roleGuides,
     breakingChanges: BREAKING_CHANGES,
     courses: catalogCourses,
   };

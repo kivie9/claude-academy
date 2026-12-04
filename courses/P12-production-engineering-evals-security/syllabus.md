@@ -1,0 +1,43 @@
+# Đề cương & Tiến độ Học Song ngữ: Production Engineering, Evals & Security
+
+- **Link gốc:** https://anthropic-partners.skilljar.com/production-engineering-evals-security
+- **Tổng quan khóa học:** [`overview.bilingual.md`](./overview.bilingual.md) | [`overview.en.md`](./overview.en.md)
+- **Quy mô thực tế đã tải:** **11 chương** · **23 bài học**
+
+## Checklist Học & Dịch toàn khóa
+
+- [ ] Đọc & dịch tổng quan khóa học ([`overview.bilingual.md`](./overview.bilingual.md))
+- [ ] **Chương 1: Orientation** ([mục lục chương](./sections/01-orientation/README.md))
+  - [ ] Bài 1.1: **What you will be able to do by the end** — [Song ngữ EN/VI](./sections/01-orientation/01-what-you-will-be-able-to-do-by-the-end.bilingual.md) · [Gốc EN](./sections/01-orientation/01-what-you-will-be-able-to-do-by-the-end.en.md)
+- [ ] **Chương 2: Evals & Judges** ([mục lục chương](./sections/02-evals-and-judges/README.md))
+  - [ ] Bài 2.1: **Defining done before you ship: evals and a calibrated judge** — [Song ngữ EN/VI](./sections/02-evals-and-judges/01-defining-done-before-you-ship-evals-and-a-calibrated-judge.bilingual.md) · [Gốc EN](./sections/02-evals-and-judges/01-defining-done-before-you-ship-evals-and-a-calibrated-judge.en.md)
+  - [ ] Bài 2.2: **The demo that passed and the edge case that did not** — [Song ngữ EN/VI](./sections/02-evals-and-judges/02-the-demo-that-passed-and-the-edge-case-that-did-not.bilingual.md) · [Gốc EN](./sections/02-evals-and-judges/02-the-demo-that-passed-and-the-edge-case-that-did-not.en.md)
+  - [ ] Bài 2.3: **Complete a partial eval for a summarization feature** — [Song ngữ EN/VI](./sections/02-evals-and-judges/03-complete-a-partial-eval-for-a-summarization-feature.bilingual.md) · [Gốc EN](./sections/02-evals-and-judges/03-complete-a-partial-eval-for-a-summarization-feature.en.md)
+- [ ] **Chương 3: Testing & Tracing** ([mục lục chương](./sections/03-testing-and-tracing/README.md))
+  - [ ] Bài 3.1: **Testing and tracing** — [Song ngữ EN/VI](./sections/03-testing-and-tracing/01-testing-and-tracing.bilingual.md) · [Gốc EN](./sections/03-testing-and-tracing/01-testing-and-tracing.en.md)
+  - [ ] Bài 3.2: **The pieces passed and the seam broke** — [Song ngữ EN/VI](./sections/03-testing-and-tracing/02-the-pieces-passed-and-the-seam-broke.bilingual.md) · [Gốc EN](./sections/03-testing-and-tracing/02-the-pieces-passed-and-the-seam-broke.en.md)
+  - [ ] Bài 3.3: **Diagnose which test level a failure belongs to** — [Song ngữ EN/VI](./sections/03-testing-and-tracing/03-diagnose-which-test-level-a-failure-belongs-to.bilingual.md) · [Gốc EN](./sections/03-testing-and-tracing/03-diagnose-which-test-level-a-failure-belongs-to.en.md)
+- [ ] **Chương 4: Failure Handling** ([mục lục chương](./sections/04-failure-handling/README.md))
+  - [ ] Bài 4.1: **Surviving production failure: tool errors** — [Song ngữ EN/VI](./sections/04-failure-handling/01-surviving-production-failure-tool-errors.bilingual.md) · [Gốc EN](./sections/04-failure-handling/01-surviving-production-failure-tool-errors.en.md)
+  - [ ] Bài 4.2: **The call that never failed in development** — [Song ngữ EN/VI](./sections/04-failure-handling/02-the-call-that-never-failed-in-development.bilingual.md) · [Gốc EN](./sections/04-failure-handling/02-the-call-that-never-failed-in-development.en.md)
+  - [ ] Bài 4.3: **Repair the broken error and retry path** — [Song ngữ EN/VI](./sections/04-failure-handling/03-repair-the-broken-error-and-retry-path.bilingual.md) · [Gốc EN](./sections/04-failure-handling/03-repair-the-broken-error-and-retry-path.en.md)
+- [ ] **Chương 5: Model Selection** ([mục lục chương](./sections/05-model-selection/README.md))
+  - [ ] Bài 5.1: **Model selection in production** — [Song ngữ EN/VI](./sections/05-model-selection/01-model-selection-in-production.bilingual.md) · [Gốc EN](./sections/05-model-selection/01-model-selection-in-production.en.md)
+  - [ ] Bài 5.2: **Choose the model and name the deciding constraint** — [Song ngữ EN/VI](./sections/05-model-selection/02-choose-the-model-and-name-the-deciding-constraint.bilingual.md) · [Gốc EN](./sections/05-model-selection/02-choose-the-model-and-name-the-deciding-constraint.en.md)
+- [ ] **Chương 6: Cost & Orchestration** ([mục lục chương](./sections/06-cost-and-orchestration/README.md))
+  - [ ] Bài 6.1: **Keeping cost, latency, and reliability in budget across agents** — [Song ngữ EN/VI](./sections/06-cost-and-orchestration/01-keeping-cost-latency-and-reliability-in-budget-across-agents.bilingual.md) · [Gốc EN](./sections/06-cost-and-orchestration/01-keeping-cost-latency-and-reliability-in-budget-across-agents.en.md)
+  - [ ] Bài 6.2: **The parallel fan-out that tripled the bill** — [Song ngữ EN/VI](./sections/06-cost-and-orchestration/02-the-parallel-fan-out-that-tripled-the-bill.bilingual.md) · [Gốc EN](./sections/06-cost-and-orchestration/02-the-parallel-fan-out-that-tripled-the-bill.en.md)
+  - [ ] Bài 6.3: **Match each task to its agent type and cost lever** — [Song ngữ EN/VI](./sections/06-cost-and-orchestration/03-match-each-task-to-its-agent-type-and-cost-lever.bilingual.md) · [Gốc EN](./sections/06-cost-and-orchestration/03-match-each-task-to-its-agent-type-and-cost-lever.en.md)
+- [ ] **Chương 7: Security** ([mục lục chương](./sections/07-security/README.md))
+  - [ ] Bài 7.1: **Securing the integration against untrusted input and a regulated review** — [Song ngữ EN/VI](./sections/07-security/01-securing-the-integration-against-untrusted-input-and-a-regulated-review.bilingual.md) · [Gốc EN](./sections/07-security/01-securing-the-integration-against-untrusted-input-and-a-regulated-review.en.md)
+  - [ ] Bài 7.2: **The fetched page that gave the orders** — [Song ngữ EN/VI](./sections/07-security/02-the-fetched-page-that-gave-the-orders.bilingual.md) · [Gốc EN](./sections/07-security/02-the-fetched-page-that-gave-the-orders.en.md)
+  - [ ] Bài 7.3: **Assemble the minimal secure configuration for a fetch-and-write agent** — [Song ngữ EN/VI](./sections/07-security/03-assemble-the-minimal-secure-configuration-for-a-fetch-and-write-agent.bilingual.md) · [Gốc EN](./sections/07-security/03-assemble-the-minimal-secure-configuration-for-a-fetch-and-write-agent.en.md)
+- [ ] **Chương 8: Module-Wide** ([mục lục chương](./sections/08-module-wide/README.md))
+  - [ ] Bài 8.1: **Cumulative production-hardening task: find the three defects and explain each** — [Song ngữ EN/VI](./sections/08-module-wide/01-cumulative-production-hardening-task-find-the-three-defects-and-explain-each.bilingual.md) · [Gốc EN](./sections/08-module-wide/01-cumulative-production-hardening-task-find-the-three-defects-and-explain-each.en.md)
+  - [ ] Bài 8.2: **Cumulative production-hardening task: write the corrected version** — [Song ngữ EN/VI](./sections/08-module-wide/02-cumulative-production-hardening-task-write-the-corrected-version.bilingual.md) · [Gốc EN](./sections/08-module-wide/02-cumulative-production-hardening-task-write-the-corrected-version.en.md)
+- [ ] **Chương 9: Module 4** ([mục lục chương](./sections/09-module-4/README.md))
+  - [ ] Bài 9.1: **Key takeaways** — [Song ngữ EN/VI](./sections/09-module-4/01-key-takeaways.bilingual.md) · [Gốc EN](./sections/09-module-4/01-key-takeaways.en.md)
+- [ ] **Chương 10: Key Terms** ([mục lục chương](./sections/10-key-terms/README.md))
+  - [ ] Bài 10.1: **Key terms from this module** — [Song ngữ EN/VI](./sections/10-key-terms/01-key-terms-from-this-module.bilingual.md) · [Gốc EN](./sections/10-key-terms/01-key-terms-from-this-module.en.md)
+- [ ] **Chương 11: Developer Path** ([mục lục chương](./sections/11-developer-path/README.md))
+  - [ ] Bài 11.1: **Congrats! You’ve successfully completed this module.** — [Song ngữ EN/VI](./sections/11-developer-path/01-congrats-you-ve-successfully-completed-this-module.bilingual.md) · [Gốc EN](./sections/11-developer-path/01-congrats-you-ve-successfully-completed-this-module.en.md)

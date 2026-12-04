@@ -1,0 +1,71 @@
+{
+  "code": "P36",
+  "slug": "claude-code-delivery-readiness-assessment",
+  "source_platform": "anthropic-partners.skilljar.com",
+  "access_tier": "partner",
+  "folder_name": "P36-claude-code-delivery-readiness-assessment",
+  "title": "Claude Partner Badge: Claude Code Assessment",
+  "title_vi": "",
+  "category": "Partner Academy · Claude Partner Badge: Claude Code",
+  "certifications": [
+    "partner-badge-claude-code"
+  ],
+  "roles": [],
+  "url": "https://anthropic-partners.skilljar.com/claude-code-delivery-readiness-assessment",
+  "stats": {
+    "price": "FREE",
+    "lectures": 1
+  },
+  "tagline": "The final checkpoint before you earn your Partner Specialization: Claude Code badge. Thirty-four scenario-based questions drawn from all eight courses, each one rooted in a real client decision you'll need to make on an engagement.",
+  "tagline_vi": "",
+  "about": [
+    "The Capstone Assessment is the last step in the Partner Specialization: Claude Code learning path. It skips the definition recall and puts you in client situations instead, the kind where the right answer depends on context, not memorization. ",
+    "Thirty-four questions, single and multi-select, pulled from all eight courses. Each scenario is grounded in something you'll actually encounter on an activation: ",
+    "Complete the assessment successfully, and you earn the Claude Partner Badge: Claude Code."
+  ],
+  "about_vi": [],
+  "learning_objectives": [],
+  "learning_objectives_vi": [],
+  "prerequisites": [],
+  "prerequisites_vi": [],
+  "audience": [],
+  "audience_vi": [],
+  "total_sections": 1,
+  "total_lessons": 1,
+  "total_srt_transcripts": 0,
+  "status": "assessment_overview",
+  "sections": [
+    {
+      "index": 1,
+      "slug": "assessment-overview",
+      "folder": "sections/01-assessment-overview",
+      "title": "Assessment Overview",
+      "title_vi": "",
+      "summary": "",
+      "summary_vi": "",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "index": 1,
+          "global_index": 1,
+          "slug": "claude-partner-badge-claude-code-assessment",
+          "title": "Claude Partner Badge: Claude Code Assessment",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/claude-code-delivery-readiness-assessment",
+          "is_quiz": true,
+          "en_file": "sections/01-assessment-overview/01-claude-partner-badge-claude-code-assessment.en.md",
+          "bilingual_file": "sections/01-assessment-overview/01-claude-partner-badge-claude-code-assessment.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "The final checkpoint before you earn your Partner Specialization: Claude Code badge. Thirty-four scenario-based questions drawn from all eight courses, each one rooted in a real client decision you'll need to make on an engagement.\n\nThe Capstone Assessment is the last step in the Partner Specialization: Claude Code learning path. It skips the definition recall and puts you in client situations instead, the kind where the right answer depends on context, not memorization. \n\nThirty-four questions, single and multi-select, pulled from all eight courses. Each scenario is grounded in something you'll actually encounter on an activation: \n\nComplete the assessment successfully, and you earn the Claude Partner Badge: Claude Code.\n\n> **Note:** This is an official graded Partner assessment on Anthropic Partner Academy. Open the original link above when you are ready to take the assessment.",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   AlertTriangle,
+  Award,
   BarChart3,
   BookMarked,
   Compass,
@@ -20,6 +21,7 @@ import {
   ROUTES,
   SITE_META,
 } from '../constants/academy';
+import { useCatalog } from '../hooks/useCatalog';
 import { useCompletedLessonsCount, useStudyPreferences } from '../hooks/useStudyStore';
 import { useAuthSync } from '../lib/AuthSyncProvider';
 import { updatePreferences } from '../lib/storage';
@@ -28,6 +30,7 @@ import { SearchModal } from './SearchModal';
 
 const NAV_ICONS: Record<(typeof NAV_ITEMS)[number]['iconKey'], React.ReactNode> = {
   courses: <BookMarked className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
+  certifications: <Award className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
   roadmaps: <Compass className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
   updates: <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
   dashboard: <BarChart3 className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
@@ -53,10 +56,14 @@ const activeStyle = (active: boolean, inactiveColor: string): React.CSSPropertie
 });
 
 export const Layout: React.FC = () => {
+  const { catalog } = useCatalog();
   const prefs = useStudyPreferences();
   const completedTotal = useCompletedLessonsCount();
   const { user, syncStatus } = useAuthSync();
   const { pathname } = useLocation();
+
+  const totalCoursesCount = catalog?.totalCourses ?? DEFAULT_STATS.TOTAL_COURSES;
+  const totalLessonsCount = catalog?.totalLessons ?? DEFAULT_STATS.TOTAL_LESSONS;
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -182,7 +189,7 @@ export const Layout: React.FC = () => {
               }}
               title="Tổng số bài học bạn đã đánh dấu hoàn thành"
             >
-              {completedTotal}/{DEFAULT_STATS.TOTAL_LESSONS} bài
+              {completedTotal}/{totalLessonsCount} bài
             </div>
 
             <Link
@@ -274,7 +281,7 @@ export const Layout: React.FC = () => {
                 }
               >
                 {item.to === ROUTES.DASHBOARD
-                  ? `${item.mobileLabel} (${completedTotal}/${DEFAULT_STATS.TOTAL_LESSONS} bài)`
+                  ? `${item.mobileLabel} (${completedTotal}/${totalLessonsCount} bài)`
                   : item.mobileLabel}
               </NavLink>
             ))}
@@ -309,8 +316,8 @@ export const Layout: React.FC = () => {
                 {SITE_META.NAME}
               </div>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--footer-muted)' }}>
-                Nền tảng tự học song ngữ Anh – Việt trọn bộ {DEFAULT_STATS.TOTAL_COURSES} khóa học
-                và {DEFAULT_STATS.TOTAL_LESSONS} bài giảng từ Anthropic & Claude Academy.
+                Nền tảng tự học trọn bộ {totalCoursesCount} khóa học ({totalLessonsCount} bài giảng)
+                từ Public Claude Academy & Partner Academy — sắp xếp theo Chứng chỉ, Vai trò và Song ngữ EN / VI.
               </p>
             </div>
 
@@ -386,6 +393,17 @@ export const Layout: React.FC = () => {
                     academy.claude.com ↗
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={SITE_META.PARTNER_ACADEMY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline hover:underline"
+                    style={{ color: 'var(--footer-muted)' }}
+                  >
+                    anthropic-partners.skilljar.com ↗
+                  </a>
+                </li>
                 <li style={{ color: 'var(--footer-muted)' }}>
                   {user
                     ? `Đang đồng bộ Cloud (${user.email})`
@@ -401,7 +419,7 @@ export const Layout: React.FC = () => {
           >
             <span>{SITE_META.NAME} VN · Song ngữ EN / VI</span>
             <span>
-              {completedTotal}/{DEFAULT_STATS.TOTAL_LESSONS} bài đã hoàn thành
+              {completedTotal}/{totalLessonsCount} bài đã hoàn thành
             </span>
           </div>
         </div>

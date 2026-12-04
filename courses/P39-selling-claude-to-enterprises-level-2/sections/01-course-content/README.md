@@ -1,0 +1,15 @@
+# Chương 1: Course Content
+
+- 1.1 [Show where Claude sits and what it connects to](./01-show-where-claude-sits-and-what-it-connects-to.bilingual.md) ([EN](./01-show-where-claude-sits-and-what-it-connects-to.en.md))
+- 1.2 [Knowledge check: Show where Claude sits and what it connects to](./02-knowledge-check-show-where-claude-sits-and-what-it-connects-to.bilingual.md) ([EN](./02-knowledge-check-show-where-claude-sits-and-what-it-connects-to.en.md))
+- 1.3 [Grow the deal and explain the cost](./03-grow-the-deal-and-explain-the-cost.bilingual.md) ([EN](./03-grow-the-deal-and-explain-the-cost.en.md))
+- 1.4 [Knowledge check: Grow the deal and explain the cost](./04-knowledge-check-grow-the-deal-and-explain-the-cost.bilingual.md) ([EN](./04-knowledge-check-grow-the-deal-and-explain-the-cost.en.md))
+- 1.5 [Answer questions about data and risk](./05-answer-questions-about-data-and-risk.bilingual.md) ([EN](./05-answer-questions-about-data-and-risk.en.md))
+- 1.6 [Knowledge check: Answer questions about data and risk](./06-knowledge-check-answer-questions-about-data-and-risk.bilingual.md) ([EN](./06-knowledge-check-answer-questions-about-data-and-risk.en.md))
+- 1.7 [Answer questions about accuracy and other AI tools](./07-answer-questions-about-accuracy-and-other-ai-tools.bilingual.md) ([EN](./07-answer-questions-about-accuracy-and-other-ai-tools.en.md))
+- 1.8 [Knowledge check: Answer questions about accuracy and other AI tools](./08-knowledge-check-answer-questions-about-accuracy-and-other-ai-tools.bilingual.md) ([EN](./08-knowledge-check-answer-questions-about-accuracy-and-other-ai-tools.en.md))
+- 1.9 [Expand within the customer](./09-expand-within-the-customer.bilingual.md) ([EN](./09-expand-within-the-customer.en.md))
+- 1.10 [Knowledge check: Expand within the customer](./10-knowledge-check-expand-within-the-customer.bilingual.md) ([EN](./10-knowledge-check-expand-within-the-customer.en.md))
+- 1.11 [Sell with Anthropic](./11-sell-with-anthropic.bilingual.md) ([EN](./11-sell-with-anthropic.en.md))
+- 1.12 [Knowledge check: Sell with Anthropic](./12-knowledge-check-sell-with-anthropic.bilingual.md) ([EN](./12-knowledge-check-sell-with-anthropic.en.md))
+- 1.13 [Bringing it all together](./13-bringing-it-all-together.bilingual.md) ([EN](./13-bringing-it-all-together.en.md))

@@ -3,7 +3,7 @@
 - **Code:** P10
 - **Source:** Anthropic Partner Academy (`https://anthropic-partners.skilljar.com/production-grade-prompting-agents-tool-use`)
 - **Category:** Partner Academy · Developer – Foundations
-- **Scale:** 11 sections · 29 lessons
+- **Scale:** 13 sections · 29 lessons
 
 ## Summary
 

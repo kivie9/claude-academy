@@ -59,6 +59,10 @@ export interface CourseSummary {
   category: string;
   pathTitle: string | null;
   isNewOnAcademy: boolean;
+  sourcePlatform?: string;
+  isPartner?: boolean;
+  certifications?: string[];
+  roles?: string[];
   url: string;
   stats: {
     price?: string;
@@ -90,6 +94,50 @@ export interface CourseFull extends CourseSummary {
   sections: SectionData[];
 }
 
+export interface TrackCourseRef {
+  courseId: string;
+  code: string;
+  slug: string;
+  title: string;
+  titleVi: string;
+  isPartner: boolean;
+}
+
+export interface CertificationSpec {
+  id: string;
+  title: string;
+  titleVi: string;
+  role: string;
+  level: 'foundations' | 'professional' | 'badge';
+  url: string;
+  examUrl: string | null;
+  description: string;
+  descriptionVi: string;
+  courseCount: number;
+  courses: TrackCourseRef[];
+}
+
+export interface RoleSpec {
+  id: string;
+  title: string;
+  titleVi: string;
+  url: string;
+  description: string;
+  descriptionVi: string;
+  targetCertifications: string[];
+  courseCount: number;
+  courses: TrackCourseRef[];
+}
+
+export interface RoleGuideSpec {
+  id: string;
+  title: string;
+  titleVi: string;
+  url: string;
+  recommendedRole: string;
+  descriptionVi: string;
+}
+
 export interface RoadmapSpec {
   id: string;
   order: number;
@@ -112,6 +160,9 @@ export interface CatalogData {
   totalUpdates: number;
   totalPreTranslatedLessons?: number;
   roadmaps: RoadmapSpec[];
+  certifications: CertificationSpec[];
+  roles: RoleSpec[];
+  roleGuides: RoleGuideSpec[];
   breakingChanges: BreakingChangeSpec[];
   courses: CourseSummary[];
 }
@@ -135,6 +186,7 @@ export interface SearchIndexItem {
   hasTranscript: boolean;
   hasUpdates: boolean;
   isQuiz: boolean;
+  isPartner?: boolean;
 }
 
 export interface UpdatesIndexItem {

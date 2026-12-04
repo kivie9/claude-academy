@@ -4,7 +4,7 @@
 - **Mã khóa:** P09
 - **Link gốc:** https://anthropic-partners.skilljar.com/mso-foundations
 - **Nhóm chủ đề:** Partner Academy · Developer – Foundations
-- **Quy mô:** **6 chương · 9 bài học**
+- **Quy mô:** **9 chương · 9 bài học**
 
 ---
 

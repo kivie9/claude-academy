@@ -156,7 +156,7 @@ export const SearchModal: React.FC<SearchModalProps> = React.memo(({ onClose }) 
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[10vh]"
       role="dialog"
       aria-modal="true"
-      aria-label={`Tìm kiếm nhanh ${DEFAULT_STATS.TOTAL_LESSONS} bài học`}
+      aria-label={`Tìm kiếm nhanh ${items.length || DEFAULT_STATS.TOTAL_LESSONS} bài học`}
       onClick={onClose}
     >
       <div
@@ -235,6 +235,18 @@ export const SearchModal: React.FC<SearchModalProps> = React.memo(({ onClose }) 
                           <span className="truncate text-xs" style={{ color: 'var(--ink-secondary)' }}>
                             {it.courseTitle} · {it.sectionTitle}
                           </span>
+                          {it.isPartner && (
+                            <span
+                              className="rounded border px-1.5 py-0.2 text-[10px] font-medium"
+                              style={{
+                                borderColor: 'var(--border-strong)',
+                                backgroundColor: 'var(--bg-subtle)',
+                                color: 'var(--ink-secondary)',
+                              }}
+                            >
+                              Partner
+                            </span>
+                          )}
                         </div>
                         <div className="mt-1 flex items-center gap-2">
                           <span className="font-medium text-[15px]" style={{ color: 'var(--ink)' }}>
@@ -298,7 +310,7 @@ export const SearchModal: React.FC<SearchModalProps> = React.memo(({ onClose }) 
         >
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5" style={{ color: 'var(--success)' }} />
-            Tìm kiếm tức thì trên toàn bộ {DEFAULT_STATS.TOTAL_LESSONS} bài học
+            Tìm kiếm tức thì trên toàn bộ {items.length || DEFAULT_STATS.TOTAL_LESSONS} bài học
           </span>
           <span className="hidden sm:inline font-mono-tabular">
             ↑↓ Di chuyển · Enter Mở · Esc Đóng

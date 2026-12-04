@@ -1,0 +1,293 @@
+# 1.5 — Audit logs and querying
+
+- **Source:** https://anthropic-partners.skilljar.com/administration-and-measurement/486623
+
+---
+
+HERO
+
+LESSON 5 OF 6 · ADMINISTRATION AND MEASUREMENT
+
+## Audit logs answer a different question.
+
+By the end of this lesson, you will be able to explain what audit logs capture, distinguish them from OTel and the Compliance API, and pick the right access pattern for each client scenario.
+
+TOPIC 1: What audit logs capture
+
+What they capture
+
+## The admin event record. Not the conversation record.
+
+When a client asks "can you show me who logged in and changed the API key settings last week," audit logs are the answer. When they ask "can you show me what a developer said to Claude," they are not.
+
+Audit logs record the administrative life of the organization: who joined, who changed settings, who created a project. They are available to all Owners and Primary Owners as a CSV export with no additional setup or API key required.
+
+Event categories
+
+Sign-ins, member changes, admin settings
+
+33 recorded event types covering sign-ins, project and file events, member additions and removals, and admin setting changes. Nothing at the conversation or tool-call level.
+
+Retention
+
+180-day rolling window
+
+Older events are removed automatically. If a client needs events older than 180 days, they should have been exporting regularly or routing admin events through their OTel SIEM pipeline from the point it was enabled.
+
+Who can access
+
+Owners and Primary Owners
+
+No API key or additional setup required. Downloaded as CSV from **Organization settings › Data and Privacy.** Any Owner can pull the export without involving engineering.
+
+What they don't contain
+
+No conversation content, no tool calls
+
+No conversation text, no tool call detail, no bash commands, no prompt or response text. For conversation content, use the Compliance API. For tool execution events, use OTel.
+
+Working rule
+
+Audit logs answer **"what changed in the org."** OTel answers **"what was executed."** Compliance API answers **"what was discussed."**
+
+Next: **Access patterns**
+
+TOPIC 2: Three access patterns
+
+Back: **What they capture**
+
+Access patterns
+
+## One source. Three ways to reach it.
+
+The right access pattern depends on the scenario: a one-off request, a programmatic pull with date or user filtering, or a real-time SIEM feed. Each tab covers when to use it and where it stops.
+
+CSV export (one-off)
+
+Compliance API (programmatic)
+
+OTel / SIEM (real-time)
+
+Panel 1: CSV export
+
+01
+
+CSV export
+
+The fastest path for one-off requests. An Owner downloads a full 180-day CSV from Organization settings. No API key required. Nothing to configure.
+
+When to use it
+
+- A security review asking for sign-in history or admin change records
+- A one-time governance question from legal or compliance
+- An ad-hoc check on who changed settings or provisioned users
+
+**The export covers the full 180-day window with no date filter.** For targeted queries by user, date range, or event type, parse the CSV locally or use the Compliance API.
+
+Panel 2: Compliance API
+
+02
+
+Compliance API
+
+The Compliance API returns audit events alongside conversation data in a single programmatic interface. Use it when you need targeted queries: specific user, specific event type, or a date range beyond the 180-day CSV window.
+
+When to use it
+
+- Legal needs 18 months of a specific user's activity for a regulatory audit
+- Compliance needs to query sign-in failures by date range
+- Security needs to confirm whether a specific admin setting was changed and by whom
+
+**Requires Compliance API to be enabled and a Primary Owner access key.** Full endpoint documentation is at platform.claude.com/docs/en/manage-claude/compliance-api. Covered in Lesson 7.3.
+
+Panel 3: OTel / SIEM
+
+03
+
+OTel / SIEM
+
+OTel streams admin-equivalent events (permission mode changes, MCP server connections, auth events) alongside tool execution events in the same OTLP feed. If the client's SIEM is already receiving OTel data, real-time alerting on these events requires no separate export.
+
+When to use it
+
+- Security team needs real-time alerts when a permission mode is changed
+- SIEM already connected to the OTel pipeline from Lesson 7.4
+- Client wants unified visibility across tool execution and admin events in one dashboard
+
+**OTel only captures events from the point the pipeline was enabled.** It does not backfill historical data. For anything before the pipeline went live, use the CSV export or Compliance API.
+
+Next: **Audit logs vs OTel**
+
+TOPIC 3: Audit logs vs OTel
+
+Back: **Access patterns**
+
+Fit
+
+## Same platform. Different data. Different questions.
+
+Both surfaces capture signals about what happened in the org. What they contain is different, and where each stops matters. Flip to see coverage.
+
+Card 1: Audit logs
+
+Admin changes
+
+Audit logs
+
+180-day CSV, no setup
+
+Flip to see coverage ›
+
+What they answer
+
+Who joined, left, or changed settings. Sign-in history. Project creation and deletion. Admin config changes. Available instantly to any Owner. **Stops at:** tool calls, bash commands, conversation content, and events older than 180 days.
+
+Card 2: OTel stream
+
+Execution events
+
+OTel stream
+
+Opt-in, real-time
+
+Flip to see coverage ›
+
+What it answers
+
+Every tool call, bash command, MCP invocation, permission mode change, and API request in real time. No 180-day limit; retention set by the SIEM. **Stops at:** org-level admin changes not in the event schema, events before the pipeline was enabled, and conversation content.
+
+Next: **Access pattern scenario**
+
+TOPIC 4: Scored simulation
+
+Back: **Audit logs vs OTel**
+
+Scenario · Access pattern decisions
+
+## Three requests. Pick the right surface each time.
+
+Three client asks. The wrong surface either has the wrong data or the wrong delivery model. Six points total.
+
+Simulation
+
+Access patterns · Three decisions
+
+A client's security and legal teams each have a request. **Click a card to commit to a choice.** Choices lock, consequences land, and the score tracks with you.
+
+Score · **0 / 6**
+
+STEP 1: Bash commands from last week
+
+1
+
+Decision 1 of 3 · Developer activity request
+
+A developer asks for a record of all bash commands run via Claude Code over the past week. **Which surface has that data?**
+
+Choose your move
+
+A
+
+Export audit logs from Organization settings
+
+Audit logs cover 180 days of org-level events and are available without any additional setup.
+
+Select
+
+B
+
+Query the OTel SIEM feed for that user's tool events
+
+With OTEL_LOG_TOOL_DETAILS=1 enabled, every bash command is captured as a structured event in the SIEM. Filter by user and date range.
+
+Select
+
+C
+
+Pull activity events from the Compliance API
+
+The Compliance API captures activity feed events and supports filtering by user. It includes session activity and can be queried programmatically.
+
+Select
+
+STEP 2: 18 months of conversation history
+
+2
+
+Decision 2 of 3 · Regulatory audit request
+
+Legal needs 18 months of a specific employee's Claude conversations for a regulatory audit. **Which surface can provide that?**
+
+Choose your move
+
+A
+
+Export audit logs covering the 18-month period
+
+Audit logs capture org-level events and are available as a CSV export covering up to 180 days of history.
+
+Select
+
+B
+
+Pull from the Compliance API with a user ID and date range filter
+
+The Compliance API provides access to conversation content with up to six-year retention. It supports filtering by user and date range for targeted pulls.
+
+Select
+
+C
+
+Query the OTel SIEM feed for that user over the full 18 months
+
+The SIEM has been running for 18 months and retains all OTel events. Filter by user identity to find all relevant activity.
+
+Select
+
+STEP 3: Real-time alerts on permission changes
+
+3
+
+Decision 3 of 3 · Real-time security alerting
+
+The security team wants Slack alerts within 60 seconds whenever a developer switches Claude Code from the default permission mode to bypass mode. **Which architecture supports that?**
+
+Choose your move
+
+A
+
+Set up a daily audit log review and flag permission changes
+
+A daily automated export and review would catch permission changes within 24 hours. This is manageable with a simple script.
+
+Select
+
+B
+
+Write a webhook that polls the Compliance API every minute
+
+The Compliance API captures activity events including permission changes. A one-minute polling interval would detect changes within 60 seconds.
+
+Select
+
+C
+
+Create a SIEM rule on the claude_code.permission_mode_changed OTel event
+
+OTel streams permission_mode_changed as a log event in real time. A SIEM rule triggers a Slack alert within seconds of the event arriving.
+
+Select
+
+/cs-sim-steps
+
+Final score
+
+0 / 6
+
+The path you took
+
+Run the scenario again
+
+/cs-sim
+
+LESSON CLOSE LESSON 5 OF 6 COMPLETE Three surfaces. *Three different questions.* You know what audit logs contain, how their 180-day window shapes what they can answer, and when to reach for the CSV export versus the Compliance API versus the OTel SIEM feed. The pattern that comes up most in client engagements: **audit logs handle governance questions; OTel handles execution questions; Compliance API handles content questions.** Each has a lane. UP NEXT · LESSON 6 Cost monitoring, attribution, and spend controls Lesson 6 covers the three visibility layers for spend data, how the cost.usage metric drives attribution across teams, and how to configure spend limits through the Admin API.

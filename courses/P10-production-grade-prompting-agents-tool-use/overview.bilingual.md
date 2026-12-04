@@ -4,7 +4,7 @@
 - **Mã khóa:** P10
 - **Link gốc:** https://anthropic-partners.skilljar.com/production-grade-prompting-agents-tool-use
 - **Nhóm chủ đề:** Partner Academy · Developer – Foundations
-- **Quy mô:** **11 chương · 29 bài học**
+- **Quy mô:** **13 chương · 29 bài học**
 
 ---
 

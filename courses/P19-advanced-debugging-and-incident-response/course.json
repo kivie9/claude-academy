@@ -1,0 +1,131 @@
+{
+  "code": "P19",
+  "slug": "advanced-debugging-and-incident-response",
+  "source_platform": "anthropic-partners.skilljar.com",
+  "access_tier": "partner",
+  "folder_name": "P19-advanced-debugging-and-incident-response",
+  "title": "Advanced Debugging and Incident Response",
+  "title_vi": "",
+  "category": "Partner Academy · Developer – Professional",
+  "certifications": [
+    "claude-certified-developer-professional"
+  ],
+  "roles": [],
+  "url": "https://anthropic-partners.skilljar.com/advanced-debugging-and-incident-response",
+  "stats": {
+    "price": "FREE",
+    "lectures": 4
+  },
+  "tagline": "Isolate the cause of complex multi-agent failures and lead incident response.",
+  "tagline_vi": "",
+  "about": [
+    "Part of the prep for the Claude Certified Developer – Professional certification, for experienced engineers who operate Claude-powered applications and agents in production at scale."
+  ],
+  "about_vi": [],
+  "learning_objectives": [],
+  "learning_objectives_vi": [],
+  "prerequisites": [
+    "The Claude Developer - Foundations certification is recommended but not required; Foundations-level knowledge is assumed."
+  ],
+  "prerequisites_vi": [],
+  "audience": [],
+  "audience_vi": [],
+  "total_sections": 1,
+  "total_lessons": 4,
+  "total_srt_transcripts": 0,
+  "status": "complete_full_lessons",
+  "sections": [
+    {
+      "index": 1,
+      "slug": "course-content",
+      "folder": "sections/01-course-content",
+      "title": "Course Content",
+      "title_vi": "",
+      "summary": "",
+      "summary_vi": "",
+      "lesson_count": 4,
+      "lessons": [
+        {
+          "index": 1,
+          "global_index": 1,
+          "slug": "lesson-1",
+          "title": "Lesson 1",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/advanced-debugging-and-incident-response/489394",
+          "is_quiz": false,
+          "en_file": "sections/01-course-content/01-lesson-1.en.md",
+          "bilingual_file": "sections/01-course-content/01-lesson-1.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "When an alert pages the on-call engineer, the first job is to find out whether it is real and what changed. The engineer reads dashboards, logs and recent deploys before deciding anything, sometimes from a phone at night.\n\nAdd Claude Tag to the on-call channel and connect monitoring, paging and the code host. With **[proactive replies](https://claude.com/docs/claude-tag/users/when-claude-responds#turn-automatic-replies-on-or-off)** on, Claude picks up each paging alert that tags it, so no one on the team has to tag it. Give it the job and the runbook once as a **[standing responsibility](https://claude.com/docs/claude-tag/users/proactivity#set-up-standing-work)**, and it posts what broke, why and a proposed fix in the alert's thread. In the thread, **[anyone on the team can reply to correct it](https://claude.com/docs/claude-tag/concepts/how-it-works#reply-in-the-thread-to-steer)**. Claude runs the rollback only after the on-call engineer approves it there. Then it opens the fix as a draft pull request.\n\n## Set up\n\n**Make sure Claude is in the channel:** `/invite @Claude`.\n\n**Check what tools are connected:** `@Claude what can you access from this channel?`\n\nFor help, ask your admin or visit our [troubleshooting docs](https://claude.com/docs/claude-tag/users/troubleshooting).\n\n## What to ask Claude, and what it does\n\nSend this once, as a new message in your on-call channel. Claude saves it for the channel and investigates each paging alert that tags it after that. In your own message, say who to mention when something breaks and that Claude waits for a person's approval before a rollback, and link your runbook and owner list if they are not already in the channel.\n\nThe alert integration posted the two alerts below one Tuesday morning. Nobody on the team tagged Claude. It replied in the checkout alert's thread and covered both:\n\nThe alert integration includes @Claude in each alert. With Respond automatically on, Claude replied without a person tagging it. It mentioned Sana because the instruction says to mention whoever is on call.\n\nBefore approving, open the linked pull request and the latency dashboard and check that the deploy came before the latency rise.\n\n## Follow ups\n\n### Approve the rollback from the thread\n\nAnyone in the alert's thread can answer or correct Claude there ([reply in the thread to steer](https://claude.com/docs/claude-tag/concepts/how-it-works#reply-in-the-thread-to-steer)). When the on-call engineer approves, Claude runs the runbook's rollback step through the channel's deploy connection and confirms the recovery. Later it posts the fix as a draft pull request with an incident summary page.\n\n### Check the alerting dashboard on a schedule\n\nA [routine](https://claude.com/docs/claude-tag/users/proactivity#alert-investigation-when-a-monitor-fires) can compare the alerting dashboard with its state at the last check and post the same investigation for anything new. That way, a problem that builds slowly and pages nobody is still investigated. It posts only when something changed.\n\n### Post the on-call handoff every Monday\n\nClaude can post the handoff for the incoming on-call engineer as a [scheduled routine](https://claude.com/docs/claude-tag/users/proactivity#scheduled-jobs). It builds the handoff from the week's alert threads in this channel, so the next person starts with what happened and what is still open. Keep a time zone in the message.\n\n### Ask Claude which routines are set up in this channel\n\nClaude lists a channel's routines when asked, and anyone in the channel can change or disable one by naming it ([manage standing work](https://claude.com/docs/claude-tag/users/proactivity#manage-standing-work)).\n\n## Tips\n\n### Tailor Claude's proactive replies in high-volume channels\n\nWith proactive replies on, Claude looks at every new post in the channel. That suits a channel where each new message is an alert someone would investigate anyway. It still works in noisier threads like a busy feed of warnings or deploy notices. In this case, specify to Claude in a message which types of posts it should look into and which to ignore.\n\n### Decide what Claude is allowed to change\n\nWhat Claude can do in a channel's tool connection depends on the access and permissions your admin gives it there. In this channel that decides whether Claude runs the rollback step itself or writes it out for a person to run.\n\n## Related resources\n\n- Learn more in the [Introduction to Claude Tag](/introduction-to-claude-tag) course.\n- [Get started with Claude Tag](https://claude.com/docs/claude-tag/users/getting-started): add @Claude to a channel and see what it can read there.\n- [Watch monitors and alerts](https://claude.com/docs/claude-tag/users/use-cases/watch-monitors): the Claude Tag docs on watching monitors and alerts.\n- [Claude on call: How Claude Tag serves as Anthropic's first responder for CI/CD failures](https://claude.com/blog/ai-ci-cd-on-call): how Anthropic's engineering team runs this in its CI on-call channel.",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        },
+        {
+          "index": 2,
+          "global_index": 2,
+          "slug": "lesson-2",
+          "title": "Lesson 2",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/advanced-debugging-and-incident-response/489395",
+          "is_quiz": false,
+          "en_file": "sections/01-course-content/02-lesson-2.en.md",
+          "bilingual_file": "sections/01-course-content/02-lesson-2.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "A support team no longer needs someone reading every post in the escalations channel to catch the urgent one. Claude Tag can assess and route a message the moment it arrives, and @-mention a person only for a P1.\n\nWith your ticketing tool connected, give Claude Tag that job as a **[standing responsibility](https://claude.com/docs/claude-tag/users/proactivity#set-up-standing-work)**. With **[proactive replies](https://claude.com/docs/claude-tag/users/when-claude-responds#turn-automatic-replies-on-or-off)** on for the channel, Claude triages each escalation without being tagged. It matches the escalation to earlier tickets and tags the team that owns it. It also drafts a first response for an agent to send. Anyone in the channel can correct a severity or an owner, or change when Claude alerts a person.\n\n## Set up\n\n**Make sure Claude is in the channel:** `/invite @Claude`.\n\n**Check what tools are connected:** `@Claude what can you access from this channel?`\n\nFor help, ask your admin or visit our [troubleshooting docs](https://claude.com/docs/claude-tag/users/troubleshooting).\n\n## What to ask Claude, and what it does\n\nSend this once in your escalations channel. From then on, Claude sets a severity and an owner on each new escalation, in its thread, whether or not anyone tags it. Say that only a P1 should mention a person, and add your severity levels, owners and P1 contact if the channel's history does not already show them.\n\nHere are Claude's replies to four escalations posted one Tuesday, shown together. Each went in its own escalation's thread:\n\nClaude mentioned Zoe because three related reports made this a P1. It tagged the account team because the instruction says to tag the team that owns it. It merged and linked tickets in the support tool, and the drafted replies are for an agent to send.\n\nBefore an agent acts on one, open the ticket Claude matched and read the draft.\n\n## Follow ups\n\n### Correct a severity or owner, and have Claude remember it for the channel\n\nClaude fixes a severity or owner from a reply in the thread, such as a reply that ESC-4472 is a P2 because the customer cannot onboard a new team. It remembers the correction for the channel when asked ([channel memory](https://claude.com/docs/claude-tag/users/memory)):\n\n### Tell Claude when to mention you\n\nClaude mentions people only when your instructions say to. Whoever receives the P1 pages can reply under any of Claude's posts and ask to be mentioned only when a decision is needed ([decisions that come back to you](https://claude.com/docs/claude-tag/users/good-habits#say-which-decisions-come-back-to-you)). Zoe receives the P1 pages here, so she replies under one of Claude's posts:\n\n### Ask for the queue at any time\n\nClaude can summarize what was posted over any period and which escalations still need a person. Replace \"host-side\" with the kind of escalation your team takes first.\n\n### Have Claude reply only when tagged\n\nWith Respond automatically off, escalations reach Claude only when someone tags Claude in their thread, until anyone in the channel turns it back on ([quiet the whole channel](https://claude.com/docs/claude-tag/users/when-claude-responds#quiet-the-whole-channel)).\n\n## Tips\n\n### Let Claude draft, and have a person send\n\nClaude can write a customer reply but does not send it. Each draft waits in the escalation's thread until an agent reviews it and sends it from your support tool.\n\n## Related resources\n\n- Learn more in the [Introduction to Claude Tag](/introduction-to-claude-tag) course.\n- [Get started with Claude Tag](https://claude.com/docs/claude-tag/users/getting-started): add @Claude to a channel and see what it can read there.\n- [Triage requests](https://claude.com/docs/claude-tag/users/use-cases/triage-requests): the Claude Tag docs page this use case is based on.",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        },
+        {
+          "index": 3,
+          "global_index": 3,
+          "slug": "lesson-3",
+          "title": "Lesson 3",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/advanced-debugging-and-incident-response/489396",
+          "is_quiz": false,
+          "en_file": "sections/01-course-content/03-lesson-3.en.md",
+          "bilingual_file": "sections/01-course-content/03-lesson-3.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "## Set up\n\n### Try a plugin\n\nThe Engineering plugin ships with `/incident-response` and other incident-and-ops skills as a starting point, already structured to walk an incident channel and reconstruct a timeline. If your admin manages plugins and it's not available yet, skip this step. The prompt below works without it.\n\n### Connect your tools\n\nClaude Cowork is more powerful when it works directly with your systems. You control permissions and access. [Learn about tool access](https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access).\n\nNavigate to **Customize → Connectors** in Cowork to set up.\n\n**Want to try this task before setting anything up?** Add your files to a working folder, point Cowork at the folder, and start with the prompt.\n\n### Set your working folder\n\nDrag the files you'll use (your postmortem template, the runbook, any log exports or graph screenshots) into one folder and point Cowork at it. Cowork reads the template from there and writes the draft, the timeline, and the action-item tracker back to it. [Create a Cowork project](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork) from your incidents folder so your template, severity definitions, and blameless-language guide stay attached.\n\n## The prompt\n\n### Copy this into Claude Cowork\n\nFrom #inc-2026-04-22-checkout-5xx, reconstruct the sequence of events with timestamps, write the customer impact summary, identify the root cause and contributing factors, and draft the postmortem in our template with owners on every action item. Be blameless: describe what the system did, not who made a mistake.\n\nIncidents / 2026-04-22-checkout-5xx[Open in Cowork](https://claude.ai/new?surface=cowork&q=From%20%23inc-2026-04-22-checkout-5xx%2C%20reconstruct%20the%20sequence%20of%20events%20with%20timestamps%2C%20write%20the%20customer%20impact%20summary%2C%20identify%20the%20root%20cause%20and%20contributing%20factors%2C%20and%20draft%20the%20postmortem%20in%20our%20template%20with%20owners%20on%20every%20action%20item.%20Be%20blameless%3A%20describe%20what%20the%20system%20did%2C%20not%20who%20made%20a%20mistake.)\n\n### Why this works\n\nPrompt\n\n**Reconstruct, don't summarize.** Asking for the timestamped sequence means the timeline is built from evidence, not memory.\n\nPrompt\n\n**Separate root cause from contributing factors.** Forces a real causal chain instead of a single scapegoat line.\n\nPrompt\n\n**State the tone you want.** Language stays on system behavior; the doc survives review.\n\nSource\n\n**Provide your template as context.** Output drops straight into your sections, your severity scale, your action-item format.\n\n### Get a better draft\n\nPractice\n\n**Add an example to match.** Drop an example you like into the folder and Cowork matches your structure and voice.\n\nPractice\n\n**Ask it to flag uncertainty.** Add \"flag anything you're not confident about\" so you know where to look first when you review the draft.\n\n## Make Cowork work for you\n\nA plugin skill is a starting point. Customize it with your own practices and expertise, or save what you've done as a skill of your own. A few minutes of conversation and it runs with your standards from then on.\n\nMake what we've done in this task so far into a skill, or edit the /incident-response skill with my feedback.\n\nIncidents[Open in Cowork](https://claude.ai/new?surface=cowork&q=Make%20what%20we've%20done%20in%20this%20task%20so%20far%20into%20a%20skill%2C%20or%20edit%20the%20%2Fincident-response%20skill%20with%20my%20feedback.)\n\n**Tip:** tell Claude to edit the skill for you.\n\n## Make it repeatable\n\n### Run it when the incident closes\n\nThe draft should exist before the review meeting is scheduled. Type `/schedule` in the prompt, or open **Scheduled** in the Cowork sidebar, and the customized skill watches for resolved incidents and writes the first draft into the matching folder.\n\n**/schedule** Every weekday at 6pm, check PagerDuty for incidents resolved in the last 24 hours, run /incident-response on each one, and write the draft to Incidents/<incident-id>/incident-response-draft.md.\n\nIncidents[Open in Cowork](https://claude.ai/new?surface=cowork&q=%2Fschedule%20Every%20weekday%20at%206pm%2C%20check%20PagerDuty%20for%20incidents%20resolved%20in%20the%20last%2024%20hours%2C%20run%20%2Fincident-response%20on%20each%20one%2C%20and%20write%20the%20draft%20to%20Incidents%2F%3Cincident-id%3E%2Fincident-response-draft.md.)\n\n## Share with your teammates\n\nYour customized `/incident-response` now carries your template, your severity definitions, and your blameless-language rules. Share it so every on-call engineer writes the doc the same way, and the review meeting starts at \"is this right\" instead of \"who's writing this up.\"\n\nShare the skill\n\nYou can share a skill you created. In your list of skills, open the **...** menu next to `/incident-response`, select **Share**, and pick your teammates. For your whole organization, open the skill and select **Publish to org**, if your admin allows. They get the skill with your template and tone baked in, so they don't repeat Steps 1-3.\n\n## What changes for incident review",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        },
+        {
+          "index": 4,
+          "global_index": 4,
+          "slug": "lesson-4",
+          "title": "Lesson 4",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/advanced-debugging-and-incident-response/489397",
+          "is_quiz": false,
+          "en_file": "sections/01-course-content/04-lesson-4.en.md",
+          "bilingual_file": "sections/01-course-content/04-lesson-4.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "## Set up\n\n### Try a plugin\n\nThe Operations plugin ships with `/runbook` and `/status-report` as a starting point, already structured to walk a war room and frame the customer impact. In Step 3 you'll save your own version as `/incident-review`. If your admin manages plugins and it's not available yet, skip this step. The prompt below works without it.\n\n### Connect your tools\n\nClaude Cowork is more powerful when it works directly with your systems. You control permissions and access. [Learn about tool access](https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access).\n\nNavigate to **Customize → Connectors** in Cowork to set up.\n\n**Want to try this task before setting anything up?** Add your files to a working folder, point Cowork at the folder, and start with the prompt.\n\n### Set your working folder\n\nDrag the files you'll use (your customer-postmortem template, an export of the war room, the ticket CSV) into one folder and point Cowork at it. Cowork reads the template from there and writes the draft, the impacted-customer list, and the remediation tracker back to it. [Create a Cowork project](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork) from your incident-reviews folder so the template, tone guide, and SLA definitions stay attached.\n\n## The prompt\n\n### Copy this into Claude Cowork\n\nDraft the customer-facing incident review for INC-4417. Pull the war-room thread, tickets from the impact window, deploys from the prior 24 hours, and direct customer quotes. Reconstruct the timeline, quantify how many customers were impacted and for how long, and write the first cut in our template with recommended remediation owners.\n\nSupport / Incidents / INC-4417[Open in Cowork](https://claude.ai/new?surface=cowork&q=Draft%20the%20customer-facing%20incident%20review%20for%20INC-4417.%20Pull%20the%20war-room%20thread%2C%20tickets%20from%20the%20impact%20window%2C%20deploys%20from%20the%20prior%2024%20hours%2C%20and%20direct%20customer%20quotes.%20Reconstruct%20the%20timeline%2C%20quantify%20how%20many%20customers%20were%20impacted%20and%20for%20how%20long%2C%20and%20write%20the%20first%20cut%20in%20our%20template%20with%20recommended%20remediation%20owners.)\n\n### Why this works\n\nPrompt\n\n**Name the audience up front.** The register changes; this is the doc your CSMs forward, not the engineering retro.\n\nPrompt\n\n**Quantify the impact.** \"How many, for how long\" forces a number you can put in the SLA-credit conversation.\n\nPrompt\n\n**Ask for direct quotes.** The affected-customer voice is the part leadership pays attention to; ask for it explicitly.\n\nPrompt\n\n**Set a time range.** Tickets and deploys are bounded by the incident timestamps, so the suspect list is short and relevant.\n\n### Get a better draft\n\nPractice\n\n**Separate internal from external.** Add \"write an internal appendix with the suspect deploys; keep the customer doc to impact and remediation\" so one run produces both.\n\nPractice\n\n**Add an example to match.** Drop a past review you were proud of in the folder and Cowork matches the structure and the apology tone your brand uses.\n\n## Make Cowork work for you\n\nA plugin skill is a starting point. Customize it with your own practices and expertise, or save what you've done as a skill of your own. A few minutes of conversation and it runs with your standards from then on.\n\nMake what we've done in this task so far into a skill, or edit the /incident-review skill with my feedback.\n\nSupport / Incidents[Open in Cowork](https://claude.ai/new?surface=cowork&q=Make%20what%20we've%20done%20in%20this%20task%20so%20far%20into%20a%20skill%2C%20or%20edit%20the%20%2Fincident-review%20skill%20with%20my%20feedback.)\n\n**Tip:** tell Claude to edit the skill for you.\n\n## Make it repeatable\n\n### Run it when the war room closes\n\nThe customer doc should exist before the first CSM asks for it. Type `/schedule` in the prompt, or open **Scheduled** in the Cowork sidebar, and the customized skill watches for closed war rooms and writes the first cut.\n\n**/schedule** Every weekday at 9am, check for any #inc- channel marked resolved in the last 24 hours, run /incident-review on it, and write the draft to Support/Incidents/<incident-id>/customer-review.md.\n\nSupport / Incidents[Open in Cowork](https://claude.ai/new?surface=cowork&q=%2Fschedule%20Every%20weekday%20at%209am%2C%20check%20for%20any%20%23inc-%20channel%20marked%20resolved%20in%20the%20last%2024%20hours%2C%20run%20%2Fincident-review%20on%20it%2C%20and%20write%20the%20draft%20to%20Support%2FIncidents%2F%3Cincident-id%3E%2Fcustomer-review.md.)\n\n## Share with your teammates\n\nYour customized `/incident-review` now carries your template, your tone guide, and your SLA-credit language. Share it so every incident gets the same customer doc, whichever support lead was on shift.\n\nShare the skill\n\nYou can share a skill you created. In your list of skills, open the **...** menu next to `/incident-review`, select **Share**, and pick your teammates. For your whole organization, open the skill and select **Publish to org**, if your admin allows. They get the skill with your instructions baked in, they don't repeat Steps 1-3.\n\n## What changes after an incident\n\nThe customer-facing incident review is drafted from the source record with impact quantified and remediation assigned — ready to edit and send rather than write from scratch.\n\nYou did this for one incident. The same approach covers internal retros, status-page updates, and SLA-credit summaries — each one becomes a skill your team runs the same way.\n\n[Next: Turn the thread into a decision doc](https://academy.claude.com/use-cases/thread-to-decision)",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        }
+      ]
+    }
+  ]
+}

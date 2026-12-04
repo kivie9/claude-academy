@@ -1,0 +1,101 @@
+{
+  "code": "P08",
+  "slug": "course-summary-next-steps",
+  "source_platform": "anthropic-partners.skilljar.com",
+  "access_tier": "partner",
+  "folder_name": "P08-course-summary-next-steps",
+  "title": "Course Summary & Next Steps",
+  "title_vi": "",
+  "category": "Partner Academy · Associate – Foundations",
+  "certifications": [
+    "claude-certified-associate-foundations"
+  ],
+  "roles": [],
+  "url": "https://anthropic-partners.skilljar.com/course-summary-next-steps",
+  "stats": {
+    "price": "FREE",
+    "lectures": 2
+  },
+  "tagline": "Learn how to connect the seven skills taught in the previous modules into one discipline for operating Claude with confidence.",
+  "tagline_vi": "",
+  "about": [
+    "At this stage, you have completed the modules covering the seven skills for operating Claude with confidence. This module teaches you how to tie these skills together into one discipline. The module provides a recap to connect selection, prompting, evaluation, integration, configuration, governance, and troubleshooting into one workflow you can carry into real projects. The module then provides a brief overview of the Claude Certified Associate Foundations exam."
+  ],
+  "about_vi": [],
+  "learning_objectives": [],
+  "learning_objectives_vi": [],
+  "prerequisites": [],
+  "prerequisites_vi": [],
+  "audience": [],
+  "audience_vi": [],
+  "total_sections": 2,
+  "total_lessons": 2,
+  "total_srt_transcripts": 0,
+  "status": "complete_full_lessons",
+  "sections": [
+    {
+      "index": 1,
+      "slug": "course-modules",
+      "folder": "sections/01-course-modules",
+      "title": "Course Modules",
+      "title_vi": "",
+      "summary": "",
+      "summary_vi": "",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "index": 1,
+          "global_index": 1,
+          "slug": "course-summary-and-next-steps",
+          "title": "Course Summary & Next Steps",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/course-summary-next-steps/486643/scorm/2t4qzarppxnxq",
+          "is_quiz": false,
+          "en_file": "sections/01-course-modules/01-course-summary-and-next-steps.en.md",
+          "bilingual_file": "sections/01-course-modules/01-course-summary-and-next-steps.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "*Course Closing · · · 8 min*\n\nYou started this course using Claude and you finish it operating Claude with increased discipline: structured prompts in, validated outputs out, governed workflows throughout.\n\nThat shift is what this course was for, and it is built from seven connected skills.\n\n## The journey, end to end\n\nThe modules followed the arc of a real piece of work: select the right product, model, and features; prompt them with structure; evaluate and validate what comes back; integrate Claude into a team workflow; configure the environment so it holds; govern the use responsibly; and troubleshoot and optimize when results fall short.\n\nEach skill assumes the one before it: selection decides what you are prompting, prompting shapes what you evaluate, evaluation is what makes integration and configuration safe to trust, and governance and troubleshooting are how you keep the whole thing reliable. Working together, they form a single practitioner capability for operating Claude with discipline, and the order they build matters as much as the content itself.\n\nFlip each module to recall what you can now do.\n\nModule 1\n\n#### Product & Model Selection\n\nFlip ↻\n\nChoose the right entry point, model, and features for a task.\n\nModule 2\n\n#### Prompting\n\nFlip ↻\n\nBuild structured prompts and adapt them to the task type.\n\nModule 3\n\n#### Output Evaluation\n\nFlip ↻\n\nValidate output and know when human review is mandatory.\n\nModule 4\n\n#### Workflow Integration\n\nFlip ↻\n\nMap a workflow against Delegation criteria and redesign it safely.\n\nModule 5\n\n#### Configuration\n\nFlip ↻\n\nConfigure and maintain Projects, instructions, and knowledge.\n\nModule 6\n\n#### Governance\n\nFlip ↻\n\nApply use-case, data, policy, and ethics judgment.\n\nModule 7\n\n#### Troubleshooting\n\nFlip ↻\n\nDiagnose underperformance and optimize workflows.\n\n## The AI Fluency thread\n\nFour competencies ran through every module and are worth carrying forward as a single mental model:\n\n### Tab: Description\n\nTelling Claude precisely what you want. This is the prompting discipline you built when you learned to structure a request and adapt it to the task.\n\n### Tab: Discernment\n\nCritically evaluating what comes back, the habit of checking an output against the signals that should trigger a closer look before you trust it. This is the evaluation discipline from Module 3.\n\n### Tab: Diligence\n\nOwning the output and verifying it, the accountability stance that keeps a human answerable for what Claude produces. This is the accountability stance across Modules 3 and 6.\n\n### Tab: Delegation\n\nDeciding what is right for Claude, what stays with a person, and what the two do together, the judgment that sits underneath workflow and governance decisions. This is the workflow and governance logic from Modules 4 and 6.\n\n## Preparing for the exam\n\nThe certification exam is scenario-style: its 60 questions ask you to apply a skill or make a judgment rather than recall a fact. The exam mirrors the seven content modules you just worked through, so the highest-leverage preparation is to find your weakest module and study it against the matching part of the blueprint. Work back through that module's decision frameworks rather than rereading the prose. The exam tests whether you can apply them under a new scenario.\n\n## Knowing your boundary\n\nPart of operating Claude well is knowing what not to attempt alone. When a solution needs API integration, agent building, or tool development, it belongs with a Claude Developer. When it needs enterprise architecture, integration design, or governance at scale, it belongs with a Claude Architect. Recognizing that boundary, and escalating across it, is itself an Associate-level skill.\n\n## Continued learning\n\nKeep practicing in your own real work, where the skills consolidate fastest. For those moving toward building on Claude, the Developer path covers APIs, SDKs, and agents; the Architect path covers enterprise solution design. The AI Fluency vocabulary you learned here carries directly into both.\n\n## The closing message\n\nYou now operate Claude with professional discipline. The habits this course built, structured prompts, validated outputs, deliberate delegation, maintained configurations, and governed use, are the same habits that distinguish reliable AI-assisted professionals from people who simply have access to the tool.\n\nSources\n\nAll product and exam descriptions are based on the Anthropic Claude Associate blueprint (v1.3) and claude.ai features as of June 2026. Verify against current Anthropic documentation and the current Pearson exam specification at publish:\n\n- Anthropic Claude Associate certification blueprint and exam specification: confirm question count, section weights, and format before finalizing\n- AI Fluency Framework: Description, Discernment, Diligence, Delegation\n- Certification family: Claude Developer and Claude Architect path scope, confirm current boundary descriptions\n\nDisclaimer / Notice for Educational Content\n\nWe built this Associate course Module 8: Course Summary & Next Steps to help you get real work done with Claude. Treat it as educational content. It doesn't constitute legal, financial, or other professional advice, so adapt what you learn to your own situation. Our products and services evolve quickly, so certain content may contain errors or be outdated; remember to verify on Anthropic's website or docs. Examples and scenarios used in the course are illustrative and often fictitious. If the course material mentions a company or product, it doesn't mean Anthropic endorses them, they endorse Anthropic, or that we're affiliated. Also note your use of Anthropic products and services is covered by our terms, policies and documentation; if anything in this course conflicts with them, they control.",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "slug": "associate-path",
+      "folder": "sections/02-associate-path",
+      "title": "Associate Path",
+      "title_vi": "",
+      "summary": "",
+      "summary_vi": "",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "index": 1,
+          "global_index": 2,
+          "slug": "congrats-you-ve-successfully-completed-this-module",
+          "title": "Congrats! You’ve successfully completed this module.",
+          "title_vi": "",
+          "url": "https://anthropic-partners.skilljar.com/course-summary-next-steps/486643/scorm/2t4qzarppxnxq",
+          "is_quiz": false,
+          "en_file": "sections/02-associate-path/01-congrats-you-ve-successfully-completed-this-module.en.md",
+          "bilingual_file": "sections/02-associate-path/01-congrats-you-ve-successfully-completed-this-module.bilingual.md",
+          "srt_file": null,
+          "video_url": "",
+          "video_labels": [],
+          "attachments": [],
+          "markdown_en": "*Module Complete · Associate Path · · · 2 min*\n\nYou’ve completed the full Associate certification path and are ready for the exam. **You know when to delegate, when to validate, and when to escalate; that’s what certification is for.**\n\ncheckpoint counter badge\n\n0 of ? checkpoints passed\n\n8-module journey list\n\nM1\n\nM1: Product & Model Selection\n\nChoose the right entry point, model, and features for a task.\n\nM2\n\nM2: Prompting\n\nBuild structured prompts and adapt them to the task type.\n\nM3\n\nM3: Output Evaluation\n\nValidate output and know when human review is mandatory.\n\nM4\n\nM4: Workflow Integration\n\nMap a workflow against Delegation criteria and redesign it safely.\n\nM5\n\nM5: Configuration\n\nConfigure and maintain Projects, instructions, and knowledge.\n\nM6\n\nM6: Governance\n\nApply use-case, data, policy, and ethics judgment.\n\nM7\n\nM7: Troubleshooting\n\nDiagnose underperformance and optimize workflows.\n\nM8\n\nM8: Course Summary & Next Steps\n\nRecap the journey, prepare for the exam, and recognize escalation boundaries to the Developer and Architect tracks.\n\nYou Are Here\n\naction buttons\n\nReview module Start over Return to course home\n\nSCORM completion trigger (hidden)\n\n## Module 8 complete.",
+          "markdown_vi": "",
+          "transcript_en": [],
+          "transcript_vi": [],
+          "youtube_transcript_en": []
+        }
+      ]
+    }
+  ]
+}
