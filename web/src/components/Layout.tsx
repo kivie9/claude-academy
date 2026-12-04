@@ -1,15 +1,19 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   AlertTriangle,
   Award,
   BarChart3,
   BookMarked,
+  Briefcase,
+  ChevronDown,
   Compass,
+  Layers,
   LogIn,
   Menu,
   Moon,
   Search,
+  ShieldCheck,
   Sun,
   User as UserIcon,
   X,
@@ -28,13 +32,14 @@ import { updatePreferences } from '../lib/storage';
 import type { SyncStatus } from '../types/academy';
 import { SearchModal } from './SearchModal';
 
-const NAV_ICONS: Record<(typeof NAV_ITEMS)[number]['iconKey'], React.ReactNode> = {
-  courses: <BookMarked className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
-  certifications: <Award className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
-  roadmaps: <Compass className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
-  updates: <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
-  dashboard: <BarChart3 className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
-};
+type DropdownKey = 'courses' | 'certifications' | 'roadmaps';
+
+interface SubmenuItem {
+  to: string;
+  label: string;
+  desc: string;
+  icon: React.ReactNode;
+}
 
 const SYNC_DOT_COLORS: Record<SyncStatus, string> = {
   guest: 'var(--ink-muted)',
@@ -44,11 +49,6 @@ const SYNC_DOT_COLORS: Record<SyncStatus, string> = {
   syncing: 'var(--accent)',
   error: 'var(--callout-border)',
 };
-
-const navLinkClass = ({ isActive }: { isActive: boolean }): string =>
-  `inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-    isActive ? '' : 'hover:opacity-80'
-  }`;
 
 const activeStyle = (active: boolean, inactiveColor: string): React.CSSProperties => ({
   color: active ? 'var(--accent)' : inactiveColor,
@@ -60,33 +60,147 @@ export const Layout: React.FC = () => {
   const prefs = useStudyPreferences();
   const completedTotal = useCompletedLessonsCount();
   const { user, syncStatus } = useAuthSync();
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<DropdownKey | null>(null);
+  const navContainerRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
 
   const totalCoursesCount = catalog?.totalCourses ?? DEFAULT_STATS.TOTAL_COURSES;
   const totalLessonsCount = catalog?.totalLessons ?? DEFAULT_STATS.TOTAL_LESSONS;
 
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const isDashboardRoute = pathname === ROUTES.DASHBOARD || pathname === ROUTES.NOTEBOOK;
+  const isCoursesActive =
+    pathname === ROUTES.HOME ||
+    pathname.startsWith('/course/') ||
+    pathname === ROUTES.UPDATES;
+  const isCertsActive = pathname === ROUTES.CERTIFICATIONS;
+  const isRoadmapsActive = pathname === ROUTES.ROADMAPS;
+  const isDashboardActive = pathname === ROUTES.DASHBOARD || pathname === ROUTES.NOTEBOOK;
   const syncDotColor = SYNC_DOT_COLORS[syncStatus];
+
+  const submenus: Record<DropdownKey, SubmenuItem[]> = {
+    courses: [
+      {
+        to: ROUTES.HOME,
+        label: `Tất cả khóa học (${totalCoursesCount})`,
+        desc: 'Toàn bộ kho Public & Partner Academy',
+        icon: <Layers className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: `${ROUTES.HOME}?source=public`,
+        label: 'Claude Academy · Song ngữ VI (29)',
+        desc: 'Đã dịch sẵn EN / VI & phụ đề video',
+        icon: <BookMarked className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} />,
+      },
+      {
+        to: `${ROUTES.HOME}?source=partner`,
+        label: 'Partner Academy · Chứng chỉ (51)',
+        desc: 'Các khóa ôn thi chứng chỉ & chuyên sâu (EN)',
+        icon: <Award className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: ROUTES.UPDATES,
+        label: 'Cập nhật SDK & Model mới',
+        desc: '57 ghi chú thay đổi so với bài giảng cũ',
+        icon: <AlertTriangle className="h-4 w-4 shrink-0" style={{ color: 'var(--callout-border)' }} />,
+      },
+    ],
+    certifications: [
+      {
+        to: ROUTES.CERTIFICATIONS,
+        label: 'Tất cả Chứng chỉ & Huy hiệu (6)',
+        desc: 'Ma trận 3 vai trò × 2 cấp độ + Badge',
+        icon: <Award className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: `${ROUTES.CERTIFICATIONS}#claude-certified-associate-foundations`,
+        label: 'Associate – Foundations',
+        desc: '8 khóa · Tư vấn & vận hành Claude',
+        icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+      {
+        to: `${ROUTES.CERTIFICATIONS}#claude-certified-developer-foundations`,
+        label: 'Developer – Foundations & Pro',
+        desc: '5 khóa Foundations + 8 khóa Professional',
+        icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+      {
+        to: `${ROUTES.CERTIFICATIONS}#claude-certified-architect-foundations`,
+        label: 'Architect – Foundations & Pro',
+        desc: '7 khóa VI sẵn có + 5 khóa Professional',
+        icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} />,
+      },
+      {
+        to: `${ROUTES.CERTIFICATIONS}#partner-badge-claude-code`,
+        label: 'Partner Badge: Claude Code',
+        desc: '10 học phần triển khai Claude Code',
+        icon: <Award className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} />,
+      },
+    ],
+    roadmaps: [
+      {
+        to: `${ROUTES.ROADMAPS}?tab=roles`,
+        label: 'Lộ trình theo Vai trò (5 Roles)',
+        desc: 'Associate, Developer, Architect, FDE, Sales',
+        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: `${ROUTES.ROADMAPS}?tab=topics`,
+        label: 'Lộ trình theo Chủ đề (5 Nhánh)',
+        desc: 'Daily Work, Claude Code, API, Enterprise, Fluency',
+        icon: <Compass className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+    ],
+  };
 
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [pathname]);
+    setOpenMenu(null);
+  }, [pathname, search, hash]);
 
   useEffect(() => {
+    const onMouseDown = (e: MouseEvent) => {
+      if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
     const onKey = (e: KeyboardEvent): void => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((v) => !v);
-      } else if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
+      } else if (e.key === 'Escape') {
+        if (openMenu) setOpenMenu(null);
+        if (mobileMenuOpen) setMobileMenuOpen(false);
       }
     };
+    document.addEventListener('mousedown', onMouseDown);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [mobileMenuOpen]);
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileMenuOpen, openMenu]);
+
+  const cancelCloseTimer = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const handleHoverEnter = (key: DropdownKey) => {
+    cancelCloseTimer();
+    setOpenMenu(key);
+  };
+
+  const handleHoverLeave = () => {
+    cancelCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenMenu(null);
+    }, 140);
+  };
 
   const toggleTheme = useCallback(() => {
     updatePreferences({ theme: prefs.theme === 'dark' ? 'light' : 'dark' });
@@ -95,6 +209,79 @@ export const Layout: React.FC = () => {
   const handleCloseSearch = useCallback(() => {
     setSearchOpen(false);
   }, []);
+
+  const renderDropdown = (
+    key: DropdownKey,
+    label: string,
+    icon: React.ReactNode,
+    active: boolean,
+    toFallback: string
+  ) => {
+    const isOpen = openMenu === key;
+    return (
+      <div
+        className="relative"
+        onMouseEnter={() => handleHoverEnter(key)}
+        onMouseLeave={handleHoverLeave}
+      >
+        <div className="flex items-center">
+          <Link
+            to={toFallback}
+            onClick={() => setOpenMenu(null)}
+            className="inline-flex items-center gap-1.5 rounded-l-md pl-2.5 pr-1.5 py-2 text-sm font-medium no-underline transition-colors hover:opacity-85"
+            style={activeStyle(active, 'var(--ink-secondary)')}
+          >
+            {icon}
+            <span>{label}</span>
+          </Link>
+          <button
+            type="button"
+            aria-label={`Mở menu con ${label}`}
+            aria-expanded={isOpen}
+            onClick={() => setOpenMenu((prev) => (prev === key ? null : key))}
+            className="inline-flex items-center justify-center rounded-r-md pl-0.5 pr-2 py-2 text-sm transition-colors hover:opacity-85"
+            style={activeStyle(active, 'var(--ink-secondary)')}
+          >
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </div>
+
+        {isOpen && (
+          <div
+            className="absolute left-0 top-full z-50 mt-1.5 w-72 rounded-xl border p-1.5"
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderColor: 'var(--border-strong)',
+              boxShadow: 'var(--shadow-card-hover)',
+            }}
+            role="menu"
+          >
+            {submenus[key].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpenMenu(null)}
+                role="menuitem"
+                className="flex items-start gap-2.5 rounded-lg px-3 py-2.5 no-underline transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+              >
+                <span className="mt-0.5">{item.icon}</span>
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 block text-[11.5px] leading-snug" style={{ color: 'var(--ink-muted)' }}>
+                    {item.desc}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div
@@ -108,8 +295,8 @@ export const Layout: React.FC = () => {
           borderColor: 'var(--border)',
         }}
       >
-        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-4 lg:gap-5 min-w-0">
+        <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 px-4 sm:px-6">
+          <div className="flex items-center gap-3 lg:gap-5 min-w-0">
             <Link
               to={ROUTES.HOME}
               className="flex items-baseline gap-2 no-underline shrink-0 whitespace-nowrap"
@@ -119,7 +306,7 @@ export const Layout: React.FC = () => {
                 {SITE_META.NAME}
               </span>
               <span
-                className="hidden xl:inline-block rounded border px-1.5 py-0.5 text-[11px] font-medium"
+                className="hidden 2xl:inline-block rounded border px-1.5 py-0.5 text-[11px] font-medium"
                 style={{
                   borderColor: 'var(--border-strong)',
                   color: 'var(--ink-secondary)',
@@ -131,26 +318,40 @@ export const Layout: React.FC = () => {
             </Link>
 
             <nav
+              ref={navContainerRef}
               className="hidden md:flex items-center gap-0.5 lg:gap-1 whitespace-nowrap"
               aria-label="Điều hướng chính"
             >
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={navLinkClass}
-                  style={({ isActive }) =>
-                    activeStyle(
-                      item.to === ROUTES.DASHBOARD ? isDashboardRoute : isActive,
-                      'var(--ink-secondary)'
-                    )
-                  }
-                >
-                  {NAV_ICONS[item.iconKey]}
-                  <span>{item.label}</span>
-                </NavLink>
-              ))}
+              {renderDropdown(
+                'courses',
+                'Khóa học',
+                <BookMarked className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
+                isCoursesActive,
+                ROUTES.HOME
+              )}
+              {renderDropdown(
+                'certifications',
+                'Chứng chỉ',
+                <Award className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
+                isCertsActive,
+                ROUTES.CERTIFICATIONS
+              )}
+              {renderDropdown(
+                'roadmaps',
+                'Lộ trình',
+                <Compass className="h-4 w-4 shrink-0" strokeWidth={1.6} />,
+                isRoadmapsActive,
+                ROUTES.ROADMAPS
+              )}
+              <NavLink
+                to={ROUTES.DASHBOARD}
+                className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium no-underline transition-colors hover:opacity-85"
+                style={activeStyle(isDashboardActive, 'var(--ink-secondary)')}
+                title="Tiến độ & Sổ tay học tập"
+              >
+                <BarChart3 className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+                <span>Sổ tay</span>
+              </NavLink>
             </nav>
           </div>
 
@@ -159,7 +360,7 @@ export const Layout: React.FC = () => {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Tìm kiếm bài học (Ctrl+K)"
-              className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm whitespace-nowrap transition-colors"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 lg:px-3 text-sm whitespace-nowrap transition-colors"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--surface)',
@@ -167,7 +368,7 @@ export const Layout: React.FC = () => {
               }}
             >
               <Search className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-              <span className="hidden sm:inline">Tìm bài học...</span>
+              <span className="hidden lg:inline text-xs">Tìm bài học...</span>
               <kbd
                 className="hidden xl:inline-block rounded border px-1.5 py-0.5 text-[11px] font-mono-tabular"
                 style={{
@@ -181,7 +382,7 @@ export const Layout: React.FC = () => {
             </button>
 
             <div
-              className="hidden sm:flex h-10 items-center rounded-lg border px-2.5 text-xs font-mono-tabular whitespace-nowrap"
+              className="hidden sm:flex h-9 items-center rounded-lg border px-2.5 text-xs font-mono-tabular whitespace-nowrap"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--bg-subtle)',
@@ -194,7 +395,7 @@ export const Layout: React.FC = () => {
 
             <Link
               to={ROUTES.ACCOUNT}
-              className="hidden sm:inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-xs font-medium no-underline whitespace-nowrap transition-colors"
+              className="hidden sm:inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 lg:px-3 text-xs font-medium no-underline whitespace-nowrap transition-colors"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--surface)',
@@ -211,7 +412,7 @@ export const Layout: React.FC = () => {
                     style={{ backgroundColor: syncDotColor }}
                   />
                   <UserIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />
-                  <span className="max-w-[96px] truncate">{user.name}</span>
+                  <span className="max-w-[90px] truncate">{user.name}</span>
                 </>
               ) : (
                 <>
@@ -229,7 +430,7 @@ export const Layout: React.FC = () => {
                   ? 'Chuyển sang nền sáng (Warm Paper)'
                   : 'Chuyển sang nền tối (Warm Obsidian)'
               }
-              className="flex h-10 w-10 items-center justify-center rounded-lg border transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border transition-colors"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--surface)',
@@ -248,7 +449,7 @@ export const Layout: React.FC = () => {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Mở menu điều hướng"
               aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border md:hidden"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--surface)',
@@ -262,37 +463,76 @@ export const Layout: React.FC = () => {
 
         {mobileMenuOpen && (
           <nav
-            className="border-t px-4 py-3 space-y-1 md:hidden"
+            className="border-t px-4 py-3 space-y-4 md:hidden max-h-[80vh] overflow-y-auto"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             aria-label="Menu di động"
           >
-            {NAV_ITEMS.map((item) => (
+            <div>
+              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                Khóa học
+              </div>
+              {submenus.courses.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block rounded-md px-3 py-2 text-sm font-medium no-underline"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div>
+              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                Chứng chỉ & Huy hiệu
+              </div>
+              {submenus.certifications.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block rounded-md px-3 py-2 text-sm font-medium no-underline"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div>
+              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                Lộ trình & Tiến độ
+              </div>
+              {submenus.roadmaps.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block rounded-md px-3 py-2 text-sm font-medium no-underline"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  {item.label}
+                </Link>
+              ))}
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
+                to={ROUTES.DASHBOARD}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm font-medium"
-                style={({ isActive }) =>
-                  activeStyle(
-                    item.to === ROUTES.DASHBOARD ? isDashboardRoute : isActive,
-                    'var(--ink)'
-                  )
-                }
+                className="block rounded-md px-3 py-2 text-sm font-medium no-underline"
+                style={({ isActive }) => activeStyle(isActive, 'var(--ink)')}
               >
-                {item.to === ROUTES.DASHBOARD
-                  ? `${item.mobileLabel} (${completedTotal}/${totalLessonsCount} bài)`
-                  : item.mobileLabel}
+                Tiến độ & Sổ tay ({completedTotal}/{totalLessonsCount} bài)
               </NavLink>
-            ))}
-            <NavLink
-              to={ROUTES.ACCOUNT}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block rounded-md px-3 py-2 text-sm font-medium"
-              style={({ isActive }) => activeStyle(isActive, 'var(--ink)')}
-            >
-              {user ? `Tài khoản: ${user.name}` : 'Đăng nhập / Đồng bộ'}
-            </NavLink>
+              <NavLink
+                to={ROUTES.ACCOUNT}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-md px-3 py-2 text-sm font-medium no-underline"
+                style={({ isActive }) => activeStyle(isActive, 'var(--ink)')}
+              >
+                {user ? `Tài khoản: ${user.name}` : 'Đăng nhập / Đồng bộ'}
+              </NavLink>
+            </div>
           </nav>
         )}
       </header>

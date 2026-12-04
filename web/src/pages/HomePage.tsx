@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
@@ -44,7 +44,11 @@ export const HomePage: React.FC = () => {
   const prefs = useStudyPreferences();
   const dailyLogs = useDailyLogs();
 
-  const [sourceScope, setSourceScope] = useState<SourceScope>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlSource = searchParams.get('source');
+  const sourceScope: SourceScope =
+    urlSource === 'public' || urlSource === 'partner' || urlSource === 'new' ? urlSource : 'all';
+
   const [selectedCategory, setSelectedCategory] = useState<string>(FILTER_ALL);
   const [trackFilter, setTrackFilter] = useState<string>(FILTER_ALL);
   const [progressFilter, setProgressFilter] = useState<'all' | 'active' | 'review' | 'done'>('all');
@@ -140,7 +144,12 @@ export const HomePage: React.FC = () => {
   }, [allStates, catalog]);
 
   const handleScopeChange = (nextScope: SourceScope) => {
-    setSourceScope(nextScope);
+    if (nextScope === 'all') {
+      searchParams.delete('source');
+      setSearchParams(searchParams, { replace: true });
+    } else {
+      setSearchParams({ source: nextScope }, { replace: true });
+    }
     setSelectedCategory(FILTER_ALL);
   };
 
@@ -492,8 +501,7 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              setSourceScope('all');
-              setSelectedCategory(FILTER_ALL);
+              handleScopeChange('all');
               setTrackFilter(FILTER_ALL);
               setProgressFilter('all');
               setQueryText('');

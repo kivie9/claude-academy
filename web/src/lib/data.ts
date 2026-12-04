@@ -5,11 +5,14 @@ import type {
   UpdatesIndexItem,
 } from '../types/academy';
 
+const DATA_VERSION = typeof __DATA_VERSION__ !== 'undefined' ? __DATA_VERSION__ : 'dev';
+
 const DATA_PATHS = {
-  CATALOG: '/data/catalog.json',
-  SEARCH_INDEX: '/data/search-index.json',
-  UPDATES_INDEX: '/data/updates-index.json',
-  course: (courseId: string): string => `/data/courses/${encodeURIComponent(courseId)}.json`,
+  CATALOG: `/data/catalog.json?v=${DATA_VERSION}`,
+  SEARCH_INDEX: `/data/search-index.json?v=${DATA_VERSION}`,
+  UPDATES_INDEX: `/data/updates-index.json?v=${DATA_VERSION}`,
+  course: (courseId: string): string =>
+    `/data/courses/${encodeURIComponent(courseId)}.json?v=${DATA_VERSION}`,
 } as const;
 
 let catalogPromise: Promise<CatalogData> | null = null;

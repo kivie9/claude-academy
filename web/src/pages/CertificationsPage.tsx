@@ -47,10 +47,13 @@ export const CertificationsPage: React.FC = () => {
   useEffect(() => {
     if (!hash || !catalog) return;
     const id = hash.replace(/^#/, '');
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
   }, [hash, catalog]);
 
   const progressMap = useMemo(() => buildCourseProgressMap(allStates), [allStates]);
