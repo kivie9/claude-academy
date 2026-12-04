@@ -666,7 +666,7 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
             }}
           >
             <span className="hidden sm:inline">
-              <strong>Chế độ Soi gốc:</strong> Rê chuột vào bất kỳ đoạn nào để xem nhanh tiếng Anh · Bấm vào đoạn hoặc nút <code className="font-mono-tabular">EN</code> để ghim cố định.
+              <strong>Chế độ Soi gốc:</strong> Rê chuột vào nút <code className="font-mono-tabular">EN</code> ở góc đoạn để xem nhanh tiếng Anh · Bấm vào đoạn hoặc nút <code className="font-mono-tabular">EN</code> để ghim cố định.
             </span>
             <span className="sm:hidden">
               <strong>Chế độ Soi gốc:</strong> Chạm vào bất kỳ đoạn nào hoặc nút <code className="font-mono-tabular">EN</code> để mở/đóng bản gốc tiếng Anh.

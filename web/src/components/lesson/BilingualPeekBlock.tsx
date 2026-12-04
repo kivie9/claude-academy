@@ -88,15 +88,11 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
   const handleBlockPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     setHovered(true);
-    if (mode === 'peek') {
-      scheduleOpen(220);
-    }
   };
 
   const handleBlockPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     setHovered(false);
-    scheduleClose();
   };
 
   const handleBlockClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -139,15 +135,11 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
         }}
         onPointerEnter={(e) => {
           if (e.pointerType !== 'mouse') return;
-          if (!isPeekMode) {
-            scheduleOpen(160);
-          }
+          scheduleOpen(140);
         }}
         onPointerLeave={(e) => {
           if (e.pointerType !== 'mouse') return;
-          if (!isPeekMode) {
-            scheduleClose();
-          }
+          scheduleClose();
         }}
         aria-expanded={pinned}
         aria-label={pinned ? `Ẩn ${headerText}` : `Xem ${headerText}`}
