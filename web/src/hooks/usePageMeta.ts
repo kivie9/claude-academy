@@ -1,11 +1,7 @@
 import { useEffect } from 'react';
+import { SITE_META } from '../constants/academy';
 
-export const SITE_NAME = 'Claude Academy';
-export const DEFAULT_TITLE = 'Claude Academy · Học & Dịch Song ngữ EN / VI';
-export const DEFAULT_DESCRIPTION =
-  'Nền tảng tự học song ngữ Anh - Việt trọn bộ 29 khóa học và 530 bài giảng từ Anthropic / Claude Academy.';
-
-function setMeta(attr: 'name' | 'property', key: string, content: string) {
+function setMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
     el = document.createElement('meta');
@@ -15,7 +11,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-function setLink(rel: string, href: string) {
+function setLink(rel: string, href: string): void {
   let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
   if (!el) {
     el = document.createElement('link');
@@ -25,25 +21,24 @@ function setLink(rel: string, href: string) {
   el.setAttribute('href', href);
 }
 
-function truncate(text: string, max = 160) {
+function truncate(text: string, max: number = SITE_META.META_DESCRIPTION_MAX_LENGTH): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
 }
 
 /**
- * Cập nhật <title>, canonical, meta description và Open Graph / Twitter cho từng trang.
- * Truyền `title` rỗng để dùng tiêu đề mặc định của site.
+ * Update <title>, canonical, meta description, and Open Graph / Twitter tags per route.
  */
 export function usePageMeta(
   title?: string | null,
   description?: string | null,
   ogType: 'website' | 'article' = 'website'
-) {
+): void {
   useEffect(() => {
-    const fullTitle = title ? `${title} · ${SITE_NAME}` : DEFAULT_TITLE;
-    const desc = truncate(description || DEFAULT_DESCRIPTION);
+    const fullTitle = title ? `${title} · ${SITE_META.NAME}` : SITE_META.DEFAULT_TITLE;
+    const desc = truncate(description || SITE_META.DEFAULT_DESCRIPTION);
     const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    const ogImageUrl = `${window.location.origin}/og-image.png`;
+    const ogImageUrl = `${window.location.origin}${SITE_META.OG_IMAGE_PATH}`;
 
     document.title = fullTitle;
     setLink('canonical', canonicalUrl);

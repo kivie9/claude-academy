@@ -80,4 +80,40 @@ Vì domain đã nằm sẵn trên Cloudflare:
 2. **Kiểm tra Nén & Cache:** Mở **DevTools → Network**, tải lại trang và kiểm tra request `/data/catalog.json`:
    - `content-encoding`: `br` (hoặc `zstd`)
    - `cache-control`: `public, max-age=3600, stale-while-revalidate=86400`
-3. **Nếu muốn khóa Private (chỉ nội bộ/cá nhân xem):** Bật **Cloudflare Access** (gói Free hỗ trợ tối đa 50 user) để yêu cầu đăng nhập qua email OTP hoặc Google trước khi vào domain mà không cần chỉnh code ứng dụng.
+## 7. Cấu hình Cloudflare D1 & Better Auth cho Production (Lưu & Đồng bộ tiến độ)
+
+Nếu bạn muốn bật tính năng **Đăng ký / Đăng nhập / Đổi mật khẩu** và **Đồng bộ tiến độ học tập đa thiết bị** trên Cloudflare D1:
+
+1. **Tạo D1 Database trên Cloudflare:**
+
+```powershell
+cd web
+npx wrangler d1 create claude-academy-db
+```
+
+2. **Cập nhật `database_id`:** Copy `database_id` từ output vừa tạo và thay cho `"00000000-0000-0000-0000-000000000000"` trong `web/wrangler.jsonc`.
+3. **Chạy migration lên D1 Production:**
+
+```powershell
+pnpm --dir web run db:migrate:remote
+```
+
+4. **Thiết lập `BETTER_AUTH_SECRET` cho Worker:**
+
+```powershell
+cd web
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+npx wrangler secret put BETTER_AUTH_SECRET
+```
+
+*(Nếu dùng Cloudflare Workers Builds tự động từ GitHub, bạn cũng có thể thêm biến môi trường `BETTER_AUTH_SECRET` trong **Worker → Settings → Variables and Secrets**.)*
+
+5. **Phát triển ở máy local:**
+
+```powershell
+# Tạo file web/.dev.vars từ web/.dev.vars.example và chạy migration local:
+pnpm --dir web run db:migrate:local
+pnpm --dir web run build
+pnpm --dir web run dev:worker
+```
+

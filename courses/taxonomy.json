@@ -1,0 +1,778 @@
+{
+  "generated_at": "2026-12-04",
+  "sources": [
+    "https://anthropic.skilljar.com/",
+    "https://academy.claude.com/courses",
+    "https://anthropic-partners.skilljar.com/"
+  ],
+  "certifications": [
+    {
+      "id": "claude-certified-associate-foundations",
+      "title": "Claude Certified Associate – Foundations",
+      "title_vi": "Chứng chỉ Claude Certified Associate – Foundations",
+      "role": "claude-associate",
+      "level": "foundations",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations",
+      "exam_url": "https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification",
+      "description": "Header Navigation",
+      "description_vi": "Chứng chỉ nền tảng dành cho tư vấn viên, quản lý dự án và người dùng nghiệp vụ triển khai quy trình Claude đáng tin cậy.",
+      "course_count": 8,
+      "courses": [
+        {
+          "code": "P01",
+          "folder": "P01-claude-platform-model-foundations",
+          "slug": "claude-platform-model-foundations",
+          "title": "Claude Platform & Model Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P02",
+          "folder": "P02-prompting-task-execution",
+          "slug": "prompting-task-execution",
+          "title": "Prompting & Task Execution",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P03",
+          "folder": "P03-evaluating-validating-claudes-output",
+          "slug": "evaluating-validating-claudes-output",
+          "title": "Evaluating & Validating Claude's Output",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P04",
+          "folder": "P04-workflow-integration-solution-design",
+          "slug": "workflow-integration-solution-design",
+          "title": "Workflow Integration & Solution Design",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P05",
+          "folder": "P05-configuration-knowledge-management",
+          "slug": "configuration-knowledge-management",
+          "title": "Configuration & Knowledge Management",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P06",
+          "folder": "P06-governance-risk-responsible-use",
+          "slug": "governance-risk-responsible-use",
+          "title": "Governance, Risk & Responsible Use",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P07",
+          "folder": "P07-troubleshooting-optimization",
+          "slug": "troubleshooting-optimization",
+          "title": "Troubleshooting & Optimization",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P08",
+          "folder": "P08-course-summary-next-steps",
+          "slug": "course-summary-next-steps",
+          "title": "Course Summary & Next Steps",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-certified-developer-foundations",
+      "title": "Claude Certified Developer – Foundations",
+      "title_vi": "Chứng chỉ Claude Certified Developer – Foundations",
+      "role": "claude-developer",
+      "level": "foundations",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+      "exam_url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+      "description": "Header Navigation",
+      "description_vi": "Chứng chỉ nền tảng cho lập trình viên xây dựng ứng dụng, agent, MCP và evals chuẩn production trên Claude.",
+      "course_count": 5,
+      "courses": [
+        {
+          "code": "P09",
+          "folder": "P09-mso-foundations",
+          "slug": "mso-foundations",
+          "title": "MSO Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P10",
+          "folder": "P10-production-grade-prompting-agents-tool-use",
+          "slug": "production-grade-prompting-agents-tool-use",
+          "title": "Production-Grade Prompting, Agents & Tool Use",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P11",
+          "folder": "P11-claude-code-mcp-integration",
+          "slug": "claude-code-mcp-integration",
+          "title": "Claude Code, MCP & Integration",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P12",
+          "folder": "P12-production-engineering-evals-security",
+          "slug": "production-engineering-evals-security",
+          "title": "Production Engineering, Evals & Security",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P13",
+          "folder": "P13-accelerators-ip-contribution",
+          "slug": "accelerators-ip-contribution",
+          "title": "Accelerators & IP Contribution",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-certified-developer-professional",
+      "title": "Claude Certified Developer – Professional",
+      "title_vi": "Chứng chỉ Claude Certified Developer – Professional",
+      "role": "claude-developer",
+      "level": "professional",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-professional",
+      "exam_url": null,
+      "description": "Header Navigation",
+      "description_vi": "Chứng chỉ chuyên sâu cho kỹ sư vận hành hệ thống Claude & AI agent ở quy mô production: kiến trúc, độ tin cậy, observability, bảo mật và tối ưu chi phí/độ trễ.",
+      "course_count": 8,
+      "courses": [
+        {
+          "code": "P14",
+          "folder": "P14-production-integration-reliability-and-knowledge-grounding",
+          "slug": "production-integration-reliability-and-knowledge-grounding",
+          "title": "Production Integration, Reliability, and Knowledge Grounding",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P15",
+          "folder": "P15-advanced-agent-architecture-and-orchestration",
+          "slug": "advanced-agent-architecture-and-orchestration",
+          "title": "Advanced Agent Architecture and Orchestration",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P16",
+          "folder": "P16-observability-and-production-monitoring",
+          "slug": "observability-and-production-monitoring",
+          "title": "Observability and Production Monitoring",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P17",
+          "folder": "P17-evaluation-engineering-and-quality-assurance",
+          "slug": "evaluation-engineering-and-quality-assurance",
+          "title": "Evaluation Engineering and Quality Assurance",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P18",
+          "folder": "P18-runtime-guardrails-and-production-security",
+          "slug": "runtime-guardrails-and-production-security",
+          "title": "Runtime Guardrails and Production Security",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P19",
+          "folder": "P19-advanced-debugging-and-incident-response",
+          "slug": "advanced-debugging-and-incident-response",
+          "title": "Advanced Debugging and Incident Response",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P20",
+          "folder": "P20-agent-fleet-operations-for-software-delivery",
+          "slug": "agent-fleet-operations-for-software-delivery",
+          "title": "Agent Fleet Operations for Software Delivery",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P21",
+          "folder": "P21-cost-and-latency-optimization-at-scale",
+          "slug": "cost-and-latency-optimization-at-scale",
+          "title": "Cost and Latency Optimization at Scale",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-certified-architect-foundations",
+      "title": "Claude Certified Architect – Foundations",
+      "title_vi": "Chứng chỉ Claude Certified Architect – Foundations",
+      "role": "claude-architect",
+      "level": "foundations",
+      "url": "https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses",
+      "exam_url": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
+      "description": "Header Navigation",
+      "description_vi": "Chứng chỉ nền tảng cho kiến trúc sư giải pháp Claude — sử dụng trọn bộ 7 khóa cốt lõi đã có sẵn trong kho Public Academy.",
+      "course_count": 7,
+      "courses": [
+        {
+          "code": "06",
+          "folder": "06-ai-fluency-framework-foundations",
+          "slug": "ai-fluency-framework-foundations",
+          "title": "AI Fluency: Framework & Foundations",
+          "source": "public_academy"
+        },
+        {
+          "code": "07",
+          "folder": "07-claude-with-the-anthropic-api",
+          "slug": "claude-with-the-anthropic-api",
+          "title": "Building with the Claude API",
+          "source": "public_academy"
+        },
+        {
+          "code": "13",
+          "folder": "13-claude-with-google-vertex",
+          "slug": "claude-with-google-vertex",
+          "title": "Claude on Google Cloud",
+          "source": "public_academy"
+        },
+        {
+          "code": "05",
+          "folder": "05-claude-code-in-action",
+          "slug": "claude-code-in-action",
+          "title": "Claude Code in Action",
+          "source": "public_academy"
+        },
+        {
+          "code": "01",
+          "folder": "01-claude-101",
+          "slug": "claude-101",
+          "title": "Claude 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "12",
+          "folder": "12-claude-in-amazon-bedrock",
+          "slug": "claude-in-amazon-bedrock",
+          "title": "Claude with Amazon Bedrock",
+          "source": "public_academy"
+        },
+        {
+          "code": "08",
+          "folder": "08-introduction-to-model-context-protocol",
+          "slug": "introduction-to-model-context-protocol",
+          "title": "Introduction to Model Context Protocol",
+          "source": "public_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-certified-architect-professional",
+      "title": "Claude Certified Architect – Professional",
+      "title_vi": "Chứng chỉ Claude Certified Architect – Professional",
+      "role": "claude-architect",
+      "level": "professional",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
+      "exam_url": "https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification",
+      "description": "Header Navigation",
+      "description_vi": "Chứng chỉ kiến trúc sư cao cấp: thiết kế giải pháp doanh nghiệp, tích hợp production, an toàn AI, GTM và nâng cao năng suất đội ngũ.",
+      "course_count": 5,
+      "courses": [
+        {
+          "code": "P22",
+          "folder": "P22-claude-platform-solution-design",
+          "slug": "claude-platform-solution-design",
+          "title": "Claude Platform & Solution Design",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P23",
+          "folder": "P23-enterprise-integration-production",
+          "slug": "enterprise-integration-production",
+          "title": "Enterprise Integration & Production",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P24",
+          "folder": "P24-responsible-ai-safety-risk-for-architects",
+          "slug": "responsible-ai-safety-risk-for-architects",
+          "title": "Responsible AI, Safety & Risk for Architects",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P25",
+          "folder": "P25-stakeholder-engagement-lifecycle-gtm",
+          "slug": "stakeholder-engagement-lifecycle-gtm",
+          "title": "Stakeholder Engagement, Lifecycle & GTM",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P26",
+          "folder": "P26-developer-productivity-enablement",
+          "slug": "developer-productivity-enablement",
+          "title": "Team Enablement & Operational Productivity",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "partner-badge-claude-code",
+      "title": "Claude Partner Badge: Claude Code",
+      "title_vi": "Huy hiệu Đối tác: Claude Code Delivery Readiness",
+      "role": "claude-architect",
+      "level": "badge",
+      "url": "https://anthropic-partners.skilljar.com/path/partner-badge-claude-code",
+      "exam_url": "https://anthropic-partners.skilljar.com/claude-code-delivery-readiness-assessment",
+      "description": "Header Navigation",
+      "description_vi": "Lộ trình 10 học phần chuẩn bị triển khai Claude Code cho khách hàng doanh nghiệp (từ nền tảng, kiến trúc, mở rộng đến Capstone & Đánh giá).",
+      "course_count": 10,
+      "courses": [
+        {
+          "code": "P27",
+          "folder": "P27-product-foundations",
+          "slug": "product-foundations",
+          "title": "Product Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P28",
+          "folder": "P28-installation-and-environments",
+          "slug": "installation-and-environments",
+          "title": "Installation and Environments",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P29",
+          "folder": "P29-deployment-architecture",
+          "slug": "deployment-architecture",
+          "title": "Deployment Architecture",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P30",
+          "folder": "P30-configuration-and-customization",
+          "slug": "configuration-and-customization",
+          "title": "Configuration and Customization",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P31",
+          "folder": "P31-extensibility-course",
+          "slug": "extensibility-course",
+          "title": "Extensibility",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P32",
+          "folder": "P32-security-and-governance",
+          "slug": "security-and-governance",
+          "title": "Security and Governance",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P33",
+          "folder": "P33-administration-and-measurement",
+          "slug": "administration-and-measurement",
+          "title": "Administration and Measurement",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P34",
+          "folder": "P34-delivery-methodology",
+          "slug": "delivery-methodology",
+          "title": "Delivery Methodology",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P35",
+          "folder": "P35-capstone-course",
+          "slug": "capstone-course",
+          "title": "Claude Partner Badge: Claude Code Capstone",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P36",
+          "folder": "P36-claude-code-delivery-readiness-assessment",
+          "slug": "claude-code-delivery-readiness-assessment",
+          "title": "Claude Partner Badge: Claude Code Assessment",
+          "source": "partner_academy"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "claude-associate",
+      "title": "Claude Associate",
+      "title_vi": "Vai trò: Claude Associate (Tư vấn & Nghiệp vụ)",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-associate",
+      "description": "Header Navigation",
+      "description_vi": "Dành cho tư vấn viên, chuyên viên nghiệp vụ và điều phối triển khai: thiết kế lại quy trình làm việc với Claude và hướng dẫn đội ngũ.",
+      "target_certifications": [
+        "claude-certified-associate-foundations"
+      ],
+      "course_count": 8,
+      "courses": [
+        {
+          "code": "18",
+          "folder": "18-ai-capabilities-and-limitations",
+          "slug": "ai-capabilities-and-limitations",
+          "title": "AI Capabilities and Limitations",
+          "source": "public_academy"
+        },
+        {
+          "code": "01",
+          "folder": "01-claude-101",
+          "slug": "claude-101",
+          "title": "Claude 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "P01",
+          "folder": "P01-claude-platform-model-foundations",
+          "slug": "claude-platform-model-foundations",
+          "title": "Claude Platform & Model Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P02",
+          "folder": "P02-prompting-task-execution",
+          "slug": "prompting-task-execution",
+          "title": "Prompting & Task Execution",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P03",
+          "folder": "P03-evaluating-validating-claudes-output",
+          "slug": "evaluating-validating-claudes-output",
+          "title": "Evaluating & Validating Claude's Output",
+          "source": "partner_academy"
+        },
+        {
+          "code": "04",
+          "folder": "04-introduction-to-claude-cowork",
+          "slug": "introduction-to-claude-cowork",
+          "title": "Introduction to Claude Cowork",
+          "source": "public_academy"
+        },
+        {
+          "code": "P04",
+          "folder": "P04-workflow-integration-solution-design",
+          "slug": "workflow-integration-solution-design",
+          "title": "Workflow Integration & Solution Design",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P06",
+          "folder": "P06-governance-risk-responsible-use",
+          "slug": "governance-risk-responsible-use",
+          "title": "Governance, Risk & Responsible Use",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-developer",
+      "title": "Claude Developer",
+      "title_vi": "Vai trò: Claude Developer (Lập trình viên AI)",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-developer",
+      "description": "Header Navigation",
+      "description_vi": "Dành cho kỹ sư phần mềm xây dựng, đánh giá và vận hành AI agent trên Claude API, Claude Code và MCP.",
+      "target_certifications": [
+        "claude-certified-developer-foundations",
+        "claude-certified-developer-professional"
+      ],
+      "course_count": 9,
+      "courses": [
+        {
+          "code": "18",
+          "folder": "18-ai-capabilities-and-limitations",
+          "slug": "ai-capabilities-and-limitations",
+          "title": "AI Capabilities and Limitations",
+          "source": "public_academy"
+        },
+        {
+          "code": "20",
+          "folder": "20-ai-fluency-for-builders",
+          "slug": "ai-fluency-for-builders",
+          "title": "AI Fluency for Builders",
+          "source": "public_academy"
+        },
+        {
+          "code": "P01",
+          "folder": "P01-claude-platform-model-foundations",
+          "slug": "claude-platform-model-foundations",
+          "title": "Claude Platform & Model Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "03",
+          "folder": "03-claude-platform-101",
+          "slug": "claude-platform-101",
+          "title": "Claude Platform 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "02",
+          "folder": "02-claude-code-101",
+          "slug": "claude-code-101",
+          "title": "Claude Code 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "05",
+          "folder": "05-claude-code-in-action",
+          "slug": "claude-code-in-action",
+          "title": "Claude Code in Action",
+          "source": "public_academy"
+        },
+        {
+          "code": "08",
+          "folder": "08-introduction-to-model-context-protocol",
+          "slug": "introduction-to-model-context-protocol",
+          "title": "Introduction to Model Context Protocol",
+          "source": "public_academy"
+        },
+        {
+          "code": "16",
+          "folder": "16-introduction-to-agent-skills",
+          "slug": "introduction-to-agent-skills",
+          "title": "Introduction to agent skills",
+          "source": "public_academy"
+        },
+        {
+          "code": "17",
+          "folder": "17-introduction-to-subagents",
+          "slug": "introduction-to-subagents",
+          "title": "Introduction to subagents",
+          "source": "public_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-architect",
+      "title": "Claude Architect",
+      "title_vi": "Vai trò: Claude Architect (Kiến trúc sư Giải pháp)",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-architect",
+      "description": "Header Navigation",
+      "description_vi": "Dành cho Solution Architect: đánh giá bài toán khách hàng, chọn nền tảng triển khai, thiết kế kiến trúc agentic và bảo vệ phương án kỹ thuật.",
+      "target_certifications": [
+        "claude-certified-architect-foundations",
+        "claude-certified-architect-professional",
+        "partner-badge-claude-code"
+      ],
+      "course_count": 10,
+      "courses": [
+        {
+          "code": "18",
+          "folder": "18-ai-capabilities-and-limitations",
+          "slug": "ai-capabilities-and-limitations",
+          "title": "AI Capabilities and Limitations",
+          "source": "public_academy"
+        },
+        {
+          "code": "20",
+          "folder": "20-ai-fluency-for-builders",
+          "slug": "ai-fluency-for-builders",
+          "title": "AI Fluency for Builders",
+          "source": "public_academy"
+        },
+        {
+          "code": "P01",
+          "folder": "P01-claude-platform-model-foundations",
+          "slug": "claude-platform-model-foundations",
+          "title": "Claude Platform & Model Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "03",
+          "folder": "03-claude-platform-101",
+          "slug": "claude-platform-101",
+          "title": "Claude Platform 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "02",
+          "folder": "02-claude-code-101",
+          "slug": "claude-code-101",
+          "title": "Claude Code 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "08",
+          "folder": "08-introduction-to-model-context-protocol",
+          "slug": "introduction-to-model-context-protocol",
+          "title": "Introduction to Model Context Protocol",
+          "source": "public_academy"
+        },
+        {
+          "code": "17",
+          "folder": "17-introduction-to-subagents",
+          "slug": "introduction-to-subagents",
+          "title": "Introduction to subagents",
+          "source": "public_academy"
+        },
+        {
+          "code": "P27",
+          "folder": "P27-product-foundations",
+          "slug": "product-foundations",
+          "title": "Product Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P29",
+          "folder": "P29-deployment-architecture",
+          "slug": "deployment-architecture",
+          "title": "Deployment Architecture",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P34",
+          "folder": "P34-delivery-methodology",
+          "slug": "delivery-methodology",
+          "title": "Delivery Methodology",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-fde",
+      "title": "Claude Forward Deployed Engineer",
+      "title_vi": "Vai trò: Claude Forward Deployed Engineer (FDE)",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-fde",
+      "description": "Header Navigation",
+      "description_vi": "Dành cho kỹ sư triển khai thực địa: đưa khách hàng từ use-case đầu tiên đến bản pilot chạy thật tại doanh nghiệp.",
+      "target_certifications": [
+        "claude-certified-developer-foundations",
+        "partner-badge-claude-code"
+      ],
+      "course_count": 10,
+      "courses": [
+        {
+          "code": "18",
+          "folder": "18-ai-capabilities-and-limitations",
+          "slug": "ai-capabilities-and-limitations",
+          "title": "AI Capabilities and Limitations",
+          "source": "public_academy"
+        },
+        {
+          "code": "20",
+          "folder": "20-ai-fluency-for-builders",
+          "slug": "ai-fluency-for-builders",
+          "title": "AI Fluency for Builders",
+          "source": "public_academy"
+        },
+        {
+          "code": "P01",
+          "folder": "P01-claude-platform-model-foundations",
+          "slug": "claude-platform-model-foundations",
+          "title": "Claude Platform & Model Foundations",
+          "source": "partner_academy"
+        },
+        {
+          "code": "03",
+          "folder": "03-claude-platform-101",
+          "slug": "claude-platform-101",
+          "title": "Claude Platform 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "02",
+          "folder": "02-claude-code-101",
+          "slug": "claude-code-101",
+          "title": "Claude Code 101",
+          "source": "public_academy"
+        },
+        {
+          "code": "05",
+          "folder": "05-claude-code-in-action",
+          "slug": "claude-code-in-action",
+          "title": "Claude Code in Action",
+          "source": "public_academy"
+        },
+        {
+          "code": "08",
+          "folder": "08-introduction-to-model-context-protocol",
+          "slug": "introduction-to-model-context-protocol",
+          "title": "Introduction to Model Context Protocol",
+          "source": "public_academy"
+        },
+        {
+          "code": "16",
+          "folder": "16-introduction-to-agent-skills",
+          "slug": "introduction-to-agent-skills",
+          "title": "Introduction to agent skills",
+          "source": "public_academy"
+        },
+        {
+          "code": "P34",
+          "folder": "P34-delivery-methodology",
+          "slug": "delivery-methodology",
+          "title": "Delivery Methodology",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P37",
+          "folder": "P37-driving-enterprise-adoption-of-claude",
+          "slug": "driving-enterprise-adoption-of-claude",
+          "title": "Driving enterprise adoption of Claude",
+          "source": "partner_academy"
+        }
+      ]
+    },
+    {
+      "id": "claude-sales",
+      "title": "Claude Sales",
+      "title_vi": "Vai trò: Claude Sales (Kinh doanh Giải pháp Doanh nghiệp)",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-sales",
+      "description": "Header Navigation",
+      "description_vi": "Dành cho đội ngũ kinh doanh & phát triển thị trường: tư vấn giá trị và bán giải pháp Claude cho khách hàng doanh nghiệp.",
+      "target_certifications": [
+        "claude-certified-associate-foundations"
+      ],
+      "course_count": 2,
+      "courses": [
+        {
+          "code": "P38",
+          "folder": "P38-selling-claude-to-enterprises",
+          "slug": "selling-claude-to-enterprises",
+          "title": "Introduction to selling with Claude - Part 1",
+          "source": "partner_academy"
+        },
+        {
+          "code": "P39",
+          "folder": "P39-selling-claude-to-enterprises-level-2",
+          "slug": "selling-claude-to-enterprises-level-2",
+          "title": "Introduction to selling with Claude - Part 2",
+          "source": "partner_academy"
+        }
+      ]
+    }
+  ],
+  "role_guides": [
+    {
+      "id": "consultants",
+      "title": "Consultants",
+      "title_vi": "Hướng dẫn cho Tư vấn viên (Consultants)",
+      "url": "https://anthropic-partners.skilljar.com/page/reading-list-consultants",
+      "recommended_role": "claude-associate",
+      "description_vi": "Lộ trình đọc cho chuyên gia tư vấn quản trị & kinh doanh định hình bài toán ứng dụng Claude."
+    },
+    {
+      "id": "adoption-and-change-leads",
+      "title": "Adoption and change leads",
+      "title_vi": "Hướng dẫn cho Quản lý Chuyển đổi (Adoption & Change Leads)",
+      "url": "https://anthropic-partners.skilljar.com/page/reading-list-adoption-and-change-leads",
+      "recommended_role": "claude-associate",
+      "description_vi": "Dành cho người phụ trách đào tạo, enablement và quản trị thay đổi khi triển khai Claude toàn công ty."
+    },
+    {
+      "id": "practice-leads",
+      "title": "Practice leads",
+      "title_vi": "Hướng dẫn cho Trưởng bộ phận Thực hành (Practice Leads)",
+      "url": "https://anthropic-partners.skilljar.com/page/reading-list-practice-leads",
+      "recommended_role": "claude-architect",
+      "description_vi": "Dành cho người xây dựng năng lực triển khai Claude trong công ty đối tác."
+    },
+    {
+      "id": "technical-pre-sales",
+      "title": "Technical pre-sales",
+      "title_vi": "Hướng dẫn cho Kỹ sư Tiền bán hàng (Technical Pre-sales)",
+      "url": "https://anthropic-partners.skilljar.com/page/reading-list-technical-pre-sales",
+      "recommended_role": "claude-architect",
+      "description_vi": "Dành cho Solution Engineer, Pre-sales Architect và Technical Account Lead."
+    }
+  ]
+}

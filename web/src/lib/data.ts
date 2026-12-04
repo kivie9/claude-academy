@@ -5,16 +5,34 @@ import type {
   UpdatesIndexItem,
 } from '../types/academy';
 
+const DATA_PATHS = {
+  CATALOG: '/data/catalog.json',
+  SEARCH_INDEX: '/data/search-index.json',
+  UPDATES_INDEX: '/data/updates-index.json',
+  course: (courseId: string): string => `/data/courses/${encodeURIComponent(courseId)}.json`,
+} as const;
+
 let catalogPromise: Promise<CatalogData> | null = null;
 let searchIndexPromise: Promise<SearchIndexItem[]> | null = null;
 let updatesIndexPromise: Promise<UpdatesIndexItem[]> | null = null;
 const courseCache = new Map<string, Promise<CourseFull>>();
 
+async function fetchJson<T>(url: string, errorMessage: string): Promise<T> {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`${errorMessage} (${res.status})`);
+  }
+  return res.json() as Promise<T>;
+}
+
 export function fetchCatalog(): Promise<CatalogData> {
   if (!catalogPromise) {
-    catalogPromise = fetch('/data/catalog.json').then((res) => {
-      if (!res.ok) throw new Error(`Không tải được catalog.json (${res.status})`);
-      return res.json();
+    catalogPromise = fetchJson<CatalogData>(
+      DATA_PATHS.CATALOG,
+      'Không tải được catalog.json'
+    ).catch((err) => {
+      catalogPromise = null;
+      throw err;
     });
   }
   return catalogPromise;
@@ -23,9 +41,13 @@ export function fetchCatalog(): Promise<CatalogData> {
 export function fetchCourse(courseId: string): Promise<CourseFull> {
   const cached = courseCache.get(courseId);
   if (cached) return cached;
-  const p = fetch(`/data/courses/${encodeURIComponent(courseId)}.json`).then((res) => {
-    if (!res.ok) throw new Error(`Không tìm thấy khóa học "${courseId}" (${res.status})`);
-    return res.json();
+
+  const p = fetchJson<CourseFull>(
+    DATA_PATHS.course(courseId),
+    `Không tìm thấy khóa học "${courseId}"`
+  ).catch((err) => {
+    courseCache.delete(courseId);
+    throw err;
   });
   courseCache.set(courseId, p);
   return p;
@@ -34,16 +56,19 @@ export function fetchCourse(courseId: string): Promise<CourseFull> {
 export function prefetchCourse(courseId: string): void {
   if (!courseCache.has(courseId)) {
     fetchCourse(courseId).catch(() => {
-      courseCache.delete(courseId);
+      // fetchCourse already evicts the failed entry from courseCache
     });
   }
 }
 
 export function fetchSearchIndex(): Promise<SearchIndexItem[]> {
   if (!searchIndexPromise) {
-    searchIndexPromise = fetch('/data/search-index.json').then((res) => {
-      if (!res.ok) throw new Error(`Không tải được search-index.json (${res.status})`);
-      return res.json();
+    searchIndexPromise = fetchJson<SearchIndexItem[]>(
+      DATA_PATHS.SEARCH_INDEX,
+      'Không tải được search-index.json'
+    ).catch((err) => {
+      searchIndexPromise = null;
+      throw err;
     });
   }
   return searchIndexPromise;
@@ -51,9 +76,12 @@ export function fetchSearchIndex(): Promise<SearchIndexItem[]> {
 
 export function fetchUpdatesIndex(): Promise<UpdatesIndexItem[]> {
   if (!updatesIndexPromise) {
-    updatesIndexPromise = fetch('/data/updates-index.json').then((res) => {
-      if (!res.ok) throw new Error(`Không tải được updates-index.json (${res.status})`);
-      return res.json();
+    updatesIndexPromise = fetchJson<UpdatesIndexItem[]>(
+      DATA_PATHS.UPDATES_INDEX,
+      'Không tải được updates-index.json'
+    ).catch((err) => {
+      updatesIndexPromise = null;
+      throw err;
     });
   }
   return updatesIndexPromise;

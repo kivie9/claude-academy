@@ -147,14 +147,40 @@ export interface UpdatesIndexItem {
   updates: string[];
 }
 
+export type LessonStatus = 'not_started' | 'in_progress' | 'completed';
+
 export interface LessonUserState {
+  status?: LessonStatus;
   completed?: boolean;
   completedAt?: string;
+  needsReview?: boolean;
+  reviewMarkedAt?: string;
+  scrollPercent?: number;
+  lastSectionId?: string;
   titleVi?: string;
   blocksVi?: Record<string, string>;
   transcriptVi?: Record<string, string>;
   notes?: string;
+  timeSpentSec?: number;
+  lastVisitedAt?: string;
   updatedAt?: string;
+}
+
+export interface RecentLessonItem {
+  courseId: string;
+  courseTitle: string;
+  lessonSlug: string;
+  lessonTitle: string;
+  visitedAt: string;
+  scrollPercent?: number;
+}
+
+export interface StudyDailyLog {
+  date: string; // YYYY-MM-DD (local timezone)
+  minutesSpent: number;
+  lessonsCompleted: number;
+  lessonsVisited: number;
+  updatedAt: string;
 }
 
 export interface StudyPreferences {
@@ -163,6 +189,9 @@ export interface StudyPreferences {
   readingModeUserSet?: boolean;
   fontSize: number; // px, 14..20
   sidebarOpen: boolean;
+  activeRoadmapId?: string | null;
+  weeklyLessonGoal?: number;
+  dailyMinutesGoal?: number;
   lastVisited?: {
     courseId: string;
     courseTitle: string;
@@ -170,12 +199,31 @@ export interface StudyPreferences {
     lessonTitle: string;
     visitedAt: string;
   };
+  recentLessons?: RecentLessonItem[];
+  updatedAt?: string;
 }
 
 export interface StudyBackupPayload {
-  version: 1;
+  version: 1 | 2;
   exportedAt: string;
   preferences: StudyPreferences;
   courseTitlesVi: Record<string, string>;
   lessons: Record<string, LessonUserState>; // key = `${courseId}/${lessonSlug}`
+  dailyLogs?: Record<string, StudyDailyLog>;
+}
+
+export type SyncStatus = 'guest' | 'idle' | 'syncing' | 'synced' | 'offline' | 'error';
+
+export interface CourseProgressCounts {
+  completedCount: number;
+  inProgressCount: number;
+  reviewCount: number;
+  translatedLessonsCount: number;
+  notesCount: number;
+}
+
+export interface FlatLessonRef {
+  sectionIndex: number;
+  sectionTitle: string;
+  lesson: LessonData;
 }

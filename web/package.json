@@ -7,12 +7,19 @@
     "sync-data": "node scripts/build-data.mjs",
     "predev": "node scripts/build-data.mjs",
     "dev": "vite",
+    "dev:worker": "wrangler dev --port 8787",
     "prebuild": "node scripts/build-data.mjs",
-    "build": "tsc -b && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "build": "pnpm run typecheck && vite build",
     "preview": "vite preview --port 4173 --host 127.0.0.1",
-    "deploy": "pnpm run build && npx wrangler deploy"
+    "db:migrate:local": "wrangler d1 migrations apply claude-academy-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply claude-academy-db --remote",
+    "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -21,12 +28,14 @@
     "remark-gfm": "^4.0.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.2",
-    "vite": "^6.0.11"
+    "vite": "^6.0.11",
+    "wrangler": "^4.170.0"
   }
 }

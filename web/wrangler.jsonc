@@ -1,10 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "claude-academy-vn",
-  "main": "worker.js",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   // Đổi thành false sau khi đã gắn Custom Domain để tránh index trùng bản *.workers.dev
   "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "claude-academy-db",
+      "database_id": "101dccf6-aeb2-4a61-9672-622faee403c7",
+      "migrations_dir": "migrations"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

@@ -1,107 +1,128 @@
-import React, { useEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
+  Bookmark,
   Captions,
   CheckCircle2,
   Circle,
+  Clock,
   ExternalLink,
   FileQuestion,
   Video,
 } from 'lucide-react';
-import { fetchCourse } from '../lib/data';
-import { usePageMeta } from '../lib/usePageMeta';
+import { ErrorBanner } from '../components/ErrorBanner';
+import { PageSkeleton } from '../components/PageSkeleton';
+import { DEFAULT_STATS, ROUTES } from '../constants/academy';
+import { useCourse } from '../hooks/useCourse';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { useAllLessonStates } from '../hooks/useStudyStore';
+import { decodeHtmlAmp, isTranslatableBlock } from '../lib/markdown';
 import {
-  getAllLessonStates,
+  deriveLessonStatus,
   getCourseProgressCounts,
-  subscribeStore,
+  lessonStorageKey,
   toggleLessonCompleted,
+  toggleLessonNeedsReview,
 } from '../lib/storage';
-import type { CourseFull, LessonUserState } from '../types/academy';
 
 export const CoursePage: React.FC = () => {
   const { courseId = '' } = useParams();
-  const [course, setCourse] = useState<CourseFull | null>(null);
-  const [error, setError] = useState('');
-  const [allStates, setAllStates] = useState<Record<string, LessonUserState>>(getAllLessonStates);
-
-  useEffect(() => {
-    setCourse(null);
-    setError('');
-    fetchCourse(courseId)
-      .then((c) => {
-        setCourse(c);
-      })
-      .catch((err) => setError(err.message));
-  }, [courseId]);
-
+  const { course, error } = useCourse(courseId);
+  const allStates = useAllLessonStates();
 
   usePageMeta(
     course ? course.titleVi || course.title : null,
     course ? course.taglineVi || course.tagline : null
   );
 
-  useEffect(() => {
-    return subscribeStore(() => {
-      setAllStates(getAllLessonStates());
-    });
-  }, []);
+  const progress = useMemo(() => {
+    if (!course) return { completedCount: 0, translatedLessonsCount: 0, notesCount: 0 };
+    return getCourseProgressCounts(course.id, allStates);
+  }, [course, allStates]);
+
+  const nextLesson = useMemo(() => {
+    if (!course) return { slug: '', label: 'Bắt đầu học từ Bài 1.1', resume: false };
+    let latestInProgress: { slug: string; label: string; visitedAt: string } | null = null;
+    for (const sec of course.sections) {
+      for (const les of sec.lessons) {
+        const st = allStates[lessonStorageKey(course.id, les.slug)];
+        if (deriveLessonStatus(st) === 'in_progress') {
+          const visitedAt = st?.lastVisitedAt || st?.updatedAt || '';
+          if (!latestInProgress || visitedAt > latestInProgress.visitedAt) {
+            latestInProgress = {
+              slug: les.slug,
+              label: `Đọc tiếp: ${sec.index}.${les.index} ${les.titleVi || les.title}`,
+              visitedAt,
+            };
+          }
+        }
+      }
+    }
+    if (latestInProgress) {
+      return { slug: latestInProgress.slug, label: latestInProgress.label, resume: true };
+    }
+    for (const sec of course.sections) {
+      for (const les of sec.lessons) {
+        const st = allStates[lessonStorageKey(course.id, les.slug)];
+        if (!st?.completed) {
+          return {
+            slug: les.slug,
+            label:
+              progress.completedCount > 0
+                ? `Tiếp tục học: ${sec.index}.${les.index} ${les.titleVi || les.title}`
+                : 'Bắt đầu học từ Bài 1.1',
+            resume: false,
+          };
+        }
+      }
+    }
+    return { slug: course.firstLessonSlug, label: 'Bắt đầu học từ Bài 1.1', resume: false };
+  }, [course, allStates, progress.completedCount]);
+
+  const lessonTranslationStats = useMemo(() => {
+    const map = new Map<string, { translatableCount: number; viCount: number }>();
+    if (!course) return map;
+    for (const sec of course.sections) {
+      for (const les of sec.lessons) {
+        const translatableBlocks = les.blocks.filter(isTranslatableBlock);
+        const viCount = translatableBlocks.filter((b) => (b.vi || '').trim().length > 0).length;
+        map.set(les.slug, { translatableCount: translatableBlocks.length, viCount });
+      }
+    }
+    return map;
+  }, [course]);
 
   if (error) {
     return (
-      <div className="mx-auto max-w-4xl px-6 py-12">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm" style={{ color: 'var(--accent)' }}>
-          <ArrowLeft className="h-4 w-4" /> Quay lại danh sách khóa học
-        </Link>
-        <div
-          className="mt-4 rounded-xl border p-6 text-sm"
-          style={{ borderColor: 'var(--callout-border)', backgroundColor: 'var(--callout-bg)' }}
-        >
-          {error}
-        </div>
-      </div>
+      <ErrorBanner
+        message={error}
+        backTo={ROUTES.HOME}
+        backLabel="Quay lại danh sách khóa học"
+      />
     );
   }
 
   if (!course) {
-    return (
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <div className="h-40 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--bg-subtle)' }} />
-        <div className="mt-6 h-80 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--bg-subtle)' }} />
-      </div>
-    );
+    return <PageSkeleton />;
   }
 
-  const { completedCount, translatedLessonsCount } = getCourseProgressCounts(course.id, allStates);
   const currentTitleVi = course.titleVi;
   const effectiveTranslatedCount = Math.max(
-    translatedLessonsCount,
+    progress.translatedLessonsCount,
     course.preTranslatedLessons || 0
   );
-
-  // Find first uncompleted lesson for "Continue / Start"
-  let nextLessonSlug = course.firstLessonSlug;
-  let nextLessonLabel = 'Bắt đầu học từ Bài 1.1';
-  outer: for (const sec of course.sections) {
-    for (const les of sec.lessons) {
-      const st = allStates[`${course.id}/${les.slug}`];
-      if (!st?.completed) {
-        nextLessonSlug = les.slug;
-        if (completedCount > 0) {
-          nextLessonLabel = `Tiếp tục học: ${sec.index}.${les.index} ${les.titleVi || les.title}`;
-        }
-        break outer;
-      }
-    }
-  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <nav className="flex items-center gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
-        <Link to="/" className="no-underline hover:underline" style={{ color: 'var(--ink-secondary)' }}>
-          29 Khóa học
+        <Link
+          to={ROUTES.HOME}
+          className="no-underline hover:underline"
+          style={{ color: 'var(--ink-secondary)' }}
+        >
+          {DEFAULT_STATS.TOTAL_COURSES} Khóa học
         </Link>
         <span>/</span>
         <span className="font-mono-tabular">{course.code}</span>
@@ -109,7 +130,6 @@ export const CoursePage: React.FC = () => {
         <span>{course.category}</span>
       </nav>
 
-      {/* Course Header */}
       <header className="mt-4 border-b pb-7" style={{ borderColor: 'var(--border)' }}>
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -147,19 +167,22 @@ export const CoursePage: React.FC = () => {
         )}
 
         {(course.taglineVi || course.tagline) && (
-          <p className="mt-3 max-w-3xl text-[15.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+          <p
+            className="mt-3 max-w-3xl text-[15.5px] leading-relaxed"
+            style={{ color: 'var(--ink-secondary)' }}
+          >
             {course.taglineVi || course.tagline}
           </p>
         )}
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          {nextLessonSlug && (
+          {nextLesson.slug && (
             <Link
-              to={`/course/${course.id}/${nextLessonSlug}`}
+              to={`${ROUTES.lessonPath(course.id, nextLesson.slug)}${nextLesson.resume ? '?resume=1' : ''}`}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white no-underline transition-colors"
               style={{ backgroundColor: 'var(--accent)' }}
             >
-              <span>{nextLessonLabel}</span>
+              <span>{nextLesson.label}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           )}
@@ -183,7 +206,7 @@ export const CoursePage: React.FC = () => {
             style={{ color: 'var(--ink-secondary)' }}
           >
             <span>
-              Hoàn thành: <strong>{completedCount}/{course.totalLessons}</strong>
+              Hoàn thành: <strong>{progress.completedCount}/{course.totalLessons}</strong>
             </span>
             <span>
               Đã dịch VI: <strong>{effectiveTranslatedCount}/{course.totalLessons}</strong>
@@ -192,7 +215,6 @@ export const CoursePage: React.FC = () => {
         </div>
       </header>
 
-      {/* Course Overview Blocks */}
       {(course.about.length > 0 ||
         course.learningObjectives.length > 0 ||
         course.prerequisites.length > 0) && (
@@ -203,7 +225,11 @@ export const CoursePage: React.FC = () => {
                 Giới thiệu khóa học (About)
               </h2>
               {(course.aboutVi.length ? course.aboutVi : course.about).map((p, idx) => (
-                <p key={idx} className="text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                <p
+                  key={idx}
+                  className="text-sm leading-relaxed"
+                  style={{ color: 'var(--ink-secondary)' }}
+                >
                   {p}
                 </p>
               ))}
@@ -214,7 +240,10 @@ export const CoursePage: React.FC = () => {
             <div className="card-elevated p-5 sm:p-6 space-y-5">
               {course.learningObjectives.length > 0 && (
                 <div>
-                  <h2 className="font-serif-editorial text-xl font-medium" style={{ color: 'var(--ink)' }}>
+                  <h2
+                    className="font-serif-editorial text-xl font-medium"
+                    style={{ color: 'var(--ink)' }}
+                  >
                     Mục tiêu học tập
                   </h2>
                   <ul className="mt-2 space-y-1.5 text-sm" style={{ color: 'var(--ink-secondary)' }}>
@@ -223,7 +252,10 @@ export const CoursePage: React.FC = () => {
                       : course.learningObjectives
                     ).map((obj, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
+                        <span
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: 'var(--accent)' }}
+                        />
                         <span>{obj}</span>
                       </li>
                     ))}
@@ -251,7 +283,6 @@ export const CoursePage: React.FC = () => {
         </section>
       )}
 
-      {/* Curriculum Sections */}
       <section className="pt-7">
         <div className="flex items-baseline justify-between">
           <h2 className="font-serif-editorial text-2xl font-medium">
@@ -264,10 +295,7 @@ export const CoursePage: React.FC = () => {
 
         <div className="mt-5 space-y-5">
           {course.sections.map((sec) => (
-            <div
-              key={sec.index}
-              className="card-elevated overflow-hidden"
-            >
+            <div key={sec.index} className="card-elevated overflow-hidden">
               <div
                 className="border-b px-5 py-3.5"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
@@ -277,7 +305,7 @@ export const CoursePage: React.FC = () => {
                     Chương {sec.index}: {sec.titleVi || sec.title}
                     {sec.titleVi && sec.titleVi !== sec.title && (
                       <span className="ml-2 text-xs font-normal" style={{ color: 'var(--ink-muted)' }}>
-                        ({sec.title.replace(/&amp;/g, '&')})
+                        ({decodeHtmlAmp(sec.title)})
                       </span>
                     )}
                   </h3>
@@ -289,7 +317,10 @@ export const CoursePage: React.FC = () => {
                   </span>
                 </div>
                 {(sec.summaryVi || sec.summary) && (
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                  <p
+                    className="mt-1 text-xs leading-relaxed"
+                    style={{ color: 'var(--ink-secondary)' }}
+                  >
                     {sec.summaryVi || sec.summary}
                   </p>
                 )}
@@ -297,15 +328,15 @@ export const CoursePage: React.FC = () => {
 
               <ul className="divide-y" style={{ borderColor: 'var(--border)' }}>
                 {sec.lessons.map((les) => {
-                  const st = allStates[`${course.id}/${les.slug}`] || {};
-                  const done = Boolean(st.completed);
-                  const translatableBlocks = les.blocks.filter(
-                    (b) =>
-                      (b.type === 'prose' || b.type === 'heading') &&
-                      !/^!\[[^\]]*\]\([^\)]+\)$/.test(b.en.trim())
-                  );
-                  const translatableCount = translatableBlocks.length;
-                  const viCount = translatableBlocks.filter((b) => (b.vi || '').trim().length > 0).length;
+                  const st = allStates[lessonStorageKey(course.id, les.slug)];
+                  const status = deriveLessonStatus(st);
+                  const done = status === 'completed';
+                  const inProgress = status === 'in_progress';
+                  const needsReview = Boolean(st?.needsReview);
+                  const scrollPct = st?.scrollPercent || 0;
+                  const trStat = lessonTranslationStats.get(les.slug);
+                  const translatableCount = trStat?.translatableCount ?? 0;
+                  const viCount = trStat?.viCount ?? 0;
                   const titleVi = les.titleVi;
 
                   return (
@@ -322,13 +353,15 @@ export const CoursePage: React.FC = () => {
                       >
                         {done ? (
                           <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--success)' }} />
+                        ) : inProgress ? (
+                          <Clock className="h-5 w-5" style={{ color: 'var(--accent)' }} />
                         ) : (
                           <Circle className="h-5 w-5" style={{ color: 'var(--border-strong)' }} />
                         )}
                       </button>
 
                       <Link
-                        to={`/course/${course.id}/${les.slug}`}
+                        to={`${ROUTES.lessonPath(course.id, les.slug)}${inProgress ? '?resume=1' : ''}`}
                         className="flex min-w-0 flex-1 items-center justify-between gap-4 no-underline"
                         style={{ color: 'var(--ink)' }}
                       >
@@ -354,9 +387,20 @@ export const CoursePage: React.FC = () => {
                         </div>
 
                         <div
-                          className="flex shrink-0 items-center gap-2.5 text-xs"
+                          className="flex shrink-0 items-center gap-2 text-xs"
                           style={{ color: 'var(--ink-muted)' }}
                         >
+                          {inProgress && scrollPct > 0 && (
+                            <span
+                              className="font-mono-tabular rounded px-1.5 py-0.5 text-[11px] font-medium"
+                              style={{
+                                backgroundColor: 'var(--accent-soft)',
+                                color: 'var(--accent)',
+                              }}
+                            >
+                              {scrollPct}%
+                            </span>
+                          )}
                           {viCount > 0 && translatableCount > 0 && (
                             <span
                               className="font-mono-tabular rounded px-1.5 py-0.5 text-[11px]"
@@ -392,6 +436,20 @@ export const CoursePage: React.FC = () => {
                           )}
                         </div>
                       </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleLessonNeedsReview(course.id, les.slug)}
+                        aria-label={needsReview ? 'Bỏ đánh dấu cần ôn lại' : 'Đánh dấu cần ôn lại'}
+                        title={needsReview ? 'Đang đánh dấu cần ôn lại' : 'Đánh dấu cần ôn lại'}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors"
+                        style={{
+                          color: needsReview ? 'var(--callout-border)' : 'var(--ink-muted)',
+                          backgroundColor: needsReview ? 'var(--callout-bg)' : 'transparent',
+                        }}
+                      >
+                        <Bookmark className="h-4 w-4" fill={needsReview ? 'currentColor' : 'none'} />
+                      </button>
                     </li>
                   );
                 })}

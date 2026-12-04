@@ -1,37 +1,64 @@
-import React, { useEffect, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
-import { fetchCatalog, fetchUpdatesIndex } from '../lib/data';
-import { usePageMeta } from '../lib/usePageMeta';
-import type { CatalogData, UpdatesIndexItem } from '../types/academy';
+import { ErrorBanner } from '../components/ErrorBanner';
 import { MarkdownView } from '../components/MarkdownView';
+import { ROUTES } from '../constants/academy';
+import { useCatalog } from '../hooks/useCatalog';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { fetchUpdatesIndex } from '../lib/data';
+import type { UpdatesIndexItem } from '../types/academy';
 
 export const UpdatesPage: React.FC = () => {
-  const [catalog, setCatalog] = useState<CatalogData | null>(null);
+  const { catalog, error: catalogError } = useCatalog();
   const [updates, setUpdates] = useState<UpdatesIndexItem[]>([]);
+  const [updatesError, setUpdatesError] = useState('');
   const [filterText, setFilterText] = useState('');
+  const deferredFilter = useDeferredValue(filterText);
 
-  usePageMeta('Cập nhật SDK & Model', 'Tổng hợp breaking changes về model mặc định và phiên bản SDK mới so với bài giảng gốc của Claude Academy.');
+  usePageMeta(
+    'Cập nhật SDK & Model',
+    'Tổng hợp breaking changes về model mặc định và phiên bản SDK mới so với bài giảng gốc của Claude Academy.'
+  );
 
   useEffect(() => {
-    fetchCatalog().then(setCatalog);
-    fetchUpdatesIndex().then(setUpdates);
+    let cancelled = false;
+    fetchUpdatesIndex()
+      .then((data) => {
+        if (!cancelled) setUpdates(data);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setUpdatesError(err instanceof Error ? err.message : 'Không tải được danh sách cập nhật.');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const filtered = updates.filter((u) => {
-    const q = filterText.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      u.courseTitle.toLowerCase().includes(q) ||
-      u.lessonTitle.toLowerCase().includes(q) ||
-      u.updates.some((x) => x.toLowerCase().includes(q))
+  const filtered = useMemo(() => {
+    const q = deferredFilter.trim().toLowerCase();
+    if (!q) return updates;
+    return updates.filter(
+      (u) =>
+        u.courseTitle.toLowerCase().includes(q) ||
+        u.lessonTitle.toLowerCase().includes(q) ||
+        u.updates.some((x) => x.toLowerCase().includes(q))
     );
-  });
+  }, [updates, deferredFilter]);
+
+  if (catalogError || updatesError) {
+    return <ErrorBanner message={catalogError || updatesError} />;
+  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <header className="border-b pb-6" style={{ borderColor: 'var(--border)' }}>
-        <p className="text-xs font-medium uppercase tracking-[0.12em]" style={{ color: 'var(--callout-border)' }}>
+        <p
+          className="text-xs font-medium uppercase tracking-[0.12em]"
+          style={{ color: 'var(--callout-border)' }}
+        >
           Bảng tra cứu đính chính kỹ thuật
         </p>
         <h1 className="font-serif-editorial mt-2 text-3xl font-medium sm:text-4xl">
@@ -44,11 +71,10 @@ export const UpdatesPage: React.FC = () => {
         </p>
       </header>
 
-      {/* Breaking changes cheat sheet table */}
       {catalog && (
         <section className="mt-7">
           <h2 className="font-serif-editorial text-2xl font-medium">
-            9 thay đổi quan trọng cần biết trước khi chạy code
+            {catalog.breakingChanges.length} thay đổi quan trọng cần biết trước khi chạy code
           </h2>
           <div
             className="mt-4 overflow-x-auto rounded-xl border"
@@ -56,7 +82,12 @@ export const UpdatesPage: React.FC = () => {
           >
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr style={{ backgroundColor: 'var(--bg-subtle)', borderBottom: '1px solid var(--border)' }}>
+                <tr
+                  style={{
+                    backgroundColor: 'var(--bg-subtle)',
+                    borderBottom: '1px solid var(--border)',
+                  }}
+                >
                   <th className="px-4 py-3 font-semibold">Chủ đề</th>
                   <th className="px-4 py-3 font-semibold">Code cũ trong video</th>
                   <th className="px-4 py-3 font-semibold">Cập nhật mới trên Claude Academy</th>
@@ -66,10 +97,16 @@ export const UpdatesPage: React.FC = () => {
                 {catalog.breakingChanges.map((row, idx) => (
                   <tr key={idx} style={{ borderColor: 'var(--border)' }}>
                     <td className="px-4 py-3 font-medium">{row.topic}</td>
-                    <td className="px-4 py-3 font-mono-tabular text-xs" style={{ color: 'var(--ink-secondary)' }}>
+                    <td
+                      className="px-4 py-3 font-mono-tabular text-xs"
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
                       {row.legacy}
                     </td>
-                    <td className="px-4 py-3 text-xs font-medium" style={{ color: 'var(--accent)' }}>
+                    <td
+                      className="px-4 py-3 text-xs font-medium"
+                      style={{ color: 'var(--accent)' }}
+                    >
                       {row.updated}
                     </td>
                   </tr>
@@ -80,7 +117,6 @@ export const UpdatesPage: React.FC = () => {
         </section>
       )}
 
-      {/* All lessons with update callouts */}
       <section className="mt-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-serif-editorial text-2xl font-medium">
@@ -91,6 +127,7 @@ export const UpdatesPage: React.FC = () => {
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
             placeholder="Lọc theo khóa hoặc từ khóa (haiku, prefill, mcp)..."
+            aria-label="Lọc cập nhật theo khóa hoặc từ khóa"
             className="min-h-[38px] w-full sm:w-80 rounded-lg border px-3 text-sm outline-none"
             style={{
               borderColor: 'var(--border)',
@@ -109,7 +146,10 @@ export const UpdatesPage: React.FC = () => {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-mono-tabular text-xs font-medium" style={{ color: 'var(--accent)' }}>
+                  <span
+                    className="font-mono-tabular text-xs font-medium"
+                    style={{ color: 'var(--accent)' }}
+                  >
                     Khóa {item.courseCode} · {item.courseTitle}
                   </span>
                   <h3 className="font-serif-editorial mt-0.5 text-lg font-medium">
@@ -117,7 +157,7 @@ export const UpdatesPage: React.FC = () => {
                   </h3>
                 </div>
                 <Link
-                  to={`/course/${item.courseId}/${item.lessonSlug}`}
+                  to={ROUTES.lessonPath(item.courseId, item.lessonSlug)}
                   className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium no-underline"
                   style={{
                     borderColor: 'var(--border-strong)',

@@ -1,47 +1,67 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
+  Bookmark,
   Captions,
   CheckCircle2,
   Compass,
   Filter,
+  Flame,
+  Pin,
 } from 'lucide-react';
-import { fetchCatalog, prefetchCourse } from '../lib/data';
-import { usePageMeta } from '../lib/usePageMeta';
+import { ErrorBanner } from '../components/ErrorBanner';
 import {
-  getAllLessonStates,
-  getCourseProgressCounts,
-  getPreferences,
-  subscribeStore,
-} from '../lib/storage';
-import type { CatalogData, LessonUserState } from '../types/academy';
+  DEFAULT_STATS,
+  FILTER_ALL,
+  HOME_SKELETON_COUNT,
+  ROUTES,
+} from '../constants/academy';
+import { useCatalog } from '../hooks/useCatalog';
+import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  useAllLessonStates,
+  useDailyLogs,
+  useStudyPreferences,
+} from '../hooks/useStudyStore';
+import { prefetchCourse } from '../lib/data';
+import { buildCourseProgressMap, computeStudyStreak } from '../lib/storage';
+import type { CourseSummary } from '../types/academy';
 
 export const HomePage: React.FC = () => {
-  const [catalog, setCatalog] = useState<CatalogData | null>(null);
-  const [error, setError] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-  const [sourceFilter, setSourceFilter] = useState<'all' | 'new'>('all');
-  const [progressFilter, setProgressFilter] = useState<'all' | 'active' | 'done'>('all');
+  const { catalog, error } = useCatalog();
+  const allStates = useAllLessonStates();
+  const prefs = useStudyPreferences();
+  const dailyLogs = useDailyLogs();
 
-  const [allStates, setAllStates] = useState<Record<string, LessonUserState>>(getAllLessonStates);
-  const [prefs, setPrefs] = useState(getPreferences);
+  const [selectedCategory, setSelectedCategory] = useState<string>(FILTER_ALL);
+  const [sourceFilter, setSourceFilter] = useState<'all' | 'new'>('all');
+  const [progressFilter, setProgressFilter] = useState<'all' | 'active' | 'review' | 'done'>('all');
 
   usePageMeta(null);
 
-  useEffect(() => {
-    fetchCatalog()
-      .then(setCatalog)
-      .catch((err) => setError(err.message));
-  }, []);
+  const progressMap = useMemo(() => buildCourseProgressMap(allStates), [allStates]);
+  const streakStats = useMemo(() => computeStudyStreak(dailyLogs), [dailyLogs]);
 
-  useEffect(() => {
-    return subscribeStore(() => {
-      setAllStates(getAllLessonStates());
-      setPrefs(getPreferences());
-    });
-  }, []);
+  const pinnedRoadmap = useMemo(() => {
+    if (!catalog || !prefs.activeRoadmapId) return null;
+    const rm = catalog.roadmaps.find((r) => r.id === prefs.activeRoadmapId);
+    if (!rm) return null;
+    const byCode = new Map<string, CourseSummary>(catalog.courses.map((c) => [c.code, c]));
+    const courses = rm.courseCodes
+      .map((code) => byCode.get(code))
+      .filter((c): c is CourseSummary => Boolean(c));
+    const totalLessons = courses.reduce((s, c) => s + c.totalLessons, 0);
+    const doneLessons = courses.reduce(
+      (s, c) => s + (progressMap.get(c.id)?.completedCount ?? 0),
+      0
+    );
+    const nextCourse = courses.find(
+      (c) => (progressMap.get(c.id)?.completedCount ?? 0) < c.totalLessons
+    );
+    return { rm, totalLessons, doneLessons, nextCourse };
+  }, [catalog, prefs.activeRoadmapId, progressMap]);
 
   const categories = useMemo(() => {
     if (!catalog) return [];
@@ -52,13 +72,27 @@ export const HomePage: React.FC = () => {
     return Array.from(counts.entries());
   }, [catalog]);
 
+  const newCoursesCount = useMemo(() => {
+    if (!catalog) return 0;
+    return catalog.courses.filter((c) => c.isNewOnAcademy).length;
+  }, [catalog]);
+
   const filteredCourses = useMemo(() => {
     if (!catalog) return [];
     return catalog.courses.filter((c) => {
-      if (selectedCategory !== 'ALL' && c.category !== selectedCategory) return false;
+      if (selectedCategory !== FILTER_ALL && c.category !== selectedCategory) return false;
       if (sourceFilter === 'new' && !c.isNewOnAcademy) return false;
-      const { completedCount } = getCourseProgressCounts(c.id, allStates);
-      if (progressFilter === 'active' && (completedCount === 0 || completedCount >= c.totalLessons)) {
+      const entry = progressMap.get(c.id);
+      const completedCount = entry?.completedCount ?? 0;
+      const inProgressCount = entry?.inProgressCount ?? 0;
+      const reviewCount = entry?.reviewCount ?? 0;
+      if (
+        progressFilter === 'active' &&
+        (completedCount >= c.totalLessons || (completedCount === 0 && inProgressCount === 0))
+      ) {
+        return false;
+      }
+      if (progressFilter === 'review' && reviewCount === 0) {
         return false;
       }
       if (progressFilter === 'done' && completedCount < c.totalLessons) {
@@ -66,7 +100,7 @@ export const HomePage: React.FC = () => {
       }
       return true;
     });
-  }, [catalog, selectedCategory, sourceFilter, progressFilter, allStates]);
+  }, [catalog, selectedCategory, sourceFilter, progressFilter, progressMap]);
 
   const overallStats = useMemo(() => {
     const values = Object.values(allStates);
@@ -81,25 +115,23 @@ export const HomePage: React.FC = () => {
   }, [allStates, catalog]);
 
   if (error) {
-    return (
-      <div className="mx-auto max-w-4xl px-6 py-16">
-        <div
-          className="rounded-xl border p-6 text-sm"
-          style={{ borderColor: 'var(--callout-border)', backgroundColor: 'var(--callout-bg)', color: 'var(--callout-ink)' }}
-        >
-          Lỗi tải dữ liệu khóa học: {error}
-        </div>
-      </div>
-    );
+    return <ErrorBanner message={`Lỗi tải dữ liệu khóa học: ${error}`} />;
   }
 
   if (!catalog) {
     return (
       <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6">
-        <div className="h-28 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--bg-subtle)' }} />
+        <div
+          className="h-28 animate-pulse rounded-xl"
+          style={{ backgroundColor: 'var(--bg-subtle)' }}
+        />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-48 animate-pulse rounded-xl" style={{ backgroundColor: 'var(--bg-subtle)' }} />
+          {Array.from({ length: HOME_SKELETON_COUNT }).map((_, i) => (
+            <div
+              key={i}
+              className="h-48 animate-pulse rounded-xl"
+              style={{ backgroundColor: 'var(--bg-subtle)' }}
+            />
           ))}
         </div>
       </div>
@@ -108,7 +140,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 sm:py-10">
-      {/* Study Desk Header */}
       <section className="border-b pb-7" style={{ borderColor: 'var(--border)' }}>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -119,10 +150,11 @@ export const HomePage: React.FC = () => {
               Kho tự học cá nhân · Anthropic & Claude Academy
             </p>
             <h1 className="font-serif-editorial mt-2 text-3xl font-medium sm:text-4xl">
-              Trọn bộ 29 khóa học AI, đọc song ngữ Anh – Việt.
+              Trọn bộ {catalog.totalCourses} khóa học AI, đọc song ngữ Anh – Việt.
             </h1>
             <p className="mt-2.5 text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
-              Hợp nhất đầy đủ nội dung từ Skilljar và Claude Academy mới: 530 bài giảng chi tiết,
+              Hợp nhất đầy đủ nội dung từ Skilljar và Claude Academy mới: {catalog.totalLessons} bài
+              giảng chi tiết,
               {` ${catalog.totalTranscripts} `}bài có phụ đề/lời giảng video, và
               {` ${catalog.totalUpdates} `}cảnh báo cập nhật SDK/Model mới nhất.
             </p>
@@ -159,11 +191,10 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Continue Studying Banner or Quick Start */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           {prefs.lastVisited ? (
             <Link
-              to={`/course/${prefs.lastVisited.courseId}/${prefs.lastVisited.lessonSlug}`}
+              to={ROUTES.lessonPath(prefs.lastVisited.courseId, prefs.lastVisited.lessonSlug)}
               className="group inline-flex items-center justify-between gap-4 rounded-lg border px-4 py-2.5 text-sm no-underline transition-colors"
               style={{
                 borderColor: 'var(--border-strong)',
@@ -190,7 +221,7 @@ export const HomePage: React.FC = () => {
             </Link>
           ) : (
             <Link
-              to="/course/02-claude-code-101"
+              to={ROUTES.coursePath(DEFAULT_STATS.QUICK_START_COURSE_ID)}
               className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white no-underline transition-colors"
               style={{ backgroundColor: 'var(--accent)' }}
             >
@@ -199,28 +230,71 @@ export const HomePage: React.FC = () => {
             </Link>
           )}
 
-          <Link
-            to="/roadmaps"
-            className="inline-flex items-center gap-1.5 text-sm font-medium no-underline hover:underline"
-            style={{ color: 'var(--ink-secondary)' }}
-          >
-            <Compass className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-            <span>Xem gợi ý 5 lộ trình học từ cơ bản đến nâng cao</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            {streakStats.currentStreak > 0 && (
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold no-underline"
+                style={{
+                  borderColor: 'var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--accent)',
+                }}
+              >
+                <Flame className="h-3.5 w-3.5" />
+                <span>Streak {streakStats.currentStreak} ngày</span>
+              </Link>
+            )}
+            <Link
+              to={ROUTES.ROADMAPS}
+              className="inline-flex items-center gap-1.5 text-sm font-medium no-underline hover:underline"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              <Compass className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+              <span>
+                Xem gợi ý {catalog.roadmaps.length} lộ trình học
+              </span>
+            </Link>
+          </div>
         </div>
+
+        {pinnedRoadmap && (
+          <div
+            className="mt-4 flex flex-col gap-2.5 rounded-xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0 text-xs">
+              <Pin className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+              <span className="font-semibold truncate">{pinnedRoadmap.rm.title}</span>
+              <span className="font-mono-tabular shrink-0" style={{ color: 'var(--ink-muted)' }}>
+                {pinnedRoadmap.doneLessons}/{pinnedRoadmap.totalLessons} bài
+              </span>
+            </div>
+            {pinnedRoadmap.nextCourse && (
+              <Link
+                to={ROUTES.coursePath(pinnedRoadmap.nextCourse.id)}
+                className="inline-flex items-center gap-1 text-xs font-semibold no-underline hover:underline shrink-0"
+                style={{ color: 'var(--accent)' }}
+              >
+                <span>Bước tiếp theo: {pinnedRoadmap.nextCourse.titleVi || pinnedRoadmap.nextCourse.title}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
+        )}
       </section>
 
-      {/* Filter Toolbar */}
       <section className="py-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setSelectedCategory('ALL')}
+            onClick={() => setSelectedCategory(FILTER_ALL)}
             className="min-h-[36px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors"
             style={{
-              borderColor: selectedCategory === 'ALL' ? 'var(--accent)' : 'var(--border)',
-              backgroundColor: selectedCategory === 'ALL' ? 'var(--accent-soft)' : 'var(--surface)',
-              color: selectedCategory === 'ALL' ? 'var(--accent)' : 'var(--ink-secondary)',
+              borderColor: selectedCategory === FILTER_ALL ? 'var(--accent)' : 'var(--border)',
+              backgroundColor:
+                selectedCategory === FILTER_ALL ? 'var(--accent-soft)' : 'var(--surface)',
+              color: selectedCategory === FILTER_ALL ? 'var(--accent)' : 'var(--ink-secondary)',
             }}
           >
             Tất cả ({catalog.courses.length})
@@ -260,12 +334,14 @@ export const HomePage: React.FC = () => {
               color: sourceFilter === 'new' ? 'var(--accent)' : 'var(--ink-secondary)',
             }}
           >
-            5 Khóa mới trên Academy
+            {newCoursesCount} Khóa mới trên Academy
           </button>
           <select
             aria-label="Lọc theo tiến độ học"
             value={progressFilter}
-            onChange={(e) => setProgressFilter(e.target.value as 'all' | 'active' | 'done')}
+            onChange={(e) =>
+              setProgressFilter(e.target.value as 'all' | 'active' | 'review' | 'done')
+            }
             className="min-h-[34px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
             style={{
               borderColor: 'var(--border)',
@@ -275,26 +351,30 @@ export const HomePage: React.FC = () => {
           >
             <option value="all">Mọi trạng thái học</option>
             <option value="active">Đang học dở</option>
+            <option value="review">Có bài cần ôn lại</option>
             <option value="done">Đã hoàn thành</option>
           </select>
         </div>
       </section>
 
-      {/* Course Grid */}
       {filteredCourses.length === 0 ? (
         <div
           className="rounded-xl border p-12 text-center text-sm"
-          style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink-secondary)' }}
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface)',
+            color: 'var(--ink-secondary)',
+          }}
         >
           Không có khóa học nào khớp bộ lọc hiện tại.
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredCourses.map((course) => {
-            const { completedCount, translatedLessonsCount } = getCourseProgressCounts(
-              course.id,
-              allStates
-            );
+            const counts = progressMap.get(course.id);
+            const completedCount = counts?.completedCount ?? 0;
+            const reviewCount = counts?.reviewCount ?? 0;
+            const translatedLessonsCount = counts?.translatedLessonsCount ?? 0;
             const pct =
               course.totalLessons > 0
                 ? Math.round((completedCount / course.totalLessons) * 100)
@@ -310,12 +390,10 @@ export const HomePage: React.FC = () => {
             return (
               <Link
                 key={course.id}
-                to={`/course/${course.id}`}
+                to={ROUTES.coursePath(course.id)}
                 onMouseEnter={() => prefetchCourse(course.id)}
                 className="card-interactive group flex flex-col justify-between p-5 no-underline"
-                style={{
-                  color: 'var(--ink)',
-                }}
+                style={{ color: 'var(--ink)' }}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -396,6 +474,16 @@ export const HomePage: React.FC = () => {
                         >
                           <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.6} />
                           <span className="font-mono-tabular">{course.totalUpdates}</span>
+                        </span>
+                      )}
+                      {reviewCount > 0 && (
+                        <span
+                          className="inline-flex items-center gap-0.5"
+                          style={{ color: 'var(--callout-border)' }}
+                          title={`${reviewCount} bài đánh dấu cần ôn lại`}
+                        >
+                          <Bookmark className="h-3.5 w-3.5" strokeWidth={1.7} />
+                          <span className="font-mono-tabular">{reviewCount}</span>
                         </span>
                       )}
                       {pct === 100 && (

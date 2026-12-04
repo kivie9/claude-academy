@@ -1,76 +1,145 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, BookOpen, CheckCircle2, FileQuestion, Search, Video, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  FileQuestion,
+  Search,
+  Video,
+  X,
+} from 'lucide-react';
+import { DEFAULT_STATS, ROUTES, SEARCH_CONFIG, UI_TIMING } from '../constants/academy';
 import { fetchSearchIndex } from '../lib/data';
 import type { SearchIndexItem } from '../types/academy';
 
 interface SearchModalProps {
-  open: boolean;
   onClose: () => void;
 }
 
-export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
+interface IndexedSearchItem {
+  item: SearchIndexItem;
+  titleLow: string;
+  titleViLow: string;
+  courseLow: string;
+  headLow: string;
+  haystack: string;
+}
+
+export const SearchModal: React.FC<SearchModalProps> = React.memo(({ onClose }) => {
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [items, setItems] = useState<SearchIndexItem[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
 
   useEffect(() => {
-    if (!open) return;
+    let cancelled = false;
     setLoading(true);
+    setError('');
     fetchSearchIndex()
-      .then((data) => setItems(data))
-      .finally(() => setLoading(false));
-    setTimeout(() => inputRef.current?.focus(), 30);
-  }, [open]);
+      .then((data) => {
+        if (!cancelled) setItems(data);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Không tải được chỉ mục tìm kiếm.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return items.slice(0, 14);
-    const terms = q.split(/\s+/).filter(Boolean);
-    const scored: { item: SearchIndexItem; score: number }[] = [];
+    const focusTimer = window.setTimeout(
+      () => inputRef.current?.focus(),
+      UI_TIMING.SEARCH_FOCUS_DELAY_MS
+    );
 
-    for (const it of items) {
+    const onWindowKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onWindowKeyDown);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onWindowKeyDown);
+    };
+  }, [onClose]);
+
+  const indexedItems = useMemo<IndexedSearchItem[]>(() => {
+    return items.map((it) => {
       const titleLow = it.lessonTitle.toLowerCase();
       const titleViLow = (it.lessonTitleVi || '').toLowerCase();
       const courseLow = it.courseTitle.toLowerCase();
       const secLow = it.sectionTitle.toLowerCase();
       const headLow = it.headings.join(' ').toLowerCase();
       const excerptLow = it.excerpt.toLowerCase();
-      const haystack = `${it.courseCode} ${courseLow} ${secLow} ${titleLow} ${titleViLow} ${headLow} ${excerptLow}`;
+      return {
+        item: it,
+        titleLow,
+        titleViLow,
+        courseLow,
+        headLow,
+        haystack: `${it.courseCode} ${courseLow} ${secLow} ${titleLow} ${titleViLow} ${headLow} ${excerptLow}`,
+      };
+    });
+  }, [items]);
 
-      if (!terms.every((t) => haystack.includes(t))) continue;
+  const results = useMemo<SearchIndexItem[]>(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    if (!q) return items.slice(0, SEARCH_CONFIG.DEFAULT_LIMIT);
 
-      let score = 1;
-      if (titleLow.includes(q) || titleViLow.includes(q)) score += 12;
-      if (terms.every((t) => titleLow.includes(t))) score += 6;
-      if (courseLow.includes(q)) score += 4;
-      if (headLow.includes(q)) score += 3;
-      scored.push({ item: it, score });
+    const terms = q.split(/\s+/).filter(Boolean);
+    const { WEIGHTS } = SEARCH_CONFIG;
+    const scored: { item: SearchIndexItem; score: number }[] = [];
+
+    for (const entry of indexedItems) {
+      if (!terms.every((t) => entry.haystack.includes(t))) continue;
+
+      let score = WEIGHTS.BASE;
+      if (entry.titleLow.includes(q) || entry.titleViLow.includes(q)) {
+        score += WEIGHTS.EXACT_TITLE;
+      }
+      if (terms.every((t) => entry.titleLow.includes(t))) {
+        score += WEIGHTS.ALL_TITLE_TERMS;
+      }
+      if (entry.courseLow.includes(q)) {
+        score += WEIGHTS.COURSE_MATCH;
+      }
+      if (entry.headLow.includes(q)) {
+        score += WEIGHTS.HEADING_MATCH;
+      }
+      scored.push({ item: entry.item, score });
     }
 
     scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, 28).map((s) => s.item);
-  }, [items, query]);
+    return scored.slice(0, SEARCH_CONFIG.MAX_RESULTS).map((s) => s.item);
+  }, [items, indexedItems, deferredQuery]);
 
   useEffect(() => {
     setActiveIdx(0);
-  }, [query, open]);
+  }, [deferredQuery]);
 
-  if (!open) return null;
+  useEffect(() => {
+    itemRefs.current[activeIdx]?.scrollIntoView({ block: 'nearest' });
+  }, [activeIdx]);
 
-  const handleSelect = (item: SearchIndexItem) => {
+  const handleSelect = (item: SearchIndexItem): void => {
     onClose();
-    navigate(`/course/${item.courseId}/${item.lessonSlug}`);
+    navigate(ROUTES.lessonPath(item.courseId, item.lessonSlug));
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      onClose();
-    } else if (e.key === 'ArrowDown') {
+  const handleKeyDown = (e: React.KeyboardEvent): void => {
+    if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActiveIdx((prev) => Math.min(prev + 1, Math.max(results.length - 1, 0)));
     } else if (e.key === 'ArrowUp') {
@@ -87,7 +156,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[10vh]"
       role="dialog"
       aria-modal="true"
-      aria-label="Tìm kiếm nhanh 530 bài học"
+      aria-label={`Tìm kiếm nhanh ${DEFAULT_STATS.TOTAL_LESSONS} bài học`}
       onClick={onClose}
     >
       <div
@@ -121,10 +190,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
           </button>
         </div>
 
-        <div className="max-h-[62vh] overflow-y-auto p-2">
-          {loading && items.length === 0 ? (
+        <div className="max-h-[62vh] overflow-y-auto p-2" role="listbox" aria-label="Kết quả tìm kiếm">
+          {error ? (
+            <div className="px-4 py-8 text-center text-sm" style={{ color: 'var(--callout-ink)' }}>
+              {error}
+            </div>
+          ) : loading && items.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
-              Đang tải chỉ mục 530 bài học...
+              Đang tải chỉ mục {DEFAULT_STATS.TOTAL_LESSONS} bài học...
             </div>
           ) : results.length === 0 ? (
             <div className="px-4 py-10 text-center text-sm" style={{ color: 'var(--ink-muted)' }}>
@@ -135,8 +208,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
               {results.map((it, idx) => {
                 const active = idx === activeIdx;
                 return (
-                  <li key={`${it.courseId}/${it.lessonSlug}`}>
+                  <li key={`${it.courseId}/${it.lessonSlug}`} role="option" aria-selected={active}>
                     <button
+                      ref={(el) => {
+                        itemRefs.current[idx] = el;
+                      }}
                       type="button"
                       onClick={() => handleSelect(it)}
                       onMouseEnter={() => setActiveIdx(idx)}
@@ -179,10 +255,16 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
                           </p>
                         )}
                       </div>
-                      <div className="flex shrink-0 items-center gap-1.5 pt-1" style={{ color: 'var(--ink-muted)' }}>
+                      <div
+                        className="flex shrink-0 items-center gap-1.5 pt-1"
+                        style={{ color: 'var(--ink-muted)' }}
+                      >
                         {it.hasUpdates && (
                           <span title="Có cập nhật SDK/Model mới">
-                            <AlertTriangle className="h-3.5 w-3.5" style={{ color: 'var(--callout-border)' }} />
+                            <AlertTriangle
+                              className="h-3.5 w-3.5"
+                              style={{ color: 'var(--callout-border)' }}
+                            />
                           </span>
                         )}
                         {it.hasVideo && (
@@ -208,15 +290,21 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose }) => {
 
         <div
           className="flex items-center justify-between border-t px-4 py-2 text-xs"
-          style={{ borderColor: 'var(--border)', color: 'var(--ink-muted)', backgroundColor: 'var(--bg-subtle)' }}
+          style={{
+            borderColor: 'var(--border)',
+            color: 'var(--ink-muted)',
+            backgroundColor: 'var(--bg-subtle)',
+          }}
         >
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5" style={{ color: 'var(--success)' }} />
-            Tìm kiếm tức thì trên toàn bộ 530 bài học
+            Tìm kiếm tức thì trên toàn bộ {DEFAULT_STATS.TOTAL_LESSONS} bài học
           </span>
-          <span className="hidden sm:inline font-mono-tabular">↑↓ Di chuyển · Enter Mở · Esc Đóng</span>
+          <span className="hidden sm:inline font-mono-tabular">
+            ↑↓ Di chuyển · Enter Mở · Esc Đóng
+          </span>
         </div>
       </div>
     </div>
   );
-};
+});

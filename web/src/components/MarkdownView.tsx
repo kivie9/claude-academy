@@ -1,21 +1,40 @@
-import React, { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Check, Copy, X } from 'lucide-react';
+import { UI_TIMING } from '../constants/academy';
+
+const REMARK_PLUGINS = [remarkGfm];
+const CODE_LANGUAGE_RE = /language-([\w-]+)/;
 
 interface CodeBlockProps {
   code: string;
   language?: string;
 }
 
-export const EditorialCodeBlock: React.FC<CodeBlockProps> = ({ code, language }) => {
+export const EditorialCodeBlock: React.FC<CodeBlockProps> = React.memo(({ code, language }) => {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
 
-  const handleCopy = async () => {
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (): Promise<void> => {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+      timerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        timerRef.current = null;
+      }, UI_TIMING.COPY_FEEDBACK_MS);
     } catch {
       // ignore clipboard errors
     }
@@ -61,6 +80,32 @@ export const EditorialCodeBlock: React.FC<CodeBlockProps> = ({ code, language })
       </pre>
     </div>
   );
+});
+
+const STATIC_MARKDOWN_COMPONENTS: Components = {
+  pre({ children }) {
+    return <>{children}</>;
+  },
+  code({ className: codeClass, children, ...props }) {
+    const match = CODE_LANGUAGE_RE.exec(codeClass || '');
+    const text = String(children).replace(/\n$/, '');
+    const isBlock = Boolean(match) || text.includes('\n');
+    if (isBlock) {
+      return <EditorialCodeBlock code={text} language={match?.[1]} />;
+    }
+    return (
+      <code className={codeClass} {...props}>
+        {children}
+      </code>
+    );
+  },
+  a({ href, children, ...props }) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+        {children}
+      </a>
+    );
+  },
 };
 
 interface MarkdownViewProps {
@@ -69,87 +114,76 @@ interface MarkdownViewProps {
   fontSize?: number;
 }
 
-export const MarkdownView: React.FC<MarkdownViewProps> = ({
-  content,
-  className = '',
-  fontSize,
-}) => {
-  const [zoomSrc, setZoomSrc] = useState<{ src: string; alt: string } | null>(null);
+export const MarkdownView: React.FC<MarkdownViewProps> = React.memo(
+  ({ content, className = '', fontSize }) => {
+    const [zoomSrc, setZoomSrc] = useState<{ src: string; alt: string } | null>(null);
 
-  return (
-    <>
-      <div
-        className={`prose-editorial ${className}`}
-        style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
-      >
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            pre({ children }) {
-              return <>{children}</>;
-            },
-            code({ className: codeClass, children, ...props }) {
-              const match = /language-([\w-]+)/.exec(codeClass || '');
-              const text = String(children).replace(/\n$/, '');
-              const isBlock = Boolean(match) || text.includes('\n');
-              if (isBlock) {
-                return <EditorialCodeBlock code={text} language={match?.[1]} />;
-              }
-              return (
-                <code className={codeClass} {...props}>
-                  {children}
-                </code>
-              );
-            },
-            a({ href, children, ...props }) {
-              return (
-                <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
-                  {children}
-                </a>
-              );
-            },
-            img({ src, alt }) {
-              if (!src) return null;
-              return (
-                <img
-                  src={src}
-                  alt={alt || ''}
-                  loading="lazy"
-                  onClick={() => setZoomSrc({ src, alt: alt || '' })}
-                  title="Bấm để phóng to ảnh"
-                />
-              );
-            },
-          }}
-        >
-          {content}
-        </ReactMarkdown>
-      </div>
+    useEffect(() => {
+      if (!zoomSrc) return;
+      const onKey = (e: KeyboardEvent): void => {
+        if (e.key === 'Escape') {
+          setZoomSrc(null);
+        }
+      };
+      window.addEventListener('keydown', onKey);
+      return () => window.removeEventListener('keydown', onKey);
+    }, [zoomSrc]);
 
-      {zoomSrc && (
+    const components = useMemo<Components>(
+      () => ({
+        ...STATIC_MARKDOWN_COMPONENTS,
+        img({ src, alt }) {
+          if (!src) return null;
+          return (
+            <img
+              src={src}
+              alt={alt || ''}
+              loading="lazy"
+              onClick={() => setZoomSrc({ src, alt: alt || '' })}
+              title="Bấm để phóng to ảnh"
+            />
+          );
+        },
+      }),
+      []
+    );
+
+    return (
+      <>
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Xem ảnh phóng to"
-          onClick={() => setZoomSrc(null)}
+          className={`prose-editorial ${className}`}
+          style={fontSize ? { fontSize: `${fontSize}px` } : undefined}
         >
-          <button
-            type="button"
-            onClick={() => setZoomSrc(null)}
-            aria-label="Đóng ảnh"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <img
-            src={zoomSrc.src}
-            alt={zoomSrc.alt}
-            className="max-h-[90vh] max-w-[94vw] rounded-lg object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <ReactMarkdown remarkPlugins={REMARK_PLUGINS} components={components}>
+            {content}
+          </ReactMarkdown>
         </div>
-      )}
-    </>
-  );
-};
+
+        {zoomSrc && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Xem ảnh phóng to"
+            onClick={() => setZoomSrc(null)}
+          >
+            <button
+              type="button"
+              onClick={() => setZoomSrc(null)}
+              aria-label="Đóng ảnh"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <img
+              src={zoomSrc.src}
+              alt={zoomSrc.alt}
+              className="max-h-[90vh] max-w-[94vw] rounded-lg object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+        )}
+      </>
+    );
+  }
+);

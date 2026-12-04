@@ -1,28 +1,51 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
-import { CoursePage } from './pages/CoursePage';
+import { PageSkeleton } from './components/PageSkeleton';
+import { ROUTES } from './constants/academy';
+import { AuthSyncProvider } from './lib/AuthSyncProvider';
 import { HomePage } from './pages/HomePage';
-import { LessonPage } from './pages/LessonPage';
-import { NotebookPage } from './pages/NotebookPage';
-import { RoadmapsPage } from './pages/RoadmapsPage';
-import { UpdatesPage } from './pages/UpdatesPage';
+
+const AccountPage = lazy(() =>
+  import('./pages/AccountPage').then((m) => ({ default: m.AccountPage }))
+);
+const CoursePage = lazy(() =>
+  import('./pages/CoursePage').then((m) => ({ default: m.CoursePage }))
+);
+const LessonPage = lazy(() =>
+  import('./pages/LessonPage').then((m) => ({ default: m.LessonPage }))
+);
+const NotebookPage = lazy(() =>
+  import('./pages/NotebookPage').then((m) => ({ default: m.NotebookPage }))
+);
+const RoadmapsPage = lazy(() =>
+  import('./pages/RoadmapsPage').then((m) => ({ default: m.RoadmapsPage }))
+);
+const UpdatesPage = lazy(() =>
+  import('./pages/UpdatesPage').then((m) => ({ default: m.UpdatesPage }))
+);
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/roadmaps" element={<RoadmapsPage />} />
-          <Route path="/updates" element={<UpdatesPage />} />
-          <Route path="/notebook" element={<NotebookPage />} />
-          <Route path="/course/:courseId" element={<CoursePage />} />
-          <Route path="/course/:courseId/:lessonSlug" element={<LessonPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AuthSyncProvider>
+      <BrowserRouter>
+        <Suspense fallback={<PageSkeleton />}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path={ROUTES.HOME} element={<HomePage />} />
+              <Route path={ROUTES.ROADMAPS} element={<RoadmapsPage />} />
+              <Route path={ROUTES.UPDATES} element={<UpdatesPage />} />
+              <Route path={ROUTES.DASHBOARD} element={<NotebookPage />} />
+              <Route path={ROUTES.NOTEBOOK} element={<NotebookPage defaultTab="notes" />} />
+              <Route path={ROUTES.ACCOUNT} element={<AccountPage />} />
+              <Route path={ROUTES.COURSE_PATTERN} element={<CoursePage />} />
+              <Route path={ROUTES.LESSON_PATTERN} element={<LessonPage />} />
+              <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </AuthSyncProvider>
   );
 };
 
