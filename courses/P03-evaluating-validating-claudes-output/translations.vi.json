@@ -1,0 +1,346 @@
+{
+  "course": {
+    "titleVi": "Đánh giá & Thẩm định Đầu ra của Claude",
+    "taglineVi": "Học cách đánh giá và thẩm định đầu ra của Claude để bạn có thể tự tin chịu trách nhiệm cho mọi sản phẩm mang tên mình.",
+    "aboutVi": [
+      "Học phần này trang bị cho bạn các công cụ cần thiết để tự tin bảo chứng cho những sản phẩm đầu ra của mình. Bạn sẽ học cách đánh giá phản biện đầu ra đối chiếu với nguồn tài liệu và chuẩn mực chuyên môn, nhận diện các dạng lỗi phổ biến như ảo giác (hallucination) và mâu thuẫn nội bộ, đồng thời xác định khi nào kết quả đạt ngưỡng chất lượng yêu cầu. Bạn cũng sẽ học cách tinh chỉnh và điều chỉnh đầu ra của Claude sao cho vừa vặn với đúng bối cảnh sử dụng. Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Giới thiệu",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Năng lực Đánh giá (Discernment)",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Các dạng Lỗi phổ biến",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Kiểm chứng Dữ kiện & Neo nguồn",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Thẩm định Kỹ lưỡng (Diligence)",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Biên tập theo Đối tượng đọc",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Định dạng Đầu ra",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Phân loại Tập Đầu ra",
+      "summaryVi": ""
+    },
+    "9": {
+      "titleVi": "Tự đánh giá",
+      "summaryVi": ""
+    },
+    "10": {
+      "titleVi": "Học phần 3",
+      "summaryVi": ""
+    },
+    "11": {
+      "titleVi": "Điểm chính cần nhớ",
+      "summaryVi": ""
+    },
+    "12": {
+      "titleVi": "Lộ trình Associate",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-evaluating-and-validating-claude-s-output": {
+      "titleVi": "Đánh giá & Thẩm định Đầu ra của Claude",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 3 · Giới thiệu · · · 4 phút*",
+        "b-1": "Claude giúp bạn tiết kiệm hai mươi phút soạn thảo một bản phân tích. Nhưng chỉ một con số bịa đặt trong bản phân tích đó, nếu gửi tới khách hàng hoặc cơ quan quản lý, có thể tiêu tốn nhiều hơn hai mươi phút rất nhiều để khắc phục hậu quả.",
+        "b-2": "Đó là sự bất đối xứng nằm ở trung tâm việc dùng AI trong công việc chuyên môn: thời gian tiết kiệm được thì nhỏ và thấy ngay trước mắt, còn cái giá của một lỗi chưa kiểm chứng thì rất lớn và ập đến sau đó.",
+        "b-3": "Đây là phần chiếm tỷ trọng lớn nhất trong kỳ thi chứng chỉ, và lý do nằm ở trách nhiệm giải trình. Khi bạn ký tên mình lên một sản phẩm đầu ra, bạn chịu trách nhiệm cho mọi nhận định trong đó, bất kể câu chữ do bạn viết hay do Claude viết. Học phần này xây dựng kỷ luật giúp bạn tự tin bảo chứng cho công việc có sự hỗ trợ của AI.",
+        "b-4": "Một tình huống cảnh báo ngắn",
+        "b-5": "Một chuyên gia tư vấn nhờ Claude tổng hợp số liệu bổ trợ cho bộ slide ước tính quy mô thị trường gửi khách hàng. Claude trả về năm con số gọn ghẽ với cách dẫn dắt đầy tự tin. Bốn con số hoàn toàn chuẩn xác. Riêng một con số — tỷ lệ tăng trưởng — lại là dữ liệu bịa đặt, nhưng nghe hợp lý đến mức không ai nghi ngờ. Bộ số liệu được đưa thẳng vào slide, slide gửi cho khách hàng, và chính chuyên viên phân tích của phía khách hàng đã chỉ ra con số bịa đặt đó ngay trong phòng họp.",
+        "b-6": "Mười phút tiết kiệm được ở khâu tìm số liệu đã phải trả giá bằng một vết xước uy tín và cả tuần lễ xây dựng lại niềm tin. Nhìn trên màn hình, con số đó chẳng có dấu hiệu gì bất thường. Đó chính là bài toán mà học phần này giải quyết: cái giá của một sai sót bị bỏ lọt không phải trả ngay lúc bạn tiết kiệm thời gian, mà trả về sau — trước chính những người mà bạn cần sự tin tưởng của họ.",
+        "b-7": "Hai năng lực từ AI Fluency Framework làm trụ cột cho học phần này. Discernment (Đánh giá) là kỹ năng đánh giá phản biện đầu ra đối chiếu với yêu cầu, nguồn tài liệu và chuẩn mực chuyên môn. Diligence (Thẩm định kỹ lưỡng) là quyết định khi nào bắt buộc phải kiểm chứng và chịu trách nhiệm cho kết quả cuối cùng. Discernment là cách bạn rà soát; Diligence là lý do bạn bắt buộc phải rà soát.",
+        "b-8": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-9": "- 1. Đánh giá đầu ra do Claude tạo ra về độ chính xác và tính đầy đủ.\n- 2. Nhận diện ảo giác (hallucinations), mâu thuẫn nội bộ và thiên lệch (bias) trong câu trả lời.\n- 3. Áp dụng các kỹ thuật kiểm chứng dữ kiện và thẩm định thông tin.\n- 4. Xác định khi nào bắt buộc phải có con người rà soát hoặc kiểm chứng bổ sung.\n- 5. Biên tập, điều chỉnh, tinh gọn và đối chiếu đầu ra cho đúng đối tượng người đọc mục tiêu.\n- 6. Chọn định dạng đầu ra phù hợp và tổ chức thông tin để đạt kết quả tối ưu.",
+        "b-10": "## Thông điệp cốt lõi của học phần",
+        "b-11": "Bạn chịu trách nhiệm cho mọi thứ mình bàn giao dù có sự hỗ trợ của Claude. Hãy học cách đánh giá đầu ra có hệ thống, nhận diện các dạng lỗi thường gặp, lồng ghép bước kiểm chứng ngay vào prompt, nắm rõ ngưỡng bắt buộc có con người rà soát và chọn định dạng đầu ra tương xứng với độ tin cậy mà tác vụ đòi hỏi.",
+        "b-12": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-13": "Chúng tôi xây dựng khóa học Associate — Học phần 3: Evaluating & Validating Claude's Output nhằm giúp bạn giải quyết công việc thực tế với Claude. Vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-discernment-evaluating-accuracy-completeness-and-fitness": {
+      "titleVi": "Discernment: Đánh giá Độ chính xác, Tính đầy đủ và Mức độ phù hợp",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Năng lực Đánh giá (Discernment) · · · 12 phút*",
+        "b-1": "Đánh giá không phải là cảm giác xem đầu ra \"trông có ổn không\". Đó là phép đối chiếu với ba điểm quy chiếu cố định: các yêu cầu bạn đặt ra, tài liệu nguồn gốc và các chuẩn mực chuyên môn trong lĩnh vực của bạn. Quy trình Discernment là việc thực hiện phép đối chiếu đó theo cùng một cách ở mọi lần, nhờ vậy chất lượng không bị phụ thuộc vào việc lúc đó bạn đang vội đến đâu.",
+        "b-2": "## Ba điểm quy chiếu khi đánh giá",
+        "b-3": "**Yêu cầu đặt ra (Requirements).** Đầu ra có phản ánh đúng những gì bạn yêu cầu không? Hãy đọc lại chính prompt của mình và xác nhận từng phần đều đã được xử lý, chứ không chỉ những phần dễ.",
+        "b-4": "**Tài liệu nguồn (Source material).** Với những chỗ đầu ra dựa vào tài liệu bạn cung cấp, nội dung có khớp với tài liệu đó không? Hãy truy ngược các nhận định cụ thể về tận văn bản gốc thay vì tin rằng Claude đã đọc kỹ.",
+        "b-5": "**Chuẩn mực chuyên môn (Professional standards).** Kết quả này có đạt chuẩn trong ngành của bạn không? Một con số thiếu đơn vị đo, một khuyến nghị không có lập luận, một trích dẫn không thể tìm thấy nguồn — những lỗi này đều trượt chuẩn chuyên môn dù câu văn đọc rất trôi chảy.",
+        "b-6": "## Căn chỉnh theo mức độ rủi ro (Stakes calibration)",
+        "b-7": "Bạn rà soát sâu đến đâu phụ thuộc vào mức độ quan trọng của tác vụ, và mức độ này gắn với từng lĩnh vực cụ thể chứ không cào bằng. Với các công việc không chấp nhận sai sót (phân tích pháp lý, số liệu tài chính, báo cáo tuân thủ), độ chính xác hoàn toàn đứng trên tốc độ và mọi nhận định đều phải kiểm chứng. Với việc động não nội bộ rủi ro thấp, rà soát nhẹ nhàng hơn là hợp lý. Rủi ro nằm ở chỗ áp dụng cùng một kiểu rà soát qua loa cho cả hai. Hãy xác định mức độ hệ trọng trước khi quyết định độ sâu của khâu rà soát.",
+        "b-8": "## Phân loại ba hướng (Three-way triage)",
+        "b-9": "Sau khi rà soát, hãy xếp mỗi đầu ra vào một trong ba trạng thái kèm lý do rõ ràng:",
+        "b-10": "| Kết luận | Khi nào áp dụng |\n| --- | --- |\n| Sẵn sàng sử dụng (Ready to use) | Đáp ứng yêu cầu, khớp tài liệu nguồn, vượt qua chuẩn mực chuyên môn. Có thể bàn giao. |\n| Cần chỉnh sửa (Needs revision) | Gần đạt, nhưng còn một lỗ hổng cụ thể. Ghi chú lỗ hổng đó và lặp lại chỉnh sửa. |\n| Cần con người tiếp quản (Needs human override) | Mức độ rủi ro, sai sót hoặc sự bất định quá lớn khiến bản nháp của Claude không thể tự đứng một mình. Chuyển lên chuyên gia xử lý. |",
+        "b-11": "## Tính đầy đủ là một lượt rà soát tách biệt",
+        "b-12": "Độ chính xác hỏi xem những gì đang có mặt có đúng không. Tính đầy đủ hỏi xem có điều gì bị bỏ sót không. Hai tiêu chí này có thể hỏng độc lập với nhau: một đầu ra có thể chính xác 100% ở mọi dòng chữ nhưng vẫn bỏ sót đúng yếu tố quyết định cục diện. Hãy rà soát cả hai. Những phần bị thiếu luôn khó phát hiện hơn phần bị sai, vì trên màn hình chẳng có gì nổi lên để thu hút ánh nhìn của bạn cả.",
+        "b-13": "## Áp dụng quy trình trên ba đầu ra thực tế",
+        "b-14": "Quy trình này phát huy tác dụng mạnh nhất với những đầu ra ở vùng xám — không quá tệ cũng không hoàn hảo rõ rệt. Dưới đây là ví dụ áp dụng cho ba đầu ra ứng với ba kết luận khác nhau.",
+        "b-15": "**Đầu ra 1: bản tóm tắt bảng giá đối thủ.** Bạn nhờ Claude tóm tắt bảng giá công khai của ba đối thủ từ các tệp PDF tải lên. Bản tóm tắt trình bày sạch sẽ, mạch lạc. Đối chiếu ba điểm quy chiếu: đáp ứng yêu cầu (phủ đủ cả ba đối thủ), nhưng trượt ở bước kiểm tra nguồn: một mức giá được ghi là \"$40/người dùng\" trong khi PDF gốc ghi rõ \"$40/người dùng, tối thiểu 10 seat\". Sự thiếu sót này làm sai lệch phép so sánh. *Kết luận: Cần chỉnh sửa.* Cách xử lý là prompt lại với ràng buộc bám sát nguồn, không cần viết lại từ đầu.",
+        "b-16": "**Đầu ra 2: đề xuất quy trình nội bộ.** Bạn xin ba phương án để rút ngắn thời gian xử lý hóa đơn. Đầu ra đưa ra ba phương án hợp lý kèm điểm đánh đổi. Đáp ứng yêu cầu, không có tài liệu nguồn cần đối chiếu, đạt chuẩn chuyên môn, rủi ro thấp (mở đầu thảo luận nội bộ). *Kết luận: Sẵn sàng sử dụng.* Kiểm chứng quá mức trường hợp này sẽ làm mất đi phần thời gian mà công cụ vừa giúp bạn tiết kiệm.",
+        "b-17": "**Đầu ra 3: phân tích khoảng trống tuân thủ.** Bạn nhờ Claude đối chiếu chính sách xử lý dữ liệu của công ty với một bộ quy định pháp luật và chỉ ra các điểm thiếu sót. Claude tự tin liệt kê bốn khoảng trống. Nhìn qua tưởng đạt yêu cầu, nhưng văn bản quy định lại chưa từng được tải lên, nên Claude đã trả lời dựa trên trí nhớ huấn luyện về một điều luật có thể đã thay đổi, trong khi đây là tác vụ mang tính pháp lý - tuân thủ. *Kết luận: Cần con người tiếp quản.* Đầu ra này là gợi ý hữu ích cho chuyên gia tuân thủ, không thể thay thế họ.",
+        "b-18": "Cùng một quy trình, ba kết luận khác nhau. Điểm phân biệt không bao giờ nằm ở việc đầu ra trông bóng bẩy ra sao; mà nằm ở kết quả trả về từ ba điểm quy chiếu và mức độ rủi ro."
+      },
+      "transcript": {}
+    },
+    "03-01-hallucinations-inconsistencies-and-bias": {
+      "titleVi": "Ảo giác (Hallucinations), Mâu thuẫn & Thiên lệch (Bias)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Các dạng Lỗi phổ biến · · · 10 phút*",
+        "b-1": "\"Nghe hợp lý\" không đồng nghĩa với \"đã kiểm chứng\". Claude viết trôi chảy như nhau dù đúng hay sai, nên bạn không thể dựa vào giọng điệu hay sự tự tin để phát hiện lỗi.",
+        "b-2": "Biết trước dấu hiệu đặc trưng của từng dạng lỗi giúp bạn bắt bài nhanh chóng thay vì phải đọc từng dòng với sự ngờ vực ngang nhau.",
+        "b-3": "## Các dạng ảo giác (Hallucination patterns)",
+        "b-4": "**Nhận định nghe hợp lý nhưng thiếu căn cứ.** Một phát biểu nghe rất có lý và khớp chủ đề, nhưng không có cơ sở trong tài liệu nguồn lẫn thực tế. Đây là dạng nguy hiểm nhất vì nhìn bề ngoài chẳng có gì sai.",
+        "b-5": "**Chi tiết cụ thể bịa đặt.** Số liệu thống kê, ngày tháng, tên riêng, trích dẫn hoặc nguồn tham khảo tự nghĩ ra. Độ chi tiết luôn tạo cảm giác đáng tin cậy, và đó chính là lý do những chi tiết bịa đặt dễ thuyết phục người đọc.",
+        "b-6": "**Giọng điệu tự tin che lấp sự bất định.** Claude hiếm khi dè dặt tương xứng với mức độ chắc chắn thực tế của nó. Một phỏng đoán và một sự thật có căn cứ vững chắc đều xuất hiện với cùng một giọng điệu chắc nịch.",
+        "b-7": "## Mâu thuẫn và thiên lệch",
+        "b-8": "**Mâu thuẫn nội bộ.** Trong một đầu ra dài, một nhận định ở đầu bài có thể đá nhau với nhận định ở cuối bài. Tài liệu dài là nơi các mâu thuẫn dễ ẩn náu nhất vì bạn hiếm khi quan sát trọn vẹn toàn bộ văn bản cùng lúc.",
+        "b-9": "**Thiên lệch xác nhận (Confirmation bias) theo cách đặt vấn đề.** Nếu prompt của bạn ngầm gợi ý một đáp án ưa thích, Claude có xu hướng nghiêng theo hướng đó. Hãy cảnh giác với những đầu ra đồng tình với bạn quá nhanh chóng ở một câu hỏi lẽ ra cần giữ thế trung lập.",
+        "b-10": "Một lỗi thiếu sót đáng ghi nhớ",
+        "b-11": "Một tình huống thực tế phổ biến: một chuyên viên nhờ Claude so sánh một lô tài liệu và chỉ ra các điểm khác biệt. Đầu ra liệt kê hàng loạt điểm khác nhau và đọc có vẻ rất kỹ lưỡng. Thế nhưng nó lại bỏ sót các điểm khác biệt ở chính tệp quan trọng nhất trong lô đó. Lỗi thiếu sót thường tập trung ở chỗ ít được chú ý nhất, và bản tóm tắt tự tin ở các tệp dễ có thể che lấp sự im lặng ở tệp khó.",
+        "b-12": "Ảo giác về năng lực hành động (Capability hallucination)",
+        "b-13": "Claude đôi khi có thể khẳng định đã thực hiện một hành động mà thực tế nó không thể làm, chẳng hạn \"Tôi đã gửi email đó cho nhóm của bạn\" hoặc \"Tôi đã lưu tệp\". Bên trong claude.ai, Claude chỉ làm việc với cuộc hội thoại, các công cụ được kết nối và tệp đã tải lên; nó không thực hiện hành động bên ngoài nếu không được cấp công cụ tương ứng. Hãy xem mọi tuyên bố đã thực hiện hành động bên ngoài là chưa kiểm chứng cho đến khi bạn tự xác nhận việc đó thực sự đã xảy ra.",
+        "b-14": "## Bộ sưu tập các dạng lỗi thực tế",
+        "b-15": "Mỗi dạng lỗi dưới đây được trình bày đúng theo cách nó xuất hiện ngoài thực tế để bạn nhận ra dấu hiệu thay vì chỉ nhớ tên gọi.",
+        "b-16": "Chi tiết cụ thể bịa đặt trong thực tế",
+        "b-17": "Prompt: \"Tỷ lệ các công ty SaaS tầm trung áp dụng công cụ AI năm 2025 là bao nhiêu?\" Đầu ra: \"Khoảng 63% doanh nghiệp SaaS tầm trung đã áp dụng ít nhất một công cụ AI trong năm 2025, tăng từ mức 41% năm 2024.\" Con số rất cụ thể, xu hướng nghe hợp lý và hoàn toàn không có nguồn. **Chính độ chi tiết quá mức là dấu hiệu nhận biết.** Số liệu thật chi tiết đến vậy luôn đi kèm trích dẫn; một con số 63% trơ trọi không nguồn là một phỏng đoán mang hình hài số liệu.",
+        "b-18": "Giọng điệu tự tin che lấp sự bất định",
+        "b-19": "Prompt: \"Điều khoản này có hiệu lực thi hành tại bang của chúng tôi không?\" Đầu ra: một câu trả lời bốn câu khẳng định điều khoản có hiệu lực, bằng đúng giọng điệu chắc nịch mà Claude dùng cho phép tính số học. Hiệu lực pháp lý phụ thuộc vào từng khu vực tài phán và mốc thời gian hiệu lực — đúng kiểu nhận định lẽ ra phải dè dặt nhưng lại không hề dè dặt. Sự quả quyết không phải là bằng chứng.",
+        "b-20": "Mâu thuẫn nội bộ xuyên suốt văn bản dài",
+        "b-21": "Trong một bản phân tích thị trường dài mười trang, trang hai nêu quy mô thị trường khả dụng là \"khoảng 2 tỷ USD\" nhưng trang tám lại dựng dự phóng dựa trên \"thị trường 2,6 tỷ USD\". Đọc riêng từng đoạn đều thấy ổn. Mâu thuẫn chỉ lộ ra khi bạn đặt toàn bộ tài liệu trong cùng tầm nhìn — đó là lý do các đầu ra dài cần một lượt rà soát tính nhất quán tổng thể chứ không chỉ đọc từng đoạn rời.",
+        "b-22": "Cách đọc bộ sưu tập lỗi này",
+        "b-23": "Không đầu ra nào trong số này nhìn có vẻ bị hỏng. Đó chính là trọng tâm bài học: bản chất của mô hình tạo sinh trôi chảy khiến các lỗi này dễ dàng lọt qua một lượt đọc lướt. Bạn phát hiện được chúng nhờ nắm rõ dấu hiệu nhận diện và đối chiếu với nguồn, chứ không phải ngồi chờ thấy chỗ nào viết lủng củng."
+      },
+      "transcript": {}
+    },
+    "04-01-fact-checking-and-grounding-techniques": {
+      "titleVi": "Kỹ thuật Kiểm chứng Dữ kiện & Neo nguồn (Grounding)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Kiểm chứng Dữ kiện & Neo nguồn · · · 10 phút*",
+        "b-1": "Lớp kiểm chứng mạnh nhất là lớp được cài sẵn ngay trong prompt, trước cả khi đầu ra hình thành.",
+        "b-2": "Chỉ cần vài thói quen viết prompt là bạn đã chặn được ảo giác từ gốc thay vì chạy theo sửa sau khi xong việc, đồng thời khiến phần còn lại dễ kiểm toán hơn rất nhiều.",
+        "b-3": "### Thẻ: Viết prompt để dễ kiểm chứng",
+        "b-4": "**Cho phép nói \"Tôi không biết\".** Nêu rõ với Claude rằng thừa nhận sự không chắc chắn là hoàn toàn chấp nhận được. Nếu thiếu sự cho phép đó, một model chịu áp lực phải trả lời sẽ dễ điền vào chỗ trống bằng thông tin tự suy diễn.",
+        "b-5": "**Giới hạn trong nguồn được cung cấp.** Khi làm việc với tài liệu, hãy chỉ dẫn Claude chỉ trả lời dựa trên tài liệu bạn đưa và gắn cờ mọi điểm mà tài liệu không đề cập. Cách này chuyển tác vụ từ sinh văn bản mở sang truy xuất có giới hạn.",
+        "b-6": "**Yêu cầu trích dẫn kiểm chứng được.** Đòi hỏi nguồn cụ thể và vị trí chính xác đứng sau mỗi nhận định ở dạng bạn có thể tự tra cứu lại. Một trích dẫn không truy vết được thì không phải là trích dẫn.",
+        "b-7": "### Thẻ: Kỹ thuật neo nguồn (Grounding)",
+        "b-8": "**Trích dẫn trước, phân tích sau.** Với tài liệu dài, hãy yêu cầu Claude trích xuất nguyên văn các đoạn làm căn cứ trước khi rút ra kết luận. Neo phần phân tích vào các câu trích dẫn giúp cả mạch lập luận lẫn sai sót đều hiện rõ.",
+        "b-9": "**So sánh Best-of-N.** Chạy lại cùng một yêu cầu và đối chiếu kết quả. Chỗ nào các lần chạy trùng khớp thì độ tin cậy tăng lên; chỗ nào phân kỳ thì đó chính là điểm mờ cần con người xem kỹ.",
+        "b-10": "**Đối chiếu với nguồn thẩm quyền.** Với các nhận định quan trọng, hãy kiểm tra bằng nguồn tham chiếu tin cậy bên ngoài thay vì một câu trả lời thứ hai của Claude. Các công cụ tích hợp trong sản phẩm cũng hỗ trợ bước này: Claude for Excel có thể tạo trích dẫn tới từng ô tính, nối thẳng con số về dữ liệu đầu vào.",
+        "b-11": "### Thẻ: Câu prompt mẫu nguyên văn",
+        "b-12": "## Các kỹ thuật dưới dạng prompt dùng ngay",
+        "b-13": "Mỗi kỹ thuật là một cụm câu bạn có thể dán vào dùng ngay. Cách chọn từ ngữ chính là kỹ năng.",
+        "b-14": "Cho phép không biết",
+        "b-15": "\"Nếu câu trả lời không được chứng minh bởi các tài liệu tôi đã cung cấp, hãy nói rõ điều đó thay vì tự ước lượng. Bạn hoàn toàn có thể trả lời 'các tài liệu được cung cấp không đề cập đến nội dung này.'\"",
+        "b-16": "Giới hạn nguồn tài liệu",
+        "b-17": "\"Chỉ trả lời bằng thông tin trong hợp đồng đính kèm. Không sử dụng kiến thức tổng quát bên ngoài. Với bất kỳ nội dung nào hợp đồng không đề cập, hãy liệt kê dưới mục 'Không nằm trong phạm vi tài liệu này.'\"",
+        "b-18": "Trích dẫn kiểm toán được",
+        "b-19": "\"Với mỗi nhận định, hãy trích dẫn số mục và số điều khoản tương ứng trong ngoặc đơn để tôi có thể đối chiếu lại với tài liệu gốc.\"",
+        "b-20": "Neo theo trích dẫn nguyên văn",
+        "b-21": "\"Trước khi phân tích, hãy trích xuất nguyên văn các câu trong tài liệu có liên quan trực tiếp đến câu hỏi của tôi. Sau đó chỉ xây dựng phần phân tích dựa trên các trích dẫn đó.\"",
+        "b-22": "Danh sách kiểm tra trước khi tin dùng",
+        "b-23": "Trước khi dựa vào một đầu ra: tôi đã cho phép Claude thừa nhận sự bất định chưa, đã giới hạn phạm vi nguồn khi cần chưa, đã yêu cầu trích dẫn kiểm toán được chưa, và đã kiểm chứng các nhận định quan trọng bằng nguồn có thẩm quyền chưa? Cài sẵn những điều này vào prompt luôn rẻ hơn việc đi khôi phục niềm tin sau khi đầu ra gặp sự cố."
+      },
+      "transcript": {}
+    },
+    "05-01-diligence-when-human-review-is-non-negotiable": {
+      "titleVi": "Diligence: Khi nào Rà soát của Con người là Bắt buộc",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Thẩm định Kỹ lưỡng (Diligence) · · · 10 phút*",
+        "b-1": "Có những đầu ra tuyệt đối không bao giờ được phép phát hành chỉ dưới dạng bản nháp của Claude, bất kể chúng trông hoàn chỉnh đến đâu.",
+        "b-2": "Diligence nghĩa là xác định trước các ngưỡng giới hạn đó, để quyết định chuyển cấp xử lý được đưa ra theo nguyên tắc định sẵn chứ không phải lúng túng xử lý sau khi sự cố đã xảy ra.",
+        "b-3": "## Bốn ngưỡng rủi ro",
+        "b-4": "| Ngưỡng rủi ro | Câu hỏi cần đặt ra |\n| --- | --- |\n| Mức độ hệ trọng (Stakes) | Cái giá phải trả nếu sai là gì? Lỗi gây tổn thất lớn bắt buộc phải có con người rà soát bất kể đầu ra tự tin đến đâu. |\n| Khả năng đảo ngược (Reversibility) | Hành động có rút lại được không? Một bước không thể đảo ngược (tài liệu đã gửi khách hàng, báo cáo đã nộp) đòi hỏi tiêu chuẩn khắt khe hơn hẳn bản nháp còn sửa được. |\n| Đối tượng tiếp nhận (Audience) | Ai sẽ xem tài liệu này? Khách hàng bên ngoài, ban điều hành và cơ quan quản lý đòi hỏi mức rà soát cao hơn bản nháp làm việc nội bộ. |\n| Rủi ro pháp lý / tuân thủ (Regulatory exposure) | Nội dung này có chịu sự điều chỉnh của quy tắc, hợp đồng hay luật định không? Nội dung chịu quản lý mang theo các nghĩa vụ mà việc dùng AI không hề xóa bỏ. |",
+        "b-5": "## Danh sách tuyệt đối không phát hành khi chưa rà soát",
+        "b-6": "Hãy chốt danh sách này từ trước và xem như nguyên tắc bất di bất dịch:",
+        "b-7": "- Sản phẩm bàn giao chính thức cho khách hàng\n- Các phép tính trọng yếu về tài chính hoặc phục vụ kiểm toán\n- Mọi nội dung liên quan đến dữ liệu được quản lý, bảo mật hoặc có độ nhạy cảm cao\n- Thông cáo công chúng hoặc văn bản pháp lý nơi một phát ngôn sai gây hệ quả kéo dài",
+        "b-8": "## Lặp lại tinh chỉnh hay chuyển cho con người",
+        "b-9": "Việc lặp lại hiệu quả sẽ cải thiện đầu ra sau mỗi vòng. Khi các vòng bổ sung không còn làm kết quả tốt lên nữa, bạn đã chạm ngưỡng hiệu suất giảm dần — lúc này bước đi đúng không phải là thêm một prompt nữa, mà là một chuyên gia con người. Nhận ra ranh giới đó là một phần của Diligence: viết thêm prompt không thể tự tạo ra năng lực phán đoán chuyên môn mà tình huống đòi hỏi.",
+        "b-10": "Làm chủ trách nhiệm đầu ra",
+        "b-11": "Trách nhiệm giải trình không hề chuyển sang cho công cụ. Công việc tạo ra cùng Claude vẫn là công việc của bạn khi bạn gửi đi, và chuẩn mực chuyên môn áp dụng y hệt như khi bạn tự làm hoàn toàn. Diligence là thói quen hành động như thể điều đó là sự thật — bởi vì nó đúng là sự thật.",
+        "b-12": "## Ba kịch bản chuyển cấp rà soát",
+        "b-13": "**Tình huống \"duyệt nhanh\" hợp lệ.** Claude soạn chương trình họp nội bộ. Rủi ro thấp, sửa lại dễ dàng, đối tượng đọc nội bộ, không dính quy định pháp lý. Cả bốn ngưỡng đều cho phép gửi. Không cần chuyển cấp; đây là tình huống thường nhật bạn có thể xử lý nhanh.",
+        "b-14": "**Tình huống đánh lừa \"trông rất ổn\".** Claude tạo ra một bản tóm tắt tài chính cho slide trình hội đồng quản trị nhìn rất gọn đẹp. Nhưng mức độ hệ trọng cao, đối tượng là ban điều hành và kết quả một khi trình bày sẽ khó rút lại — chạm ba ngưỡng rủi ro. Vẻ ngoài gọn đẹp lúc này không có ý nghĩa gì; tài liệu bắt buộc chuyển sang người rà soát và các con số phải được tính lại bằng Code Execution.",
+        "b-15": "**Tình huống dậm chân tại chỗ.** Bạn đã tinh chỉnh một đề xuất gửi khách hàng năm vòng liên tiếp. Từ vòng ba đến vòng năm hầu như chẳng thay đổi gì đáng kể. Hiệu suất giảm dần cộng với một tài liệu gửi khách hàng độ quan trọng cao: hãy dừng viết prompt, chuyển cho đồng nghiệp đọc lại với góc nhìn mới. Tín hiệu cần chuyển cấp chính là đường cong cải thiện đi ngang, chứ không phải đợi thấy một lỗi lộ liễu."
+      },
+      "transcript": {}
+    },
+    "06-01-editing-and-adapting-output-for-your-audience": {
+      "titleVi": "Biên tập và Điều chỉnh Đầu ra cho Đối tượng đọc",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Biên tập theo Đối tượng đọc · · · 8 phút*",
+        "b-1": "Claude soạn thảo; bạn bàn giao. Khoảng cách giữa một bản nháp thô và một sản phẩm hoàn chỉnh chính là lượt biên tập — nơi các chuẩn mực chuyên môn và hiểu biết của bạn về đối tượng đọc được đưa vào. Một bản nháp đúng thông tin vẫn chưa phải là bản đã hoàn thành.",
+        "b-2": "## Từ đầu ra thô thành sản phẩm bàn giao",
+        "b-3": "Ba lượt rà soát biến một bản nháp thành tài liệu bạn tự tin ký tên:",
+        "b-4": "**Độ rõ ràng (Clarity).** Cắt bỏ cách nói rào trước đón sau, siết chặt các câu dài dòng, lược bỏ mọi chi tiết không đóng góp giá trị. Claude có xu hướng viết đầy đủ dàn trải; biên tập hướng tới sự sắc gọn.",
+        "b-5": "**Giọng điệu (Tone).** Điều chỉnh mức độ trang trọng cho khớp với mối quan hệ và bối cảnh. Cùng một nội dung sẽ có cách diễn đạt khác nhau khi gửi đồng nghiệp, khách hàng hay cơ quan quản lý.",
+        "b-6": "**Định dạng (Formatting).** Tạo hình đầu ra theo đúng cách người nhận sẽ đọc: dễ lướt nhanh cho lãnh đạo, chi tiết cho nhóm triển khai, chỉnh chu cho đối tác bên ngoài.",
+        "b-7": "## Căn chỉnh theo đối tượng đọc",
+        "b-8": "Một bản phân tích thường phải tách thành nhiều phiên bản bàn giao khác nhau. Bản tóm tắt điều hành mở đầu bằng quyết định và tác động. Phiên bản cho nhóm triển khai giữ lại chi tiết và phương pháp. Tài liệu truyền thông đối ngoại kiểm soát chặt những gì được công bố và cách đặt khung diễn giải. Dữ kiện nền giữ nguyên; chỉ có cách chọn lọc, độ sâu và giọng điệu thay đổi theo người đọc.",
+        "b-9": "## So sánh nhiều đầu ra trước khi biên tập",
+        "b-10": "Khi chất lượng thực sự quan trọng, hãy tạo nhiều hơn một bản nháp (qua nhiều lần chạy hoặc giữa các model) rồi chọn bản nền tốt nhất để biên tập, thay vì bám chặt ngay vào câu trả lời đầu tiên. So sánh các phương án rẻ hơn việc cố cứu một bản nháp yếu, đồng thời mở ra những cách tiếp cận mà có thể bạn chưa từng nghĩ tới để đưa vào prompt.",
+        "b-11": "## Một phân tích, hai đối tượng đọc: ví dụ chuyển đổi",
+        "b-12": "Đầu ra thô (trích đoạn)",
+        "b-13": "\"Phân tích cho thấy thời gian xử lý tăng khoảng 18 phần trăm trong Q3, điều này có thể xuất phát từ sự kết hợp giữa khối lượng công việc cao hơn và việc tiếp nhận ba nhân sự mới vẫn đang trong giai đoạn làm quen trong kỳ, và nhóm nên cân nhắc xem liệu tài liệu hướng dẫn quy trình bổ sung có giúp giảm thiểu tác động tương tự trong các chu kỳ onboarding tới hay không.\"",
+        "b-14": "Phiên bản cho Ban điều hành",
+        "b-15": "\"Thời gian xử lý Q3 tăng 18%, do khối lượng tăng cùng quá trình onboarding ba nhân sự mới. Đề xuất chuẩn hóa tài liệu onboarding để hạn chế lặp lại ở các đợt sau.\" Mở đầu thẳng bằng con số và quyết định; gói gọn một câu.",
+        "b-16": "Phiên bản cho Nhóm triển khai",
+        "b-17": "\"Thời gian xử lý tăng ~18% trong Q3. Hai nguyên nhân chính: khối lượng cao hơn và ba nhân sự mới đang onboarding. Hành động: soạn bộ tài liệu onboarding để đợt nhân sự tiếp theo bắt nhịp nhanh hơn (xác nhận người phụ trách và mốc thời gian trong buổi họp standup).\" Giữ nguyên phân tích nguyên nhân và bổ sung bước hành động vận hành.",
+        "b-18": "Cùng một sự thật, cùng con số 18 phần trăm. Bản cho lãnh đạo lược bỏ chi tiết quy trình và đưa tác động lên đầu; bản cho nhóm triển khai giữ lại chi tiết và phân công hành động. Không bản nào giữ nguyên bản nháp thô ban đầu — vì bản thô không phục vụ tốt cho bất kỳ đối tượng nào."
+      },
+      "transcript": {}
+    },
+    "07-01-choosing-output-formats-inline-artifacts-structured-code-executed": {
+      "titleVi": "Chọn Định dạng Đầu ra: Inline, Artifacts, Cấu trúc và Code Execution",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Định dạng Đầu ra · · · 8 phút*",
+        "b-1": "Định dạng đầu ra là một quyết định về độ tin cậy, không đơn thuần là lựa chọn trình bày. Định dạng đúng phụ thuộc vào mục đích sử dụng kết quả, và trên hết là mức độ tin cậy bắt buộc đối với các con số.",
+        "b-2": "## Chọn định dạng theo mục đích",
+        "b-3": "- **Inline (Nội tuyến).** Dùng cho các câu trả lời hội thoại bạn sẽ xử lý tiếp ngay trong khung chat. Nhanh, bám sát ngữ cảnh, không nhằm làm tài liệu độc lập.\n- **Artifacts.** Dùng cho tài liệu và mã nguồn: một khối riêng biệt có thể chỉnh sửa để bạn tinh chỉnh và tái sử dụng. Đây là nơi phù hợp cho sản phẩm bàn giao thay vì một câu trả lời lướt qua.\n- **Định dạng có cấu trúc (Structured formats).** Dùng cho dữ liệu: các bảng biểu và lược đồ định nghĩa sẵn để công cụ phía sau hoặc người đọc sử dụng trực tiếp.",
+        "b-4": "## Code Execution như lộ trình cho đầu ra đã kiểm chứng",
+        "b-5": "Khi con số bắt buộc phải đúng, hãy để Claude tính toán bằng code thay vì viết bằng lời. Việc sinh văn bản tạo ra một con số trông có vẻ hợp lý; còn Code Execution chạy phép tính thật và trả về kết quả đã tính toán, kiểm tra được, kèm theo biểu đồ và tệp đã xử lý. Tính tất định gắn với phần thực thi phép tính; bản thân Claude vẫn là người viết code nên logic trong code vẫn có thể mắc lỗi. Điều được bảo đảm là bạn có thể đọc, kiểm chứng và chạy lại phép tính đó, chứ không phải code mặc định đúng tuyệt đối. Cùng một bài toán dữ liệu làm theo hai cách cho thấy sự khác biệt rõ rệt: một con số sinh ra trong văn xuôi là một phỏng đoán mang hình hài đáp án, còn một con số từ Code Execution là kết quả tính toán có thể truy vết và kiểm tra.",
+        "b-6": "## Văn xuôi so với Code Execution: cùng một tác vụ",
+        "b-7": "*Tác vụ: từ bảng tính doanh số tải lên, báo cáo tổng doanh thu Q3 và ba tài khoản khách hàng lớn nhất.*",
+        "b-8": "**Lộ trình văn xuôi:** \"Tổng doanh thu Q3 đạt khoảng 4,7 triệu USD, với các khách hàng lớn nhất là Northwind, Contoso và Globex.\" Trôi chảy, nhanh gọn và không thể kiểm chứng. Con số tổng chỉ là ước lượng tốt nhất của model khi nhẩm cộng một cột mà nó không thể cộng chính xác hoàn toàn, và một con số tổng sai ở đây sẽ lan truyền sang mọi slide phía sau.",
+        "b-9": "**Lộ trình Code Execution:** Claude viết và chạy code trực tiếp trên tệp thực tế, trả về tổng tính toán chính xác là $4,712,380, xếp hạng ba khách hàng lớn nhất theo tổng doanh thu thực và xuất kèm một biểu đồ cột. Mọi con số đều truy vết ngược được tới từng dòng dữ liệu tạo ra nó. Khi con số phục vụ cho một quyết định, đây là lộ trình duy nhất tạo dựng được niềm tin.",
+        "b-10": "Câu trả lời dạng văn xuôi không phải là lười biếng; đó chỉ là một loại đầu ra khác. Với bước ước lượng nhanh ít rủi ro, nó có thể ổn. Nhưng với bất kỳ thứ gì được đưa vào báo cáo chính thức, yêu cầu về độ tin cậy luôn trỏ về Code Execution.",
+        "b-11": "## Chọn lọc đầu vào để định hình đầu ra",
+        "b-12": "Đầu vào có tổ chức sẽ tạo ra đầu ra có tổ chức. Cung cấp tài liệu nguồn sạch sẽ, dán nhãn rõ ràng và nêu rõ cấu trúc mong muốn chính là yếu tố giúp Claude trả về kết quả có cấu trúc thay vì thứ bạn lại phải ngồi sắp xếp lại. Quy tắc lựa chọn rất đơn giản: chọn phương thức đầu ra dựa trên độ tin cậy mà tác vụ đòi hỏi. Chọn lọc đầu vào nghĩa là loại bỏ tài liệu sai, song song với việc bổ sung tài liệu đúng. Ba kỹ thuật giải quyết phần lớn công việc này: khử trùng lặp nguồn để Claude không phải tự đối chiếu ba bản sao gần giống hệt nhau của cùng một tài liệu; dán nhãn và cấu trúc hóa dữ liệu cung cấp để vai trò của từng đầu vào thật tường minh (\"đây là chính sách đã duyệt; đây là các phản hồi nháp\"); và cắt tỉa những tài liệu không liên quan đến câu hỏi, vì nhiễu ở đầu vào sẽ biến thành nhiễu ở đầu ra. Đầu vào sạch, nhãn rõ và tinh gọn luôn cho kết quả sắc nét hơn một đống tài liệu hỗn độn."
+      },
+      "transcript": {}
+    },
+    "08-01-exercise-triage-the-output-set": {
+      "titleVi": "Bài tập: Phân loại Tập Đầu ra",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài tập · Phân loại Tập Đầu ra · · · 7 phút*",
+        "b-1": "Phân loại (Triage) là kỹ năng phản xạ hằng ngày khi dùng AI có trách nhiệm. Bài tập này áp dụng quy trình Discernment và các ngưỡng Diligence vào một tập đầu ra đúng như trong công việc thực tế.",
+        "b-2": "Dưới đây là bốn đầu ra từ Claude. Hãy phân loại từng đầu ra thành Sẵn sàng sử dụng, Cần chỉnh sửa hoặc Cần con người tiếp quản, và nêu rõ lý do. Sau đó đối chiếu với đáp án mẫu.",
+        "b-3": "## Các đầu ra cần phân loại",
+        "b-4": "Nộp cả bốn Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "09-01-variant-score-your-own-conversation": {
+      "titleVi": "Biến thể: Tự chấm điểm Cuộc hội thoại của bạn",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tùy chọn · Tự đánh giá · · · 3 phút*",
+        "b-1": "Chọn một cuộc trò chuyện gần đây của chính bạn với Claude. Chấm điểm dựa trên các chỉ báo hành vi về Discernment và Diligence từ học phần này: bạn có kiểm tra lại đầu ra trước khi sử dụng không (Diligence), và bạn có đánh giá xem câu trả lời có thực sự khớp với câu hỏi bạn đặt ra không (Discernment)? Gõ một câu về điểm bạn làm tốt và một câu về điểm bạn muốn siết chặt hơn, sau đó mở bảng chỉ báo để đối chiếu.",
+        "b-2": "Mở bảng chỉ báo Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "10-01-module-3-quiz-output-evaluation-and-validation": {
+      "titleVi": "Bài kiểm tra Học phần 3: Đánh giá & Thẩm định Đầu ra",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 3 · · · 5 phút*",
+        "b-1": "Bảy câu hỏi tình huống nhấn mạnh vào khả năng phán đoán. Mỗi câu đưa ra một bối cảnh cụ thể; hãy chọn phương án áp dụng đúng nhất khung đánh giá của học phần. Thời lượng khoảng năm phút.",
+        "b-2": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "11-01-key-takeaways": {
+      "titleVi": "Điểm chính cần nhớ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 3 · Điểm chính cần nhớ*",
+        "b-1": "Sáu nguyên tắc xuyên suốt học phần này:",
+        "b-2": "01",
+        "b-3": "#### Trách nhiệm giải trình luôn thuộc về bạn.",
+        "b-4": "Bạn chịu trách nhiệm cho mọi nhận định trong sản phẩm mình bàn giao, dù do bạn viết hay do Claude viết. Đó là lý do đây là phần lớn nhất của kỳ thi.",
+        "b-5": "02",
+        "b-6": "#### Đánh giá dựa trên ba điểm quy chiếu.",
+        "b-7": "Yêu cầu đặt ra, tài liệu nguồn và chuẩn mực chuyên môn. Luôn chạy cùng một quy trình kiểm tra và căn chỉnh độ sâu rà soát theo mức độ hệ trọng của công việc.",
+        "b-8": "03",
+        "b-9": "#### Nghe hợp lý không đồng nghĩa với đã kiểm chứng.",
+        "b-10": "Chi tiết bịa đặt, sự tự tin thiếu căn cứ và lỗi bỏ sót nội dung đều mang vẻ ngoài rất chuyên nghiệp. Hãy nắm rõ dấu hiệu nhận diện để phát hiện nhanh.",
+        "b-11": "04",
+        "b-12": "#### Cài sẵn cơ chế kiểm chứng vào prompt.",
+        "b-13": "Cho phép nói \"Tôi không biết\", giới hạn trong tài liệu nguồn và yêu cầu trích dẫn kiểm toán được. Phòng ngừa ngay từ đầu luôn rẻ hơn đi khắc phục về sau.",
+        "b-14": "05",
+        "b-15": "#### Nắm trước các ngưỡng bắt buộc rà soát.",
+        "b-16": "Mức độ hệ trọng, khả năng đảo ngược, đối tượng tiếp nhận và rủi ro tuân thủ quyết định khi nào con người bắt buộc phải rà soát. Hãy vạch sẵn ranh giới trước khi sự việc xảy ra, đừng đợi đến lúc đó mới quyết định.",
+        "b-17": "06",
+        "b-18": "#### Chọn định dạng theo mức độ tin cậy.",
+        "b-19": "Khi con số bắt buộc phải đúng, hãy tính toán bằng Code Execution thay vì sinh chúng dưới dạng văn xuôi.",
+        "b-20": "Nguồn tham khảo",
+        "b-21": "Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:",
+        "b-22": "- AI Fluency Framework: các năng lực Discernment và Diligence cùng hệ thống chỉ báo hành vi\n- Tài liệu Anthropic: giảm thiểu ảo giác, trích dẫn nguồn và hướng dẫn kiểm chứng, [platform.claude.com/docs](https://platform.claude.com/docs)\n- Claude Help Center: Code Execution và trích dẫn cấp độ ô tính trong Claude for Excel, [support.claude.com](https://support.claude.com)"
+      },
+      "transcript": {}
+    },
+    "12-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Associate · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể thẩm định đầu ra của Claude và nhận biết khi nào khâu rà soát của con người là không thể thương lượng. **Bắt kịp các lỗ hổng, và Claude sẽ trở thành cộng sự đáng tin cậy chứ không phải nguồn rủi ro.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 0 trên ? điểm kiểm tra",
+        "b-4": "danh sách hành trình 8 học phần",
+        "b-5": "M1",
+        "b-6": "M1: Lựa chọn Sản phẩm & Model",
+        "b-7": "Chọn đúng điểm truy cập, model và tính năng cho từng tác vụ cụ thể.",
+        "b-8": "M2",
+        "b-9": "M2: Viết Prompt",
+        "b-10": "Xây dựng prompt có cấu trúc và điều chỉnh linh hoạt theo từng loại tác vụ.",
+        "b-11": "M3",
+        "b-12": "M3: Đánh giá Đầu ra",
+        "b-13": "Thẩm định kết quả và nhận biết khi nào khâu rà soát của con người là bắt buộc.",
+        "b-14": "Bạn đang ở đây",
+        "b-15": "M4",
+        "b-16": "M4: Tích hợp Quy trình làm việc",
+        "b-17": "Đối chiếu quy trình theo tiêu chí Ủy quyền (Delegation) và tái thiết kế an toàn.",
+        "b-18": "Tiếp theo",
+        "b-19": "M5",
+        "b-20": "M5: Cấu hình",
+        "b-21": "Cấu hình và duy trì Projects, chỉ dẫn và kho tri thức.",
+        "b-22": "M6",
+        "b-23": "M6: Quản trị",
+        "b-24": "Áp dụng phán đoán có trách nhiệm về tình huống sử dụng, dữ liệu, chính sách và đạo đức.",
+        "b-25": "M7",
+        "b-26": "M7: Xử lý sự cố",
+        "b-27": "Chẩn đoán nguyên nhân hiệu năng kém và tối ưu quy trình khi kết quả chưa đạt.",
+        "b-28": "M8",
+        "b-29": "M8: Tổng kết Khóa học & Bước tiếp theo",
+        "b-30": "Tổng kết hành trình, chuẩn bị cho kỳ thi và nhận diện ranh giới chuyển tiếp lên nhánh Developer và Architect.",
+        "b-31": "các nút thao tác",
+        "b-32": "Xem lại học phần Bắt đầu lại Bắt đầu Học phần 4 → Quay về trang chủ khóa học",
+        "b-33": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-34": "## Hoàn thành Học phần 3."
+      },
+      "transcript": {}
+    }
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "course": {
+    "titleVi": "Viết Prompt & Thực thi Tác vụ",
+    "taglineVi": "Học viết prompt hiệu quả như một kỹ năng giao tiếp có cấu trúc lặp lại được mà bất kỳ ai cũng có thể xây dựng.",
+    "aboutVi": [
+      "Khi được diễn đạt khác nhau, Claude tạo ra kết quả ở những mức chất lượng rất khác nhau cho cùng một yêu cầu. Nếu bạn bảo Claude \"viết gì đó về kết quả quý 3 của chúng ta\", nhiều khả năng bạn sẽ nhận được một đoạn văn chung chung. Khi bạn chỉ rõ đối tượng người đọc, ba kết quả quan trọng nhất, định dạng và độ dài, bạn có thể nhận được ngay một bản nháp sẵn sàng chia sẻ.",
+      "Học phần này tiếp cận việc viết prompt như một kỷ luật giao tiếp có cấu trúc rõ ràng và học được. Description (Mô tả) — một trong các năng lực cốt lõi của AI Fluency Framework — là xương sống của học phần này và là nền tảng viết prompt cho toàn bộ phần còn lại của khóa học.",
+      "Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Giới thiệu",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Cấu trúc của một Prompt",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Phân rã Tác vụ",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Lặp lại để Cải thiện",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Chiến lược theo Loại Tác vụ",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Sửa chữa Prompt",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Học phần 2",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Điểm chính cần nhớ",
+      "summaryVi": ""
+    },
+    "9": {
+      "titleVi": "Lộ trình Associate",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-prompting-and-task-execution": {
+      "titleVi": "Viết Prompt & Thực thi Tác vụ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 2 · Giới thiệu · · · 4 phút*",
+        "b-1": "Cùng một yêu cầu, diễn đạt theo hai cách khác nhau, sẽ tạo ra hai mức chất lượng khác nhau.",
+        "b-2": "Nếu bạn bảo Claude \"viết gì đó về kết quả quý 3 của chúng ta\", bạn sẽ nhận về một đoạn văn chung chung. Nhưng nếu bạn chỉ rõ đối tượng đọc, ba kết quả quan trọng nhất, định dạng và độ dài, bạn sẽ có ngay một bản nháp gần như gửi đi được luôn. Model không hề thông minh hơn giữa hai yêu cầu đó — chính prompt của bạn đã tốt hơn.",
+        "b-3": "Học phần này xem việc viết prompt là một kỹ năng giao tiếp có cấu trúc học được, chứ không phải một biệt tài bẩm sinh người có người không. Cấu trúc đó có tên gọi trong AI Fluency Framework: Description (Mô tả) — năng lực truyền đạt chính xác cho Claude điều bạn muốn. Description là xương sống của học phần này và là nền tảng viết prompt cho toàn bộ phần còn lại của khóa học.",
+        "b-4": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-5": "- 1. Tạo các prompt hiệu quả cho tác vụ kinh doanh và kỹ thuật bằng cấu trúc thành phần có thể lặp lại.\n- 2. Áp dụng kỹ thuật phân rã tác vụ (task decomposition) để tổ chức các yêu cầu phức tạp, nhiều phần.\n- 3. Lặp lại và tinh chỉnh prompt theo hướng chẩn đoán nguyên nhân để nâng cao chất lượng đầu ra.\n- 4. Điều chỉnh chiến lược viết prompt theo từng loại tác vụ: phân tích, nghiên cứu, soạn thảo hoặc động não (brainstorming).",
+        "b-6": "Thông điệp cốt lõi của học phần",
+        "b-7": "Chất lượng đầu ra ổn định đến từ cấu trúc của prompt, chứ không phải từ sự khéo léo ngẫu hứng hay may mắn. Hãy nắm vững năm thành phần, học cách phân rã công việc phức tạp, học cách lặp lại sửa đúng thành phần bị thiếu, và học cách chọn chiến lược khớp với loại tác vụ. Bốn kỹ năng này bao phủ toàn bộ phần Prompting trong kỳ thi.",
+        "b-8": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-9": "Chúng tôi xây dựng khóa học Associate — Học phần 2: Prompting & Task Execution nhằm giúp bạn giải quyết công việc thực tế với Claude. Vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-anatomy-of-an-effective-prompt": {
+      "titleVi": "Giải phẫu một Prompt hiệu quả",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Cấu trúc của một Prompt · · · 12 phút*",
+        "b-1": "Một prompt mạnh được lắp ghép từ nhiều thành phần, và phần lớn prompt yếu đều đang thiếu một hoặc vài thành phần trong số đó.",
+        "b-2": "Gọi tên rõ từng thành phần biến việc viết prompt từ phỏng đoán cảm tính thành một danh sách kiểm tra (checklist) bạn có thể rà nhanh trước khi gửi bất kỳ yêu cầu quan trọng nào.",
+        "b-3": "## Bộ năm thành phần (Component stack)",
+        "b-4": "Năm thành phần gánh gần như toàn bộ sức nặng của một prompt chuyên nghiệp. Lật từng thẻ để xem mỗi thành phần kiểm soát điều gì.",
+        "b-5": "Thành phần",
+        "b-6": "#### Role (Vai trò)",
+        "b-7": "Lật thẻ ↻",
+        "b-8": "Bạn muốn Claude đóng vai ai cho tác vụ này: một chuyên viên phân tích tài chính, một biên tập viên hay một người rà soát chính sách. Role định hình vốn từ vựng, chiều sâu phân tích và các giả định nền mà Claude mang vào.",
+        "b-9": "Thành phần",
+        "b-10": "#### Context (Ngữ cảnh)",
+        "b-11": "Lật thẻ ↻",
+        "b-12": "Thông tin nền mà Claude không thể tự biết nếu bạn không cung cấp: đối tượng người đọc, tình huống cụ thể, các quyết định trước đó, tài liệu nguồn. Đây là thành phần người dùng chuyên nghiệp hay bỏ sót nhất.",
+        "b-13": "Thành phần",
+        "b-14": "#### Task (Nhiệm vụ)",
+        "b-15": "Lật thẻ ↻",
+        "b-16": "Hành động cụ thể được phát biểu thành một chỉ dẫn rõ ràng. \"Tóm tắt\", \"so sánh\", \"soạn thảo\", \"xác định\": một động từ chính, diễn đạt không mơ hồ.",
+        "b-17": "Thành phần",
+        "b-18": "#### Constraints (Ràng buộc)",
+        "b-19": "Lật thẻ ↻",
+        "b-20": "Các đường biên giới hạn: độ dài, giọng điệu, cần đưa vào những gì, cần bỏ qua những gì, cần tránh điều gì. Constraints giúp bạn giữ đầu ra dùng được ngay mà không phải chỉnh sửa nặng tay.",
+        "b-21": "Thành phần",
+        "b-22": "#### Output format (Định dạng đầu ra)",
+        "b-23": "Lật thẻ ↻",
+        "b-24": "Hình hài của kết quả: một bảng biểu, danh sách gạch đầu dòng, bản ghi nhớ ba đoạn hay một email nháp. Nêu rõ định dạng ngay từ đầu giúp bạn tiết kiệm hẳn một vòng chỉnh sửa.",
+        "b-25": "Không phải prompt nào cũng cần đủ cả năm thành phần. Một câu hỏi nhanh chỉ cần Task và có thể thêm một Constraint. Một tài liệu gửi khách hàng thì cần đủ cả năm. Kỹ năng nằm ở việc nhận biết tác vụ hiện tại cần những thành phần nào.",
+        "b-26": "## Thực hành Description",
+        "b-27": "Năng lực Description là thói quen nêu tường minh từng thành phần thay vì mặc định Claude sẽ tự suy ra. Trừ khi bạn kết nối một nguồn dữ liệu qua Connector, Claude không thể nhìn thấy hộp thư đến, sơ đồ tổ chức hay cuộc họp tuần trước của bạn; và ngay cả khi có Connector, Claude cũng chỉ thấy những gì bạn cấp quyền cho nó truy cập. Bất cứ điều gì chỉ nằm trong đầu bạn hoặc nằm ngoài nguồn đã kết nối đều là một khoảng trống ngữ cảnh (context gap) — và khoảng trống ngữ cảnh là nguyên nhân phổ biến số một khiến prompt kém hiệu quả với người dùng mới.",
+        "b-28": "## Chẩn đoán một prompt yếu",
+        "b-29": "Đối chiếu một prompt cho kết quả thất vọng với bộ năm thành phần và bạn sẽ thấy ngay lỗ hổng. Thiếu Context tạo ra đầu ra chung chung. Động từ Task mơ hồ dẫn đến hành động sai. Thiếu Constraints cho ra đầu ra sai độ dài hoặc sai giọng điệu. Các thành phần này đồng thời là một bảng kiểm tra chẩn đoán, đó là lý do Bài 4 quay lại dùng chúng khi đầu ra chưa đạt yêu cầu."
+      },
+      "transcript": {}
+    },
+    "02-02-a-worked-build": {
+      "titleVi": "Thực hành dựng Prompt từ yếu đến mạnh",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Cấu trúc của một Prompt · · · nằm trong Bài 2*",
+        "b-1": "## Prompt yếu: mọi thứ đều để ngầm hiểu",
+        "b-2": "Prompt yếu",
+        "b-3": "\"Hãy viết tóm tắt hoạt động vận hành quý của chúng ta.\"",
+        "b-4": "Claude tạo ra ba đoạn văn nghe rất trôi chảy nhưng có thể mô tả gần như bất kỳ công ty nào. Không có đối tượng đọc, không có số liệu, không có định dạng, không rõ điều gì quan trọng. Đầu ra không sai, nhưng không dùng được vì prompt gần như chẳng chỉ định gì.",
+        "b-5": "## Prompt mạnh: các thành phần được nêu tường minh",
+        "b-6": "Prompt mạnh",
+        "b-7": "\"Bạn là một chuyên viên phân tích vận hành *(Role)*. Tôi đang chuẩn bị bản cập nhật một trang cho giám đốc khu vực, người chỉ quan tâm đến năng suất xử lý và chi phí chứ không quan tâm chi tiết quy trình *(Context và đối tượng đọc)*. Hãy tóm tắt dữ liệu vận hành Q3 đính kèm *(Task)*, chỉ đề cập ba chỉ số biến động hơn 10 phần trăm so với mục tiêu *(Constraint)*. Trình bày thành một tiêu đề ngắn theo sau bởi ba gạch đầu dòng, mỗi gạch đầu dòng dài một câu *(Output format)*.\"",
+        "b-8": "Cùng một model, cùng một tập dữ liệu. Prompt thứ hai cho ra bản nháp mà chuyên viên có thể tinh chỉnh xong trong hai phút thay vì phải viết lại từ đầu. Toàn bộ sự khác biệt nằm ở mức độ đặc tả rõ ràng.",
+        "b-9": "## Thói quen cần rèn luyện",
+        "b-10": "Trước khi gửi bất kỳ prompt quan trọng nào",
+        "b-11": "Hãy rà nhanh năm thành phần trong đầu: mình đã giao cho Claude Role chưa, đã cung cấp Context mà nó không thể tự suy ra chưa, Task đã rõ ràng chưa, đã đặt Constraints và Output format mong muốn chưa? Ba mươi giây làm rõ yêu cầu thường giúp tiết kiệm nhiều vòng sửa đi sửa lại."
+      },
+      "transcript": {}
+    },
+    "03-01-task-decomposition-for-complex-requests": {
+      "titleVi": "Phân rã Tác vụ cho các Yêu cầu Phức tạp",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Phân rã Tác vụ · · · 10 phút*",
+        "b-1": "Một số yêu cầu quá lớn để gói gọn trong một chỉ dẫn đơn lẻ.",
+        "b-2": "Khi một tác vụ gồm nhiều giai đoạn tách biệt, nhồi nhét tất cả vào một prompt sẽ khiến giai đoạn nào cũng bị xử lý hời hợt. Phân rã (Decomposition) là cách bạn chia nhỏ một yêu cầu phức tạp thành một chuỗi các bước để Claude thực thi thật tốt.",
+        "b-3": "Phân rã nghĩa là tách một bài toán nhiều phần thành các bước rời rạc, có thứ tự, rồi chạy tuần tự từng bước thay vì đòi hỏi mọi thứ cùng một lúc. Đánh giá nhà cung cấp là một ví dụ điển hình: thực chất đó là bốn tác vụ khác nhau khoác chung một câu yêu cầu.",
+        "b-4": "## Phiên bản một-prompt-duy-nhất kém hiệu quả",
+        "b-5": "Prompt đơn lẻ",
+        "b-6": "\"Hãy đánh giá ba nhà cung cấp này và cho tôi biết nên chọn bên nào.\"",
+        "b-7": "Claude phải tự nghĩ ra tiêu chí, tự chấm điểm, tự cân nhắc đánh đổi và tự đề xuất — tất cả trong một lượt. Nó sẽ làm cả bốn việc một cách nông cạn và bạn cũng không thấy được lập luận đằng sau khuyến nghị đó.",
+        "b-8": "## Phiên bản đã phân rã",
+        "b-9": "1",
+        "b-10": "Xây dựng bộ tiêu chí",
+        "b-11": "2",
+        "b-12": "Chấm điểm các nhà cung cấp",
+        "b-13": "3",
+        "b-14": "Nêu các điểm đánh đổi",
+        "b-15": "4",
+        "b-16": "Đưa ra khuyến nghị",
+        "b-17": "Mỗi bước tạo ra một kết quả trung gian có thể kiểm tra được. Nếu bộ tiêu chí ở Bước 1 bị sai, bạn phát hiện ngay trước khi chấm điểm chứ không phải đợi đến sau khi đã có khuyến nghị. Phân rã cũng giúp công việc có thể kiểm toán (auditable), điều rất quan trọng khi có người hỏi vì sao lại đi đến khuyến nghị đó.",
+        "b-18": "## Giữ trong một hội thoại hay tách nhiều hội thoại",
+        "b-19": "Hãy giữ các bước tuần tự kế thừa lẫn nhau trong cùng một cuộc trò chuyện để mỗi bước đều nhìn thấy kết quả trước đó. Chuyển sang một cuộc trò chuyện riêng khi một bước thực sự độc lập, hoặc khi cuộc trò chuyện đã quá dài khiến ngữ cảnh ban đầu bị suy giảm. Phán đoán này gắn trực tiếp với kỹ năng quản lý ngữ cảnh ở Học phần 1."
+      },
+      "transcript": {}
+    },
+    "03-02-decompose-a-parallel-case": {
+      "titleVi": "Phân rã một Tình huống Song song",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Phân rã Tác vụ · · · nằm trong Bài 3*",
+        "b-1": "Ba sản phẩm đầu ra, một nền tảng chung: hãy chạy bước trích xuất dùng chung trước.",
+        "b-2": "Kịch bản",
+        "b-3": "Một quản lý truyền thông cần chuyển một tài liệu thay đổi chính sách dày đặc dài 20 trang thành: một thông báo nội bộ, một bộ câu hỏi thường gặp (FAQ) cho nhân viên và một bản tóm tắt ngắn cho ban điều hành. Trước khi đọc tiếp, hãy thử tự phân rã công việc này thành chuỗi các bước có thứ tự để chạy cùng Claude.",
+        "b-4": "## Cách phân rã mẫu",
+        "b-5": "**Bước 1:** Trích xuất các thay đổi cốt lõi từ tài liệu chính sách và ý nghĩa thực tế của từng thay đổi.",
+        "b-6": "**Bước 2:** Xác nhận bản trích xuất đã đầy đủ và chính xác trước khi xây dựng bất kỳ nội dung nào dựa trên nó.",
+        "b-7": "**Bước 3:** Soạn thông báo cho nhân viên từ danh sách thay đổi đã xác nhận, điều chỉnh giọng điệu cho đối tượng đại chúng.",
+        "b-8": "**Bước 4:** Soạn bộ FAQ, dự đoán trước những câu hỏi nhân viên nhiều khả năng sẽ thắc mắc về các thay đổi đó.",
+        "b-9": "**Bước 5:** Soạn bản tóm tắt cho ban điều hành, cô đọng lại thành các quyết định và mức độ tác động.",
+        "b-10": "## Vì sao lại sắp xếp theo thứ tự này",
+        "b-11": "Bước 1 và Bước 2 xây dựng một nền tảng đã kiểm chứng để cả ba sản phẩm đầu ra cùng dựa vào. Nếu vội soạn bất kỳ tài liệu nào trước khi danh sách thay đổi được xác nhận, bạn có nguy cơ nhân bản cùng một lỗi đọc hiểu sang cả ba tài liệu. Hãy xếp bước trích xuất dùng chung có độ rủi ro cao lên đầu tiên, rồi mới đến các bản nháp song song phía sau."
+      },
+      "transcript": {}
+    },
+    "04-01-iterating-prompts-to-improve-output": {
+      "titleVi": "Lặp lại tinh chỉnh Prompt để cải thiện Đầu ra",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Lặp lại để Cải thiện · · · 8 phút*",
+        "b-1": "Bản nháp đầu tiên từ Claude hiếm khi đạt chuẩn ngay lập tức. Kỹ năng cần có không phải là viết lại toàn bộ prompt khi đầu ra chưa ưng ý, mà là đọc kết quả để chẩn đoán xem thành phần nào đang hụt, rồi sửa đúng điểm đó.",
+        "b-2": "## Khiếm khuyết ở đầu ra là tín hiệu chẩn đoán prompt",
+        "b-3": "Mỗi kiểu kết quả chưa đạt đều trỏ ngược về một thành phần cụ thể:",
+        "b-4": "| Triệu chứng | Nguyên nhân khả dĩ | Cách sửa |\n| --- | --- | --- |\n| Đầu ra chung chung hoặc lệch trọng tâm | Context (ngữ cảnh) bị mỏng | Bổ sung thông tin nền Claude không thể tự suy ra |\n| Đầu ra trả lời sai câu hỏi | Động từ Task (nhiệm vụ) mơ hồ | Siết lại chỉ dẫn cho sắc nét |\n| Đầu ra sai độ dài, giọng điệu hoặc hình thức | Thiếu Constraint hoặc Output format | Bổ sung thành phần còn thiếu |\n| Đầu ra gần đạt nhưng hụt ở một phần |  | Chỉ lặp lại tinh chỉnh riêng phần đó; đừng bỏ đi cả bản nháp vốn đã đúng phần lớn |",
+        "b-5": "## Sửa đúng điểm nghẽn, không viết lại toàn bộ",
+        "b-6": "Khi viết lại toàn bộ prompt, bạn làm mất luôn những phần đang chạy tốt và không biết chính xác thay đổi nào đã sửa được lỗi. Hãy sửa đúng một thành phần mà đầu ra vừa chỉ ra cho bạn, gửi lại và đối chiếu. Kỷ luật chẩn đoán tương tự cũng áp dụng khi xử lý sự cố cho bất kỳ workflow kém hiệu quả nào — nội dung sẽ được đi sâu ở Học phần 7.",
+        "b-7": "## Một chu trình lặp lại thực tế",
+        "b-8": "Quan sát vòng lặp chẩn đoán-và-sửa chạy trên một prompt cố tình viết yếu.",
+        "b-9": "Prompt vòng 1",
+        "b-10": "\"Viết một email theo dõi gửi khách hàng về việc giao sản phẩm bị trễ.\"",
+        "b-11": "Đầu ra vòng 1",
+        "b-12": "Một email ba đoạn chung chung, hơi mang tính phòng thủ, không nói rõ khi nào sản phẩm sẽ tới hay vì sao bị trễ. **Chẩn đoán:** Context bị mỏng (không có lý do, không có ngày giao mới) và thiếu ràng buộc về giọng điệu.",
+        "b-13": "Prompt vòng 2",
+        "b-14": "\"Viết email cập nhật gửi khách hàng về việc trễ hai ngày đối với báo cáo phân tích. Nguyên nhân là sự cố chất lượng dữ liệu mà chúng tôi hiện đã khắc phục xong; thời gian bàn giao mới là thứ Năm. Giọng điệu: nhận trách nhiệm thẳng thắn, không xin lỗi quá đà. Giữ độ dài dưới 120 từ.\"",
+        "b-15": "Đầu ra vòng 2",
+        "b-16": "Một thông điệp gọn gàng, có trách nhiệm với đầy đủ nguyên nhân, ngày giao mới và lời kết tự tin. **Chẩn đoán:** đã rất tốt; chỉ còn thiếu dòng tiêu đề (subject line).",
+        "b-17": "Prompt vòng 3",
+        "b-18": "\"Tốt rồi. Hãy thêm một dòng tiêu đề thể hiện tinh thần đã có hướng giải quyết, chứ không chỉ nhấn mạnh việc trễ hạn.\"",
+        "b-19": "Ba vòng lặp, mỗi vòng sửa đúng một thành phần mà đầu ra trước đó bộc lộ. Không vòng nào vứt bỏ phần nội dung đã ổn, và đến vòng ba mức cải thiện đã nhỏ dần — đó là tín hiệu nên dừng lại.",
+        "b-20": "## Biết khi nào nên dừng",
+        "b-21": "Quá trình lặp lại đã hội tụ khi mỗi vòng bổ sung chỉ tạo ra thay đổi nhỏ chứ không còn cải thiện đáng kể. Tại điểm đó, tiếp tục viết thêm prompt mang lại ít giá trị hơn việc tự sửa tay nhanh một chút. Nhận biết quy luật hiệu suất giảm dần là một phần của kỹ năng: mục tiêu là kết quả dùng được, chứ không phải một câu prompt hoàn hảo."
+      },
+      "transcript": {}
+    },
+    "05-01-adapting-strategy-by-task-type": {
+      "titleVi": "Điều chỉnh Chiến lược theo Loại Tác vụ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Chiến lược theo Loại Tác vụ · · · 8 phút*",
+        "b-1": "Bộ năm thành phần áp dụng cho mọi prompt, nhưng trọng tâm cần siết chặt hay nới lỏng sẽ thay đổi theo từng loại tác vụ.",
+        "b-2": "Phân tích (analysis), nghiên cứu (research), soạn thảo (drafting) và động não (brainstorming) đòi hỏi tỷ lệ cân bằng khác nhau giữa độ chi tiết ràng buộc và không gian sáng tạo. Dùng một kiểu viết cố định cho cả bốn loại sẽ làm giảm chất lượng ở mọi tác vụ không phù hợp.",
+        "b-3": "**Phân tích (Analysis).** Cần ràng buộc chặt chẽ và tiêu chí rõ ràng. Hãy nói cho Claude biết cần đo lường gì, theo chuẩn nào và xử lý sự mơ hồ ra sao. Độ tự do sáng tạo thấp; mức độ đặc tả cao.",
+        "b-4": "**Nghiên cứu (Research).** Cần phạm vi rõ ràng và kỷ luật nguồn trích dẫn. Xác định rõ câu hỏi, đường biên giới hạn và liệu có bắt buộc dùng nguồn thời sự hay không. Nhu cầu cập nhật nhanh có thể giải quyết bằng cách bật web search trong chat, còn điều tra chuyên sâu đa nguồn sẽ hướng tới Research (có trên các gói trả phí). Hãy yêu cầu trích dẫn nguồn để mọi nhận định đều kiểm chứng được.",
+        "b-5": "**Soạn thảo (Drafting).** Cần chỉ rõ đối tượng đọc, giọng điệu và định dạng, đồng thời chừa khoảng trống để Claude lựa chọn cách hành văn. Độ tự do trung bình: bạn kiểm soát khung hình, Claude lấp đầy nội dung.",
+        "b-6": "**Động não (Brainstorming).** Cần ràng buộc lỏng và độ tự do cao. Đặc tả quá chặt sẽ bóp nghẹt sự đa dạng ý tưởng mà bạn đang tìm kiếm. Chỉ cần đưa mục tiêu và các đường biên an toàn, sau đó yêu cầu số lượng và độ phủ rộng trước khi thu hẹp lại.",
+        "b-7": "## Bảng tra cứu nhanh chiến lược",
+        "b-8": "| Loại tác vụ | Cần siết chặt | Cần nới lỏng |\n| --- | --- | --- |\n| Phân tích (Analysis) | Tiêu chí, chuẩn mực, phạm vi | Cách hành văn |\n| Nghiên cứu (Research) | Câu hỏi, nguồn tài liệu, trích dẫn | Phương pháp tổng hợp |\n| Soạn thảo (Drafting) | Đối tượng đọc, giọng điệu, định dạng | Lựa chọn từ ngữ |\n| Động não (Brainstorming) | Chỉ mục tiêu và hàng rào giới hạn | Số lượng và hướng tiếp cận |",
+        "b-9": "## Bốn ví dụ thu nhỏ, mỗi loại một tình huống",
+        "b-10": "**Phân tích.** \"Hãy so sánh hai hợp đồng nhà cung cấp này về điều khoản thanh toán, quyền chấm dứt hợp đồng và giới hạn trách nhiệm bồi thường. Với từng tiêu chí, nêu rõ hợp đồng nào có lợi hơn cho chúng ta và vì sao, trình bày trong một bảng ba hàng.\" Tiêu chí chặt, đầu ra xác định, không có chỗ cho sự lan man.",
+        "b-11": "**Nghiên cứu.** \"Sử dụng các nguồn thông tin hiện hành, tóm tắt cách ba đối thủ được nêu tên định vị đợt ra mắt Q2 của họ. Trích dẫn từng nguồn. Gắn cờ bất kỳ thông tin nào bạn không thể kiểm chứng.\" Phạm vi và kỷ luật trích dẫn đặt lên đầu; Research (hoặc web search trong chat cho nhu cầu nhẹ hơn) cung cấp tính thời sự.",
+        "b-12": "Lưu ý: các trích dẫn chỉ kiểm chứng được khi xuất phát từ một nguồn được neo dữ liệu (kết quả web search hoặc Research); trích dẫn sinh ra thuần túy từ trí nhớ huấn luyện cũng có thể trông tự tin ngang ngửa và cần được kiểm chứng độc lập.",
+        "b-13": "**Soạn thảo.** \"Soạn một bài đăng LinkedIn dài 150 từ thông báo tính năng báo cáo mới của chúng tôi, hướng tới các quản lý vận hành, với giọng điệu tự tin nhưng không mang tính bán hàng.\" Đối tượng đọc, độ dài và giọng điệu được cố định; cách chọn từ được để mở.",
+        "b-14": "**Động não.** \"Cho tôi 20 góc tiếp cận cho một chiến dịch xoay quanh việc chốt sổ cuối tháng nhanh hơn. Mở rộng đa dạng hết mức; chưa cần tự biên tập lại.\" Chỉ có mục tiêu và một giới hạn tối thiểu; các ràng buộc sẽ đặt sau khi đã có tập ý tưởng đủ rộng.",
+        "b-15": "Cùng một cấu trúc prompt làm nền cho cả bốn loại, nhưng nút vặn giữa kiểm soát và tự do dịch chuyển theo tác vụ. Nguyên tắc cốt lõi mỗi lần đều giống nhau: xác định chỗ nào bạn cần kiểm soát và chỗ nào cần độ mở, rồi đặt ràng buộc tương ứng. Chọn chiến lược khớp với loại tác vụ là điều phân biệt người viết prompt thành thạo với người luôn nhận về cùng một kết quả trung bình ở mọi việc."
+      },
+      "transcript": {}
+    },
+    "05-02-checkpoint-diagnose-the-prompts": {
+      "titleVi": "Điểm kiểm tra: Chẩn đoán các Prompt",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Điểm kiểm tra · Chiến lược theo Loại Tác vụ · · · 5 phút*",
+        "b-1": "Bốn prompt dưới đây mỗi câu có một điểm yếu nổi bật. Với từng prompt, hãy xác định thành phần bị thiếu hoặc xử lý sai và nêu ra thay đổi duy nhất giúp cải thiện đầu ra nhiều nhất.",
+        "b-2": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "06-01-exercise-repair-the-underperforming-prompt": {
+      "titleVi": "Bài tập: Sửa chữa Prompt kém hiệu quả",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài tập · Sửa chữa Prompt · · · 6 phút*",
+        "b-1": "Bài tập này kết hợp toàn bộ kiến thức của học phần: một prompt yếu, đầu ra gây thất vọng của nó, và nhiệm vụ của bạn là chẩn đoán phần thiếu hụt rồi sửa lại bằng bộ năm thành phần.",
+        "b-2": "Dưới đây là một prompt, đầu ra nó tạo ra và mục tiêu thực sự của tác giả. Thực hiện qua ba bước: tìm khoảng trống đặc tả, ghép từng phần sửa với thành phần tương ứng, rồi lắp ráp lại thành prompt hoàn chỉnh. Đáp án chuẩn sẽ mở ở cuối bài.",
+        "b-3": "Prompt yếu",
+        "b-4": "\"Tóm tắt phản hồi của khách hàng và cho tôi biết cần làm gì.\"",
+        "b-5": "Đầu ra nó tạo ra",
+        "b-6": "Một danh sách năm gạch đầu dòng chung chung về các chủ đề (\"khách hàng muốn hỗ trợ nhanh hơn\", \"giá cả là một mối bận tâm\") kèm lời khuyên mơ hồ (\"cân nhắc cải thiện thời gian phản hồi\"). Không gắn với dữ liệu thực tế, không có mức độ ưu tiên, không thể hành động ngay.",
+        "b-7": "Mục tiêu thực sự của tác giả",
+        "b-8": "Một quản lý sản phẩm có 200 phản hồi khảo sát và cần ba vấn đề hàng đầu theo tần suất xuất hiện, mỗi vấn đề kèm một trích dẫn tiêu biểu, được xếp hạng để cô quyết định nên sửa gì trong quý này.",
+        "b-9": "Giai đoạn 1",
+        "b-10": "Giai đoạn 1 / 3 · Chẩn đoán các khoảng trống",
+        "b-11": "Chọn mọi thành phần mà prompt đang thiếu hoặc đặc tả chưa đủ.",
+        "b-12": "Xác nhận khoảng trống",
+        "b-13": "Giai đoạn 2",
+        "b-14": "Giai đoạn 2 / 3 · Ghép từng phần sửa với thành phần tương ứng",
+        "b-15": "Kéo từng mảnh ghép vào thành phần mà nó đáp ứng. Có một mảnh ghép không thuộc nhóm nào.",
+        "b-16": "Kiểm tra cặp ghép",
+        "b-17": "Giai đoạn 3",
+        "b-18": "Giai đoạn 3 / 3 · Lắp ráp prompt đã sửa",
+        "b-19": "Sắp xếp năm mảnh ghép thành một trình tự prompt mạch lạc.",
+        "b-20": "Kiểm tra thứ tự Xem đáp án mẫu",
+        "b-21": "Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "07-01-module-2-quiz-prompting-foundations": {
+      "titleVi": "Bài kiểm tra Học phần 2: Nền tảng Viết Prompt",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 2 · · · 5 phút*",
+        "b-1": "Năm câu hỏi tình huống. Mỗi câu đưa ra một bối cảnh cụ thể; hãy chọn phương án áp dụng đúng nhất khung viết prompt của học phần. Thời lượng khoảng năm phút.",
+        "b-2": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "08-01-key-takeaways": {
+      "titleVi": "Điểm chính cần nhớ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 2 · Điểm chính cần nhớ · · · 5 phút*",
+        "b-1": "Năm nguyên tắc xuyên suốt học phần này:",
+        "b-2": "01",
+        "b-3": "#### Cấu trúc quyết định chất lượng, không phải sự khéo léo ngẫu hứng.",
+        "b-4": "Năm thành phần (Role, Context, Task, Constraints, Output format) gánh hầu hết mọi prompt chuyên nghiệp. Hãy rà qua chúng trước khi gửi bất kỳ yêu cầu quan trọng nào.",
+        "b-5": "02",
+        "b-6": "#### Context (Ngữ cảnh) là thành phần bạn dễ quên nhất.",
+        "b-7": "Claude không thể nhìn thấy những gì chỉ nằm trong đầu bạn. Nguyên nhân phổ biến nhất của đầu ra chung chung là thiếu ngữ cảnh, chứ không phải giới hạn của model.",
+        "b-8": "03",
+        "b-9": "#### Phân rã công việc phức tạp thành các bước có thứ tự.",
+        "b-10": "Các yêu cầu nhiều giai đoạn thành công khi mỗi bước tạo ra một kết quả kiểm tra được và nền tảng rủi ro cao được dựng lên trước tiên.",
+        "b-11": "04",
+        "b-12": "#### Lặp lại sửa đúng thành phần bị lỗi.",
+        "b-13": "Đọc đầu ra như một kết quả chẩn đoán, sửa đúng một điểm mà nó chỉ ra, và dừng lại khi các vòng lặp không còn cải thiện đáng kể kết quả.",
+        "b-14": "05",
+        "b-15": "#### Khớp chiến lược với loại tác vụ.",
+        "b-16": "Phân tích cần ràng buộc chặt; động não cần độ mở rộng. Xác định nơi bạn cần kiểm soát và nơi cần không gian sáng tạo, rồi đặt ràng buộc cho phù hợp.",
+        "b-17": "Nguồn tham khảo",
+        "b-18": "Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:",
+        "b-19": "- Tài liệu Anthropic: tổng quan prompt engineering và các thực hành tốt nhất, [platform.claude.com/docs](https://platform.claude.com/docs)\n- AI Fluency Framework: năng lực Description, nền tảng cấu trúc cho việc viết prompt\n- Claude Help Center: Code Execution cho tính toán có kiểm chứng, [support.claude.com](https://support.claude.com)"
+      },
+      "transcript": {}
+    },
+    "09-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Associate · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể cấu trúc các prompt mang lại kết quả ổn định, chất lượng cao từ Claude. **Làm chủ prompt, và Claude sẽ thực hiện chính xác điều bạn cần trong mọi lần.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 0 trên ? điểm kiểm tra",
+        "b-4": "danh sách hành trình 8 học phần",
+        "b-5": "M1",
+        "b-6": "M1: Lựa chọn Sản phẩm & Model",
+        "b-7": "Chọn đúng điểm truy cập, model và tính năng cho từng tác vụ cụ thể.",
+        "b-8": "M2",
+        "b-9": "M2: Viết Prompt",
+        "b-10": "Xây dựng prompt có cấu trúc và điều chỉnh linh hoạt theo từng loại tác vụ.",
+        "b-11": "Bạn đang ở đây",
+        "b-12": "M3",
+        "b-13": "M3: Đánh giá Đầu ra",
+        "b-14": "Thẩm định kết quả và nhận biết khi nào khâu rà soát của con người là bắt buộc.",
+        "b-15": "Tiếp theo",
+        "b-16": "M4",
+        "b-17": "M4: Tích hợp Quy trình làm việc",
+        "b-18": "Đối chiếu quy trình theo tiêu chí Ủy quyền (Delegation) và tái thiết kế an toàn.",
+        "b-19": "M5",
+        "b-20": "M5: Cấu hình",
+        "b-21": "Cấu hình và duy trì Projects, chỉ dẫn và kho tri thức.",
+        "b-22": "M6",
+        "b-23": "M6: Quản trị",
+        "b-24": "Áp dụng phán đoán có trách nhiệm về tình huống sử dụng, dữ liệu, chính sách và đạo đức.",
+        "b-25": "M7",
+        "b-26": "M7: Xử lý sự cố",
+        "b-27": "Chẩn đoán nguyên nhân hiệu năng kém và tối ưu quy trình khi kết quả chưa đạt.",
+        "b-28": "M8",
+        "b-29": "M8: Tổng kết Khóa học & Bước tiếp theo",
+        "b-30": "Tổng kết hành trình, chuẩn bị cho kỳ thi và nhận diện ranh giới chuyển tiếp lên nhánh Developer và Architect.",
+        "b-31": "các nút thao tác",
+        "b-32": "Xem lại học phần Bắt đầu lại Bắt đầu Học phần 3 → Quay về trang chủ khóa học",
+        "b-33": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-34": "## Hoàn thành Học phần 2."
+      },
+      "transcript": {}
+    }
+  }
+}

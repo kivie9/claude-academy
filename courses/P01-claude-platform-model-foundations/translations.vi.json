@@ -1,0 +1,417 @@
+{
+  "course": {
+    "titleVi": "Nền tảng & Hệ thống Model Claude",
+    "taglineVi": "Làm chủ bốn quyết định định hình giới hạn chất lượng cho mọi phiên làm việc với Claude trước khi viết bất kỳ prompt nào: điểm truy cập, tính năng năng lực, model và ngữ cảnh.",
+    "aboutVi": [
+      "Với các công việc lặp lại hằng ngày, dự án nhóm và những sản phẩm đầu ra đòi hỏi quy trình thẩm định chất lượng cao, các quyết định chọn tính năng trước khi viết prompt sẽ quyết định giới hạn chất lượng cho kết quả của phiên làm việc. Học phần này xây dựng khung tư duy cho bốn quyết định đầu tiên cần thực hiện: dùng điểm truy cập (entry point) nào, kích hoạt tính năng năng lực nào, chọn model nào và quản lý ngữ cảnh xuyên suốt phiên làm việc ra sao. Những quyết định này phân định rõ liệu phiên làm việc có kế thừa mượt mà từ công việc trước đó hay phải thiết lập lại liên tục từ đầu.",
+      "Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Giới thiệu",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Cách Claude vận hành",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Các điểm truy cập cốt lõi",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Lớp tính năng năng lực",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Lựa chọn Model",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Quản lý Ngữ cảnh",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Lựa chọn trên Nền tảng",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Học phần 1",
+      "summaryVi": ""
+    },
+    "9": {
+      "titleVi": "Năm điểm cốt lõi",
+      "summaryVi": ""
+    },
+    "10": {
+      "titleVi": "Lộ trình Associate",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-overview": {
+      "titleVi": "Tổng quan",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 1 · Giới thiệu · · · 5 phút*",
+        "b-1": "Phần lớn người dùng chuyên nghiệp bắt đầu với Claude bằng cách tìm hiểu một vài việc mà công cụ này làm tốt. Cách tiếp cận đó mang lại kết quả ổn với những tác vụ đơn giản.",
+        "b-2": "Tuy nhiên, với các công việc lặp lại hằng ngày, dự án nhóm và những sản phẩm đầu ra cần vượt qua khâu thẩm định nghiêm ngặt, các quyết định lựa chọn tính năng trong Claude *trước khi* viết bất kỳ prompt nào mới là yếu tố quyết định giới hạn chất lượng cho kết quả của phiên làm việc.",
+        "b-3": "Học phần này xây dựng khung tư duy cho bốn quyết định cốt lõi đứng trước mỗi lần tương tác với Claude: chọn điểm truy cập (entry point) nào, kích hoạt tính năng năng lực nào, chọn model nào và quản lý ngữ cảnh xuyên suốt phiên làm việc ra sao. Bốn quyết định này phân định rõ giữa một phiên làm việc kế thừa mượt mà từ công việc trước đó với một phiên phải thiết lập lại liên tục từ đầu.",
+        "b-4": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-5": "- 1. Chọn đúng điểm truy cập (entry point) và bộ tính năng của Claude phù hợp cho từng tác vụ chuyên môn.\n- 2. Phân biệt Haiku, Sonnet và Opus dựa trên đặc điểm năng lực và mức độ phù hợp với tác vụ.\n- 3. Đối chiếu việc lựa chọn model với yêu cầu tác vụ, bao gồm sự đánh đổi giữa chất lượng, tốc độ và khối lượng xử lý.\n- 4. Kiểm soát giới hạn ngữ cảnh và sử dụng tính năng Memory để duy trì tính liên tục giữa các phiên làm việc.",
+        "b-6": "Nội dung học phần này bao gồm",
+        "b-7": "Bốn quyết định định hình giới hạn chất lượng cho mọi phiên làm việc với Claude: điểm truy cập, lớp năng lực, model và quản lý ngữ cảnh. Học phần này xây dựng khung tư duy cho cả bốn yếu tố. Mọi học phần tiếp theo đều mặc định bạn đã có thể tự đưa ra các quyết định này mà không cần quay lại xem lại.",
+        "b-8": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-9": "Chúng tôi xây dựng khóa học Associate — Học phần 1: Claude Platform & Model Foundations nhằm giúp bạn giải quyết công việc thực tế với Claude; vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-what-to-expect-from-generative-ai": {
+      "titleVi": "Kỳ vọng đúng về AI tạo sinh (Generative AI)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Cách Claude vận hành · · · 6 phút*",
+        "b-1": "Trước khi chọn điểm truy cập và model, có năm đặc tính hành vi luôn áp dụng với Claude bất kể bạn dùng tính năng nào. Hiểu rõ chúng trước khi xây dựng quy trình làm việc (workflow) với Claude sẽ giúp bạn tránh được những nguyên nhân gây hụt hẫng và kỳ vọng lệch lạc phổ biến nhất.",
+        "b-2": "Lật từng thẻ để đọc các đặc tính.",
+        "b-3": "Đặc tính 1",
+        "b-4": "#### Câu trả lời có sự biến thiên",
+        "b-5": "Lật thẻ ↻",
+        "b-6": "Hỏi Claude cùng một câu hỏi hai lần và bạn sẽ nhận được hai câu trả lời khác nhau. Cả hai đều có thể hữu ích, nhưng không nên xem câu nào là \"đáp án duy nhất đúng\". Đây là cách AI tạo sinh vận hành: kết quả được tạo ra dựa trên xác suất, chứ không phải truy xuất từ một cơ sở dữ liệu cố định. Hãy tính trước sự biến thiên này trong mọi workflow phụ thuộc vào tính nhất quán đầu ra và lồng ghép bước rà soát vào quy trình.",
+        "b-7": "Đặc tính 2",
+        "b-8": "#### Giọng điệu tự tin không đồng nghĩa với độ chính xác",
+        "b-9": "Lật thẻ ↻",
+        "b-10": "Claude viết với độ trôi chảy nhất quán bất kể câu trả lời thực sự có đúng hay không. Một số liệu bịa đặt vẫn được trình bày tự tin hệt như một số liệu đã kiểm chứng. Học phần 3 sẽ rèn luyện thói quen kiểm chứng; nếu thiếu thói quen này, sự trôi chảy không hề bảo chứng cho tính chính xác.",
+        "b-11": "Đặc tính 3",
+        "b-12": "#### Ngữ cảnh là một ngân sách hữu hạn",
+        "b-13": "Lật thẻ ↻",
+        "b-14": "Mỗi cuộc hội thoại với Claude đều có giới hạn bộ nhớ làm việc. Khi cuộc trò chuyện tiệm cận giới hạn, claude.ai tự động tóm tắt các tin nhắn trước đó để phiên làm việc có thể tiếp tục (trên các gói trả phí có bật Code Execution). Việc tóm tắt sẽ nén bớt chi tiết, đó là lý do các chỉ dẫn được tuân thủ ở đầu phiên làm việc kéo dài hai tiếng có thể mất hiệu lực vào cuối phiên. Bài 6 sẽ trình bày các chiến lược quản lý vấn đề này: khi nào nên bắt đầu lại, khi nào nên tóm tắt và khi nào nên lưu trữ lâu dài.",
+        "b-15": "Đặc tính 4",
+        "b-16": "#### Kiến thức có mốc giới hạn huấn luyện",
+        "b-17": "Lật thẻ ↻",
+        "b-18": "Dữ liệu huấn luyện của Claude có một mốc thời gian chốt (cutoff date). Thông tin sau mốc đó nằm ngoài phạm vi kiến thức đáng tin cậy của Claude, trừ khi bạn kết nối nguồn dữ liệu hiện hành, bật tìm kiếm web trong Chat hoặc dùng Research. Điều này ảnh hưởng đến các sự kiện mới, quy định hiện hành và dữ liệu thị trường cập nhật. Khi tính thời sự quan trọng, hãy kiểm chứng hoặc kết nối nguồn dữ liệu.",
+        "b-19": "Đặc tính 5",
+        "b-20": "#### Quy trình đã cấu hình sẵn vẫn tạo ra đầu ra biến thiên",
+        "b-21": "Lật thẻ ↻",
+        "b-22": "Một Skill được thiết lập để chạy cùng một quy trình mỗi lần sẽ giảm bớt độ biến thiên đầu ra nhưng không triệt tiêu hoàn toàn. Ngay cả một workflow được cấu hình kỹ lưỡng vẫn tạo ra kết quả khác nhau ở mỗi lần chạy. Bước rà soát vẫn luôn phải có trong quy trình của bạn bất kể Skill được xây dựng cẩn thận đến đâu. Cấu hình giúp giảm sai lệch, nhưng không thay thế được việc kiểm tra đầu ra."
+      },
+      "transcript": {}
+    },
+    "03-01-chat-projects-artifacts-research": {
+      "titleVi": "Chat, Projects, Artifacts và Research",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Các điểm truy cập cốt lõi · · · 10 phút*",
+        "b-1": "Claude xuất hiện trong một giao diện thống nhất, nhưng giao diện đó cung cấp bốn điểm truy cập (entry point) làm việc riêng biệt: Chat, Projects, Artifacts và Research Mode. Chọn đúng công cụ trước khi bắt tay vào việc sẽ quyết định phiên làm việc hiệu quả đến đâu và ngữ cảnh bạn xây dựng hôm nay có được kế thừa sang ngày mai hay không.",
+        "b-2": "### Thẻ: Chat",
+        "b-3": "**Chat** là điểm truy cập mặc định cho một cuộc hội thoại tự do. Chat được lưu vào lịch sử để bạn tiếp tục sau này, đồng thời Memory cùng tính năng tìm kiếm lịch sử chat có thể mang ngữ cảnh quan trọng sang phiên mới; điều Chat không có là tính bền vững chủ đích của Project với bộ chỉ dẫn cố định và kho tri thức chọn lọc. Hãy dùng Chat cho các câu hỏi đơn lẻ, bản nháp nhanh, thử nghiệm prompt và các tác vụ không lặp lại. Chat rất phù hợp với mọi công việc bắt đầu và kết thúc gọn trong một phiên. Tuy nhiên, khi bạn thấy mình mở một Chat mới rồi lại dán đúng đoạn thông tin nền tuần trước từng dán, luồng công việc đó đã vượt quá sức chứa của Chat.",
+        "b-4": "### Thẻ: Projects",
+        "b-5": "**Projects** là các không gian làm việc bền vững. Một Project lưu giữ ba thành phần:",
+        "b-6": "- **Chỉ dẫn cố định (Standing instructions):** những gì Claude cần biết và thực hiện nhất quán trong mọi cuộc hội thoại thuộc không gian này\n- **Kho tri thức (Knowledge base):** tài liệu, chính sách và tệp tham chiếu chỉ cần tải lên một lần để Claude sử dụng mà không phải tải lại ở mỗi phiên\n- **Lịch sử hội thoại:** mỗi Project duy trì danh sách hội thoại riêng, tách biệt với lịch sử hội thoại chung của bạn. Các cuộc trò chuyện trong cùng một Project dùng chung chỉ dẫn và kho tri thức của Project đó, nhưng không tự chia sẻ ngữ cảnh trực tiếp giữa các đoạn chat với nhau.",
+        "b-7": "Projects giải quyết sự lãng phí năng suất phổ biến nhất khi làm việc chuyên môn cùng AI: phải giải thích lại cùng một bối cảnh ở mỗi phiên. Bạn chỉ cần thiết lập ngữ cảnh một lần trong phần chỉ dẫn cố định và kho tri thức của Project. Mọi cuộc trò chuyện sau đó đều khởi đầu với đầy đủ ngữ cảnh đã sẵn sàng.",
+        "b-8": "khi nào một Project đáng để xây dựng",
+        "b-9": "Tác vụ có tính lặp lại, bối cảnh nền ổn định và định dạng đầu ra nhất quán. Nếu thỏa mãn từ hai điều kiện trở lên, một Project sẽ tiết kiệm nhiều thời gian hơn công sức bỏ ra để thiết lập.",
+        "b-10": "### Thẻ: Artifacts",
+        "b-11": "**Artifacts** là định dạng đầu ra phù hợp khi kết quả là một sản phẩm hoàn chỉnh thay vì một câu trả lời hội thoại. Khi Claude tạo một Artifact, nó hiển thị thành một khối độc lập, có thể chỉnh sửa nằm cạnh khung chat thay vì trôi theo luồng tin nhắn. Hãy dùng Artifacts cho bản thảo tài liệu, bảng dữ liệu, báo cáo định dạng chuẩn và mã nguồn. Dùng phản hồi nội tuyến (inline) cho những câu trả lời bạn sẽ xử lý tiếp ngay trong cuộc trò chuyện.",
+        "b-12": "### Thẻ: Research",
+        "b-13": "**Research** cho phép tổng hợp chuyên sâu từ nhiều nguồn (có trên các gói trả phí). Chat thông thường vẫn tìm kiếm web được: tính năng tìm kiếm web khả dụng trên mọi gói Claude dưới dạng nút bật/tắt theo từng đoạn chat ở khung nhập liệu; trên các gói Team và Enterprise, Owner hoặc Primary Owner phải bật tìm kiếm web cho workspace trong phần cài đặt năng lực của tổ chức trước khi thành viên có thể sử dụng. Tài liệu chính thức không quy định rõ nút này mặc định bật hay tắt. Research còn tiến xa hơn: nó thực hiện tìm kiếm nhiều bước trên hàng loạt nguồn khác nhau rồi tổng hợp lại. Hãy dùng Research khi tác vụ cần điều tra sâu qua nhiều nguồn hoặc tổng hợp thông tin thời sự vượt quá mức tra cứu nhanh.",
+        "b-14": "## Logic lựa chọn",
+        "b-15": "| Loại tác vụ | Điểm truy cập |\n| --- | --- |\n| Câu hỏi đơn lẻ hoặc việc nhanh, không có kế hoạch tái sử dụng | Chat |\n| Công việc lặp lại với yêu cầu bối cảnh ổn định | Project |\n| Đầu ra là một sản phẩm hoàn chỉnh để người nhận mở và đọc | Artifact |\n| Cần điều tra hoặc tổng hợp chuyên sâu từ nhiều nguồn (tra cứu nhanh thông tin mới: dùng web search trong Chat) | Research |"
+      },
+      "transcript": {}
+    },
+    "03-02-a-worked-comparison": {
+      "titleVi": "Ví dụ so sánh thực tế",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Các điểm truy cập cốt lõi · Tiếp theo · · · 10 phút*",
+        "b-1": "Chọn nhầm điểm truy cập · lặp lại cùng một khâu thiết lập mỗi tuần",
+        "b-2": "Một điều phối viên dự án phụ trách soạn báo cáo tiến độ nhóm hằng tuần. Sáng thứ Hai nào cô cũng mở một Chat mới và gõ lại cùng một đoạn mở đầu: tên dự án, cơ cấu nhóm, danh sách các bên liên quan, yêu cầu định dạng báo cáo và các đầu việc tồn đọng từ tuần trước. Claude tạo ra báo cáo chất lượng tốt, nhưng phiên làm việc tốn tới 40 phút, trong đó khoảng 12 phút chỉ để nạp lại ngữ cảnh.",
+        "b-3": "Chọn đúng điểm truy cập · thiết lập một lần, hưởng lợi mọi phiên",
+        "b-4": "Cô xây dựng một Project. Thông tin nền dự án, cơ cấu nhóm và danh sách các bên liên quan được đưa vào kho tri thức. Định dạng báo cáo và chỉ dẫn cố định về ngưỡng báo cáo leo thang được đưa vào phần chỉ dẫn của Project. Đến thứ Hai, cô chỉ việc mở Project và dán phần cập nhật của tuần. Ngữ cảnh đã có sẵn, nên phiên làm việc chỉ còn 25 phút.",
+        "b-5": "*Chất lượng báo cáo tương đương, nhưng quyết định chọn đúng điểm truy cập đã xóa bỏ khoản \"thuế thiết lập\" hằng tuần.*",
+        "b-6": "## Phép thử xem một Project có đáng xây dựng hay không",
+        "b-7": "Hãy tự hỏi ba câu:",
+        "b-8": "- Tác vụ này có lặp lại không?\n- Bối cảnh nền có giống nhau qua các phiên không?\n- Định dạng đầu ra có nhất quán không?",
+        "b-9": "Nếu câu trả lời là có cho từ hai câu trở lên, hãy tạo Project. Thời gian thiết lập ban đầu sẽ được thu hồi chỉ sau hai đến ba phiên làm việc."
+      },
+      "transcript": {}
+    },
+    "04-01-skills-and-code-execution": {
+      "titleVi": "Skills và Code Execution",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Lớp tính năng năng lực · · · 12 phút*",
+        "b-1": "Điểm truy cập quyết định nơi bạn làm việc. Lớp tính năng năng lực quyết định những gì Claude có thể làm được bên trong điểm truy cập đó.",
+        "b-2": "Ba tính năng mở rộng hành vi tạo văn bản mặc định của Claude theo hướng thiết thực cho công việc chuyên môn gồm: **Skills** để chuẩn hóa quy trình, **Code Execution** để tính toán có kiểm chứng và **Memory** để duy trì tính liên tục giữa các phiên.",
+        "b-3": "## Mô hình bốn lớp",
+        "b-4": "Hãy hình dung mối quan hệ giữa các lớp theo cách sau:",
+        "b-5": "Lớp",
+        "b-6": "#### Projects lưu giữ ngữ cảnh",
+        "b-7": "Lật thẻ ↻",
+        "b-8": "Kiến thức nền và các chỉ dẫn cố định áp dụng cho luồng công việc này.",
+        "b-9": "Lớp",
+        "b-10": "#### Skills định nghĩa quy trình",
+        "b-11": "Lật thẻ ↻",
+        "b-12": "Cách một tác vụ cụ thể cần được thực thi một cách nhất quán qua mọi lần chạy.",
+        "b-13": "Lớp",
+        "b-14": "#### Code Execution kiểm chứng phép tính",
+        "b-15": "Lật thẻ ↻",
+        "b-16": "Khi kết quả bắt buộc phải chính xác, không chỉ dừng ở mức có vẻ hợp lý.",
+        "b-17": "Lớp",
+        "b-18": "#### Memory duy trì tính liên tục",
+        "b-19": "Lật thẻ ↻",
+        "b-20": "Các dữ kiện quan trọng được mang sang các phiên tiếp theo mà không cần nhập lại.",
+        "b-21": "Các lớp này hoạt động độc lập với nhau. Bạn có thể kết hợp tùy ý dựa trên yêu cầu tác vụ. Một câu hỏi đơn lẻ không cần lớp nào cả, trong khi một quy trình phân tích lặp lại hằng tuần có thể dùng cả bốn lớp.",
+        "b-22": "### Thẻ: Skills",
+        "b-23": "Skills là các quy trình có thể tái sử dụng. Anthropic cung cấp sẵn các Skill tích hợp cho những tác vụ chuyên môn phổ biến: tạo, chỉnh sửa và phân tích bảng tính Excel, tài liệu Word, slide PowerPoint và tệp PDF. Bạn cũng có thể thêm Custom Skills trong phần cài đặt cho các quy trình đặc thù. Skills được lưu ở cấp độ tài khoản chứ không nằm riêng trong một Project nào, và Claude sẽ tự động kích hoạt chúng khi phù hợp ở bất kỳ cuộc trò chuyện nào, dù trong hay ngoài Project. Cấu hình riêng của Project là chỉ dẫn cố định và kho tri thức; còn một Skill đang bật sẽ hướng dẫn Claude tuân theo một quy trình xác định cho loại tác vụ đó một cách nhất quán ở mọi nơi áp dụng.",
+        "b-24": "**Có hai điều cần lưu ý về Skills:**",
+        "b-25": "Thứ nhất, Skills giúp giảm độ biến thiên nhưng không triệt tiêu hoàn toàn. Một Skill tạo báo cáo tuần theo đúng mẫu cố định vẫn sẽ viết ra câu chữ khác nhau ở mỗi lần chạy. Bước rà soát vẫn cần giữ lại trong quy trình của bạn bất kể Skill được cấu hình tốt đến đâu.",
+        "b-26": "Thứ hai, Skills đòi hỏi bước đánh giá mức độ tin cậy. Một Skill có quyền truy cập vào mọi thứ bạn cấp cho Claude trong phiên làm việc. Trước khi bật một Skill của bên thứ ba, hãy kiểm tra nguồn gốc và các quyền mà nó yêu cầu. Skills do Anthropic cung cấp và Skills được tổ chức của bạn phê duyệt là điểm khởi đầu ít rủi ro hơn. Học phần 6 sẽ trình bày đầy đủ cách đánh giá này.",
+        "b-27": "### Thẻ: Code Execution",
+        "b-28": "Code Execution là môi trường tính toán cô lập (sandbox) của Claude. Claude tự viết và chạy mã nguồn bên trong môi trường này rồi trả về kết quả. Bạn không cần tự viết code.",
+        "b-29": "**Vì sao sự khác biệt này quan trọng:** Claude tạo văn bản bằng cách dự đoán chuỗi từ tiếp theo có xác suất cao nhất. Cơ chế này rất tốt cho tác vụ ngôn ngữ. Nhưng với phép tính, nó có thể sinh ra những con số trông hợp lý nhưng chưa chắc đúng. Code Execution tạo ra kết quả đã kiểm chứng bằng cách thực sự chạy phép tính.",
+        "b-30": "Hãy dùng Code Execution thay vì yêu cầu Claude tự nhẩm tính khi:",
+        "b-31": "- Bất kỳ đầu ra số học nào sẽ được sử dụng hoặc đưa vào báo cáo (phép tính, dự phóng, tổng hợp số liệu)\n- Dữ liệu cần được biến đổi hoặc làm sạch (chuẩn hóa ngày tháng, khử trùng lặp, định dạng trường dữ liệu)\n- Đầu ra cần là biểu đồ hoặc hình ảnh trực quan hóa\n- Đầu ra cần là một tệp thực sự tải xuống được (.xlsx, .pptx, .docx, .pdf)"
+      },
+      "transcript": {}
+    },
+    "04-02-memory": {
+      "titleVi": "Memory (Bộ nhớ dài hạn)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Lớp tính năng năng lực · Memory · · · 12 phút*",
+        "b-1": "Memory lưu giữ các dữ kiện liên quan đến công việc xuyên suốt các phiên, giúp bạn không phải nhập lại cùng một ngữ cảnh mỗi lần làm việc. Ví dụ về những gì người dùng chuyên nghiệp thường lưu trong Memory gồm: bối cảnh vai trò công việc lặp lại, sở thích về định dạng đầu ra, tên đồng nghiệp thường xuyên cộng tác và các ràng buộc chung áp dụng cho nhiều dự án.",
+        "b-2": "## Chăm sóc và chọn lọc Memory",
+        "b-3": "Memory phát huy hiệu quả cao nhất khi được chủ động rà soát và chọn lọc. Một ghi nhớ từng đúng vào quý trước nhưng chưa từng được xem lại có thể gây sai lệch nghiêm trọng. Hãy lên kế hoạch:",
+        "b-4": "- Rà soát các mục Memory đã lưu định kỳ, ít nhất mỗi tháng một lần với người dùng thường xuyên\n- Xóa hoặc cập nhật những mục không còn đúng\n- Giữ tập dữ liệu lưu trữ tập trung vào những thông tin thực sự lặp lại qua các phiên",
+        "b-5": "## Memory theo phạm vi Project giữ cho ngữ cảnh Memory của từng Project tách biệt nhau. Ngữ cảnh từ khách hàng A sẽ không xuất hiện trong phiên làm việc của khách hàng B. Hãy lập các Project riêng cho từng luồng công việc riêng; Memory sẽ tuân theo đúng ranh giới đó. Chế độ ẩn danh (Incognito mode) giúp phiên làm việc không đi vào Memory và lịch sử chat (áp dụng cho các cuộc trò chuyện độc lập bên ngoài Project). Hãy dùng chế độ này cho những cuộc trao đổi nhạy cảm hoặc công việc thử nghiệm với dữ liệu bảo mật không nên lưu lại trong lịch sử hay Memory. Lưu ý rằng chế độ này không ghi đè chính sách lưu trữ dữ liệu nền tảng của tổ chức bạn. Tính năng nhập Memory từ các nền tảng AI khác đang ở dạng thử nghiệm tính đến tháng 6/2026. Tài liệu hiện ghi nhận tính năng nhập Memory cho các gói Free, Pro, Max và Team (không hỗ trợ Enterprise). Nếu đường dẫn nhập tự động chưa khả dụng trong tài khoản của bạn, giải pháp dự phòng được khuyến nghị là thêm thủ công các thông tin cốt lõi vào Memory thông qua phần cài đặt bộ nhớ, thay vì đưa chúng vào kho tri thức của một Project.",
+        "b-6": "."
+      },
+      "transcript": {}
+    },
+    "04-03-a-monthly-report-that-got-faster-and-more-accurate-at-the-same-time": {
+      "titleVi": "Báo cáo tháng vừa nhanh hơn vừa chính xác hơn",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tình huống · Lớp tính năng năng lực*",
+        "b-1": "(Tình huống minh họa)",
+        "b-2": "Bối cảnh thiết lập",
+        "b-3": "Một chuyên viên phân tích kinh doanh phải lập báo cáo theo dõi quy định mỗi tháng một lần. Công việc lặp lại đều đặn: lấy các cập nhật quy định trong tháng, xác định quy định nào áp dụng cho danh mục đầu tư, tóm tắt tác động và định dạng đầu ra theo mẫu quy định. Đây là tác vụ có mức độ quan trọng cao nhưng cấu trúc lặp lại ổn định.",
+        "b-4": "Trong hai tháng đầu, cô chạy toàn bộ quy trình trên Chat. Mỗi phiên làm việc, cô đều tải lại tài liệu quy định, dán lại bối cảnh danh mục đầu tư và gõ lại yêu cầu định dạng. Cô luôn kiểm tra lại từng con số. Cô phát hiện hai sai sót trong tháng đầu và một sai sót trong tháng thứ hai — tất cả đều kịp sửa trước khi gửi báo cáo.",
+        "b-5": "Đến tháng thứ ba, cô xây dựng lại quy trình bằng lớp tính năng năng lực. Bối cảnh danh mục và chỉ dẫn định dạng cố định được đưa vào Project, các báo cáo cũ đưa vào kho tri thức, cô bật một Skill cho định dạng đầu ra báo cáo, và toàn bộ phép tính số học được chuyển sang Code Execution.",
+        "b-6": "Thời gian mỗi phiên làm việc giảm từ 65 phút xuống còn 30 phút, trong khi bước kiểm tra vẫn được giữ nguyên. Không còn sai sót nào được phát hiện từ tháng thứ ba đến tháng thứ tám.",
+        "b-7": "## Những câu hỏi chuyên viên đã đặt ra trước khi tái thiết kế",
+        "b-8": "| Câu hỏi | Lớp tính năng tương ứng |\n| --- | --- |\n| Phần nào của tác vụ giống hệt nhau ở mọi lần chạy? | Standing instructions + Skill |\n| Tài liệu tham chiếu nào lặp lại qua nhiều phiên? | Knowledge base (Kho tri thức) |\n| Đầu ra nào bắt buộc phải tính toán đúng thay vì chỉ \"nghe có lý\"? | Code Execution |\n| Ngữ cảnh nào muốn mang sang các phiên sau mà không cần nhập lại? | Memory |"
+      },
+      "transcript": {}
+    },
+    "04-04-checkpoint": {
+      "titleVi": "Điểm kiểm tra (Checkpoint)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Điểm kiểm tra · Lớp tính năng năng lực · · · 5 phút*",
+        "b-1": "Một quy trình rà soát hợp đồng định kỳ gồm năm thành phần. Với mỗi thành phần, hãy chọn lớp tính năng phù hợp: standing instructions (chỉ dẫn cố định), knowledge base (kho tri thức), Skill hoặc Code Execution. Mỗi lớp được dùng ít nhất một lần.",
+        "b-2": "*Nhấp vào thẻ để chọn, sau đó nhấp vào nhóm đích để đặt thẻ. Nhấp vào thẻ đã đặt để trả về danh sách.*",
+        "b-3": "Chỉ dẫn: \"Đánh dấu bất kỳ điều khoản nào sai lệch so với bộ quy tắc chuẩn và giải thích điểm sai lệch trong một câu\"",
+        "b-4": "Quy trình trích xuất các điều khoản bị đánh dấu và định dạng chúng theo mẫu báo cáo rà soát tiêu chuẩn của công ty",
+        "b-5": "Bộ quy tắc hợp đồng chuẩn của công ty (các điều khoản chấp nhận được, điều khoản bắt buộc, ngưỡng rủi ro)",
+        "b-6": "Phép tính mức độ rủi ro tài chính từ một điều khoản phạt có cấu trúc lãi suất biến đổi",
+        "b-7": "Các tài liệu hợp đồng của kỳ rà soát này, được tải lên vào đầu mỗi phiên làm việc",
+        "b-8": "Standing Instructions (Chỉ dẫn cố định)",
+        "b-9": "Knowledge Base (Kho tri thức)",
+        "b-10": "Skill",
+        "b-11": "Code Execution",
+        "b-12": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "05-01-haiku-sonnet-opus": {
+      "titleVi": "Haiku, Sonnet và Opus",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Lựa chọn Model · · · 8 phút*",
+        "b-1": "Lớp tính năng năng lực quyết định Claude làm được gì. Model quyết định Claude làm việc đó tốt đến đâu và với chi phí tốc độ như thế nào.",
+        "b-2": "Các cấp model khác nhau trong dòng Claude trải dài từ nhanh-tiết-kiệm đến chuyên-sâu-mạnh-mẽ. Chọn đúng cấp model cho từng tác vụ giúp tránh vừa lãng phí tài nguyên cho việc đơn giản vừa thiếu hụt năng lực cho phân tích quan trọng.",
+        "b-3": "### Thẻ: Haiku",
+        "b-4": "**Haiku** là model nhanh nhất và tiết kiệm nhất trong hệ sinh thái Claude. Nó xử lý tốt các tác vụ có cấu trúc rõ ràng: phân loại, trích xuất dữ liệu, định dạng, tóm tắt trực diện và các công việc thường nhật khối lượng lớn — nơi tốc độ là ưu tiên hàng đầu và chi phí cho một đầu ra chưa hoàn hảo ở mức thấp. Khi một tác vụ chạy nối tiếp qua hàng trăm mục, lợi thế tốc độ của Haiku nhân lên rất rõ rệt.",
+        "b-5": "### Thẻ: Sonnet",
+        "b-6": "**Sonnet** là cấp model cân bằng. Nó xử lý toàn diện các tác vụ chuyên môn với chất lượng vững vàng trên nhiều dạng việc: soạn thảo, tổng hợp, phân tích, hỗ trợ nghiên cứu và rà soát tài liệu. Với phần lớn công việc tri thức hằng ngày, Sonnet là điểm khởi đầu hợp lý nhất. Nếu chất lượng chưa đạt với một tác vụ phức tạp, hãy nâng lên Opus. Nếu tốc độ và khối lượng là yêu cầu chính và tác vụ có cấu trúc rõ, hãy cân nhắc Haiku.",
+        "b-7": "### Thẻ: Opus",
+        "b-8": "**Opus** là cấp model năng lực cao hơn, mang lại hiệu năng vượt trội so với Sonnet và Haiku. Hãy dùng Opus cho các tác vụ đòi hỏi phán đoán tinh tế, suy luận nhiều bước phức tạp, dữ liệu đầu vào mơ hồ cần diễn giải, hoặc bất kỳ công việc nào đặt chất lượng lên trên tốc độ. Các tài liệu gửi khách hàng, phân tích hồ sơ phức tạp, hoạch định chiến lược và tổng hợp đa nguồn mang tính quyết định là những trường hợp điển hình cho Opus.",
+        "b-9": "## Logic ra quyết định",
+        "b-10": "| Đặc điểm tác vụ | Model |\n| --- | --- |\n| Tác vụ thường nhật, trích xuất hoặc phân loại có cấu trúc ở khối lượng lớn | Haiku |\n| Phần lớn công việc soạn thảo, tổng hợp và phân tích chuyên môn | Sonnet |\n| Phán đoán phức tạp, đầu ra quan trọng cao, dữ liệu đầu vào mơ hồ hoặc đa tầng | Opus |",
+        "b-11": "Về hạn mức sử dụng và chi phí",
+        "b-12": "Opus cho kết quả tốt hơn ở các tác vụ phức tạp, đánh đổi bằng tốc độ chạy chậm hơn. Với đa số công việc tri thức, Sonnet đã xử lý rất tốt. Hãy dành Opus cho những việc mà trần chất lượng thực sự tạo ra khác biệt. Dùng Haiku khi khối lượng và tốc độ là yêu cầu hàng đầu và tác vụ có cấu trúc rõ ràng.",
+        "b-13": "Một khía cạnh nữa cần lưu ý: trên các gói tính phí theo mức sử dụng hoặc có ngân sách (bao gồm truy cập qua API), sự đánh đổi giữa tốc độ và năng lực này cũng đồng thời là sự đánh đổi chi phí trên mỗi lượt gọi. Cấp model cao hơn như Opus tiêu thụ nhiều hạn mức sử dụng mỗi lượt gọi hơn Haiku hoặc Sonnet, nên trên các gói đó \"hiệu quả\" đồng nghĩa với cả chi phí lẫn tốc độ. Trên giao diện thuê bao claude.ai tiêu chuẩn, hãy xem hiệu quả (tốc độ và dư địa hạn mức) như thước đo thực tế đại diện cho chi phí; logic lựa chọn ở trên vẫn giữ nguyên.",
+        "b-14": "Danh sách model có sẵn, model mặc định và cơ chế tự động chuyển model thay đổi tùy theo gói dịch vụ và theo thời gian; hãy kiểm tra cả ba yếu tố này trực tiếp trong sản phẩm tại thời điểm triển khai. Logic ra quyết định ở trên áp dụng bất kể bạn đang có những cấp model nào.",
+        "b-15": "**Lưu ý thêm:** tính đến tháng 6/2026, dòng model phát hành chính thức có thêm cấp thứ tư cao hơn Opus (Claude Fable 5, GA ngày 09/06/2026), và độ trễ của cấp Opus hiện được đánh giá ở mức trung bình thay vì chậm. Chương trình chứng chỉ cố định khung ba cấp Haiku/Sonnet/Opus nên bài học này giảng dạy theo khung đó; hãy xem tên cấp và đặc tính cụ thể là mục cần kiểm tra lại tại thời điểm áp dụng thực tế. Nội dung lưu ý này không nằm trong đề thi."
+      },
+      "transcript": {}
+    },
+    "06-01-context-limits-conversation-hygiene-and-memory-management": {
+      "titleVi": "Giới hạn Ngữ cảnh, Vệ sinh Hội thoại & Quản lý Memory",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Quản lý Ngữ cảnh · · · 8 phút*",
+        "b-1": "Lựa chọn model và cấu hình lớp năng lực quyết định Claude làm được gì trong một phiên. Quản lý ngữ cảnh quyết định Claude duy trì phong độ đó được bao lâu. Mỗi cuộc hội thoại với Claude đều có ngân sách bộ nhớ làm việc hữu hạn, và ngân sách này vơi dần khi cuộc trò chuyện dài ra. Quản lý ngữ cảnh có chủ đích giúp phiên làm việc giữ được sự mạch lạc xuyên suốt các công việc dài hoặc phức tạp.",
+        "b-2": "## Context window (cửa sổ ngữ cảnh) nhìn từ góc độ thực tế",
+        "b-3": "Mỗi cuộc hội thoại đều có giới hạn bộ nhớ làm việc. Khi tin nhắn và tài liệu tải lên tích tụ dần, context window của Claude sẽ đầy lên. Khi tiệm cận giới hạn, claude.ai tự động tóm tắt các tin nhắn trước đó để giải phóng chỗ trống (trên các gói trả phí có bật Code Execution), trong khi toàn bộ lịch sử vẫn sẵn sàng để tra cứu. Trên thực tế: một phiên làm việc dài mà bạn đã đưa chỉ dẫn chi tiết trong 10 phút đầu có thể khiến câu trả lời ở phút thứ 90 không còn bám sát các chỉ dẫn đó nữa — không phải vì Claude phớt lờ chúng, mà vì chi tiết bị nén bớt khi ngữ cảnh cũ được tóm tắt lại.",
+        "b-4": "Dấu hiệu cho thấy cuộc trò chuyện cần được can thiệp:",
+        "b-5": "- Claude ngừng tuân theo các chỉ dẫn mà trước đó trong cùng phiên vẫn làm đúng\n- Câu trả lời chỉ bám vào lượt trao đổi gần nhất mà không nhắc đến các quyết định hay ngữ cảnh ban đầu\n- Độ chính xác suy giảm theo kiểu thiếu hụt ngữ cảnh từ đầu phiên",
+        "b-6": "## Ba cách ứng phó khi ngữ cảnh bị suy giảm\n\n**Khởi tạo lại (Restart).** Bắt đầu một cuộc trò chuyện mới. Các chỉ dẫn cố định và kho tri thức của Project vẫn tự động được giữ nguyên, chỉ có luồng hội thoại cũ là không mang theo. Khởi tạo lại là lựa chọn đúng khi phiên hiện tại đã trôi lệch quá xa khó cứu vãn, hoặc khi bạn bắt đầu một tác vụ mới thực sự tách biệt trong cùng luồng công việc.\n\n**Tóm tắt chuyển tiếp (Summarize).** Trước khi mở cuộc trò chuyện mới, hãy yêu cầu Claude tạo một bản tóm tắt trạng thái hiện tại: các quyết định đã chốt, phần việc đang làm dở và các câu hỏi còn mở. Dán bản tóm tắt đó vào đầu cuộc trò chuyện mới làm ngữ cảnh nền. Cách này giữ được mạch công việc liên tục mà không mang theo một context window đã bị suy giảm chất lượng sang phiên kế tiếp.\n\n**Lưu trữ lâu dài (Persist).** Với những thông tin cần dùng cho mọi phiên làm việc trong tương lai, hãy lưu vào Memory hoặc cập nhật vào kho tri thức của Project. Lưu đúng thông tin vào đúng thời điểm hiệu quả hơn nhiều so với việc lặp đi lặp lại thao tác nhập thủ công. Một Project được bảo trì tốt với kho tri thức cập nhật sẽ giảm thiểu đáng kể tác động từ giới hạn ngữ cảnh của từng phiên đơn lẻ.",
+        "b-7": "## Chăm sóc và chọn lọc Memory",
+        "b-8": "Memory phát huy tốt nhất khi luôn được giữ mới. Một mục ghi nhớ từng đúng ba tháng trước nhưng chưa từng được xem lại có thể gây hiểu nhầm nghiêm trọng. Hãy coi Memory như một tệp tài liệu đang làm việc: rà soát định kỳ, xóa các mục đã hết hạn và cập nhật các dữ kiện đã thay đổi. Độ chính xác của thông tin lưu trữ quan trọng hơn số lượng.",
+        "b-9": "## Giới hạn sử dụng (Usage limits)",
+        "b-10": "Giới hạn sử dụng của Claude vận hành trên nhiều khung thời gian: một cửa sổ phiên trượt ngắn hạn, cộng thêm giới hạn theo tuần trên các gói trả phí áp dụng xuyên suốt các model (với một hạn mức tuần riêng cho cấp model cao nhất). Các khung thời gian và định mức cụ thể thay đổi theo gói dịch vụ và theo thời gian; hãy kiểm tra hạn mức hiện hành trong Help Center tại thời điểm sử dụng. Các phiên làm việc kéo dài trên các model cấp cao có thể chạm ngưỡng giới hạn trước khi công việc hoàn tất. Với những tác vụ nặng, lên kế hoạch trước luôn hiệu quả hơn việc xoay xở khi phiên bị ngắt giữa chừng: chia tác vụ lớn thành từng chặng, lưu tiến độ trung gian vào kho tri thức và khởi động lại từ bản tóm tắt thay vì kéo dài vô tận một phiên duy nhất."
+      },
+      "transcript": {}
+    },
+    "07-01-exercise-pick-the-right-feature-for-the-job": {
+      "titleVi": "Bài tập · Chọn đúng tính năng cho công việc",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài tập · Lựa chọn trên Nền tảng · · · 5 phút*",
+        "b-1": "Các quyết định lựa chọn trong học phần này cần được áp dụng đồng bộ cùng nhau. Điểm truy cập, lớp tính năng năng lực, cấp model và chiến lược ngữ cảnh là bốn lựa chọn gắn kết cho cùng một tác vụ. Bài tập này giúp bạn thực hành nhận diện đồng thời cả bốn yếu tố.",
+        "b-2": "Sáu kịch bản chuyên môn, sáu thẻ cấu hình. Hãy ghép mỗi kịch bản với cấu hình phù hợp nhất. Mỗi thẻ chỉ dùng một lần. Kiểm tra kết quả sau khi hoàn thành — bài tập này mất khoảng năm phút.",
+        "b-3": "Các thẻ cấu hình",
+        "b-4": "| Thẻ | Cấu hình | Lý do |\n| --- | --- | --- |\n| A | Project + Skill · Sonnet | Tác vụ lặp lại có cấu trúc, ngữ cảnh ổn định, định dạng đầu ra cố định |\n| B | Research · Sonnet | Tác vụ cần thông tin thời sự; mốc thời gian nằm sau dữ liệu huấn luyện đáng tin cậy |\n| C | Code Execution · Haiku hoặc Sonnet | Tính toán trên tập dữ liệu xác định; kết quả bắt buộc phải chính xác |\n| D | Project (kho tri thức) + Artifact · Opus | Phân tích đa nguồn tinh tế, đầu vào mơ hồ, tài liệu đầu ra quan trọng cao |\n| E | Chat + Artifact · Sonnet | Tác vụ soạn thảo một lần; không cần lớp tính năng năng lực |\n| F | Project + Code Execution + Skill · Sonnet | Quy trình lặp lại có đầu ra số học đã kiểm chứng và định dạng nhất quán |",
+        "b-5": "**S1.** Một giám đốc marketing cần biết những đối thủ nào đã ra mắt sản phẩm trong 90 ngày qua, được tóm tắt phục vụ buổi họp lập kế hoạch.",
+        "b-6": "Thẻ A · Thẻ B · Thẻ C · Thẻ D · Thẻ E · Thẻ F",
+        "b-7": "**S2.** Một điều phối viên dự án soạn biên bản họp tuần theo một mẫu cố định. Dùng đúng một mẫu mỗi tuần suốt sáu tháng.",
+        "b-8": "Thẻ A · Thẻ B · Thẻ C · Thẻ D · Thẻ E · Thẻ F",
+        "b-9": "**S3.** Một chuyên gia tư vấn chiến lược đang soạn báo cáo phân tích dài 15 trang trình hội đồng quản trị từ bốn báo cáo tải lên, đòi hỏi diễn giải tinh tế các tín hiệu mơ hồ.",
+        "b-10": "Thẻ A · Thẻ B · Thẻ C · Thẻ D · Thẻ E · Thẻ F",
+        "b-11": "**S4.** Một chuyên viên phân tích nhân sự có 800 phản hồi khảo sát và cần tính tỷ lệ hoàn thành theo từng phòng ban, đánh dấu mọi phòng ban dưới 60%.",
+        "b-12": "Thẻ A · Thẻ B · Thẻ C · Thẻ D · Thẻ E · Thẻ F",
+        "b-13": "**S5.** Một chuyên viên phân tích tài chính chạy báo cáo chênh lệch hằng tháng: tải số liệu thực tế lên, đối chiếu ngân sách, gắn cờ các khoản chênh lệch trên 10% và định dạng theo mẫu chuẩn.",
+        "b-14": "Thẻ A · Thẻ B · Thẻ C · Thẻ D · Thẻ E · Thẻ F",
+        "b-15": "**S6.** Một quản lý mua hàng cần một câu trả lời nhanh dùng một lần cho thắc mắc về điều khoản thanh toán từ nhà cung cấp. Cô đã có sẵn tài liệu chính sách và nội dung email.",
+        "b-16": "Thẻ A · Thẻ B · Thẻ C · Thẻ D · Thẻ E · Thẻ F",
+        "b-17": "Nộp bài Bỏ qua lúc này",
+        "b-18": "## Phần 2 · Bảo vệ một lựa chọn cấu hình\n\nGhép kịch bản với thẻ cho thấy bạn biết nhận diện cấu hình đúng. Bước này yêu cầu bạn lý giải lựa chọn đó. Xét kịch bản S3 (báo cáo phân tích 15 trang trình hội đồng quản trị từ bốn báo cáo tải lên). Trong ô bên dưới, hãy nhập model bạn sẽ chọn và một câu giải thích sự đánh đổi phía sau lựa chọn đó: lựa chọn này mang lại lợi ích gì và cái giá phải trả là gì. Sau đó mở đáp án mẫu để đối chiếu lập luận chứ không chỉ đối chiếu tên model.",
+        "b-19": "Kịch bản S3",
+        "b-20": "Một chuyên gia tư vấn chiến lược đang soạn báo cáo phân tích dài 15 trang trình hội đồng quản trị từ bốn báo cáo tải lên, đòi hỏi diễn giải tinh tế các tín hiệu mơ hồ.",
+        "b-21": "Trong ô bên dưới, hãy nhập model bạn sẽ chọn và một câu giải thích sự đánh đổi phía sau lựa chọn đó: lựa chọn này mang lại lợi ích gì và cái giá phải trả là gì. Sau đó mở đáp án mẫu để đối chiếu lập luận chứ không chỉ đối chiếu tên model.",
+        "b-22": "Xem đáp án mẫu Bỏ qua Phần B"
+      },
+      "transcript": {}
+    },
+    "08-01-module-1-quiz-platform-and-model-selection": {
+      "titleVi": "Bài kiểm tra Học phần 1 · Lựa chọn Nền tảng & Model",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 1 · · · 5 phút*",
+        "b-1": "Năm câu hỏi tình huống. Mỗi câu đưa ra một bối cảnh công việc chuyên môn; hãy chọn phương án áp dụng đúng nhất khung lựa chọn của học phần. Thời lượng khoảng năm phút.",
+        "b-2": "Câu 1",
+        "b-3": "Một chuyên viên phân tích vận hành thực hiện đối soát tồn kho hằng tuần. Mỗi tuần, cô tải lên một tệp tồn kho mới, đối chiếu với tài liệu ngưỡng đặt hàng lại vốn không hề thay đổi suốt một năm qua, và xuất ra một báo cáo ngoại lệ theo định dạng chuẩn. Cấu hình nào phù hợp nhất với quy trình này?",
+        "b-4": "A. Mở một cuộc trò chuyện Chat mới mỗi tuần, dán tài liệu ngưỡng và tệp tồn kho vào",
+        "b-5": "B. Tạo một Project với tài liệu ngưỡng nằm trong kho tri thức, chỉ dẫn cố định cho định dạng báo cáo ngoại lệ và Code Execution cho các phép tính đối chiếu",
+        "b-6": "C. Dùng Research với tệp tồn kho tải lên mỗi tuần",
+        "b-7": "D. Lưu lại các Artifacts từ phiên mỗi tuần làm cơ chế duy trì ngữ cảnh chính",
+        "b-8": "Tác vụ lặp lại (Project), tài liệu tham chiếu ổn định (kho tri thức), định dạng đầu ra nhất quán (chỉ dẫn cố định hoặc Skill) và đối chiếu số liệu chính xác (Code Execution).",
+        "b-9": "Câu 2",
+        "b-10": "Một chuyên viên hoạch định tài chính yêu cầu Claude tính lãi kép cho một kịch bản danh mục đầu tư với năm biến đầu vào. Cách tiếp cận nào cho ra kết quả đáng tin cậy nhất?",
+        "b-11": "A. Yêu cầu Claude tính trực tiếp trong một cuộc trò chuyện Chat rồi tự kiểm tra lại kết quả thủ công",
+        "b-12": "B. Tải các biến số lên một Project và yêu cầu Claude ước lượng con số",
+        "b-13": "C. Dùng Code Execution để chạy phép tính và trả về kết quả đã được kiểm chứng",
+        "b-14": "D. Dùng Research để tìm các kịch bản danh mục tương đồng từ nguồn công khai",
+        "b-15": "Code Execution tạo ra kết quả tính toán đã kiểm chứng. Việc sinh văn bản thông thường chỉ cho ra ước lượng nghe có lý nhưng dễ sai sót.",
+        "b-16": "Câu 3",
+        "b-17": "Một nhóm pháp chế cần rà soát 500 hợp đồng nhà cung cấp tiêu chuẩn và phân loại từng hợp đồng theo mức rủi ro thấp, trung bình hoặc cao dựa trên một bảng tiêu chí rõ ràng, rành mạch. Tiêu chí phân loại không có điểm mơ hồ và tác vụ sẽ chạy xong trọn vẹn trong một phiên. Model nào phù hợp nhất?",
+        "b-18": "A. Opus, để đạt độ chính xác cao nhất trên nội dung pháp lý",
+        "b-19": "B. Sonnet, để đạt hiệu năng cân bằng cho mọi tác vụ chuyên môn",
+        "b-20": "C. Haiku, để phân loại có cấu trúc nhanh chóng và tiết kiệm ở khối lượng lớn",
+        "b-21": "D. Model mặc định, vì không thể điều chỉnh lựa chọn model cho loại tác vụ này",
+        "b-22": "Phân loại có cấu trúc ở khối lượng lớn với bảng tiêu chí rõ ràng là bài toán điển hình của Haiku. Opus chỉ phù hợp khi việc phân loại đòi hỏi phán đoán tinh tế.",
+        "b-23": "Câu 4",
+        "b-24": "Một chuyên gia tư vấn đã làm việc trong một phiên Claude duy nhất suốt hai tiếng cho một bài phân tích phức tạp. Trong 30 phút gần đây, câu trả lời không còn bám theo khung phân tích mà cô đã thiết lập từ đầu phiên. Cách ứng phó phù hợp nhất là gì?",
+        "b-25": "A. Nâng cấp model lên Opus để khôi phục chất lượng đầu ra",
+        "b-26": "B. Nhắc lại khung phân tích trong cuộc trò chuyện hiện tại để khôi phục ngữ cảnh",
+        "b-27": "C. Mở một cuộc trò chuyện mới, dán bản tóm tắt các quyết định và tiến độ hiện tại rồi tiếp tục từ đó",
+        "b-28": "D. Bật Research để cung cấp thêm ngữ cảnh bên ngoài cho Claude",
+        "b-29": "Phiên làm việc đã gặp tình trạng suy giảm ngữ cảnh. Bắt đầu cuộc trò chuyện mới từ bản tóm tắt là phản ứng đúng. Nhắc lại chỉ dẫn (B) chỉ kéo dài thêm một phiên đã suy giảm. Đổi cấp model (A) không giải quyết được vấn đề cạn kiệt ngữ cảnh.",
+        "b-30": "Câu 5",
+        "b-31": "Một chuyên gia tư vấn làm việc đồng thời cho hai khách hàng riêng biệt trên Claude và muốn đảm bảo ngữ cảnh từ các phiên của Khách hàng A không xuất hiện trong các phiên của Khách hàng B. Cấu hình đúng là gì?",
+        "b-32": "A. Dùng chế độ ẩn danh (Incognito mode) cho mọi phiên để chặn hoàn toàn việc lưu Memory",
+        "b-33": "B. Xóa Memory thủ công vào đầu mỗi phiên trước khi chuyển khách hàng",
+        "b-34": "C. Thiết lập Project riêng cho từng tài khoản khách hàng và sử dụng Memory theo phạm vi Project",
+        "b-35": "D. Dùng một cấp model khác nhau cho mỗi khách hàng để tách biệt ngữ cảnh",
+        "b-36": "Memory theo phạm vi Project giữ cho ngữ cảnh Memory của từng Project tách biệt nhau. Tạo Project riêng cho từng khách hàng kết hợp Memory theo phạm vi Project là cấu hình đúng.",
+        "b-37": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "09-01-five-things-that-hold-across-this-module": {
+      "titleVi": "Năm nguyên tắc xuyên suốt học phần này",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tổng kết · Năm điểm cốt lõi · · · 3 phút*",
+        "b-1": "1",
+        "b-2": "#### Chọn điểm truy cập trước khi viết prompt.",
+        "b-3": "Chat xử lý công việc đơn lẻ. Projects xử lý công việc lặp lại với ngữ cảnh ổn định. Artifacts xử lý đầu ra dạng sản phẩm hoàn chỉnh. Research xử lý các tác vụ cần thông tin thời sự đa nguồn. Quyết định điểm truy cập định hình mọi lựa chọn tiếp theo trong phiên làm việc.",
+        "b-4": "2",
+        "b-5": "#### Bốn lớp năng lực, bốn bài toán riêng biệt.",
+        "b-6": "Projects lưu giữ ngữ cảnh. Skills định nghĩa quy trình lặp lại. Code Execution kiểm chứng phép tính. Memory duy trì tính liên tục. Hãy dùng chúng độc lập hoặc kết hợp tùy theo yêu cầu của tác vụ.",
+        "b-7": "3",
+        "b-8": "#### Các cấp model phản ánh sự đánh đổi giữa tốc độ và năng lực.",
+        "b-9": "Haiku xử lý hiệu quả các tác vụ có cấu trúc, khối lượng lớn. Sonnet đáp ứng tốt phần lớn công việc chuyên môn. Opus xử lý các tác vụ phức tạp, độ quan trọng cao khi chất lượng được đặt trên tốc độ. Hãy chọn cấp model khớp với đòi hỏi của tác vụ.",
+        "b-10": "4",
+        "b-11": "#### Ngữ cảnh là một ngân sách hữu hạn.",
+        "b-12": "Các cuộc trò chuyện dài sẽ suy giảm chất lượng khi ngữ cảnh đầy lên. Hãy khởi tạo lại, tóm tắt hoặc lưu trữ lâu dài. Chủ động quản lý ngữ cảnh luôn hiệu quả hơn việc chắp vá sau khi hội thoại đã trôi lệch.",
+        "b-13": "5",
+        "b-14": "#### Biến thiên là bản chất; rà soát là cấu trúc bắt buộc.",
+        "b-15": "Mọi tính năng của Claude, kể cả các Skill đã cấu hình sẵn, đều tạo ra đầu ra khác nhau qua từng lần chạy. Học phần 3 xây dựng kỷ luật đánh giá các đầu ra đó trước khi bàn giao. Khung tư duy từ học phần này giúp chọn đúng điểm truy cập và lớp năng lực. Khung tư duy từ Học phần 3 quyết định cách xử lý phần đầu ra nhận được.",
+        "b-16": "Nguồn tham khảo",
+        "b-17": "Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế của tính năng cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai.",
+        "b-18": "- Claude Help Center: Projects, Skills, Memory, tạo tệp, giới hạn sử dụng, [support.claude.com](https://support.claude.com/)\n- Tài liệu Anthropic: tổng quan prompt engineering, so sánh model, [platform.claude.com/docs](https://platform.claude.com/docs)\n- Đặc tính cấp model: kiểm tra danh sách model hiện hành, tên gọi, model mặc định và mô tả năng lực ngay trong sản phẩm trước khi chốt\n- Nhập Memory (thử nghiệm): xác nhận trạng thái GA và mức độ hỗ trợ theo từng gói tài khoản trước khi hoàn thiện nội dung Bài 4\n- Code Execution: xác nhận các định dạng tệp đầu ra hiện hành và cơ chế kiểm soát kết nối ra ngoài của sandbox trước khi hoàn thiện nội dung Bài 4"
+      },
+      "transcript": {}
+    },
+    "10-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Associate · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể xác định đúng điểm truy cập (entry point), cấp model và lớp tính năng năng lực của Claude cho mọi tác vụ. **Chọn đúng công cụ, Claude sẽ trở thành cộng sự đáng tin cậy thay vì một trò chơi đoán mò.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 0 trên 3 điểm kiểm tra",
+        "b-4": "danh sách hành trình 8 học phần",
+        "b-5": "M1",
+        "b-6": "M1: Lựa chọn Sản phẩm & Model",
+        "b-7": "Chọn đúng điểm truy cập, model và tính năng cho từng tác vụ cụ thể.",
+        "b-8": "Bạn đang ở đây",
+        "b-9": "M2",
+        "b-10": "M2: Viết Prompt",
+        "b-11": "Xây dựng prompt có cấu trúc và điều chỉnh linh hoạt theo từng loại tác vụ.",
+        "b-12": "Tiếp theo",
+        "b-13": "M3",
+        "b-14": "M3: Đánh giá Đầu ra",
+        "b-15": "Thẩm định kết quả và nhận biết khi nào khâu rà soát của con người là bắt buộc.",
+        "b-16": "M4",
+        "b-17": "M4: Tích hợp Quy trình làm việc",
+        "b-18": "Đối chiếu quy trình theo tiêu chí Ủy quyền (Delegation) và tái thiết kế an toàn.",
+        "b-19": "M5",
+        "b-20": "M5: Cấu hình",
+        "b-21": "Cấu hình và duy trì Projects, chỉ dẫn và kho tri thức.",
+        "b-22": "M6",
+        "b-23": "M6: Quản trị",
+        "b-24": "Áp dụng phán đoán có trách nhiệm về tình huống sử dụng, dữ liệu, chính sách và đạo đức.",
+        "b-25": "M7",
+        "b-26": "M7: Xử lý sự cố",
+        "b-27": "Chẩn đoán nguyên nhân hiệu năng kém và tối ưu quy trình khi kết quả chưa đạt.",
+        "b-28": "M8",
+        "b-29": "M8: Tổng kết Khóa học & Bước tiếp theo",
+        "b-30": "Tổng kết hành trình, chuẩn bị cho kỳ thi và nhận diện ranh giới chuyển tiếp lên nhánh Developer và Architect.",
+        "b-31": "các nút thao tác",
+        "b-32": "Xem lại học phần Bắt đầu lại [Bắt đầu Học phần 2 →](file:///C:/Users/npetrihos/OneDrive%20-%20Deloitte%20(O365D)/Anthropic%20AI%20Learning%20-%20General/3.%20Deliverables/Learning%20Content/00.%20Launch%20Ready%20HTMLs/Associate%20Launch%20Ready%20HTMLs/Associate_M1_v10.html) [Quay về trang chủ khóa học](file:///C:/Users/npetrihos/OneDrive%20-%20Deloitte%20(O365D)/Anthropic%20AI%20Learning%20-%20General/3.%20Deliverables/Learning%20Content/00.%20Launch%20Ready%20HTMLs/Associate%20Launch%20Ready%20HTMLs/Associate_M1_v10.html)",
+        "b-33": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-34": "## Hoàn thành Học phần 1."
+      },
+      "transcript": {}
+    }
+  }
+}
