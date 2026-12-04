@@ -57,7 +57,7 @@ In Cowork, you say:
 
 Open the customer health dashboard in Chrome, pull every account showing yellow or red, and for each one, pull the past 30 days of activity from the customer's folder in Drive and recent threads in #customer-success in Slack. Build a one-page summary I can review before my Friday call.
 
-[Open in Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer)
+[Open in Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer%27s%20folder%20in%20Drive%20and%20recent%20threads%20in%20%23customer-success%20in%20Slack.%20Build%20a%20one-page%20summary%20I%20can%20review%20before%20my%20Friday%20call.)
 
 Cowork prompt
 

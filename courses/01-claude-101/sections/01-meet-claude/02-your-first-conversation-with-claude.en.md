@@ -94,7 +94,7 @@ Here's an example prompt that uses all three elements:
 
 I'm the marketing lead at an indie streaming startup, and we're preparing an investor pitch deck for Series A investors. Can you research the current state of the independent film streaming market and identify key trends, competitor positioning, and growth opportunities? Use current web research with citations and structure it as a professional report of up to 5 pages, with an executive summary, market analysis, competitive landscape, and growth opportunities.
 
-[Open in Claude](https://claude.ai/new?q=I)
+[Open in Claude](https://claude.ai/new?q=I%27m%20the%20marketing%20lead%20at%20an%20indie%20streaming%20startup%2C%20and%20we%27re%20preparing%20an%20investor%20pitch%20deck%20for%20Series%20A%20investors.%20Can%20you%20research%20the%20current%20state%20of%20the%20independent%20film%20streaming%20market%20and%20identify%20key%20trends%2C%20competitor%20positioning%2C%20and%20growth%20opportunities%3F%20Use%20current%20web%20research%20with%20citations%20and%20structure%20it%20as%20a%20professional%20report%20of%20up%20to%205%20pages%2C%20with%20an%20executive%20summary%2C%20market%20analysis%2C%20competitive%20landscape%2C%20and%20growth%20opportunities.)
 
 In this prompt:
 

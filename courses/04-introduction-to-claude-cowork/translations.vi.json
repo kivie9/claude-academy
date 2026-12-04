@@ -215,7 +215,7 @@
         "b-79": "**Bước 2 — Kết nối một ứng dụng.** Hãy bắt đầu với ứng dụng lưu giữ phần lớn ngữ cảnh công việc của bạn. Với nhiều người dùng, email và lưu trữ đám mây (ví dụ: Google Drive, Box, M365) là những connector đầu tiên mang lại giá trị cao nhất.",
         "b-80": "**Bước 3 — Yêu cầu Claude tóm tắt nội dung trong thư mục.** Chẳng hạn như:",
         "b-81": "Hãy xem qua toàn bộ nội dung trong thư mục này và viết cho tôi một bản tóm tắt ngắn về những gì bạn tìm hiểu được — trong thư mục có những gì, các tài liệu liên hệ với nhau như thế nào, những phát hiện đáng chú ý hoặc bất kỳ thông tin nào khác mà bạn thấy hữu ích để chia sẻ.",
-        "b-82": "[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you)"
+        "b-82": "[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you%27ve%20learned%20%E2%80%94%20what%27s%20in%20the%20folder%2C%20how%20the%20documents%20relate%20to%20one%20another%2C%20any%20surprising%20insights%2C%20or%20other%20information%20you%20think%20would%20be%20pertinent%20to%20share.)"
       },
       "transcript": {}
     },
@@ -547,7 +547,7 @@
         "b-26": "Cách nhanh nhất để xây dựng một skill là làm cùng Claude.",
         "b-27": "Hãy bắt đầu một cuộc trò chuyện mới trong Cowork và nói đại ý như sau:",
         "b-28": "Tôi muốn xây dựng một skill cho [quy trình lặp đi lặp lại mà bạn đã chán ngấy việc phải giải thích lại]. Hãy hỏi tôi những thông tin bạn cần biết.",
-        "b-29": "[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=I%20want%20to%20build%20a%20skill%20for%20%5Bthe%20recurring%20process%20you)",
+        "b-29": "[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=I%20want%20to%20build%20a%20skill%20for%20%5Bthe%20recurring%20process%20you%27re%20tired%20of%20re-explaining%5D.%20Walk%20me%20through%20what%20you%20need%20to%20know.)",
         "b-30": "Claude sẽ hỏi một vài câu: skill này cần làm gì, khi nào nó nên được kích hoạt, đầu ra đạt chuẩn trông như thế nào, và nó nên dùng những tài nguyên nào làm cơ sở. Hãy trả lời càng cụ thể càng tốt — chỉ rõ các ví dụ công việc thực tế, các mẫu thật và các sản phẩm đầu ra trước đây. Kết quả nhận được sẽ là một thư mục skill gồm tệp SKILL.md cùng mọi tệp assets, references và scripts cần thiết, sẵn sàng để cài đặt.",
         "b-31": "Sau khi cài đặt, bạn có thể tìm thấy skill đó trong mục **Customize**. Nếu muốn điều chỉnh bất kỳ điểm nào của skill, bạn chỉ cần đưa ra phần chỉnh sửa cho Claude và yêu cầu cập nhật lại skill. *\"Thêm một bước gắn cờ mọi thương vụ trên $100K bị trượt hai giai đoạn — việc này luôn rất quan trọng.\"* Claude sẽ cập nhật trực tiếp vào skill đó.",
         "b-32": "Các skill hoạt động tương tự nhau trong mọi cuộc trò chuyện, kể cả những cuộc trò chuyện nằm trong một project. Vì vậy, một skill bạn tạo cho việc phân tích chênh lệch (variance analysis) sẽ xuất hiện bất cứ khi nào tác vụ liên quan đến phân tích chênh lệch — dù bạn đang làm việc trong phiên Cowork mặc định hay trong một project tài chính cụ thể.",
@@ -643,7 +643,7 @@
         "b-19": "Một ví dụ thực tế: dashboard theo dõi tình trạng khách hàng (customer health) của đội ngũ bạn nằm sau màn hình đăng nhập và không có connector. Bạn cần một bản tóm tắt dài một trang về tất cả các tài khoản đang hiển thị mức vàng hoặc đỏ trước thứ Sáu.",
         "b-20": "Trong Cowork, bạn chỉ cần yêu cầu:",
         "b-21": "Mở dashboard tình trạng khách hàng trên Chrome, lấy tất cả tài khoản đang ở mức vàng hoặc đỏ, và với mỗi tài khoản, hãy tổng hợp hoạt động trong 30 ngày qua từ thư mục của khách hàng trên Drive cùng các chuỗi tin nhắn gần đây trong kênh #customer-success trên Slack. Tạo giúp tôi một bản tóm tắt dài một trang để xem lại trước cuộc họp ngày thứ Sáu.",
-        "b-22": "[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer)",
+        "b-22": "[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer%27s%20folder%20in%20Drive%20and%20recent%20threads%20in%20%23customer-success%20in%20Slack.%20Build%20a%20one-page%20summary%20I%20can%20review%20before%20my%20Friday%20call.)",
         "b-23": "Prompt trong Cowork",
         "b-24": "“Lấy các tài khoản màu vàng và đỏ từ dashboard tình trạng khách hàng trong 30 ngày qua, sau đó tạo bản tóm tắt một trang kèm ba tài khoản có rủi ro cao nhất.”",
         "b-25": "Claude (MCP)",

@@ -147,9 +147,9 @@ Khi bạn đã kết nối Google Workspace hoặc các tích hợp khác, Resea
 
 Ví dụ, bạn có thể yêu cầu Claude:
 
-- “Tóm tắt những gì đã được thảo luận về Dự án X qua email và Slack của tôi, sau đó nghiên cứu các phương pháp hay nhất (best practices) trong ngành cho những sáng kiến tương tự”[Mở trong Claude](https://claude.ai/new?q=Summarize%20what)
+- “Tóm tắt những gì đã được thảo luận về Dự án X qua email và Slack của tôi, sau đó nghiên cứu các phương pháp hay nhất (best practices) trong ngành cho những sáng kiến tương tự”[Mở trong Claude](https://claude.ai/new?q=Summarize%20what%27s%20been%20discussed%20about%20Project%20X%20across%20my%20emails%20and%20Slack%2C%20then%20research%20industry%20best%20practices%20for%20similar%20initiatives)
 
-- “Rà soát lịch hẹn của tôi trong tuần tới và nghiên cứu về từng công ty mà tôi sẽ gặp”[Mở trong Claude](https://claude.ai/new?q=Review%20my%20calendar%20commitments%20for%20next%20week%20and%20research%20each%20company%20I)
+- “Rà soát lịch hẹn của tôi trong tuần tới và nghiên cứu về từng công ty mà tôi sẽ gặp”[Mở trong Claude](https://claude.ai/new?q=Review%20my%20calendar%20commitments%20for%20next%20week%20and%20research%20each%20company%20I%27m%20meeting%20with)
 
 - “Tìm tất cả tài liệu nội bộ về chiến lược định giá của chúng ta và so sánh với cách các đối thủ đang định vị sản phẩm”[Mở trong Claude](https://claude.ai/new?q=Find%20all%20internal%20documents%20about%20our%20pricing%20strategy%20and%20compare%20to%20how%20competitors%20are%20positioning%20themselves)
 

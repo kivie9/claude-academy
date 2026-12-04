@@ -64,7 +64,7 @@ Hãy bắt đầu một cuộc trò chuyện mới trong Cowork và nói đại 
 
 Tôi muốn xây dựng một skill cho [quy trình lặp đi lặp lại mà bạn đã chán ngấy việc phải giải thích lại]. Hãy hỏi tôi những thông tin bạn cần biết.
 
-[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=I%20want%20to%20build%20a%20skill%20for%20%5Bthe%20recurring%20process%20you)
+[Mở trong Cowork](https://claude.ai/new?surface=cowork&q=I%20want%20to%20build%20a%20skill%20for%20%5Bthe%20recurring%20process%20you%27re%20tired%20of%20re-explaining%5D.%20Walk%20me%20through%20what%20you%20need%20to%20know.)
 
 Claude sẽ hỏi một vài câu: skill này cần làm gì, khi nào nó nên được kích hoạt, đầu ra đạt chuẩn trông như thế nào, và nó nên dùng những tài nguyên nào làm cơ sở. Hãy trả lời càng cụ thể càng tốt — chỉ rõ các ví dụ công việc thực tế, các mẫu thật và các sản phẩm đầu ra trước đây. Kết quả nhận được sẽ là một thư mục skill gồm tệp SKILL.md cùng mọi tệp assets, references và scripts cần thiết, sẵn sàng để cài đặt.
 

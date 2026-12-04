@@ -407,9 +407,9 @@ Hãy đánh giá mức độ tin cậy của một connector hoặc trang web tr
 **VI:** Hãy xem qua toàn bộ nội dung trong thư mục này và viết cho tôi một bản tóm tắt ngắn về những gì bạn tìm hiểu được — trong thư mục có những gì, các tài liệu liên hệ với nhau như thế nào, những phát hiện đáng chú ý hoặc bất kỳ thông tin nào khác mà bạn thấy hữu ích để chia sẻ.
 
 > **EN:**
-> [Open in Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you)
+> [Open in Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you%27ve%20learned%20%E2%80%94%20what%27s%20in%20the%20folder%2C%20how%20the%20documents%20relate%20to%20one%20another%2C%20any%20surprising%20insights%2C%20or%20other%20information%20you%20think%20would%20be%20pertinent%20to%20share.)
 
-**VI:** [Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you)
+**VI:** [Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you%27ve%20learned%20%E2%80%94%20what%27s%20in%20the%20folder%2C%20how%20the%20documents%20relate%20to%20one%20another%2C%20any%20surprising%20insights%2C%20or%20other%20information%20you%20think%20would%20be%20pertinent%20to%20share.)
 
 > **EN:**
 > **Step 4 — Read the brief and check it against your own knowledge.** What did Claude catch that you might have missed? What did it miss or get wrong? What surprised you?

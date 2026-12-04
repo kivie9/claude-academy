@@ -239,9 +239,9 @@
 **VI:** - “Soạn bản nháp phản hồi cho tin nhắn mới nhất trong kênh #marketing”[Mở trong Claude](https://claude.ai/new?q=Draft%20a%20reply%20to%20the%20latest%20message%20in%20the%20%23marketing%20channel)
 
 > **EN:**
-> - “What did the team decide about the timeline in yesterday's discussion?”[Open in Claude](https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday)
+> - “What did the team decide about the timeline in yesterday's discussion?”[Open in Claude](https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday%27s%20discussion%3F)
 
-**VI:** - “Nhóm đã quyết định thế nào về mốc thời gian trong cuộc thảo luận hôm qua?”[Mở trong Claude](https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday)
+**VI:** - “Nhóm đã quyết định thế nào về mốc thời gian trong cuộc thảo luận hôm qua?”[Mở trong Claude](https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday%27s%20discussion%3F)
 
 > **EN:**
 > **Documentation (Notion, Google Drive, Confluence)**
@@ -254,9 +254,9 @@
 **VI:** - “Tìm trong tài liệu của chúng ta hướng dẫn về giọng văn thương hiệu”[Mở trong Claude](https://claude.ai/new?q=Search%20our%20documentation%20for%20our%20brand%20voice%20guidelines)
 
 > **EN:**
-> - “Summarize the meeting notes from last week's product review”[Open in Claude](https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week)
+> - “Summarize the meeting notes from last week's product review”[Open in Claude](https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week%27s%20product%20review)
 
-**VI:** - “Tóm tắt ghi chú cuộc họp từ buổi đánh giá sản phẩm tuần trước”[Mở trong Claude](https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week)
+**VI:** - “Tóm tắt ghi chú cuộc họp từ buổi đánh giá sản phẩm tuần trước”[Mở trong Claude](https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week%27s%20product%20review)
 
 > **EN:**
 > - “What does our style guide say about using contractions?”[Open in Claude](https://claude.ai/new?q=What%20does%20our%20style%20guide%20say%20about%20using%20contractions%3F)
@@ -274,9 +274,9 @@
 **VI:** - “Hiển thị cho tôi xu hướng doanh thu trong quý vừa qua”[Mở trong Claude](https://claude.ai/new?q=Show%20me%20revenue%20trends%20for%20the%20past%20quarter)
 
 > **EN:**
-> - “What's the status of the Acme Corp opportunity?”[Open in Claude](https://claude.ai/new?q=What)
+> - “What's the status of the Acme Corp opportunity?”[Open in Claude](https://claude.ai/new?q=What%27s%20the%20status%20of%20the%20Acme%20Corp%20opportunity%3F)
 
-**VI:** - “Trạng thái của cơ hội bán hàng với Acme Corp hiện ra sao?”[Mở trong Claude](https://claude.ai/new?q=What)
+**VI:** - “Trạng thái của cơ hội bán hàng với Acme Corp hiện ra sao?”[Mở trong Claude](https://claude.ai/new?q=What%27s%20the%20status%20of%20the%20Acme%20Corp%20opportunity%3F)
 
 > **EN:**
 > - “List recent transactions over $1,000”[Open in Claude](https://claude.ai/new?q=List%20recent%20transactions%20over%20%241%2C000)

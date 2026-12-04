@@ -99,9 +99,9 @@ Enterprise Search khả dụng trên các gói Team và Enterprise, và cần đ
 **VI:** **Câu hỏi về chính sách và quy trình**
 
 > **EN:**
-> - “What is our company's remote work policy?”[Open in Claude](https://claude.ai/new?q=What%20is%20our%20company)
+> - “What is our company's remote work policy?”[Open in Claude](https://claude.ai/new?q=What%20is%20our%20company%27s%20remote%20work%20policy%3F)
 
-**VI:** - “Chính sách làm việc từ xa của công ty chúng ta là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20is%20our%20company)
+**VI:** - “Chính sách làm việc từ xa của công ty chúng ta là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20is%20our%20company%27s%20remote%20work%20policy%3F)
 
 > **EN:**
 > - “How do I submit an expense report?”[Open in Claude](https://claude.ai/new?q=How%20do%20I%20submit%20an%20expense%20report%3F)
@@ -109,9 +109,9 @@ Enterprise Search khả dụng trên các gói Team và Enterprise, và cần đ
 **VI:** - “Tôi nộp báo cáo chi phí bằng cách nào?”[Mở trong Claude](https://claude.ai/new?q=How%20do%20I%20submit%20an%20expense%20report%3F)
 
 > **EN:**
-> - “What's the process for requesting time off?”[Open in Claude](https://claude.ai/new?q=What)
+> - “What's the process for requesting time off?”[Open in Claude](https://claude.ai/new?q=What%27s%20the%20process%20for%20requesting%20time%20off%3F)
 
-**VI:** - “Quy trình xin nghỉ phép như thế nào?”[Mở trong Claude](https://claude.ai/new?q=What)
+**VI:** - “Quy trình xin nghỉ phép như thế nào?”[Mở trong Claude](https://claude.ai/new?q=What%27s%20the%20process%20for%20requesting%20time%20off%3F)
 
 > **EN:**
 > **Research and analysis**
@@ -164,9 +164,9 @@ Enterprise Search khả dụng trên các gói Team và Enterprise, và cần đ
 **VI:** - “Tìm các cuộc thảo luận và tài liệu liên quan đến chiến dịch marketing”[Mở trong Claude](https://claude.ai/new?q=Find%20discussions%20and%20documents%20related%20to%20the%20marketing%20campaign)
 
 > **EN:**
-> - “What were the key decisions from last week's leadership meetings?”[Open in Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week)
+> - “What were the key decisions from last week's leadership meetings?”[Open in Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week%27s%20leadership%20meetings%3F)
 
-**VI:** - “Những quyết định quan trọng từ các cuộc họp ban lãnh đạo tuần trước là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week)
+**VI:** - “Những quyết định quan trọng từ các cuộc họp ban lãnh đạo tuần trước là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week%27s%20leadership%20meetings%3F)
 
 > **EN:**
 > - “Summarize team contributions to the Infrastructure initiative”[Open in Claude](https://claude.ai/new?q=Summarize%20team%20contributions%20to%20the%20Infrastructure%20initiative)

@@ -172,7 +172,7 @@ The best way to understand this is to do it. Delegate one small task before you 
 
 Take a look at everything in this folder and write me a brief on what you've learned — what's in the folder, how the documents relate to one another, any surprising insights, or other information you think would be pertinent to share.
 
-[Open in Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you)
+[Open in Cowork](https://claude.ai/new?surface=cowork&q=Take%20a%20look%20at%20everything%20in%20this%20folder%20and%20write%20me%20a%20brief%20on%20what%20you%27ve%20learned%20%E2%80%94%20what%27s%20in%20the%20folder%2C%20how%20the%20documents%20relate%20to%20one%20another%2C%20any%20surprising%20insights%2C%20or%20other%20information%20you%20think%20would%20be%20pertinent%20to%20share.)
 
 **Step 4 — Read the brief and check it against your own knowledge.** What did Claude catch that you might have missed? What did it miss or get wrong? What surprised you?
 

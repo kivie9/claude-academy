@@ -52,11 +52,11 @@ Enterprise Search is particularly valuable for questions that span multiple sour
 
 **Policy and process questions**
 
-- “What is our company's remote work policy?”[Open in Claude](https://claude.ai/new?q=What%20is%20our%20company)
+- “What is our company's remote work policy?”[Open in Claude](https://claude.ai/new?q=What%20is%20our%20company%27s%20remote%20work%20policy%3F)
 
 - “How do I submit an expense report?”[Open in Claude](https://claude.ai/new?q=How%20do%20I%20submit%20an%20expense%20report%3F)
 
-- “What's the process for requesting time off?”[Open in Claude](https://claude.ai/new?q=What)
+- “What's the process for requesting time off?”[Open in Claude](https://claude.ai/new?q=What%27s%20the%20process%20for%20requesting%20time%20off%3F)
 
 **Research and analysis**
 
@@ -78,7 +78,7 @@ Enterprise Search is particularly valuable for questions that span multiple sour
 
 - “Find discussions and documents related to the marketing campaign”[Open in Claude](https://claude.ai/new?q=Find%20discussions%20and%20documents%20related%20to%20the%20marketing%20campaign)
 
-- “What were the key decisions from last week's leadership meetings?”[Open in Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week)
+- “What were the key decisions from last week's leadership meetings?”[Open in Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week%27s%20leadership%20meetings%3F)
 
 - “Summarize team contributions to the Infrastructure initiative”[Open in Claude](https://claude.ai/new?q=Summarize%20team%20contributions%20to%20the%20Infrastructure%20initiative)
 

@@ -47,11 +47,11 @@ Enterprise Search đặc biệt hữu ích đối với những câu hỏi liên
 
 **Câu hỏi về chính sách và quy trình**
 
-- “Chính sách làm việc từ xa của công ty chúng ta là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20is%20our%20company)
+- “Chính sách làm việc từ xa của công ty chúng ta là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20is%20our%20company%27s%20remote%20work%20policy%3F)
 
 - “Tôi nộp báo cáo chi phí bằng cách nào?”[Mở trong Claude](https://claude.ai/new?q=How%20do%20I%20submit%20an%20expense%20report%3F)
 
-- “Quy trình xin nghỉ phép như thế nào?”[Mở trong Claude](https://claude.ai/new?q=What)
+- “Quy trình xin nghỉ phép như thế nào?”[Mở trong Claude](https://claude.ai/new?q=What%27s%20the%20process%20for%20requesting%20time%20off%3F)
 
 **Nghiên cứu và phân tích**
 
@@ -73,7 +73,7 @@ Enterprise Search đặc biệt hữu ích đối với những câu hỏi liên
 
 - “Tìm các cuộc thảo luận và tài liệu liên quan đến chiến dịch marketing”[Mở trong Claude](https://claude.ai/new?q=Find%20discussions%20and%20documents%20related%20to%20the%20marketing%20campaign)
 
-- “Những quyết định quan trọng từ các cuộc họp ban lãnh đạo tuần trước là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week)
+- “Những quyết định quan trọng từ các cuộc họp ban lãnh đạo tuần trước là gì?”[Mở trong Claude](https://claude.ai/new?q=What%20were%20the%20key%20decisions%20from%20last%20week%27s%20leadership%20meetings%3F)
 
 - “Tóm tắt đóng góp của nhóm cho sáng kiến Hạ tầng (Infrastructure)”[Mở trong Claude](https://claude.ai/new?q=Summarize%20team%20contributions%20to%20the%20Infrastructure%20initiative)
 

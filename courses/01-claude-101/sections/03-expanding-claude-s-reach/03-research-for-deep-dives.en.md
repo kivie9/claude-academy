@@ -156,9 +156,9 @@ When you have Google Workspace or other integrations connected, Research becomes
 
 For example, you might ask Claude to:
 
-- “Summarize what's been discussed about Project X across my emails and Slack, then research industry best practices for similar initiatives”[Open in Claude](https://claude.ai/new?q=Summarize%20what)
+- “Summarize what's been discussed about Project X across my emails and Slack, then research industry best practices for similar initiatives”[Open in Claude](https://claude.ai/new?q=Summarize%20what%27s%20been%20discussed%20about%20Project%20X%20across%20my%20emails%20and%20Slack%2C%20then%20research%20industry%20best%20practices%20for%20similar%20initiatives)
 
-- “Review my calendar commitments for next week and research each company I'm meeting with”[Open in Claude](https://claude.ai/new?q=Review%20my%20calendar%20commitments%20for%20next%20week%20and%20research%20each%20company%20I)
+- “Review my calendar commitments for next week and research each company I'm meeting with”[Open in Claude](https://claude.ai/new?q=Review%20my%20calendar%20commitments%20for%20next%20week%20and%20research%20each%20company%20I%27m%20meeting%20with)
 
 - “Find all internal documents about our pricing strategy and compare to how competitors are positioning themselves”[Open in Claude](https://claude.ai/new?q=Find%20all%20internal%20documents%20about%20our%20pricing%20strategy%20and%20compare%20to%20how%20competitors%20are%20positioning%20themselves)
 

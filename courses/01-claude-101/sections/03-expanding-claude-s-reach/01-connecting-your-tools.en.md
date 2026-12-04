@@ -106,13 +106,13 @@ Once you've connected your tools, Claude considers them when responding to your 
 
 - “Draft a reply to the latest message in the #marketing channel”[Open in Claude](https://claude.ai/new?q=Draft%20a%20reply%20to%20the%20latest%20message%20in%20the%20%23marketing%20channel)
 
-- “What did the team decide about the timeline in yesterday's discussion?”[Open in Claude](https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday)
+- “What did the team decide about the timeline in yesterday's discussion?”[Open in Claude](https://claude.ai/new?q=What%20did%20the%20team%20decide%20about%20the%20timeline%20in%20yesterday%27s%20discussion%3F)
 
 **Documentation (Notion, Google Drive, Confluence)**
 
 - “Search our documentation for our brand voice guidelines”[Open in Claude](https://claude.ai/new?q=Search%20our%20documentation%20for%20our%20brand%20voice%20guidelines)
 
-- “Summarize the meeting notes from last week's product review”[Open in Claude](https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week)
+- “Summarize the meeting notes from last week's product review”[Open in Claude](https://claude.ai/new?q=Summarize%20the%20meeting%20notes%20from%20last%20week%27s%20product%20review)
 
 - “What does our style guide say about using contractions?”[Open in Claude](https://claude.ai/new?q=What%20does%20our%20style%20guide%20say%20about%20using%20contractions%3F)
 
@@ -120,7 +120,7 @@ Once you've connected your tools, Claude considers them when responding to your 
 
 - “Show me revenue trends for the past quarter”[Open in Claude](https://claude.ai/new?q=Show%20me%20revenue%20trends%20for%20the%20past%20quarter)
 
-- “What's the status of the Acme Corp opportunity?”[Open in Claude](https://claude.ai/new?q=What)
+- “What's the status of the Acme Corp opportunity?”[Open in Claude](https://claude.ai/new?q=What%27s%20the%20status%20of%20the%20Acme%20Corp%20opportunity%3F)
 
 - “List recent transactions over $1,000”[Open in Claude](https://claude.ai/new?q=List%20recent%20transactions%20over%20%241%2C000)
 

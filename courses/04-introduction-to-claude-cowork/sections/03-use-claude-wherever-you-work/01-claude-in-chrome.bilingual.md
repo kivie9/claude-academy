@@ -114,9 +114,9 @@
 **VI:** Mở dashboard tình trạng khách hàng trên Chrome, lấy tất cả tài khoản đang ở mức vàng hoặc đỏ, và với mỗi tài khoản, hãy tổng hợp hoạt động trong 30 ngày qua từ thư mục của khách hàng trên Drive cùng các chuỗi tin nhắn gần đây trong kênh #customer-success trên Slack. Tạo giúp tôi một bản tóm tắt dài một trang để xem lại trước cuộc họp ngày thứ Sáu.
 
 > **EN:**
-> [Open in Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer)
+> [Open in Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer%27s%20folder%20in%20Drive%20and%20recent%20threads%20in%20%23customer-success%20in%20Slack.%20Build%20a%20one-page%20summary%20I%20can%20review%20before%20my%20Friday%20call.)
 
-**VI:** [Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer)
+**VI:** [Mở trong Cowork](https://claude.ai/new?surface=cowork&q=Open%20the%20customer%20health%20dashboard%20in%20Chrome%2C%20pull%20every%20account%20showing%20yellow%20or%20red%2C%20and%20for%20each%20one%2C%20pull%20the%20past%2030%20days%20of%20activity%20from%20the%20customer%27s%20folder%20in%20Drive%20and%20recent%20threads%20in%20%23customer-success%20in%20Slack.%20Build%20a%20one-page%20summary%20I%20can%20review%20before%20my%20Friday%20call.)
 
 > **EN:**
 > Cowork prompt

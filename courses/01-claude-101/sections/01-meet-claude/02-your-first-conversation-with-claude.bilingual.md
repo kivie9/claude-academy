@@ -150,9 +150,9 @@ Bạn cũng có thể nhấp vào biểu tượng cây bút chì trên bất k�
 **VI:** Tôi là trưởng nhóm marketing tại một startup phát trực tuyến phim độc lập, và chúng tôi đang chuẩn bị bộ tài liệu gọi vốn (pitch deck) cho các nhà đầu tư vòng Series A. Bạn có thể nghiên cứu thực trạng hiện tại của thị trường phát trực tuyến phim độc lập và xác định các xu hướng chính, định vị đối thủ cạnh tranh cũng như cơ hội tăng trưởng không? Hãy sử dụng nghiên cứu web hiện hành kèm trích dẫn nguồn và trình bày thành một báo cáo chuyên nghiệp dài tối đa 5 trang, bao gồm tóm tắt tổng quan, phân tích thị trường, bức tranh cạnh tranh và các cơ hội tăng trưởng.
 
 > **EN:**
-> [Open in Claude](https://claude.ai/new?q=I)
+> [Open in Claude](https://claude.ai/new?q=I%27m%20the%20marketing%20lead%20at%20an%20indie%20streaming%20startup%2C%20and%20we%27re%20preparing%20an%20investor%20pitch%20deck%20for%20Series%20A%20investors.%20Can%20you%20research%20the%20current%20state%20of%20the%20independent%20film%20streaming%20market%20and%20identify%20key%20trends%2C%20competitor%20positioning%2C%20and%20growth%20opportunities%3F%20Use%20current%20web%20research%20with%20citations%20and%20structure%20it%20as%20a%20professional%20report%20of%20up%20to%205%20pages%2C%20with%20an%20executive%20summary%2C%20market%20analysis%2C%20competitive%20landscape%2C%20and%20growth%20opportunities.)
 
-**VI:** [Mở trong Claude](https://claude.ai/new?q=I)
+**VI:** [Mở trong Claude](https://claude.ai/new?q=I%27m%20the%20marketing%20lead%20at%20an%20indie%20streaming%20startup%2C%20and%20we%27re%20preparing%20an%20investor%20pitch%20deck%20for%20Series%20A%20investors.%20Can%20you%20research%20the%20current%20state%20of%20the%20independent%20film%20streaming%20market%20and%20identify%20key%20trends%2C%20competitor%20positioning%2C%20and%20growth%20opportunities%3F%20Use%20current%20web%20research%20with%20citations%20and%20structure%20it%20as%20a%20professional%20report%20of%20up%20to%205%20pages%2C%20with%20an%20executive%20summary%2C%20market%20analysis%2C%20competitive%20landscape%2C%20and%20growth%20opportunities.)
 
 > **EN:**
 > In this prompt:
