@@ -43,9 +43,13 @@ The next module shifts from building a responsible deployment to handing it off 
 ### Sources
 
 - Building with the Claude API (Skilljar Course 4), used for model graders, tool-call mechanics, structured outputs, and the evaluator pattern.
+
 - [platform.claude.com/docs](https://platform.claude.com/docs) and [platform.claude.com](https://platform.claude.com), used for content moderation, the guardrails guide, streaming refusals, and structured outputs.
+
 - [anthropic.com](https://anthropic.com), used for the January 2026 constitution and current safety posture.
+
 - Anthropic Trust Center and Privacy Center, used for HIPAA, FedRAMP, and data-residency posture.
+
 - Architect M1 and M2 storyboards, used to reference rather than re-teach owner assignment, reference architectures, model and context strategy, evals, integration layers, and observability.
 
 ## You can design AI systems that meet security and compliance requirements.

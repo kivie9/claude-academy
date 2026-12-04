@@ -79,7 +79,9 @@ The fastest path for one-off requests. An Owner downloads a full 180-day CSV fro
 When to use it
 
 - A security review asking for sign-in history or admin change records
+
 - A one-time governance question from legal or compliance
+
 - An ad-hoc check on who changed settings or provisioned users
 
 **The export covers the full 180-day window with no date filter.** For targeted queries by user, date range, or event type, parse the CSV locally or use the Compliance API.
@@ -95,7 +97,9 @@ The Compliance API returns audit events alongside conversation data in a single 
 When to use it
 
 - Legal needs 18 months of a specific user's activity for a regulatory audit
+
 - Compliance needs to query sign-in failures by date range
+
 - Security needs to confirm whether a specific admin setting was changed and by whom
 
 **Requires Compliance API to be enabled and a Primary Owner access key.** Full endpoint documentation is at platform.claude.com/docs/en/manage-claude/compliance-api. Covered in Lesson 7.3.
@@ -111,7 +115,9 @@ OTel streams admin-equivalent events (permission mode changes, MCP server connec
 When to use it
 
 - Security team needs real-time alerts when a permission mode is changed
+
 - SIEM already connected to the OTel pipeline from Lesson 7.4
+
 - Client wants unified visibility across tool execution and admin events in one dashboard
 
 **OTel only captures events from the point the pipeline was enabled.** It does not backfill historical data. For anything before the pipeline went live, use the CSV export or Compliance API.

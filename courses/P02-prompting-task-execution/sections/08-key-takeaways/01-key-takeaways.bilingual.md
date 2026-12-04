@@ -93,9 +93,15 @@
 
 > **EN:**
 > - Anthropic docs: prompt engineering overview and best practices, [platform.claude.com/docs](https://platform.claude.com/docs)
-> - AI Fluency Framework: Description competency, for the prompting backbone framing
-> - Claude Help Center: Code execution for verified calculation, [support.claude.com](https://support.claude.com)
 
 **VI:** - Tài liệu Anthropic: tổng quan prompt engineering và các thực hành tốt nhất, [platform.claude.com/docs](https://platform.claude.com/docs)
-- AI Fluency Framework: năng lực Description, nền tảng cấu trúc cho việc viết prompt
-- Claude Help Center: Code Execution cho tính toán có kiểm chứng, [support.claude.com](https://support.claude.com)
+
+> **EN:**
+> - AI Fluency Framework: Description competency, for the prompting backbone framing
+
+**VI:** - AI Fluency Framework: năng lực Description, nền tảng cấu trúc cho việc viết prompt
+
+> **EN:**
+> - Claude Help Center: Code execution for verified calculation, [support.claude.com](https://support.claude.com)
+
+**VI:** - Claude Help Center: Code Execution cho tính toán có kiểm chứng, [support.claude.com](https://support.claude.com)

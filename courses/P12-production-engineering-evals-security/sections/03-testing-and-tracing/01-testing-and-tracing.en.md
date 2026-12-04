@@ -15,8 +15,11 @@ A graded target needs a test and tracing layer underneath it: tests that isolate
 A test is only useful if you know which failure it identifies. Four levels divide the work, and most silent production breaks live at one particular level:
 
 - A unit test isolates one function, such as a parser or a tool wrapper, and checks it on its own. It tells you that one piece behaves, but nothing about how pieces fit together.
+
 - A functional test checks that one Claude call returns the expected shape for a given input: the right fields, the right type, a parseable response. It validates the call rather than the system around it.
+
 - An integration test exercises the handoff between two components, for example, where a retrieval result is passed into a model call. This is where most silent failures hide, because each side can pass its own tests while the handoff between them is broken.
+
 - An end-to-end test runs the whole flow the way a user would, from input to output. It catches breaks that only appear when everything runs together, at the cost of being the slowest to run and the hardest to localize.
 
 ## Tracing: finding the source of failure

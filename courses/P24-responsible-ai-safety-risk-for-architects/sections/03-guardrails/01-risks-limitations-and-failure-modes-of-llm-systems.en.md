@@ -13,9 +13,13 @@ You have placed the controls; now identify what they defend against. An Architec
 Most LLM-system risk falls into a small set of categories. Identify these categories and check your designs against each:
 
 1. **Direct prompt injection:** A user crafts input that overrides the system's instructions and redirects its behavior.
+
 2. **Indirect prompt injection:** Malicious instructions arrive through retrieved content or tool outputs that the model treats as trusted and the vector input screening does not catch.
+
 3. **Token-budget exhaustion:** Oversized or adversely padded inputs consume the context or output budget, truncating work or inflating cost.
+
 4. **Tool and action abuse:** The model is induced to call a side-effecting tool outside policy, the failure the action-authorization control exists to stop.
+
 5. **Data exposure:** Sensitive fields enter the context window or the logs where they should not, creating a leak independent of model behavior.
 
 ### System vulnerability assessment: where to look

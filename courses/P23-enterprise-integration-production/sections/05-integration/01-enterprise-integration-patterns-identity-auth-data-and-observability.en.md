@@ -83,8 +83,11 @@ An LLM-based system is harder to debug than a traditional system because it does
 A production Claude system should log four things:
 
 - The **request**: model version, input token count, prompt identifier
+
 - The **response**: output token count, latency, stop reason
+
 - The **context**: user role, session ID, whether caching was applied
+
 - The **outcome**: whether the downstream system accepted the output and any rejection signals
 
 Security organizations increasingly treat observability as the precondition for enabling agents at all, since without a trustworthy audit trail, an autonomous system is not approved to act. Design for that standard. As a design-review checklist item, verify which agentic actions are recorded in the audit logs across your chosen surfaces. Coverage varies by surface, and an action that is taken but not logged is, to a security reviewer, an action that cannot be allowed.

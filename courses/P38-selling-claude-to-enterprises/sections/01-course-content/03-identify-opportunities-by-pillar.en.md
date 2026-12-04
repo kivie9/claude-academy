@@ -11,7 +11,9 @@
 In this lesson
 
 - Name the three pillars and the order customers usually adopt them in
+
 - Sort a customer's idea into a pillar by asking who uses Claude and how much of the work it does
+
 - Plant the seed for transformative products without selling it on day one
 
 A business uses Claude in three ways, called pillars. Tie every Claude opportunity to one of them. Customers usually adopt them in this order:

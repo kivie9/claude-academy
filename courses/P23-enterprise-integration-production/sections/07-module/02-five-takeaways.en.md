@@ -43,9 +43,15 @@ Module 3 covers responsible AI, safety, and risk for Architects: guardrail desig
 ### Sources
 
 - Anthropic Skilljar, Building with the Claude API: eval workflow stages, model-based vs. code-based evals, cost and latency modeling, caching, tool use, streaming.
+
 - Anthropic Skilljar, Claude 101: model family overview, context windows, general Claude capabilities.
+
 - Anthropic Skilljar, Claude Code in Action: Claude Code as an integration entry point, agentic patterns in practice.
+
 - Anthropic Skilljar, AI Capabilities and Limitations: four AI properties framework, foundational concepts.
+
 - [platform.claude.com/docs](https://platform.claude.com/docs): models overview page (capability and context-window figures), pricing page (per-token price points for cost modeling), and prompt caching page (caching mechanics and consistency risk guidance).
+
 - Anthropic, Building Effective Agents: workflow and agent design patterns; when to use agents vs. simpler architectures.
+
 - Anthropic Cookbook: failure-mode candidates and worked patterns.

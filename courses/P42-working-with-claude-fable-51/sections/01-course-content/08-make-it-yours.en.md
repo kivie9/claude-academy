@@ -9,4 +9,5 @@
 By the end of this lesson you'll be able to:
 
 - *Run the pre-flight card (the cross-model check on one card) before every new workload and at every model launch*
+
 - *Open the right-sizing conversation with a client using their own scorecard*

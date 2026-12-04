@@ -61,7 +61,9 @@ The question you typed was 28 tokens. The system prompt that came before it was 
 Compaction allows you to continue your conversation instead of starting a new one. Here's how it works:
 
 1. **First, the app notices.** Instead of sending a request that might overload the context window, the app withholds your next turn and initiates compaction.
+
 2. **Next, Claude summarizes.** The conversation so far is passed to Claude with a prompt like "attached is a conversation between a human and a model. Please produce a summary of everything that has happened so far."
+
 3. **Finally, the conversation continues from that summary.** The summary replaces the conversation history, and then your withheld query from step 1 is passed to Claude for a response.
 
 ## Try it: compaction
@@ -121,10 +123,15 @@ Take this example reply from Claude. Each highlighted section was influenced by 
 ## What you can do now
 
 - You can name the difference between what's **in the weights** (parametric memory) and what's **in the window** (context).
+
 - You know the window has a ceiling, and that you're not the only author filling it.
+
 - You know that every turn re-sends the whole window, and you can be intentional about when to start a new session.
+
 - You understand that compaction is a summarization technique that can make the window feel infinite, but may drop details.
+
 - You can explain how written memory survives between sessions.
+
 - You can look at a Claude reply and make some guesses about how the prepended context may have shaped it.
 
 *Next: [choose an effort level in Claude](https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat) · [in Claude Code](/choosing-the-right-effort-level-in-claude-code)*

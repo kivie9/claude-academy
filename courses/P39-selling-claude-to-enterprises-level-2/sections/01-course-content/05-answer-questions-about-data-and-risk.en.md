@@ -11,7 +11,9 @@
 In this lesson
 
 - Answer who handles a customer's data and where it's processed and stored, and get the customer's lawyers written answers from the account team
+
 - Explain why a person keeps checking Claude's work, and what the Usage Policy says about high-risk uses
+
 - Point the customer to proof without overpromising
 
 Once a deal gets serious, the customer's lawyers, compliance, and IT teams ask who handles their data and what happens when Claude is wrong. Answer from Anthropic's written terms, never from memory, and recommend that a person keeps checking Claude's work. Some questions go to the Anthropic account team for a written answer, such as whether Anthropic will use their data to make its models better, or who's responsible when Claude is wrong.

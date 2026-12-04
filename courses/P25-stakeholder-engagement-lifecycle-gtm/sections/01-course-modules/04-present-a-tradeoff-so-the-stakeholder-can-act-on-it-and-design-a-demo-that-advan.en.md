@@ -16,10 +16,13 @@ Your job is to describe the options clearly enough that the stakeholder can make
 
 Every meaningful design decision has a tradeoff. One option may reduce cost or complexity but increase latency, risk, or compliance burden. Another may improve the user experience or scale better but require more effort upfront. If you present only the conclusion, the decision may look clear, but it is weak. When the downside appears later, the stakeholder may feel they approved of a recommendation without understanding what came with it. So, use a simple decision frame:
 
-- 1What do we gain?
-- 2What do we give up?
-- 3What happens if we choose this now but have to reverse it later?
-- 4In regulated environments, what does this do to our compliance posture?
+- What do we gain?
+
+- What do we give up?
+
+- What happens if we choose this now but have to reverse it later?
+
+- In regulated environments, what does this do to our compliance posture?
 
 That third question is the one most people skip, and it is often the one that changes the meeting. It turns the discussion from "what is the better technical answer?" into "what is the better business choice?"
 
@@ -75,7 +78,9 @@ This matters even more in regulated industries such as healthcare, financial ser
 A simple way to prepare is to ask:
 
 - What is the limit?
+
 - Why does it exist?
+
 - What happens if the use case needs to go beyond it?
 
 Successful joint scoping starts before the session begins
@@ -87,7 +92,9 @@ That same discipline carries directly into joint scoping with the Applied AI tea
 If the demo proves you understand the buyer's problem, the scoping session proves you are ready to shape a credible solution around it. That only works if you arrive with three things prepared:
 
 - A documented view of the customer's requirements and constraints. This captures what came out of discovery: the use case, workflow, stakeholders, data conditions, technical environment, compliance concerns, and success criteria. This gives the session a shared starting point.
+
 - A proposed pattern or small set of candidate patterns, with tradeoffs already named. Walk in with a point of view. Show the likely options, what each gives you, what each gives up, and where the risks sit.
+
 - A short list of open questions the Applied AI team is best positioned to answer. These are the questions worth spending the session on: model behavior, architecture implications, scaling constraints, evaluation approach, safety considerations, or pattern fit.
 
 In the demo, you earn trust by identifying limitations clearly. In joint scoping, you keep that trust by bringing a structured view of the problem, the options, and the unanswered questions.

@@ -11,13 +11,17 @@ The play sits in **Stage 5: Deploy** because the release gate is the clearest ca
 ## Getting started
 
 - **Prerequisites**: None.
+
 - **Infrastructure**: A written list of the approvals the change process requires.
 
 ## How to execute it
 
 1. Engineering leadership, with change management and compliance, lists the human approval gates that must survive, such as change management sign-off, release authorization, and edits to protected paths.
+
 2. The platform engineer expresses each gate as a hook, a script that runs before Claude acts that can allow, ask, or block.
+
 3. Team hooks go in `.claude/settings.json` in Git, and non-negotiable hooks go in managed settings owned by the platform or IT admin, where individual engineers cannot switch them off.
+
 4. A block should explain itself, so when a hook stops an action, the reason and the route to approval appear in Claude's output.
 
 ## What it looks like
@@ -158,12 +162,19 @@ Managed settings for a regulated enterprise, deployed by the platform team via m
 **What the settings do, in control terms:**
 
 - `permissions.deny` keeps secrets out of the agent's context and blocks arbitrary network egress through tools. `permissions.allow` pre-approves the safe inner loop so the deny list doesn't turn into prompt fatigue.
+
 - `disableBypassPermissionsMode` plus `allowManagedPermissionRulesOnly` means no engineer, project file, or command-line flag can widen the rules.
+
 - `sandbox` covers what permissions cannot. A tool-level deny on WebFetch doesn't stop a shell command reaching the network, whereas the OS-level domain allowlist blocks egress outright, so the two enforce one objective at different layers. `failIfUnavailable` and `allowUnsandboxedCommands` turn the sandbox into a precondition, meaning Claude Code refuses to start when the sandbox cannot initialize and a command that fails inside the sandbox cannot be retried outside it.
+
 - `credentials` handles a case the deny rules miss. `permissions.deny` governs Claude's file tools, but a sandboxed shell command could still read `~/.ssh` or `~/.aws/credentials` by default. This block denies those reads and strips the listed secrets from the environment of sandboxed commands.
+
 - `allowManagedHooksOnly` means only hooks defined in managed settings run; hooks in user, project, and local settings are blocked, including the standalone `.claude/settings.json` example above. To keep this play's approval gate enforced, define it in the managed file's own `hooks` block.
+
 - `disableSideloadFlags` and `strictKnownMarketplaces` mean that any skill, agent, hook, or MCP server on an engineer's machine came through the organization's approved plugin marketplace and not from a home directory. The marketplace allowlist controls what can be installed, and the flags that would sideload a plugin, agent, or MCP config for a single run are rejected at startup.
+
 - `allowManagedMcpServersOnly` makes the agent's tool surface an allowlist owned by the platform team.
+
 - `requiredMinimumVersion` refuses to start on a version below the approved floor, so the controls are enforced by a build the organization has actually assessed.
 
 Treat the example as a starting point to customize to your own environment. Each deny rule removes some capability, and the right balance depends on the data classification of the repo. The [settings reference](https://code.claude.com/docs/en/settings) documents all keys, including the managed-only ones.
@@ -173,4 +184,5 @@ Treat the example as a starting point to customize to your own environment. Each
 For the hooks themselves:
 
 - **Leading indicator**: Time spent waiting on each approval gate. Every hook decision is written to the OpenTelemetry export with a timestamp and an allow or block verdict, so the wait is visible per gate.
+
 - **Lagging indicator**: Gate violations reaching production before and after hooks, from the incident tracker.

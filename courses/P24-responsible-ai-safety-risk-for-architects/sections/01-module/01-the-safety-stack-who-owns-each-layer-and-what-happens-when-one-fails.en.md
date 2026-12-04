@@ -12,11 +12,15 @@ This module addresses the major security question: what controls are in place to
 
 ### By the end of this module, you will be able to:
 
-- 1Distinguish between what the model's training reduces and what your application layer must still enforce.
-- 2Place input screening, output screening, and tool-call authorization at the appropriate points in the request path and determine when to use model-based versus deterministic checks, so the system fails closed instead of failing open.
-- 3Identify where unequal outcomes can arise within a system and define the explanations required for users, regulators, and your own debugging team, so fairness and transparency are built into the design.
-- 4Route decisions to the appropriate reviewer/ decision maker based on confidence, reversibility, and the cost of a wrong answer, so review effort is focused on the decisions that warrant them.
-- 5Map each compliance obligation to a named control, an owner, and an evidence artifact, so the architecture can be accurately audited.
+- Distinguish between what the model's training reduces and what your application layer must still enforce.
+
+- Place input screening, output screening, and tool-call authorization at the appropriate points in the request path and determine when to use model-based versus deterministic checks, so the system fails closed instead of failing open.
+
+- Identify where unequal outcomes can arise within a system and define the explanations required for users, regulators, and your own debugging team, so fairness and transparency are built into the design.
+
+- Route decisions to the appropriate reviewer/ decision maker based on confidence, reversibility, and the cost of a wrong answer, so review effort is focused on the decisions that warrant them.
+
+- Map each compliance obligation to a named control, an owner, and an evidence artifact, so the architecture can be accurately audited.
 
 This module is for the Architect who has already built a working system: ownership assigned, architecture chosen, evals built, and Claude wired into an enterprise stack. Claude arrives with broad safety behavior in place, but it does not know the partner's data-handling rules, authorization model, or domain policy. Assuming Claude enforces a rule it was never given is the most common way a safety design can fail.
 

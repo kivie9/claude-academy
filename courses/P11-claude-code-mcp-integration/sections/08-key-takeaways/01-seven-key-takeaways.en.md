@@ -57,10 +57,15 @@ Module 4 covers production engineering, evaluations, and security: how to measur
 ## Sources
 
 - Claude 101 (Skilljar)
+
 - Claude Code 101 In Action (Skilljar)
+
 - Building with the Claude API (Skilljar)
+
 - [code.claude.com](https://code.claude.com)
+
 - [platform.claude.com](https://platform.claude.com)
+
 - [docs.claude.com](https://docs.claude.com)
 
 ## You can now run Claude Code safely, share it as a team asset, and connect it to real systems.

@@ -51,5 +51,7 @@ Nguồn tham khảo
 Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:
 
 - AI Fluency Framework: các năng lực Discernment và Diligence cùng hệ thống chỉ báo hành vi
+
 - Tài liệu Anthropic: giảm thiểu ảo giác, trích dẫn nguồn và hướng dẫn kiểm chứng, [platform.claude.com/docs](https://platform.claude.com/docs)
+
 - Claude Help Center: Code Execution và trích dẫn cấp độ ô tính trong Claude for Excel, [support.claude.com](https://support.claude.com)

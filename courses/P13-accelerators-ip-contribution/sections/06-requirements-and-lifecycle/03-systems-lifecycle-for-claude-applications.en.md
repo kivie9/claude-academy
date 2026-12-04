@@ -13,11 +13,17 @@ The requirements you just captured are the first phase of a longer arc. This scr
 A Claude application moves through the same lifecycle as any engineered system, with the model work mapped onto it:
 
 - 1**Requirements:** capture functional and infrastructure needs
+
 - 2**Design:** choose the platform, the model, and the trust boundaries
+
 - 3**Build:** write the agent, tools, and prompts
+
 - 4**Test:** evals, unit, integration, and end-to-end checks
+
 - 5**Deploy:** pin the version, gate promotion on the eval
+
 - 6**Operate:** instrument cost, latency, and errors; enforce guardrails
+
 - 7**Iterate:** feed production findings back into requirements
 
 The phases are the same ones the earlier modules taught one at a time. Identifying them as a lifecycle is what shows how they connect.

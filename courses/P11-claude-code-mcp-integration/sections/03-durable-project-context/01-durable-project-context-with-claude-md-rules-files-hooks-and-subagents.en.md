@@ -39,11 +39,17 @@ A Hook allows you to intercept and control tool calls before or after they execu
 Hooks are defined in settings files and configured using the `/hooks` command. Each hook is bound to a lifecycle event, an optional matcher that scopes it to specific tool types, and a command that runs when the event fires. The core events for most guardrail and automation use cases are:
 
 - **PreToolUse:** Runs before a tool call executes. Because it runs first, a PreToolUse hook can examine the tool call and exit with code 2 to block it, writing the reason to stderr as feedback the agent sees. This is how you enforce access controls at the configuration layer rather than hoping the agent respects a CLAUDE.md instruction.
+
 - **PostToolUse:** Runs after a tool call completes. Since the call has already happened, this event cannot block it, which makes it the right place for automated side effects: running a code formatter after an edit, triggering tests after a file change, or logging the operation for an audit trail.
+
 - **UserPromptSubmit:** Runs when you submit a prompt, before the model processes it. Use it when you need to inject context or validate the request before any work starts.
+
 - **Stop:** Runs when the model finishes responding. Use it for follow-up actions that belong at the end of a turn, such as notifications, cleanup tasks, or committing the audit log.
+
 - **Notification:** Runs when Claude Code sends a notification, which occurs when Claude needs permission to use a tool or after Claude Code has been idle for 60 seconds. Use it to route those signals to an external channel or logging system.
+
 - **SessionStart:** Runs when a session starts or resumes. Use it to initialize state, validate environment variables, or confirm required services are reachable before the agent begins work.
+
 - **SessionEnd:** Runs when a session ends. Use it for teardown tasks, final audit writes, or notifications that the session has closed.
 
 A hook that blocks edits to a production configuration path using a PreToolUse event enforces that constraint at every tool call during every session, regardless of permission mode. That is the difference between a guardrail and a convention.

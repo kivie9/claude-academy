@@ -39,6 +39,9 @@ Claude.ai, the direct API, the SDK, Claude Code, and MCP each carry a different 
 ### Sources
 
 - Anthropic Skilljar, Claude 101: model family (Opus, Sonnet, Haiku), Claude.ai and API entry points.
+
 - Anthropic Skilljar, Claude Code 101 In Action: Claude Code customization stack, CLAUDE.md, subagents, MCP, Skills.
+
 - Anthropic Skilljar, AI Fluency Foundations: the four-properties framework, next-token prediction, knowledge, working memory, steerability.
+
 - Anthropic Skilljar, Building with the Claude API: RAG, chunking, hybrid retrieval, tool use, extended thinking, evaluation.

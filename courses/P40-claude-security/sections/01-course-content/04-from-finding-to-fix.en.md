@@ -119,8 +119,11 @@ Before
 Backlog full of "needs investigation"
 
 - Findings stack up in a tracker
+
 - Most don't get touched in a quarter
+
 - Real risk lives inside the noise
+
 - Engineering blames Security; Security blames the tools
 
 After
@@ -128,8 +131,11 @@ After
 Backlog of patches in review
 
 - Each finding lands as a draft PR
+
 - Review is fast because the diff is small and the context is rich
+
 - Severity tags become workflow priorities, not aspirations
+
 - Engineering and Security ship together
 
 ═══ YOUR FIRST MOVE ═══

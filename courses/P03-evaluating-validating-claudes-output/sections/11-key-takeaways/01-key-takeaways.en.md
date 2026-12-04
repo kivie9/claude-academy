@@ -49,5 +49,7 @@ Sources
 All product behavior descriptions are based on claude.ai features as of June 2026. Feature availability and behavior should be verified against current Anthropic documentation at publish:
 
 - AI Fluency Framework: Discernment and Diligence competencies and behavioral indicators
+
 - Anthropic docs: reducing hallucinations, citations, and verification guidance, [platform.claude.com/docs](https://platform.claude.com/docs)
+
 - Claude Help Center: Code execution and Claude for Excel cell-level citations, [support.claude.com](https://support.claude.com)

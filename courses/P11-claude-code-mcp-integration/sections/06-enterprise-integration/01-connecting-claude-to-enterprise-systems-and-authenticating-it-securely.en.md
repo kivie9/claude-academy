@@ -65,7 +65,9 @@ Code modernization is a useful test case for everything this module covers, beca
 A responsible scoping approach for high-risk work addresses three questions before the session starts.
 
 - What is the blast radius if something goes wrong: which systems depend on the code being changed, and what breaks downstream if an edit is wrong?
+
 - How are changes audited: is there a PostToolUse hook logging every tool call, and does that log satisfy whoever needs to review what the agent touched?
+
 - Who approves each phase before the next one begins? Plan mode enforces the boundary between exploration and execution, but the approval decision itself is yours to define and document before work begins.
 
 These questions are not specific to modernization work. They apply to any high-risk agentic task. Code modernization surfaces them clearly because the scope is large, the codebase is unfamiliar, and the cost of getting it wrong is high.

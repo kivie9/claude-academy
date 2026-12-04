@@ -39,8 +39,11 @@ The team's configuration
 Committed to git. Every developer who clones this repo picks up these settings automatically. Use for anything that should apply consistently across the whole team.
 
 - Permission allow/deny rules
+
 - Hook definitions
+
 - Approved MCP server configurations
+
 - Company announcements
 
 Personal · .claude/settings.local.json
@@ -50,8 +53,11 @@ Your configuration
 Gitignored automatically when Claude Code creates it. Never committed. Use for personal overrides, experimental configurations, and anything machine-specific.
 
 - Personal permission mode preferences
+
 - Experimental config you're testing
+
 - Machine-specific tool paths
+
 - Excluding noise from other teams' CLAUDE.md files
 
 NAV DOWN

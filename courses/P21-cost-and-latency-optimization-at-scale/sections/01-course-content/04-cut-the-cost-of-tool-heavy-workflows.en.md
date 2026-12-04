@@ -49,8 +49,11 @@ Claude Haiku 4.5 doesn't support the feature. The feature runs on the Claude API
 Turning on programmatic tool calling takes four changes.
 
 1. **Add the code execution tool to your `tools` list.**
+
 2. **Mark the tools the script may call.** Give each one an `allowed_callers` field that names the code execution tool at [version code_execution_20260120 or later](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference).
+
 3. **Send the container's ID back.** Read it from each response that stops for a tool call, and send it with the request that returns your tool results.
+
 4. **Describe each tool's result.** Say in the description what shape it takes, because the script has to parse it. Here's Meridian's description for `get_employee_hours`.
 
 `Returns one engineer's hours for the month as JSON: {"name": str, "billable_hours": float, "utilization": float 0-1}`
@@ -81,9 +84,10 @@ while True:
         messages.append({"role": "user", "content": run_tools(resp)})
 print("".join(b.text for b in resp.content if b.type == "text"))
 ```
-
 - `LIST_EMPLOYEES` and `GET_EMPLOYEE_HOURS` are Meridian's tool definitions.
+
 - Your own `run_tools` runs each tool call and returns the results.
+
 - On `pause_turn`, the loop sends the response back and continues.
 
 When the script calls a tool, the response's `stop_reason` is `"tool_use"`. Your code runs the tool, and the result goes to the script, not to Claude. The script can run tools in parallel, so one response can hold more than one tool call.
@@ -122,7 +126,9 @@ With [automatic caching](https://platform.claude.com/docs/en/build-with-claude/p
 Watch for three things once caching is on:
 
 1. Change any tool definition and you lose the whole cache.
+
 2. On Sonnet 5, a cached prefix has to be at least 1,024 tokens. When it's shorter, nothing is cached and no error says so.
+
 3. With caching on, `input_tokens` leaves out the cached prefix, so a request's true total is `input_tokens`, `cache_read_input_tokens`, and `cache_creation_input_tokens` added together.
 
 ## Combine the features where they fit
@@ -130,6 +136,7 @@ Watch for three things once caching is on:
 Add them in this order.
 
 1. **Start with caching.** It takes one line.
+
 2. **Test programmatic tool calling.** Run some of your usual traffic with and without `allowed_callers`, then compare each run's billed input tokens.
 
 For each of the two Meridian requests below, find the part that holds most of the input tokens, then pick the feature that cuts it.
@@ -137,6 +144,9 @@ For each of the two Meridian requests below, find the part that holds most of th
 ## Key takeaways
 
 - Every request sends everything again, so you pay for old tool results over and over.
+
 - Print `usage.input_tokens` each time a response comes back, so you know which part of the request costs the most.
+
 - Start with caching. Add `cache_control` to the last tool in your list.
+
 - When your tool calls don't depend on each other, set up programmatic tool calling with the code execution tool and `allowed_callers`. Send the container's ID with every later request.

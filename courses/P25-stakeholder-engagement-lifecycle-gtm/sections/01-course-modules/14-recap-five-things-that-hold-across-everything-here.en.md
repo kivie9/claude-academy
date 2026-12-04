@@ -43,8 +43,13 @@ The next module covers team enablement and operational productivity: configuring
 ### Sources
 
 - Building with the Claude API (Skilljar): stateless request lifecycle, system prompts, evals and graders, tool use, RAG, prompt caching, code execution.
+
 - Claude 101 (Skilljar): general Claude capabilities and everyday-use framing. (Claude 101 does not carry model-family or context-window teaching per the live catalog; those concepts trace to platform documentation; verify the current model lineup at publish time.)
+
 - AI Capabilities and Limitations (Skilljar): the four-properties decision lens carried forward from earlier modules.
+
 - [platform.claude.com/docs](https://platform.claude.com/docs): model names, platform capabilities, route availability, residency configuration. Re-verify at build.
+
 - [anthropic.com](https://anthropic.com) partner program documentation: partner GTM stage definitions, IP-contribution protocols.
+
 - Anthropic Applied AI team documentation: joint-scoping engagement structure and preparation inputs.

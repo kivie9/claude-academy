@@ -12,11 +12,15 @@ In the last two modules you wired tool-use loops, built agents with planning and
 
 ## By the end of this module, you will be able to:
 
-- 1Write an eval suite that defines what "done" means for a Claude feature before you deploy it, pick the grading method that fits the task, and calibrate an LLM-as-judge scoring against human-labeled cases so the result is one you can defend.
-- 2Build a test and tracing layer that catches regressions at the unit, functional, integration, and end-to-end levels.
-- 3Create an application resilient to production failures by distinguishing retriable errors from terminal ones.
-- 4Keep a system inside its cost, latency, and reliability budget, including when work is spread across several coordinating agents, by instrumenting each call and reaching for parallel agents only when the task needs them.
-- 5Defend an integration against prompt injection, jailbreaks, untrusted input, scoped identity, exposed secrets, and data boundaries so the deployment survives a security or compliance review.
+- Write an eval suite that defines what "done" means for a Claude feature before you deploy it, pick the grading method that fits the task, and calibrate an LLM-as-judge scoring against human-labeled cases so the result is one you can defend.
+
+- Build a test and tracing layer that catches regressions at the unit, functional, integration, and end-to-end levels.
+
+- Create an application resilient to production failures by distinguishing retriable errors from terminal ones.
+
+- Keep a system inside its cost, latency, and reliability budget, including when work is spread across several coordinating agents, by instrumenting each call and reaching for parallel agents only when the task needs them.
+
+- Defend an integration against prompt injection, jailbreaks, untrusted input, scoped identity, exposed secrets, and data boundaries so the deployment survives a security or compliance review.
 
 *This module is for the Developer who has built things that work and now must prove they keep working once additional people depend on them. You are practical, code-forward, and pattern-oriented. This module assumes that your wired tool-use loops, built agents with planning and memory, and packaged Claude Code workflows from the prior two modules work and does not revisit it. It is about the engineering decisions that determine whether a feature that ran in development holds up under production traffic: how you measure that it is correct, how you test and trace it, how you handle the failures production throws that development never showed you, how you keep it inside a cost and latency budget, and how you defend it against untrusted input and a security review.*
 

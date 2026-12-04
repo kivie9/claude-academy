@@ -25,7 +25,9 @@ When the demo has to land and the partner is in the room, the smart-sounding ans
 Three failure mechanisms compounded, and each one is recognizable in advance.
 
 - **The first:** "no model-tier decision" was itself an implicit decision, and the system defaulted to the most expensive option. The absence of a deliberate choice is not neutral.
+
 - **The second:** cost visibility lagged the build by weeks. The bill arrived after launch, after the partner had already gone live. That moved the cost conversation out of design and into change management.
+
 - **The third:** the eval set didn't exist during the build, so when "use the best model" was proposed, the team had nothing to point to that would have grounded a different choice. The eval set is not just a release gate, it's the only thing that makes the tier decision defensible during the design conversation.
 
 Why does this break?

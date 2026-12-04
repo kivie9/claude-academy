@@ -27,12 +27,17 @@ Before
 No permission configuration
 
 - All operations run without categorization.
+
 - No audit trail for sensitive actions.
+
 - Hard to scope the blast radius if something goes wrong.
+
 - Developers don't know what Claude can do autonomously.
 
 - run testsUngated
+
 - git pushUngated
+
 - rm -rfUngated
 
 After
@@ -40,12 +45,17 @@ After
 Configured permission gating
 
 - Operations classified as allow, ask, or deny.
+
 - Predictable behavior within defined boundaries.
+
 - Every gated action is auditable.
+
 - Developers know exactly where autonomy ends.
 
 - run testsAllow
+
 - git pushAsk
+
 - rm -rfDeny
 
 The allow/deny/ask classification is set in settings files and locked via `managed-settings.json` with `allowManagedPermissionRulesOnly: true`. Once locked, users cannot reclassify operations on their own.
@@ -189,8 +199,11 @@ Roles
 Access controls
 
 - Define what a user can do within Claude.
+
 - Four built-in roles: Primary Owner, Owner, Admin, Member.
+
 - Admins can create custom roles beyond these four.
+
 - Roles are additive: a user in multiple groups accumulates all roles from each. Assign intentionally.
 
 Groups
@@ -198,8 +211,11 @@ Groups
 Collections of users
 
 - Multi-purpose — not just access control.
+
 - Govern spend limits by team or department.
+
 - Control which plugins are distributed to which users.
+
 - Created manually or synced from your IDP via SCIM.
 
 Because roles stack, over-assigning groups creates unintended permission accumulation. The right question on most deployments is not "what role does this person need?" but "which group owns this function, and does this person belong in it?"

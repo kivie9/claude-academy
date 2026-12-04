@@ -43,5 +43,7 @@ Sources
 All product behavior descriptions are based on claude.ai features as of June 2026. Feature availability and behavior should be verified against current Anthropic documentation at publish:
 
 - Anthropic docs: prompt engineering overview and best practices, [platform.claude.com/docs](https://platform.claude.com/docs)
+
 - AI Fluency Framework: Description competency, for the prompting backbone framing
+
 - Claude Help Center: Code execution for verified calculation, [support.claude.com](https://support.claude.com)

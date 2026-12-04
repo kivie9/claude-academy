@@ -127,7 +127,9 @@ Navigation
 **Esc** cancels the current action mid-run. **Esc Esc** opens a rewind menu — Fork conversation, Rewind code, or Fork + Rewind — when the input is empty. If the input contains text, Esc Esc clears the draft instead. **Shift+Tab** cycles through three execution modes:
 
 - **default:** standard behaviour
+
 - **auto-accept edits:** applies changes without prompting
+
 - **plan:** presents proposed changes and waits for approval before executing
 
 Plan mode is the one that matters for enterprise clients with strict code review requirements.

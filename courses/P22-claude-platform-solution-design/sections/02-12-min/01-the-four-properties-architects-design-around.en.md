@@ -53,8 +53,11 @@ Select each property to see its paired capability, limitation, and mitigation.
 We will revisit each of these properties in a later part of this course. Map each property to their design consequence now so the connection is in place before you need it:
 
 - **Non-determinism.** The same input can produce different outputs across runs. This is why evaluation frameworks exist: you cannot certify behavior you only observed once. (Feeds the evaluation work in Module 2.)
+
 - **Context as a finite resource.** The context window is a hard edge with a fixed token budget. What you put in it, in what order, and what you leave out are design decisions that affect both what the model can work with and what it costs to run. (Feeds model and context strategy, later in this module.)
+
 - **Confidence is not validity.** Claude can produce a wrong answer in the same fluent, assured tone it uses for a right one. This is why human-in-the-loop placement and verification are architectural choices, not afterthoughts. (Feeds the responsible-deployment work in Module 3.)
+
 - **Knowledge and capability boundaries.** The model is reliable with topics that are common, recent, and consistent in its training data, and unreliable with topics that are rare, private, or fast-changing. For unreliable topics, web search, retrieval, tools, and MCP can be used to make an external system the source of truth instead of the model. (Feeds reference architectures and RAG, later in this module.)
 
 Scenario: A failure that began with a misread property

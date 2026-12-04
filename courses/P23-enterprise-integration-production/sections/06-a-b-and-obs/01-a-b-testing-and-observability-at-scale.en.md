@@ -36,6 +36,7 @@ A live A/B test sends real users to the new version, which means a regression re
 The choice between the two patterns comes down to how much risk the deployment can carry and how much traffic it sees.
 
 - Use a **live A/B test** when the deployment can absorb a small, bounded amount of exposure to a worse version and the traffic volume is high enough to reach a statistically meaningful sample in a reasonable window. The payoff is that you measure the new version against real user behavior, including the downstream signals a live response produces, such as whether the user accepted the answer or followed up.
+
 - Use **shadow testing** when a single bad output carries too much risk, or when traffic is too low to support a live split before the change is needed. The cost of shadow testing is the loss of downstream signal: with no users receiving the shadow output, scoring relies on an offline rubric or golden answers rather than real user behavior. For a regulated-industry deployment, where exposing users to an unvalidated model change may not be permissible at all, shadow testing is often the only acceptable way to validate the change.
 
 ### Observability at scale: instrumentation design, dashboards, anomaly detection
@@ -43,8 +44,11 @@ The choice between the two patterns comes down to how much risk the deployment c
 Production observability for a Claude system needs to answer four questions: what is the system doing, how well is it performing, when did it change, and why did it change? Each question requires a different layer of instrumentation.
 
 - **Request-level tracing.** Every request should produce a trace that includes the model, model version, input token count, output token count, latency, stop reason, and any tool calls made. This is the raw material for everything else.
+
 - **Metric aggregation.** Aggregate the request-level data into the metrics the dashboard displays: cost per request, latency p50 and p95, task success rate (if the downstream system provides an acceptance signal), and error rate by error type. Per-request decomposition is critical: aggregate metrics can look healthy while a small fraction of requests consume most of the budget.
+
 - **Anomaly detection.** Set threshold alerts on the metrics that matter for the deployment. A cost spike that exceeds 150% of the 7-day average deserves an alert. A latency p95 that crosses the SLA threshold deserves an alert. Model drift (gradual change in the distribution of model outputs over time) is harder to detect with threshold alerts and benefits from periodic distribution comparison.
+
 - **Change attribution.** When a metric moves, the instrumentation should be able to distinguish Model drift (the model's behavior on stable inputs changed), data drift (the input distribution changed), and model update effects (the model version changed and the new version behaves differently on existing inputs). These three causes have different mitigations and mixing them up produces the wrong fix.
 
 ### A failure taxonomy: classifying what you are looking at
@@ -52,8 +56,11 @@ Production observability for a Claude system needs to answer four questions: wha
 Instrumentation tells you a metric moved; diagnosis tells you what kind of failure moved it. Before attributing a change, classify the failure. The common classes are distinct and call for different fixes:
 
 - **Prompt failure.** The instruction was ambiguous or underspecified and the model filled the gap. The fix is in the prompt, not the model.
+
 - **Hallucination.** The model produced confident, fluent content that is not grounded in the input or a reliable source. The fix is grounding through retrieval, tool use, or verification. Stronger instruction will not resolve it.
+
 - **Model mismatch.** The chosen tier is wrong for the task or was swapped without re-evaluation. The fix is model selection, gated by an eval.
+
 - **Orchestrator-workers failure.** In multi-agent systems, trace across the orchestrator and its subagents: a recoverable subagent failure (retry or flag) looks different from an unrecoverable orchestrator failure. Attribution requires a trace that spans both.
 
 ### Discernment: judging the output

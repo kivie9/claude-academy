@@ -36,7 +36,9 @@ The same discipline applies when you add a streamed assistant turn to your conve
 Streams sometimes fail in the middle. A dropped network connection, a timeout, or a client disconnect can end the event series before message_stop arrives. The failure that really bites is treating whatever you've collected so far as if it were complete. A partial text block shown to a user is just a cosmetic glitch and a partial tool_use block written into history is a structural problem that corrupts the next turn.
 
 - **Track completion on purpose.** A turn is usable only once message_stop has arrived. Until then, treat what you've accumulated as provisional.
+
 - **On an interrupted stream, throw away the partial assistant turn** instead of saving it to history, then retry the request. Committing a half-built turn is exactly what breaks the following request.
+
 - **Check the stop_reason from message_delta** before you continue a loop. A stop_reason of tool_use means your assembled tool calls are ready to run; any other value means you're on a different path, not the tool path.
 
 **Handles well** Long responses and user-facing interfaces where showing output as it generates removes the blank-screen wait.

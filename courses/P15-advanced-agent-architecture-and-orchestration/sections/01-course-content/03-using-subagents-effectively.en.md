@@ -17,7 +17,9 @@ Subagents work best when the exploration is separate from the execution. If each
 Subagents excel at tasks where:
 
 - You need a result, not a play-by-play of how it was found
+
 - The exploratory work would clutter your main thread's context
+
 - The task benefits from a fresh perspective or a custom system prompt
 
 ## Research tasks
@@ -46,6 +48,7 @@ Claude Code's default system prompt emphasizes concise, code-focused responses. 
 Here are two cases where a custom system prompt makes the subagent genuinely better than the main thread:
 
 - **Copywriting subagent** -- Give it instructions about tone, audience, and style. Claude Code's default prompt tends toward concise technical writing, which really isn't what you want for a landing page or email campaign. A copywriting subagent can have completely different instructions about voice and structure.
+
 - **Styling subagent** -- Tell it in its system prompt to read your design system files first, so it knows your color variables, spacing conventions, and component patterns before it starts writing any CSS.
 
 ## When Subagents Hurt
@@ -73,11 +76,15 @@ If the answer is no -- you just need the final result -- delegate it to a subage
 Use subagents for:
 
 - Research and exploration
+
 - Code reviews
+
 - Tasks that need a custom system prompt
 
 Avoid subagents for:
 
 - "Expert" personas that don't add real capability
+
 - Multi-step pipelines where each step depends on the last
+
 - Running tests where you need full output for debugging

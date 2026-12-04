@@ -50,19 +50,34 @@
 ## Sau khi hoàn thành học phần này, bạn sẽ có thể:
 
 > **EN:**
-> - 1Evaluate Claude-generated output for accuracy and completeness.
-> - 2Identify hallucinations, inconsistencies, and biases in responses.
-> - 3Apply fact-checking and validation techniques.
-> - 4Determine when human review or additional verification is required.
-> - 5Edit, adapt, refine, and compare output for the intended audience.
-> - 6Select appropriate output formats and organize information for optimal results.
+> - Evaluate Claude-generated output for accuracy and completeness.
 
-**VI:** - 1. Đánh giá đầu ra do Claude tạo ra về độ chính xác và tính đầy đủ.
-- 2. Nhận diện ảo giác (hallucinations), mâu thuẫn nội bộ và thiên lệch (bias) trong câu trả lời.
-- 3. Áp dụng các kỹ thuật kiểm chứng dữ kiện và thẩm định thông tin.
-- 4. Xác định khi nào bắt buộc phải có con người rà soát hoặc kiểm chứng bổ sung.
-- 5. Biên tập, điều chỉnh, tinh gọn và đối chiếu đầu ra cho đúng đối tượng người đọc mục tiêu.
-- 6. Chọn định dạng đầu ra phù hợp và tổ chức thông tin để đạt kết quả tối ưu.
+**VI:** - Đánh giá đầu ra do Claude tạo ra về độ chính xác và tính đầy đủ.
+
+> **EN:**
+> - Identify hallucinations, inconsistencies, and biases in responses.
+
+**VI:** - Nhận diện ảo giác (hallucinations), mâu thuẫn nội bộ và thiên lệch (bias) trong câu trả lời.
+
+> **EN:**
+> - Apply fact-checking and validation techniques.
+
+**VI:** - Áp dụng các kỹ thuật kiểm chứng dữ kiện và thẩm định thông tin.
+
+> **EN:**
+> - Determine when human review or additional verification is required.
+
+**VI:** - Xác định khi nào bắt buộc phải có con người rà soát hoặc kiểm chứng bổ sung.
+
+> **EN:**
+> - Edit, adapt, refine, and compare output for the intended audience.
+
+**VI:** - Biên tập, điều chỉnh, tinh gọn và đối chiếu đầu ra cho đúng đối tượng người đọc mục tiêu.
+
+> **EN:**
+> - Select appropriate output formats and organize information for optimal results.
+
+**VI:** - Chọn định dạng đầu ra phù hợp và tổ chức thông tin để đạt kết quả tối ưu.
 
 ## The deal in this module
 ## Thông điệp cốt lõi của học phần

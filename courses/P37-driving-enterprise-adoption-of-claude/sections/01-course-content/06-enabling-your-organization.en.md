@@ -35,9 +35,13 @@ A trainer is an internal expert who drives authentic adoption by empowering coll
 Your strongest training ecosystem combines expertise across all three profiles. Seek trainers who embody:
 
 - **Genuine enthusiasm** for helping colleagues grow and succeed
+
 - **Clear communication** that bridges technical and non-technical audiences
+
 - **Real-time adaptability** to troubleshoot and problem-solve during sessions
+
 - **Ethical commitment** aligned with your organization's values
+
 - **Continuous curiosity** that models lifelong learning
 
 **What’s the difference between Champions and Trainers?**
@@ -45,7 +49,9 @@ Your strongest training ecosystem combines expertise across all three profiles. 
 While Trainers focus on systematic knowledge transfer and skill development, Champions create cultural momentum through authentic enthusiasm and continuous reinforcement of Claude adoption behaviors.
 
 - **Trainers** deliver structured education and skill-building workshops
+
 - **Champions** provide daily encouragement and organic peer support
+
 - Together, they create systematic knowledge transfer with cultural momentum
 
 *Note: In smaller organizations, these roles often overlap - the same enthusiastic experts can serve both functions.*

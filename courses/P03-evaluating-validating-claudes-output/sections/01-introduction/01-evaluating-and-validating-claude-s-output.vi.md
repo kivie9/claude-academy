@@ -24,12 +24,17 @@ Hai năng lực từ AI Fluency Framework làm trụ cột cho học phần này
 
 ## Sau khi hoàn thành học phần này, bạn sẽ có thể:
 
-- 1. Đánh giá đầu ra do Claude tạo ra về độ chính xác và tính đầy đủ.
-- 2. Nhận diện ảo giác (hallucinations), mâu thuẫn nội bộ và thiên lệch (bias) trong câu trả lời.
-- 3. Áp dụng các kỹ thuật kiểm chứng dữ kiện và thẩm định thông tin.
-- 4. Xác định khi nào bắt buộc phải có con người rà soát hoặc kiểm chứng bổ sung.
-- 5. Biên tập, điều chỉnh, tinh gọn và đối chiếu đầu ra cho đúng đối tượng người đọc mục tiêu.
-- 6. Chọn định dạng đầu ra phù hợp và tổ chức thông tin để đạt kết quả tối ưu.
+- Đánh giá đầu ra do Claude tạo ra về độ chính xác và tính đầy đủ.
+
+- Nhận diện ảo giác (hallucinations), mâu thuẫn nội bộ và thiên lệch (bias) trong câu trả lời.
+
+- Áp dụng các kỹ thuật kiểm chứng dữ kiện và thẩm định thông tin.
+
+- Xác định khi nào bắt buộc phải có con người rà soát hoặc kiểm chứng bổ sung.
+
+- Biên tập, điều chỉnh, tinh gọn và đối chiếu đầu ra cho đúng đối tượng người đọc mục tiêu.
+
+- Chọn định dạng đầu ra phù hợp và tổ chức thông tin để đạt kết quả tối ưu.
 
 ## Thông điệp cốt lõi của học phần
 

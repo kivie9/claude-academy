@@ -39,9 +39,13 @@ When Claude heads down the wrong path, you don't have to prompt your way back ou
 From the rewind menu you get a few options:
 
 - **Restore code and conversation** - roll back both together.
+
 - **Restore conversation** - roll back just the chat.
+
 - **Restore code** - roll back just the files.
+
 - **Summarize from here** - summarizes everything after the checkpoint. Great if you had a side conversation and just want to free up some space.
+
 - **Summarize up to here** - summarizes everything before the checkpoint. Great when you had a long setup phase you want to compress, but you want to keep the implementation parts intact.
 
 ## Let Claude run more autonomously
@@ -79,9 +83,13 @@ There's one helpful file to know about. A `.worktreeinclude` file at the repo ro
 Handling long Claude Code sessions comes down to a handful of habits:
 
 1. Scope your work first, then steer.
+
 2. Direct your compaction so the summary keeps what matters.
+
 3. Use the rewind menu to course correct when Claude drifts.
+
 4. Set a goal when you can describe "done" better than you can describe the steps.
+
 5. Run parallel work in worktrees.
 
 Do that, and you can trust a long run without babysitting every step of it.

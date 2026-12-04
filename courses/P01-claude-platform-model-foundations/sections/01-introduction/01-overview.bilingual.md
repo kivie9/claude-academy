@@ -30,15 +30,24 @@
 ## Sau khi hoàn thành học phần này, bạn sẽ có thể:
 
 > **EN:**
-> - 1Select the appropriate Claude entry point and feature set for a given professional task.
-> - 2Differentiate Haiku, Sonnet, and Opus by capability characteristics and task fit.
-> - 3Match model selection to task requirements, including quality, speed, and volume trade-offs.
-> - 4Manage context limitations and use memory features to maintain continuity across sessions.
+> - Select the appropriate Claude entry point and feature set for a given professional task.
 
-**VI:** - 1. Chọn đúng điểm truy cập (entry point) và bộ tính năng của Claude phù hợp cho từng tác vụ chuyên môn.
-- 2. Phân biệt Haiku, Sonnet và Opus dựa trên đặc điểm năng lực và mức độ phù hợp với tác vụ.
-- 3. Đối chiếu việc lựa chọn model với yêu cầu tác vụ, bao gồm sự đánh đổi giữa chất lượng, tốc độ và khối lượng xử lý.
-- 4. Kiểm soát giới hạn ngữ cảnh và sử dụng tính năng Memory để duy trì tính liên tục giữa các phiên làm việc.
+**VI:** - Chọn đúng điểm truy cập (entry point) và bộ tính năng của Claude phù hợp cho từng tác vụ chuyên môn.
+
+> **EN:**
+> - Differentiate Haiku, Sonnet, and Opus by capability characteristics and task fit.
+
+**VI:** - Phân biệt Haiku, Sonnet và Opus dựa trên đặc điểm năng lực và mức độ phù hợp với tác vụ.
+
+> **EN:**
+> - Match model selection to task requirements, including quality, speed, and volume trade-offs.
+
+**VI:** - Đối chiếu việc lựa chọn model với yêu cầu tác vụ, bao gồm sự đánh đổi giữa chất lượng, tốc độ và khối lượng xử lý.
+
+> **EN:**
+> - Manage context limitations and use memory features to maintain continuity across sessions.
+
+**VI:** - Kiểm soát giới hạn ngữ cảnh và sử dụng tính năng Memory để duy trì tính liên tục giữa các phiên làm việc.
 
 > **EN:**
 > What this module covers

@@ -11,7 +11,9 @@
 In this lesson
 
 - Whiteboard where Claude sits in a customer's process
+
 - Show how Claude connects to the data it needs
+
 - Explain what Claude can see when it's connected to a customer's tools
 
 Once customers are serious, they want to know where Claude sits in their process, and where their data goes. Draw the process and the data Claude needs on a whiteboard, then explain how Claude connects to their tools and what it can see.

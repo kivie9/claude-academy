@@ -46,12 +46,18 @@
 
 > **EN:**
 > - Does this task recur?
-> - Is the background context the same across sessions?
-> - Is the output format consistent?
 
 **VI:** - Tác vụ này có lặp lại không?
-- Bối cảnh nền có giống nhau qua các phiên không?
-- Định dạng đầu ra có nhất quán không?
+
+> **EN:**
+> - Is the background context the same across sessions?
+
+**VI:** - Bối cảnh nền có giống nhau qua các phiên không?
+
+> **EN:**
+> - Is the output format consistent?
+
+**VI:** - Định dạng đầu ra có nhất quán không?
 
 > **EN:**
 > If the answer is yes to two or more, build the Project. The setup time is recovered within two or three sessions.

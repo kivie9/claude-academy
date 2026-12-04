@@ -23,7 +23,9 @@ In Lesson 3.1 you recommended a path. The same CLI runs on all of them, but the 
 On a 30-day activation the pattern is predictable:
 
 - **Week one:** a champion asks where a feature went
+
 - **Week two:** the CoE asks why the metrics dashboard is empty
+
 - **Day 30:** the **biggest-gaps report** either contains items the client has known about since contract time, or items they're hearing for the first time with your name attached
 
 A one-page gap memo, delivered with the path recommendation before signature, is the cheapest insurance in this course. It's the same discipline as flagging scope exclusions in an SOW: nobody disputes a line they agreed to.
@@ -79,7 +81,9 @@ Vertex · Lead times and defaults
 Vertex has its own fine print
 
 - **Allow 24 to 48 hours for Model Garden access approval**
+
 - **Enable MCP tool search explicitly:** off by default, so large tool catalogs load upfront if left unconfigured
+
 - **Verify prompt caching by region:** availability varies on both Vertex and Bedrock; if cache counts sit at zero, check the region
 
 The conversation
@@ -89,7 +93,9 @@ The conversation
 Structure each line the same way:
 
 - **Name the gap:** which capability is absent or reduced on this path
+
 - **Place the moment:** which week, which person, which meeting the client would have hit it
+
 - **Lead with the mitigation:** the plan already in place, stated before the limitation
 
 **"WebSearch is unavailable on Bedrock; your platform docs team would hit this in week one; we'll scope an approved MCP alternative in pre-kickoff"** reads as preparation. A bare feature comparison table reads as a reason to stall the deal. Lead with the mitigation, and the memo becomes evidence you've done this before.

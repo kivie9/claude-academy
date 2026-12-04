@@ -11,7 +11,9 @@
 In this lesson
 
 - Name the core Claude products and who each one is for
+
 - Explain what Claude Enterprise includes and why businesses care
+
 - Recommend the Claude product that fits a customer's need
 
 Claude Enterprise covers the needs of most businesses, so it's the plan you'll recommend most often.

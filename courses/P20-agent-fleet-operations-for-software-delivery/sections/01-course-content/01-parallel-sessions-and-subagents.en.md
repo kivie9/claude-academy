@@ -21,13 +21,17 @@ Parallel sessions raise the number of tasks an engineer can have in flight, whil
 ## Getting started
 
 - **Prerequisites**: The `CLAUDE.md`, since all sessions read the file. The feedback loop (**Stage 4: Test**) also helps here, because less supervision from the engineer is needed when a session can verify its own work.
+
 - **Infrastructure**: A Git repository, since isolation comes from worktrees, and permission settings tuned so sessions are not waiting on approval prompts for commands the organization considers safe.
 
 ## How to execute it
 
 1. The engineer splits the work into tasks that touch different files, using the plan from the plan mode play (**Stage 3: Build**) to see where the work is independent. Tasks that share files run in a single session, one after another.
+
 2. Each parallel task gets its own worktree, for example `claude --worktree feature-auth` in one terminal and `claude --worktree fix-rate-limit` in another. A worktree is a separate checkout on its own branch, which stops sessions colliding on files.
+
 3. Two or three sessions is a sensible starting point. The practical ceiling is how many streams one person can review properly, so add sessions only while review is keeping up.
+
 4. Turn repeated jobs into subagents, as defined in Markdown files in `.claude/agents/`, each with a name, a description of when to use it, and the tools it may touch. Examples include a code simplifier that strips needless complexity after the main agent finishes, a verifier that runs the app and checks behavior, and a researcher that explores the codebase and reports back without flooding the main context. Check the definitions into Git so the whole team shares them.
 
 ## What it looks like
@@ -54,4 +58,5 @@ More sessions means more output, so the controls have to come from configuration
 ## How to measure it
 
 - **Leading indicator**: Concurrent sessions per engineer while review quality holds, counted from the OpenTelemetry export, and the share of the day spent steering rather than waiting.
+
 - **Lagging indicator**: Changes merged per engineer per week read alongside the rework rate as determined per the PR history.

@@ -149,11 +149,20 @@
 
 > **EN:**
 > - Any numeric output will be used or reported (calculations, projections, summaries of figures)
-> - Data needs to be transformed or cleaned (date normalization, deduplication, field formatting)
-> - The output needs to be a chart or visualization
-> - The output needs to be a real downloadable file (.xlsx, .pptx, .docx, .pdf)
 
 **VI:** - Bất kỳ đầu ra số học nào sẽ được sử dụng hoặc đưa vào báo cáo (phép tính, dự phóng, tổng hợp số liệu)
-- Dữ liệu cần được biến đổi hoặc làm sạch (chuẩn hóa ngày tháng, khử trùng lặp, định dạng trường dữ liệu)
-- Đầu ra cần là biểu đồ hoặc hình ảnh trực quan hóa
-- Đầu ra cần là một tệp thực sự tải xuống được (.xlsx, .pptx, .docx, .pdf)
+
+> **EN:**
+> - Data needs to be transformed or cleaned (date normalization, deduplication, field formatting)
+
+**VI:** - Dữ liệu cần được biến đổi hoặc làm sạch (chuẩn hóa ngày tháng, khử trùng lặp, định dạng trường dữ liệu)
+
+> **EN:**
+> - The output needs to be a chart or visualization
+
+**VI:** - Đầu ra cần là biểu đồ hoặc hình ảnh trực quan hóa
+
+> **EN:**
+> - The output needs to be a real downloadable file (.xlsx, .pptx, .docx, .pdf)
+
+**VI:** - Đầu ra cần là một tệp thực sự tải xuống được (.xlsx, .pptx, .docx, .pdf)

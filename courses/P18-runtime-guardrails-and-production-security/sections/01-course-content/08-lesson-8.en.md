@@ -11,21 +11,33 @@ Claude Tag (public beta) is Claude working in your team's Slack channels, with i
 You will need:
 
 - **A Team or Enterprise plan:** individual plans and third-party deployments don't qualify ([the prerequisites](https://claude.com/docs/claude-tag/admins/setup-overview#before-you-start-check-that-you-have-what-setup-needs) cover what to do if you don't have one).
+
 - **An Owner (or Primary Owner) in the Claude organization that will hold the pairing:** pairing is Owner-only, and so are access bundles unless you're on Enterprise, where a Claude Tag admin (a member whose custom role has the `Claude Tag Admin` permission) can manage them and a channel manager can create one for their assigned channel (section 4). Owner status in another Claude organization does not apply.
+
 - **A Slack workspace admin:** installs the app and generates the pairing code. On Enterprise Grid, a Grid org admin also qualifies. The code is single-use and expires 15 minutes after generation, so coordinate to be online at the same time. This person can be the same as the Owner.
+
 - **A funded usage balance:** on a Team plan, Claude Tag won't answer in channels until your organization's usage balance is funded. How channel work bills, and the card-billed vs. invoiced difference, is in [Set a spend limit](https://claude.com/docs/claude-tag/admins/set-spend-limit).
+
 - **An IP allowlist entry, filed early:** if a connected service restricts by source IP, add Anthropic's published egress range now; enterprise allowlist changes can take days, and every connected service must be reachable from the internet ([network requirements](https://claude.com/docs/claude-tag/admins/network-requirements) has the range).
+
 - **A Claude organization without Zero Data Retention (ZDR), customer-managed encryption keys (CMEK), or Anthropic's HIPAA configuration for Claude Code and Cowork in local mode:** none of these permits Claude Tag. If other Claude products need them, ask your account team about a separate Claude organization to hold the Slack pairing.
+
 - **`Scheduled tasks (Was Routines)` enabled for your Claude organization (Organization settings › Capabilities › Remote sessions):** Claude Tag requires the feature. Until an admin enables it, every mention and direct message (DM) gets an "unavailable" reply and no work happens.
+
 - **One Claude organization to hold the pairing:** a Slack workspace (or Enterprise Grid) pairs with one Claude organization at a time. If your company has multiple organizations, determine which one holds the pairing before you connect.
 
 ### The six decisions you own
 
 1. **Where Claude Tag lives:** the paired workspace and which channels it works in (sections 3–4).
+
 2. **Who steers it:** Owners hold the admin controls (on Enterprise, they can share most of them through a custom role); channel members shape their own channel from within it (sections 4–5).
+
 3. **What it can touch:** repositories, credentials, connections, and plugins, organized into access bundles and scoped to different levels (section 4).
+
 4. **How it behaves:** ambient or mention-only, controlled by a switch on each channel's `Configure` page, plus written instructions (section 5).
+
 5. **What it remembers:** channel and workspace memory that you can open, edit, and delete (section 5).
+
 6. **What it costs:** a monthly ceiling for the organization and a limit per channel (section 6).
 
 When a question about Claude Tag comes up later, start by working out which of the six it touches.
@@ -49,14 +61,19 @@ Channel memory and individual routines aren't created on a settings page: you sh
 Access is packaged into access bundles: named sets of connections, repository grants, domains, plugins, and instructions. Bundles attach to scopes. There are three scopes:
 
 1. **The Slack page:** the organization-wide root that every channel gets.
+
 2. **A workspace:** everything Claude Tag does in that paired workspace.
+
 3. **A single channel:** just that one room.
 
 Scopes stack downward, so a channel sees the union of everything above it plus its own:
 
 1. **Narrower scopes only ever add:** detaching a channel's bundle removes only that channel's additions; the workspace's and the Slack page's bundles still apply there.
+
 2. **Same host, two credentials, the narrowest scope supplies the credential:** channel beats workspace beats the Slack page, with no fallback. If the winning credential returns a 401 or 403, Claude Tag does not quietly retry with the next one.
+
 3. **Custom instructions concatenate top-down:** Slack first, then workspace, then channel. A channel's instructions add to what's set above it.
+
 4. **A thread keeps what it started with:** a running thread keeps the skills, plugins, and custom instructions it began with, while connections and domain rules apply on every request, so a connection added mid-thread works if you name the service. After any configuration change, test from a new top-level thread.
 
 **A bundle on a public channel is open to everyone who joins:** in most workspaces anyone can join a public channel, so the channel's join policy becomes the effective access control. Keep elevated credentials on private-channel scopes. Check who's in a private channel too: one shared with another company through Slack Connect, or one you've opened to guests, includes people outside your organization (see Guests and Slack Connect in section 4). See [per-channel access](https://claude.com/docs/claude-tag/admins/attach-to-scope).
@@ -72,8 +89,11 @@ Aside from two moments in Slack itself (installing the app and sending the conne
 Pairing takes one code. It links your Claude organization to Slack, and Claude Tag joins the workspace like a new member with its own profile.
 
 1. **Add the Claude app to Slack** from the Slack Marketplace. A Slack workspace admin does this.
+
 2. **Invite Claude and send `@Claude connect`:** in a channel with no guests that belongs only to this workspace, run `/invite @Claude` (Claude posts a short welcome), then send `@Claude connect` as a new message with no other text. Claude Tag can decline to reply in guest channels. Claude replies with a one-time pairing code that only you can see.
+
 3. **Paste the pairing code** into the `Paste the pairing code` field on this screen; `Connected to` and your workspace name appear when it's accepted.
+
 4. **Click `Pair workspace`.**
 
 #### Where Claude Tag can reply
@@ -87,7 +107,9 @@ Pairing covers the whole workspace: after launch, people can tag Claude Tag in a
 Pairing grants Claude Tag no one's existing access. It takes nothing from:
 
 - The Slack admin who installs the app
+
 - The Owner who redeems the code
+
 - Any workspace member's connected tools
 
 It creates a new participant in Slack, tied to your Claude organization, and that participant has no access to your external systems until an Owner (or, on Enterprise, a Claude Tag admin or a channel manager) adds connections. A member's own connectors are separate: they can serve that member's own requests once the member allows it (see Connections and connectors, below).
@@ -127,8 +149,11 @@ Claude Tag needs its own account in a tool before it can do the channel's shared
 The work is four sub-steps:
 
 1. Create an email address for Claude Tag.
+
 2. Invite it to each tool the way you'd invite a new hire (scoped to only what it needs).
+
 3. Create an API key as Claude Tag in each tool.
+
 4. On the Claude Tag page, under `Claude’s access`, select the `Connectors` tab and add each key. A service's first key is on in every channel once you save it, so read [where a new connector applies](https://claude.com/docs/claude-tag/admins/add-connections#add-a-connection) first.
 
 [The setup docs](https://claude.com/docs/claude-tag/admins/setup-overview#create-accounts-for-claude%E2%80%99s-other-tools) detail each sub-step; work one tool end to end before starting the next.
@@ -144,7 +169,9 @@ Claude Tag runs on usage credits: its channel messages and tool actions draw fro
 **Load the credits on this setup screen:**
 
 1. Type an amount ($5 or more).
+
 2. Confirm the total.
+
 3. `Buy now` charges your saved card.
 
 You can skip and fund later from the Usage page, but Claude Tag stays silent in channels until the balance is funded. See [Set a spend limit](https://claude.com/docs/claude-tag/admins/set-spend-limit).
@@ -162,8 +189,11 @@ If the step lists public channels, select at least one; `Launch Claude Tag` stay
 After launch, come back to the Claude Tag page (claude.ai's Organization settings › Products › Claude Tag). It's your control room:
 
 - The enable switch for the organization
+
 - The `Direct messages` row, whose `Edit` opens the `Allow direct messages` toggle
+
 - The included-usage meter if you started on a promotion
+
 - Below them, `Claude’s access`, whose `Channels` tab has a page for Slack and for each workspace and channel
 
 ### One toggle decides who may use Claude Tag
@@ -171,6 +201,7 @@ After launch, come back to the Claude Tag page (claude.ai's Organization setting
 **On the Slack page's `Advanced` tab, under `Access`, set the restriction toggle: `Restrict to your organization` on a Team plan, `Restrict to roles with Claude Tag access` on Enterprise.** The toggle decides who can use Claude Tag, and it applies to channels and direct messages alike:
 
 - **Off (the default):** anyone in the workspace can use Claude Tag in channels, whether or not they have a Claude account, and so can the other company's people in a Slack Connect channel where it answers. Someone who hasn't connected a Claude account, other than a Slack guest, can also DM Claude Tag one-to-one for a limited time on your organization's bill (section 6); after that, Claude Tag asks them to connect one, and their one-to-one DMs then run on that account (the identity model below). In a group DM they can ask without connecting one, and the per-person limits in section 6 don't apply.
+
 - **On:** only Slack users with a Claude account in your organization can.
 
 On Enterprise, every built-in role already grants the `Claude Tag in Slack` capability, so in an organization with no custom roles, turning it on simply limits Claude Tag to your organization's members. To narrow further, create a custom role that grants or withholds the capability; see [restrict by role on Enterprise](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-by-role-on-enterprise).
@@ -218,7 +249,9 @@ Under `Claude’s access`, the `Channels` tab lists your scopes, and each scope 
 #### The Channels tab: your scopes
 
 - **The Slack page:** at the top is `Slack`, the organization-wide root. Each paired workspace sits under it with its channels underneath.
+
 - **Channels appear automatically:** whenever Claude Tag is added to a channel in Slack, that channel shows up here as a scope under its workspace, with nothing to create on this page. The search field finds one by channel name or ID.
+
 - **Add the rest yourself:** a public channel Claude Tag isn't in yet can get its page early, from `Channels Claude isn’t in` in the search results; [attach to a channel](https://claude.com/docs/claude-tag/admins/attach-to-scope#attach-to-a-channel) covers the private-channel caveat.
 
 #### A scope's page
@@ -226,6 +259,7 @@ Under `Claude’s access`, the `Channels` tab lists your scopes, and each scope 
 Each scope's page has a `General` tab, with the enable switch and the instructions, and an `Advanced` tab (below). A workspace's or channel's `General` tab also holds `Model`, and a channel's holds `Respond automatically` too:
 
 - **Model:** the model new sessions start on, drawn from the models your organization allows for Claude Code. A scope without its own setting inherits its parent's. For the whole organization, the setting is the `Model` row on the main Claude Tag page.
+
 - **Respond automatically** (a per-channel setting; workspaces and the organization have no such switch): on by default; turn it off and Claude Tag replies in that channel only when mentioned. Channel members can also flip this by asking Claude Tag in Slack, unless `Channel member edits` is set to `Block`.
 
 Each page's `Claude’s access` table lists every connection (shown as a connector), plugin, skill, repository, and bundle that reaches the scope, with an `Inheritance` column saying where each comes from. These are Claude Tag's own connections, not anyone's personal connectors (section 3's boundary). `Add` gives the scope a single item without a bundle, and [check or remove what a place has](https://claude.com/docs/claude-tag/admins/attach-to-scope#check-or-remove-what-a-place-has) covers removing each item.
@@ -243,9 +277,13 @@ Which credential acts on a host is rule-governed: Claude Tag uses the narrowest 
 A scope's `Advanced` tab holds `Claude Tag version`: New, plus Inherit on workspaces and channels (a scope can no longer be switched to Legacy; see The Legacy version, above). Other `Advanced` settings include:
 
 - **Auto mode allow rules:** plain-sentence rules that pre-approve actions Claude Tag's permission checker would otherwise flag or stop. Rules inherit downward, so keep each one narrow ([auto mode allow rules](https://claude.com/docs/claude-tag/admins/customize#auto-mode-allow-rules) has the form and an example).
+
 - **Environment:** the cloud environment the scope's sessions run in, which sets their network access level (see Credentials never reach the sandbox, below).
+
 - **Channel name rules:** two pattern lists on the Slack page and each workspace's page: blocked channel patterns keep Claude Tag out of channels whose names match, and auto-join channel patterns add it to new public ones.
+
 - **How should Claude work in channels with guests:** three values. `Restrict`, the default, means Claude Tag doesn't reply wherever a guest is present; `Channel only` lets it answer with only what's set directly on the channel (its own instructions and connections, plus any bundle attached directly to it; treat those as in use while guests are present, and check the channel's bundles before you open it to guests), with nothing inherited from the workspace or the organization, no memory or skills, and the standard environment in place of the scope's own ([how Channel only works](https://claude.com/docs/claude-tag/admins/restrict-access#how-channel-only-works) has the full exclusion list); `Full access` lets Claude Tag use everything the scope gives it. Even on `Full access`, workspace search is unavailable while a guest is present, and `Channel only` takes effect only on scopes set to `New`. This setting also decides whether Claude Tag answers in Slack Connect channels, with limited access (see Guests and Slack Connect, above).
+
 - **Channel member edits:** whether channel members can edit this channel's settings from the `Configure` link in Slack. `Block` on a workspace's page or the Slack page makes the whole `Configure` page read-only for members across every channel beneath it, and Claude Tag declines to change `Respond automatically` when anyone asks in Slack (section 5 has the details). A channel manager (on Enterprise, someone an Owner or a Claude Tag admin has delegated that channel's setup to) can still edit the instructions and the default model, and switch `Respond automatically`, regardless of this setting.
 
 Several of these offer Inherit, which follows the scope above. Environment's picker shows `Organization default` when unset even if sessions run on an environment set on the workspace or the Slack page (see [which environment a channel's sessions use](https://claude.com/docs/claude-tag/admins/customize#which-environment-a-channel%E2%80%99s-sessions-use)), so check those too when one channel behaves differently from its siblings. See [which settings admins control](https://claude.com/docs/claude-tag/admins/customize#settings-admins-control).
@@ -255,7 +293,9 @@ Several of these offer Inherit, which follows the scope above. Environment's pic
 **Click a bundle to open it.** Its page has:
 
 1. **What's in it:** the connections (listed as connectors), repositories, domains, and plugins the bundle carries, each added with `Add`; pick a service, or use `Custom connector` for anything with an API. A connection's `Edit` can narrow what it may do by HTTP method and path ([add a connection](https://claude.com/docs/claude-tag/admins/add-connections#add-a-connection)). A domain lets a host through with no credential attached. A domain entry takes the host, plus a port when the service isn't on 443, and allows only read requests until you [change its methods](https://claude.com/docs/claude-tag/admins/add-connections#add-a-domain).
+
 2. **Where it applies:** every place the bundle reaches.
+
 3. **Instructions:** text that rides along wherever the bundle applies.
 
 **Check `Where it applies` before you edit a shared bundle.**
@@ -265,7 +305,9 @@ Several of these offer Inherit, which follows the scope above. Environment's pic
 The built-in Admin role in your Claude organization can't do any of these:
 
 - Pair a workspace
+
 - Manage access bundles
+
 - Open the Activity page or memory files
 
 Those need an Owner (on Enterprise, a Claude Tag admin can also manage access bundles; see below). Spend limits are the exception: an Owner or Admin can set those on the Usage page. On Enterprise, an Owner can delegate in two ways: a Claude Tag admin can administer most of Claude Tag, and a channel manager takes on the setup of the channels assigned to them (both below). [Delegate Claude Tag administration](https://claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration) has the steps for giving a member the `Claude Tag Admin` permission, including the permissions to add for someone who is an Admin today, because changing their role to Custom takes them off the built-in Admin role.
@@ -293,7 +335,9 @@ In a channel, Claude Tag acts with its own service accounts:
 Claude Tag doesn't use the requester's own access for a channel's shared work. Two things follow: every action taken through the channel's connections is attributable to Claude Tag, which makes audit clean; and least privilege becomes a decision you make when you connect each tool. Three points to carry into that decision:
 
 - **Its own accounts:** the channel's own connections give everyone in it the same capability, so the shared work doesn't change based on who asked. (A member's own connectors can additionally serve that member's own task, with their approval.)
+
 - **Grant read broadly, write narrowly:** read-only connections across the tools your teams work in are a sound day-one default. Add write access per team's bundle, only where you want Claude Tag changing things, and revisit as it earns trust.
+
 - **Keep a human as the approver:** pull requests Claude Tag opens are authored by the Claude GitHub App, so required-review branch protection still demands a human approval. But it no longer keeps the asker from approving their own request, because GitHub blocks only the PR's author (under Legacy, the asker was the author). To make sure a second person reviews Claude Tag's work, require two approving reviews in the branch protection rule, and dismiss stale approvals on new commits.
 
 **Direct messages are the exception.** A one-to-one DM has no channel to scope it to, so for someone who has connected a Claude account it runs on that account, with their personal connectors, billed to their seat, and attributed to them, except for pull requests: the Claude GitHub App authors those from DMs too, though it can only reach repositories connected on that user's own account. Someone who hasn't connected a Claude account, other than a Slack guest, can also DM Claude Tag one-to-one for a limited time, on your organization's bill (section 6). That DM runs as Claude Tag itself, with the access bundles a channel they created in that workspace would get and no personal connectors. A group DM, a Slack conversation among several people that includes Claude, works like a channel instead: Claude Tag uses its own service accounts with the workspace's and the organization's access (not any one channel's), and the work bills to your organization.
@@ -335,8 +379,11 @@ If PHI does reach a channel, follow [Anthropic's steps for PHI posted where Clau
 #### The recommended configuration
 
 - **Run Claude Tag as an allowlist:** turn off `Respond in all channels` at the top of the Slack page's `General` tab (Claude's access › Channels › Slack), set any workspace or channel that has its own On setting back to `Inherit` (the `Use inherited setting` link under its enable switch, or `Claude Tag version` under `Advanced`; on the Enterprise plan, launching setup for a single workspace turns that workspace's switch on), then turn on `Enable Claude Tag in this channel` on only the channels you approve. A mention anywhere else gets a disabled notice instead of a reply. Per-scope switches are an Enterprise-plan capability. A Claude Tag admin can change them and `Respond in all channels` too, so give the `Claude Tag Admin` permission only to people you trust to approve a channel as PHI-free. A Team plan has name-based [blocked channel patterns](https://claude.com/docs/claude-tag/admins/restrict-access#block-or-auto-join-channels-by-name), and Team plans can't enable HIPAA. If PHI may be present in your workspace and you're on a Team plan, don't deploy Claude Tag in that workspace. Whichever plan you're on, turn off `Allow direct messages` so every interaction happens in channels, where the controls and deletion ladder above apply; the toggle covers group DMs too, and a one-to-one DM from a member who has connected a Claude account runs on that account, with their personal connectors. Turning DMs off doesn't keep members' own connectors out of channels (see "Never connect PHI-bearing systems," below). See [allowing or disabling direct messages](https://claude.com/docs/claude-tag/admins/restrict-access#allow-or-disable-direct-messages).
+
 - **Keep Claude Tag out of PHI's path entirely:** with its own Slack access, Claude Tag can read a channel's full history only where it has been added (a member's own Slack connector is covered in the next bullet), so never invite it to a PHI-bearing channel. It can, however, keyword-search public channels across the workspace from the channels it works in that have no guests and aren't Slack Connect channels; that search is the same keyword search any workspace member has, so the allowlist only keeps PHI out of Claude Tag's reach if your workspace policy already keeps PHI out of public channels. If you can't rely on that policy, pair Claude Tag with a separate Slack workspace that has no PHI rather than one in which PHI may appear. Approve PHI-free channels only. In a Slack Connect channel, one your workspace shares with another company, Claude Tag replies only where the channel's `How should Claude work in channels with guests` value, on the channel or inherited, is `Channel only`, which an Owner or a Claude Tag admin of your Claude organization can choose, or `Full access`, which only an Owner can choose, and then with limited access (see "Guests and Slack Connect," above). And Claude Tag is off by default wherever a Slack guest is present; see [restricting guest channels](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-guest-channels).
+
 - **Never connect PHI-bearing systems:** Claude Tag holds no credential of its own for an external system until an Owner (or, on Enterprise, a Claude Tag admin or a channel manager) adds a connection, so leave the EHR and clinical tools unconnected. Read each approved channel's `Claude’s access` table to confirm the resolved set. Members' own claude.ai connectors are a separate path: once a member allows it, their connectors can serve their own requests in a channel, and each one, Slack included, reaches whatever that member's own account can. No organization setting turns personal connectors in channels off entirely, but a connector you block for your organization under Organization settings › Connectors stays blocked in channels too; count every connector you haven't blocked among the tools that must stay PHI-free. On an Enterprise plan, an Owner can require the requester to review every result before it posts (`Require human review of every message`, in the Personal connectors settings on the Claude Tag admin page); that limits what reaches the channel, not what Claude Tag reads. See [per-channel access](https://claude.com/docs/claude-tag/admins/attach-to-scope) and [personal connectors in channels](https://claude.com/docs/claude-tag/concepts/personal-connectors).
+
 - **Review what accumulates:** an Owner can open, edit, or delete each workspace's and channel's memory files. The Activity page lists scheduled work, and actions in connected tools land in those tools' own logs under Claude Tag's service accounts (work done with a member's personal connectors is recorded under that member's name instead; section 7). Published artifacts are pages hosted on claude.ai, so anything that reaches one is held by Anthropic until the channel's scope is removed or your organization's retention rules for shared artifacts delete it. See [audit and review](https://claude.com/docs/claude-tag/admins/audit).
 
 ## 5. What your members will do, and what you control
@@ -408,6 +455,7 @@ Memory files and transcripts are separate records: deleting a memory file doesn'
 Who can see a memory follows two rules:
 
 1. **Public channels can add to the shared workspace memory:** a note Claude Tag saves there from one public channel is available when someone asks in another, by design. If that's not what a team wants, that work belongs in a private channel.
+
 2. **A private channel reads the shared workspace memory but writes only to its own store:** nothing Claude Tag learns in a private channel leaks into the shared pool.
 
 Direct messages and other workspaces stay separate in both cases.
@@ -425,7 +473,9 @@ Someone in the workspace who hasn't connected a Claude account, other than a Sla
 The money lives on the Usage page, not on the Claude Tag settings page, and that is easy to miss. It holds:
 
 - The organization-wide limit for the month
+
 - The default limit for channels without their own
+
 - One row per channel with its spend against its own limit or the default; a channel whose limit you've set to none shows `No spend limit` and no usage bar, because only the organization-wide limit applies there
 
 Channel spend counts toward two limits at once, the organization-wide limit and each channel's own, and Claude Tag declines new work in a channel when either is reached. Group DM work counts the same way, with your default limit for channels applying to each group DM.
@@ -439,6 +489,7 @@ Limits are enforced at list price and reset each month; for the fine print (nego
 ### What happens at a limit, and how spend is attributed
 
 1. **Claude Tag declines work that would cross a limit:** it tells the requester in the thread. They can ask an admin for more, and the admin's notification says whether the balance or the limit caused the block. A separate throughput limit can also pause work; the reply names a short wait, and raising the spend limit doesn't clear it. See [rate limits versus the spend limit](https://claude.com/docs/claude-tag/admins/set-spend-limit#rate-limits-versus-the-spend-limit).
+
 2. **Spend is shown per channel, not per user:** on an Enterprise plan you can also pull per-user rows from the Analytics API's cost report grouped by `claude_tag_user_id`; see [attributing costs to users](https://claude.com/docs/claude-tag/admins/attribute-costs) in the docs for how work maps to people. **Structure channels so each maps to a team**, and the per-channel breakdown reads as your per-team report, with per-channel limits acting as team budgets.
 
 ### Lowering spend in a high-volume channel
@@ -450,7 +501,9 @@ A channel where Claude Tag follows every message uses more of the budget than a 
 The Activity page (under Claude Tag in Organization settings) is the organization-wide view of:
 
 - Scheduled work
+
 - Memory files
+
 - An hourly export of the network calls Claude Tag made through Agent Proxy
 
 The page opens for Owners, not the built-in Admin role. The docs' [Review what Claude Tag has done](https://claude.com/docs/claude-tag/admins/audit#what-the-activity-page-lists) page details each tab.
@@ -460,8 +513,11 @@ The page opens for Owners, not the built-in Admin role. The docs' [Review what C
 The Activity page does not log every task and who asked for it. That record lives in four places:
 
 1. **The Slack thread:** Claude Tag works in the open. The plan, progress, and the result are in the thread, visible to anyone in the channel. For a task that used a member's personal connectors, the thread has the result Claude posted, and the detailed work lives in a session only that member can open.
+
 2. **The work itself:** posts come from the Claude app; commits and pull requests show the Claude GitHub App and link back to the Slack thread. Who can open a published artifact follows access to the source channel, with no share setting to change; see [artifact visibility](https://claude.com/docs/claude-tag/concepts/security-and-data#artifact-visibility) in the security and data handling docs.
+
 3. **Each system's own log:** because you provisioned the service accounts, what Claude Tag does through a connection shows up in that tool's own audit log the same way any user's actions do, under the account your security team already watches. Work done with a member's personal connectors is recorded under that member's name instead.
+
 4. **Your Claude organization's audit log** (admin changes, not tasks): read through the Compliance API, it records workspace disconnects, scope removals, and what channel managers change.
 
 ## 8. Rollout: widen in rings, each one earns the next
@@ -471,11 +527,17 @@ Nothing here is a big-bang install. The organization ceiling is set once; everyt
 **Day one:** complete this checklist in order.
 
 1. **Pair the workspace:** pairing covers the whole workspace, so once you've launched (item 3), [limit Claude Tag to the pilot channel](https://claude.com/docs/claude-tag/admins/restrict-access#limit-claude-tag-to-specific-channels). If the Slack page shows a single `Respond in channels` switch instead, you can't limit Claude Tag this way, so use [blocked channel patterns](https://claude.com/docs/claude-tag/admins/restrict-access#block-or-auto-join-channels-by-name) to keep it out of specific channels.
+
 2. **Connect GitHub and the other tools:** create Claude Tag's own account in each tool it will use.
+
 3. **Fund usage and set limits:** buy usage credits during setup (organizations that don't see that step set the monthly limit at launch instead), launch, then set a limit on the pilot channel from the Usage page, plus the organization spend limit if you didn't set it at launch.
+
 4. **Decide who may use Claude Tag at all:** the restriction toggle on the Slack page's `Advanced` tab, under `Access`.
+
 5. **Bind the pilot channel's access:** keep elevated credentials on private-channel scopes.
+
 6. **Write the pilot channel's instructions on day one:** tone, scope, what routes to a human, what never to touch; and turn off `Respond automatically` if it should stay quiet unless tagged.
+
 7. **Run one test task:** ask Claude Tag to file a ticket or create a draft document in a connected tool, and confirm the action appears in that tool's own audit log under Claude Tag's account.
 
 **Watch the first week:** check the Usage page for spend by channel, the Activity page for what's scheduled, or just ask Claude Tag in the channel what it's been working on. Then stop watching. Widen to ring two only after all of the above is dull.

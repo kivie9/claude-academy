@@ -53,5 +53,7 @@ Claude can write a customer reply but does not send it. Each draft waits in the 
 ## Related resources
 
 - Learn more in the [Introduction to Claude Tag](/introduction-to-claude-tag) course.
+
 - [Get started with Claude Tag](https://claude.com/docs/claude-tag/users/getting-started): add @Claude to a channel and see what it can read there.
+
 - [Triage requests](https://claude.com/docs/claude-tag/users/use-cases/triage-requests): the Claude Tag docs page this use case is based on.

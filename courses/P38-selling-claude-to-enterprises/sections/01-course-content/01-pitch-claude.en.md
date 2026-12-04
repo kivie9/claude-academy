@@ -11,7 +11,9 @@
 In this lesson
 
 - Answer the three questions a business asks about any AI
+
 - Handle a question about other AI tools without making claims about them
+
 - Give a 60-second pitch for Claude
 
 A business asks three questions about any AI before it buys: Can we trust it? Will it work in our current environment? Will it help us reach our goals? Your pitch has to answer all three.

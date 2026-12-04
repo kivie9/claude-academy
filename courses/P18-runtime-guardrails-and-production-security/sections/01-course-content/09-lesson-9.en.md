@@ -11,6 +11,7 @@
 By the end of this lesson you'll be able to:
 
 - Distinguish the capabilities of a multiplayer agent from a traditional chatbot
+
 - Identify the specific team norms that help multiplayer agents support your team effectively
 
 Multiplayer agents have different capabilities than single-player AI. They have their own identity, their own memory, and context they can share across the team or with other agents. These capabilities allow humans and agents to work together on a shared goal.
@@ -34,7 +35,9 @@ The agent starts fully equipped. Switch one capability off at a time and read ho
 *Why? The parts are easy to miss in a tool you already use.*
 
 1. **Pick one AI tool your team relies on.** A chat assistant, a meeting notetaker, or the AI built into your documents all count.
+
 2. **Open the prompt below** and answer its three questions.
+
 3. **Note the smallest change it suggests.**
 
 My team relies on an AI tool: [name it and say what we use it for]. I want to figure out whether it is a personal tool or closer to a teammate. Ask me three questions, one at a time, and wait for each answer. 1) Does it act under its own name and sign-in, or under mine? 2) Does it remember our goals between conversations, or start fresh each time? 3) Can it read what my team writes in our shared spaces, or only what I paste in?
@@ -46,6 +49,7 @@ Then tell me which it is today, what my team is probably re-explaining or losing
 ## Lesson reflection
 
 - What tasks on your team would benefit from a shared set of instructions and context?
+
 - Which recent decision was made out loud and never written down?
 
 ## What's next

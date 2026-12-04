@@ -9,5 +9,7 @@
 By the end of this lesson you'll be able to:
 
 - *Place any workload on the right model with three questions*
+
 - *Explain why cost is counted per completed task on the client's traffic, and what changes that number*
+
 - *Place the running client's three workloads and say which question decided each*

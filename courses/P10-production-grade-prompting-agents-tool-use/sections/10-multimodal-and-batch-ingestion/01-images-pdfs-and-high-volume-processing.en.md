@@ -72,4 +72,5 @@ The combination works for offline workloads that reuse the same assets and need 
 Two failure modes break the fit.
 
 - The first is misreading latency: reaching for batch in any user-facing flow with an image produces a system that passes tests and fails in production, because the user is waiting and the batch isn't.
+
 - The second is underestimating context cost: images and PDFs consume budget before Claude processes any text, so pipelines loading multiple large images per request blow past token limits at scale. Measure token cost on production-scale inputs before you build.

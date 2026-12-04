@@ -23,7 +23,9 @@ Two weeks later, the task success rate on the new version had settled at 61%. Th
 The comparison had three problems, any of which was sufficient to invalidate the result.
 
 - **The sample size was too small.** A 6-point difference on a metric with high variance requires a sample size in the hundreds to reach statistical significance. At 50 sessions per group, the observed difference was within the noise floor.
+
 - **The input distribution was not controlled.** The 50 sessions in the treatment group happened to contain fewer edge-case inputs than the 50 sessions in the control group. The apparent improvement was partly an artifact of which inputs were routed to which group.
+
 - **The primary metric was not pre-specified.** The team compared the task success rate because it moved in the right direction. If it had moved in the wrong direction, they would have looked at another metric. Selecting the metric after seeing the result turns a test into a search for whatever metric happened to move.
 
 What to Watch Out for

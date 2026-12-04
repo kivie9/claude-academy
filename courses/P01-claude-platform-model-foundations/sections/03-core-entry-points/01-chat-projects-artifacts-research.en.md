@@ -17,7 +17,9 @@ Claude appears in one interface, but that interface offers four distinct working
 **Projects** are persistent workspaces. A Project holds three things:
 
 - **Standing instructions:** what Claude should know and do consistently across every conversation in this space
+
 - **Knowledge base:** documents, policies, and reference files uploaded once so Claude can draw on them without re-uploading each session
+
 - **Conversation history:** each Project maintains its own conversation list, separate from your global conversation history. Conversations within a Project share the Project's instructions and knowledge base, but they do not share context with each other.
 
 Projects solve the most common productivity drain in AI-assisted professional work: re-explaining the same background every session. Set the context once in the Project's standing instructions and knowledge base. Every conversation that follows starts with that context already in place.

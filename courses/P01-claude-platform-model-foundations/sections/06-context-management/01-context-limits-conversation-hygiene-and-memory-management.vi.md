@@ -17,7 +17,9 @@ Mỗi cuộc hội thoại đều có giới hạn bộ nhớ làm việc. Khi t
 Dấu hiệu cho thấy cuộc trò chuyện cần được can thiệp:
 
 - Claude ngừng tuân theo các chỉ dẫn mà trước đó trong cùng phiên vẫn làm đúng
+
 - Câu trả lời chỉ bám vào lượt trao đổi gần nhất mà không nhắc đến các quyết định hay ngữ cảnh ban đầu
+
 - Độ chính xác suy giảm theo kiểu thiếu hụt ngữ cảnh từ đầu phiên
 
 ## Ba cách ứng phó khi ngữ cảnh bị suy giảm

@@ -57,6 +57,9 @@ What Claude can do in a channel's tool connection depends on the access and perm
 ## Related resources
 
 - Learn more in the [Introduction to Claude Tag](/introduction-to-claude-tag) course.
+
 - [Get started with Claude Tag](https://claude.com/docs/claude-tag/users/getting-started): add @Claude to a channel and see what it can read there.
+
 - [Watch monitors and alerts](https://claude.com/docs/claude-tag/users/use-cases/watch-monitors): the Claude Tag docs on watching monitors and alerts.
+
 - [Claude on call: How Claude Tag serves as Anthropic's first responder for CI/CD failures](https://claude.com/blog/ai-ci-cd-on-call): how Anthropic's engineering team runs this in its CI on-call channel.

@@ -10,9 +10,11 @@ When an output disappoints, most people do one of two unproductive things: give 
 
 ## By the end of this module, you will be able to:
 
-- 1Diagnose why a prompt or output is underperforming and trace it to its root cause: under-specification, context overload, the wrong feature or model, or stale configuration.
-- 2Adjust your approach based on the output you get, turning recurring corrections into fixes that persist instead of repeating the same manual work.
-- 3Optimize a workflow for efficiency by promoting shared context, format, and verification steps into Projects, Skills, and standing instructions.
+- Diagnose why a prompt or output is underperforming and trace it to its root cause: under-specification, context overload, the wrong feature or model, or stale configuration.
+
+- Adjust your approach based on the output you get, turning recurring corrections into fixes that persist instead of repeating the same manual work.
+
+- Optimize a workflow for efficiency by promoting shared context, format, and verification steps into Projects, Skills, and standing instructions.
 
 ## Common failure patterns and their root causes
 
@@ -61,9 +63,13 @@ Before blaming the tool, locate the failure. Is it the prompt (specification), t
 Run these in order before concluding Claude cannot do the task:
 
 1. Re-read the prompt against the five components: is anything under-specified?
+
 2. Check the conversation length: is context overloaded and in need of a restart or summary?
+
 3. Check the feature and model: is this a calculation that needs code execution, or a complex task on a speed-tier model?
+
 4. Check the configuration: are the instructions, knowledge, and Skills current?
+
 5. Only then question whether the task is a fit at all.
 
 The sequence runs cheapest-fix-first on purpose. Re-reading the prompt costs seconds and resolves the most common failure, so it goes first. Restarting from a summary costs a little more effort, so it comes second. Switching features or model and checking configuration cost even more. Questioning whether the task fits at all is last because it is the most expensive conclusion, it ends the attempt and you should only reach it after the cheaper causes are ruled out. Most people invert this: they jump to "switch to the most capable model" or "this task is impossible" first, which is the expensive move that usually was not needed. Discipline here is resisting the urge to skip to step 5.

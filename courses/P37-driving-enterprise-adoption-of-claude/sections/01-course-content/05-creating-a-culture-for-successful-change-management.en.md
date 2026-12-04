@@ -7,7 +7,9 @@
 **When you bring Claude for Enterprise to your team, you're not just deploying new technology - you're unlocking new ways of working.** The organizations seeing the greatest impact share a common foundation: three change management principles that turn initial curiosity into sustained transformation:
 
 1. Lead from the top
+
 2. Org-wide growth mindset
+
 3. Consistent practice of sharing success & celebrating wins
 
 ![](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F8lsy243ftffjjy1cx9lm3o2bw%2Fpublic%2F1757011346%2FCustomer+Success+Overview+for+Claude+for+Enterprise+customers.1757011346127.png)
@@ -59,10 +61,15 @@ The key here is for your organization to align on***your reason why adopting Cla
 ###### Example Questions to Help You Develop Your Why
 
 - What are your core business objectives for this adoption?
+
 - How does AI integration align with your overall company strategy and values?
+
 - What does success look like for your AI implementation? If you look into the future, what do you hope to see / what would you want your legacy to be, related to AI transformation?
+
 - Are there specific metrics within the organization that you hope this implementation will have an impact on?
+
 - How do you anticipate approaching this change? How will you support staff throughout the change?
+
 - How might you articulate the role of the human and AI? What does your ideal AI-human collaborative workplace look like?
 
 ## Org-Wide Growth Mindset
@@ -72,6 +79,7 @@ Successful Claude implementation goes beyond technical setup - it requires creat
 Research reveals two non-negotiable foundations for AI adoption success:
 
 - [Growth Mindset](https://pmc.ncbi.nlm.nih.gov/articles/PMC6594552/)- Teams viewing AI as expanding their capabilities (not threatening their roles) achieve significantly higher adoption rates and better outcomes.
+
 - [Psychological Safety](https://journals.sagepub.com/doi/abs/10.2307/2666999) - When employees feel secure enough to test approaches, share challenges, and iterate without fear, AI integration accelerates naturally.
 
 These cultural elements determine how smoothly your organization navigates the learning curve that accompanies any transformative technology.
@@ -95,9 +103,13 @@ The J-curve also explains why many AI implementations fail, organizations pull t
 Creating this environment requires intentional leadership action. Here are the essential elements successful organizations implement:
 
 1. **Normalize Learning and Experimentation**:
+
 2. **Address Fears Head-On**:
+
 3. **Model Growth Mindset from Leadership**:
+
 4. **Create Safe Spaces for Questions**:
+
 5. **Reward the Journey, Not Just Wins**:
 
 This foundation doesn't just enable Claude implementation, it creates the cultural momentum to continuously evolve as AI capabilities advance. You're building not just an AI adoption program, but an organization that thrives on intelligent collaboration.
@@ -127,8 +139,11 @@ To measure success immediately and over time, define and capture both leading an
 A leading indicator is a measurable metric that predicts or signals future performance outcomes before they occur, enabling proactive management decisions rather than reactive responses to past results. It provides real-time adoption signals through usage metrics that you can pull directly through audit logs. This data can include:
 
 - User activation rates and conversation patterns
+
 - Cross-functional adoption metrics
+
 - Feature utilization across time periods (7-day, 30-day, all-time)
+
 - Engagement leaderboards and file upload patterns
 
 These quantitative measures predict long-term success before business impact becomes apparent. More information on how to create the dashboard in our [Help Center article](https://support.anthropic.com/en/articles/10306677-creating-usage-analytics-with-claude-for-enterprise-audit-logs).
@@ -138,7 +153,9 @@ These quantitative measures predict long-term success before business impact bec
 A lagging indicator is a measurable metric that reflects outcomes or performance results that have already occurred, providing confirmation of trends and patterns after organizational changes or initiatives have taken effect. This can not be extracted from usage alone - we recommend surveys to measure this:
 
 - **Productivity focus:** Time savings, task efficiency, streamlined workflows
+
 - **Augmented capabilities:** Decision quality, analytical capacity, output sophistication
+
 - **New possibilities:** Breakthrough innovations, impossible-to-possible projects, novel value creation
 
 Design surveys to capture evidence of your specific business impact, ensuring metrics match your transformation goals. See the attachment for an example survey you can roll out across your organization.
@@ -166,13 +183,17 @@ Transform engagement into excitement with structured challenges that reveal and 
 **Match Competitions to Your Culture** Before launching, ask:
 
 - What competitive formats already thrive here?
+
 - Which teams naturally gravitate toward challenges?
+
 - How can we build on proven success?
 
 **Three Competition Frameworks:**
 
 1. **Claude Innovation Sprint:** (Quarterly) Teams solve real business challenges using Claude. Winners present at all-hands, judged on business impact and scalability. You'll generate cross-functional collaboration and replicable solutions.
+
 2. **Prompt Engineering Challenge:** (Monthly) Submit your best prompts with measurable before/after improvements. Winning prompts populate a shared knowledge base and individual discovery becomes organizational wisdom.
+
 3. **Transformation Story Awards:** (Bi-annual) Document how Claude enabled the impossible. Winners receive executive recognition, their stories becoming cornerstone content that demonstrates transformative potential.
 
 Each competition type serves dual purposes: driving deeper Claude engagement through friendly competition while systematically capturing and amplifying success stories that reinforce the cultural shift toward AI-augmented work practices.
@@ -182,7 +203,9 @@ Each competition type serves dual purposes: driving deeper Claude engagement thr
 Hackathons serve as powerful catalysts for accelerating Claude adoption by operationalizing all three change management principles simultaneously within a concentrated timeframe. These intensive, collaborative events naturally amplify leader-led articulation of organizational transformation goals as executives sponsor challenges and communicate strategic priorities to participating teams.
 
 - **Instant buy-in**: When executives sponsor challenges, teams see Claude as strategic priority, not IT experiment
+
 - **Safe experimentation**: "What if?" becomes "Let's try!" as teams explore ambitious applications without risk
+
 - **Viral momentum**: Winning solutions get showcased organization-wide, creating peer-to-peer inspiration that formal training can't match
 
 Set a compelling challenge aligned to business goals. Divide participants into cross-functional teams. Let creativity flourish over one or multiple days. Celebrate victories with meaningful prizes and executive visibility!
@@ -196,7 +219,9 @@ Formalizing this role through a Champions program can significantly reduce organ
 **Champion Success Formula:**
 
 - Select across departments and technical levels
+
 - Ensure diverse backgrounds (familiarity breeds confidence)
+
 - Empower them as accessible resources, not distant experts
 
 When colleagues see someone like themselves succeeding, they think "I can do that too", and they're right!

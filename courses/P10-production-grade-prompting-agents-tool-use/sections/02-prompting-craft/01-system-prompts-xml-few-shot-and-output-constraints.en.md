@@ -77,8 +77,11 @@ When a first-pass response misses the mark, the instinct is to add more words to
 Instead, diagnose the problem first, and then re-prompt based on your findings. The failure type tells you which technique is missing:
 
 - **Wrong format:** This is caused due to a missing output constraint. The prompt never specified what shape the result should take.
+
 - **Wrong content or scope drift:** This is caused due to an underspecified system prompt; the behavioral contract was too vague to hold across conversations.
+
 - **Correct task but hallucinated structure:** This happens when few-shot examples are needed. Claude cannot infer the exact structure from a description alone.
+
 - **Good output on simple inputs but breaks on edge cases:** The prompt handles the happy path but has no constraint covering the variant the parser breaks on.
 
 The fix is structural, not a matter of phrasing. For example, if Claude is ignoring a boundary between your instructions and your content, clearer wording will not fix it, and if the output format keeps drifting, saying "please format this correctly" will not fix it either. In each case, identify which of the four techniques is absent and add it.
@@ -92,6 +95,7 @@ The Claude API has a separate mechanism that removes that gap for production cod
 Structured outputs cover two situations that show up in real pipelines. Each one constrains a different part of what the model returns, and you can use them on their own or together in the same request.
 
 - **JSON outputs constrain the final response.** You set the `output_config.format` parameter with type `json_schema` and your schema, and Claude returns valid JSON in the response text that matches that schema every time. Reach for this when the model itself is producing the structured payload your code consumes, like extracting fields from a support ticket or formatting an API response, because it removes the parse-and-retry code you would otherwise write around every call.
+
 - **Strict tool use constrains the inputs Claude passes to your tools.** You set `strict` to `true` on a tool definition, and the arguments Claude sends to that tool are validated against the input schema before your code runs. Reach for this in agentic loops where a malformed tool argument would crash the function or trigger a wrong action; this helps guarantee the call your code receives already conforms to the contract you defined.
 
 The reason this belongs in the production code and not just in the prompt is because of reliability under inputs you did not test. A prompt-level instruction to return only JSON holds on the cases you tried and then slips on an edge case you did not, which is the exact failure the earlier classification example walked through. A schema constraint does not slip, because the API enforces it on every token rather than trusting the model to remember the instruction. That moves output correctness from something you verify after the fact to something the API rules out before it happens.
@@ -99,6 +103,9 @@ The reason this belongs in the production code and not just in the prompt is bec
 Constraining generation has costs, and a developer choosing this in production needs to weigh them rather than enabling it everywhere by default. Below are some of those costs you must consider:
 
 - **The first request on a new schema is slower.** The API compiles your schema into a grammar before it can constrain output, and that compilation adds latency on the first call. Compiled grammars are cached for 24 hours from last use, so steady traffic on a stable schema pays the cost once, but a workload that changes schemas constantly pays it repeatedly.
+
 - **Your input token count rises.** When structured outputs are on, the API adds a system prompt describing the expected format, and that injected prompt is billed like any other input token. The increase is small per call, but it is worth knowing when you are estimating cost at volume.
+
 - **A guaranteed schema is not a guaranteed success.** Two cases still return output that does not match: a refusal, where the model declines for safety reasons and the response carries `stop_reason refusal`, and a truncation, where the response hits the `max_tokens` limit and stops mid-structure with `stop_reason max_tokens`. Your code still checks `stop_reason` rather than assuming every response parses.
+
 - **It does not combine with message prefilling.** JSON outputs and prefilling the assistant message are incompatible, so a pattern that starts the response for Claude and a pattern that constrains the whole response to a schema cannot run on the same request. Pick the one that fits the task.

@@ -36,12 +36,17 @@ In this module, you will learn how to make these decisions to translate an ambig
 
 ## By the end of this module, you'll be able to:
 
-- 1Break down a partner's request into what Claude does, what existing systems do, and what humans do, using the four properties of generative AI as your decision lens.
-- 2Choose between an augmented call, a workflow, and an agent by naming what each choice costs.
-- 3Pick a reference architecture pattern for the problem shape in front of you and recognize when retrieval is doing a job that live-state should own.
-- 4Make defensible model, context-window, and context-strategy decisions, and use evaluations as the gate before any model swap.
-- 5Know where each platform entry point fits (Claude.ai, the API, an SDK, Claude Code, or an MCP server) and what customization belongs at each layer.
-- 6Distinguish between the Claude entry points a user sees, the build-time interfaces an engineer codes against, and the delivery routes an enterprise procures, as well as identify which are ruled out by governance or regulated-industry constraints before any other tradeoff applies.
+- Break down a partner's request into what Claude does, what existing systems do, and what humans do, using the four properties of generative AI as your decision lens.
+
+- Choose between an augmented call, a workflow, and an agent by naming what each choice costs.
+
+- Pick a reference architecture pattern for the problem shape in front of you and recognize when retrieval is doing a job that live-state should own.
+
+- Make defensible model, context-window, and context-strategy decisions, and use evaluations as the gate before any model swap.
+
+- Know where each platform entry point fits (Claude.ai, the API, an SDK, Claude Code, or an MCP server) and what customization belongs at each layer.
+
+- Distinguish between the Claude entry points a user sees, the build-time interfaces an engineer codes against, and the delivery routes an enterprise procures, as well as identify which are ruled out by governance or regulated-industry constraints before any other tradeoff applies.
 
 Who this module is for
 
@@ -54,8 +59,11 @@ Everything here is built around one sample engagement: taking a business problem
 The decisions map onto the following sections:
 
 - **Decomposition** is where you assign each part of the request to Claude, to an existing system, or to a human, using the four properties of generative AI as the lens. Getting this wrong by over-assigning to Claude is the most common and most expensive early mistake.
+
 - **Pattern selection** is where you decide whether the work is an augmented call, a workflow, or an agent. Each choice provides and costs you something, naming the costs is the objective.
+
 - **Reference architectures** are where a known, good blueprint either fits the problem shape or is misapplied. The failure to watch for is retrieval quietly doing a job that the live transactional state should own.
+
 - **Model, context, and entry point** are where you choose a model tier, a context strategy, and a delivery route, and where evaluations become a stage-gate before any model swap. Check if governance and regulated-industry constraints rule-out a route before considering any cost or latency tradeoffs.
 
 Rather than memorizing these as stages, the objective in this module is to recognize which decision is in front of you, as each one rewards a different move: the decision that serves you well in decomposition is different from when you are choosing an entry point. In the cumulative task at the end of this module you will put all this together to assemble full architecture from a new brief.

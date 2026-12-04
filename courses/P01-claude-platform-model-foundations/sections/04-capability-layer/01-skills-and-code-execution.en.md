@@ -67,6 +67,9 @@ Code Execution is Claude's sandboxed computation environment. Claude writes and 
 Use Code Execution instead of asking Claude to calculate when:
 
 - Any numeric output will be used or reported (calculations, projections, summaries of figures)
+
 - Data needs to be transformed or cleaned (date normalization, deduplication, field formatting)
+
 - The output needs to be a chart or visualization
+
 - The output needs to be a real downloadable file (.xlsx, .pptx, .docx, .pdf)

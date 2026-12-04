@@ -26,7 +26,9 @@ Ops: stop_reason=end_turn on all runs, served by the model sent (no fallback). D
 ### By the end you will be able to
 
 - Apply the four Fable-tier changes from [Moving a build to Fable 5.1](/working-with-claude-fable-51/488098) to a working request and confirm it runs clean
+
 - Read `stop_reason` and `resp.model` off a live response and say what each value means for a client
+
 - Compare `effort` levels on the same request and choose one for a route, with a reason
 
 ## Task 0 · Set up and smoke-test
@@ -34,10 +36,12 @@ Ops: stop_reason=end_turn on all runs, served by the model sent (no fallback). D
 *Why:* If the environment is broken, you want to find out now. Halfway through Task 2 it will look like a model problem.
 
 1. Create an empty folder and open a terminal in it.
-2. Install the SDK: `pip install anthropic` (already installed? `pip install -U anthropic` so you have a current client)
-3. Put your key in the environment: `export ANTHROPIC_API_KEY=sk-ant-…` (Windows PowerShell: `$env:ANTHROPIC_API_KEY="sk-ant-…"`)
-4. Run the smoke test:
 
+2. Install the SDK: `pip install anthropic` (already installed? `pip install -U anthropic` so you have a current client)
+
+3. Put your key in the environment: `export ANTHROPIC_API_KEY=sk-ant-…` (Windows PowerShell: `$env:ANTHROPIC_API_KEY="sk-ant-…"`)
+
+4. Run the smoke test:
 ```
 python -c "import anthropic; r = anthropic.Anthropic().messages.create(model='claude-haiku-4-5', max_tokens=20, messages=[{'role':'user','content':'Say ready.'}]); print(r.model, r.stop_reason, r.content[0].text)"
 ```
@@ -62,7 +66,6 @@ If something looks wrong
 *Why:* You need a before to compare against. This task is fully worked: you run it and read the output carefully.
 
 1. Save the requirements note below as `note.txt`. Read it once yourself and count the contradictions. (There are three: hourly versus Finance's "not approved", annual-only versus all paid plans, and "no duplicate emails per billing period" versus an API that does not expose the billing period.)
-
 ```
 Subject: notifier service, please scope
 
@@ -75,9 +78,7 @@ We need a small service that emails account owners when usage crosses 80% of the
 
 Finance (fwd): "Daily granularity is sufficient for invoicing purposes; hourly polling of the usage API is not approved due to cost."
 ```
-
 1. Save this as `run.py`. The `run()` function already has the changes from [Moving a build to Fable 5.1](/working-with-claude-fable-51/488098) baked in: no `thinking` parameter, generous `max_tokens`, a print line that surfaces `served` and `stop`, and the two-line `refusal` check.
-
 ```
 import os, sys, time, anthropic
 
@@ -113,7 +114,6 @@ if __name__ == "__main__":
     if which == "opus":   run(OPUS)
     if which == "fable":  run(FABLE)                      # Task 2. Task 3 adds a branch below this one.
 ```
-
 1. Run it: `python run.py opus`
 
 **Expected output**
@@ -134,6 +134,7 @@ if __name__ == "__main__":
 **Checkpoint**: you are done with this task when:
 
 - The header line printed with `stop: end_turn`
+
 - You have a conflict count (0 to 3) for Opus 5 and the latency / out-tokens noted
 
 ## Task 2 · Migrate the call to Fable 5.1 (modify)
@@ -143,6 +144,7 @@ if __name__ == "__main__":
 **Predict first.** Before you run: will Fable 5.1 be faster or slower than Opus on this note? More output tokens or fewer? Will it find the third conflict (the API cannot support the billing-period rule)? Write your guesses down, one word each.
 
 1. Confirm the `FABLE` constant at the top of `run.py` holds the Fable 5.1 model ID.
+
 2. Run: `python run.py fable`
 
 **Expected output** (illustrative; your numbers will differ)
@@ -171,7 +173,9 @@ If something looks wrong
 **Checkpoint**: you are done with this task when:
 
 - A Fable 5.1 run printed with `served` naming the model you sent
+
 - You have a conflict count and latency / out-tokens for Fable at default effort
+
 - You checked your three predictions against what happened
 
 ## Task 3 · Change the effort setting (make)
@@ -189,8 +193,8 @@ Reference answer
 ```
 if which == "fable-medium":  run(FABLE, output_config={"effort": "medium"})   # five levels: low, medium, high (the API default), xhigh, max
 ```
-
 1. Run: `python run.py fable-medium`
+
 2. Put the three header lines next to each other (scroll up, or re-run all three). You are looking at latency, out-tokens, and whether the conflict count held at the lower effort.
 
 **What you are comparing (illustrative)**
@@ -206,6 +210,7 @@ if which == "fable-medium":  run(FABLE, output_config={"effort": "medium"})   # 
 **Checkpoint**: you are done with this task when:
 
 - Three header lines: Opus, Fable default, Fable medium
+
 - An effort choice for this route and one sentence on why
 
 ## Test your understanding
@@ -225,6 +230,7 @@ Probably, but one input is an anecdote. Re-run on a handful of real inputs, incl
 ## Stretch (optional)
 
 - **Watch the fallback work.** Add the `fallbacks` parameter (permitted targets for Fable 5.1 are Opus 5 and Opus 4.8, and the retry is billed as if the conversation had been on the fallback model) to the Fable call and re-run. Nothing should change on this input. When a fallback does fire, `served` names the other model, and that is the line to show a client before they meet it in production.
+
 - **Use your own route.** Replace `note.txt` and `PROMPT` with a real request your team ships on Opus or Sonnet today, and repeat Tasks 1 to 3. Those three header lines are the migration note to send to your team.
 
 ## Clean up and cost
@@ -234,7 +240,9 @@ Three or four requests at a few hundred tokens in and ~500 out: a few cents at l
 ## Recap
 
 - **Apply the diff.** You ran a request with no `thinking` parameter, real headroom, and refusal-aware logging on the Fable tier, and it ran clean.
+
 - **Read the response.** You have seen `stop_reason` and `resp.model` with your own eyes and can say what `refusal` and a served/sent mismatch mean for a client.
+
 - **Choose an effort.** You compared two settings on one request and picked one with a reason.
 
 ### What's next

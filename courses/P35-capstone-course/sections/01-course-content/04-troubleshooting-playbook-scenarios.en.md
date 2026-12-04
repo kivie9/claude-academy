@@ -171,10 +171,15 @@ Day 30 readout drafted: headline metric, supporting data against agreed success 
 Champion handoff checklist
 
 - Champion has updated the CLAUDE.md at least once without prompting
+
 - Champion can answer basic troubleshooting questions from the cohort
+
 - Champion knows what the four scorecard metrics mean and where to find them
+
 - Named escalation path exists for issues beyond the champion's scope
+
 - CI pipeline documentation written and handed to the team, not just the champion
+
 - Day 30 readout reviewed with champion before the sponsor session
 
 ═══ COURSE CLOSE ═══ The Capstone · Complete You can run a Claude Code activation *start to finish.* Four lessons. Day 3 to Day 30. You've set up the environment, read the early signals, wired the CI pipeline, handled the late-stage failures, and handed off to a champion who can own it. The **Technical Activation Plan** is yours to take into the next engagement. Final step · Assessment Delivery Readiness Assessment The final assessment draws on all nine courses. Scenario-based, cross-functional, and timed. Complete it to earn your Claude Code Delivery Readiness certification.

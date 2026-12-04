@@ -9,10 +9,15 @@ This course is meant to provide you — the person responsible for implementing 
 The course provides immediately actionable resources including:
 
 - Technical configuration checklists
+
 - Organization-specific adoption strategy templates
+
 - Transformation measurement surveys
+
 - Communication templates
+
 - Enablement frameworks
+
 - Guidance on establishing Champions Programs and Train the Trainer initiatives
 
 You're about to transform how your organization works. As the leader guiding your Claude for Enterprise implementation, you'll unlock productivity gains, streamline complex workflows, and empower every team member to work at their highest potential.
@@ -24,7 +29,9 @@ Why does this matter now? By choosing Claude for Enterprise, you're partnering w
 Organizations like yours are already seeing remarkable outcomes:
 
 - **Canva**, the leading design platform with over 5,000 employees, [saw demand for Claude licenses quickly outpace supply with 65% of team members using AI daily](https://www.anthropic.com/customers/canva), democratizing prototyping and boosting engineering productivity while empowering business teams to create custom solutions independently.
+
 - **Quantium**, a global leader in data analytics, achieved [89% of their 1,200+ team members adopting AI into their daily workflows](https://www.anthropic.com/customers/quantium), with engineering teams completing complex coding tasks in hours instead of days and leadership coaching scaled across the entire organization.
+
 - **GitLab**, the comprehensive DevSecOps platform, [reported 98% satisfaction rates with 25-50% productivity gains](https://www.anthropic.com/customers/gitlab-enterprise), significant time savings in RFP responses, and improved collaboration across teams as Claude became "the most utilized new tool" they've seen.
 
 These transformations started exactly where you are today.
@@ -34,13 +41,17 @@ These transformations started exactly where you are today.
 This 2-hour, 3-module course follows a proven three-phase approach:
 
 - **Phase 1: Activation** (Months 1-2)
+
 - **Phase 2: Acceleration** (Months 2-6)
+
 - **Phase 3: Expansion** (Month 6+)
 
 **What You'll Accomplish**
 
 - Master the resource requirements and cross-functional coordination needed for success
+
 - Create the cultural conditions that enable AI adoption
+
 - Build a sustainable rollout strategy that evolves with your organization
 
 Together, we'll navigate this uncharted territory and build the foundation for sustained competitive advantage in an AI-driven future. Your transformation starts now.
@@ -56,20 +67,27 @@ Through three focused modules, you'll master the resource coordination and cross
 **Phase 1: Activation — Building Your Foundation**
 
 - Complete administrative setup and technical configuration
+
 - Establish culture for successful change management
+
 - Define and track success metrics
+
 - Deploy enablement mechanisms
+
 - Execute your launch celebration 🎉
 
 **Phase 2: Acceleration — Scaling Your Impact**
 
 - Establish your Center of Excellence to:
+
 - Expand train-the-trainer capabilities
 
 **Phase 3: Expansion — Maximizing Your Investment**
 
 - Quantify transformation outcomes
+
 - Identify opportunities for new products and use cases
+
 - Plan strategic capability expansion
 
 **Your Success Toolkit**

@@ -73,6 +73,7 @@ Both approaches do the same fundamental thing; they both find a relevant slice o
 Two properties of retrieval are worth understanding before you reach for it:
 
 - **It scales.** As your source material grows, the cost of each request stays flat, because the model only ever receives the slice relevant to that question, not the entire library. A knowledge base can grow to thousands of documents and a single question still pulls back roughly the same amount of text. That’s what lets retrieval work at scale: the source can keep growing without the request growing with it.
+
 - **It’s only as good as what it finds.** The model reasons over the slice it receives. If the retrieval step misses the document you needed, the model never sees it. This means that how you organize your material is important: files with vague names (“notes_final_v3.pdf”) are harder to surface than files with descriptive ones (“Q3 refund policy, updated August 2024”). Grouping related files together helps too. Good retrieval starts with a well-organized source.
 
 ## Configuration scope: who loads the server
@@ -80,8 +81,11 @@ Two properties of retrieval are worth understanding before you reach for it:
 The scope determines which users and projects load the server. Each scope corresponds to a different configuration location.
 
 - **Local scope** stores the server configuration in `~/.claude.json` under the current project’s path. It applies only to the project you are currently working on and is not shared with teammates. This is the right scope for a server tied to a specific project context that you are not ready to commit to the repository, or for tooling that only makes sense in one project.
+
 - **User scope** stores the server configuration in your personal Claude settings and makes it available across all your projects. It is still personal: teammates do not see it, and it is not written into the repository. This is the right scope for a personal utility you use in every project, such as a local database tool or a script you rely on regardless of which codebase you are working on.
+
 - **Project scope** writes the server configuration to a `.mcp.json` file at the root of the repository. When that file is committed to version control, everyone who clones the repository gets the same server automatically. This is the right scope for a server the whole team can access, because the configuration travels with the code. One thing to keep in mind: a project-scoped server runs from each teammate’s machine. For a stdio server, the committed configuration stores the launch command, and every clone spawns its own local subprocess, so each teammate needs the runtime (such as Node for an npx-launched server) installed locally.
+
 - **Enterprise scope** deploys through a centrally managed configuration controlled by an administrator. Administrators can push servers to all users in the organization without individual configuration steps. This is the right scope for shared internal services, security tooling, or any server that must be present across the organization and cannot be left to individual developers to configure.
 
 ## Permission rules that target a single MCP tool, not the whole server

@@ -25,6 +25,7 @@ But be clear about what that net does and doesn't do. The classifier never judge
 Don't start with Claude's summary of what it did. Start with the diff itself.
 
 1. Run `/code-review` to walk the changes and flag issues.
+
 2. Then put your own eyes on `git diff`.
 
 The trap is a tidy summary that reads perfectly fine, while the actual diff touched a file you honestly didn't expect it to touch. The summary won't tell you that. The diff will.
@@ -38,6 +39,7 @@ The real gate on an unsupervised run is whether the tests passed, and whether Cl
 A couple of hooks do the job:
 
 - A **stop hook** that runs your tests and refuses to end the turn on a failure.
+
 - A **post-tool-use hook** that lints and type checks after every edit.
 
 The key detail is the exit code. A hook that exits with `exit 2` feeds the failure straight back to Claude. Claude reads that failure and fixes it without you asking. Best of all, the check fires on every run, whether or not you remember to ask for it.
@@ -53,8 +55,11 @@ Open a fresh session or sub-agent and have it review the changed code with no me
 Make the check as serious as the run was unsupervised:
 
 - Read the diff yourself.
+
 - Turn the tests into a hook that gates the turn.
+
 - Verify headless runs by their JSON result and exit code.
+
 - Get a cold second opinion on anything that matters.
 
 Do that, and "Claude did it while I wasn't looking" no longer takes faith.

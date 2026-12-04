@@ -14,10 +14,13 @@ This module builds the framework for the four decisions that sit at the front of
 
 ## By the end of this module, you will be able to:
 
-- 1Select the appropriate Claude entry point and feature set for a given professional task.
-- 2Differentiate Haiku, Sonnet, and Opus by capability characteristics and task fit.
-- 3Match model selection to task requirements, including quality, speed, and volume trade-offs.
-- 4Manage context limitations and use memory features to maintain continuity across sessions.
+- Select the appropriate Claude entry point and feature set for a given professional task.
+
+- Differentiate Haiku, Sonnet, and Opus by capability characteristics and task fit.
+
+- Match model selection to task requirements, including quality, speed, and volume trade-offs.
+
+- Manage context limitations and use memory features to maintain continuity across sessions.
 
 What this module covers
 

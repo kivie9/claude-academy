@@ -23,7 +23,9 @@ Cô xây dựng một Project. Thông tin nền dự án, cơ cấu nhóm và da
 Hãy tự hỏi ba câu:
 
 - Tác vụ này có lặp lại không?
+
 - Bối cảnh nền có giống nhau qua các phiên không?
+
 - Định dạng đầu ra có nhất quán không?
 
 Nếu câu trả lời là có cho từ hai câu trở lên, hãy tạo Project. Thời gian thiết lập ban đầu sẽ được thu hồi chỉ sau hai đến ba phiên làm việc.

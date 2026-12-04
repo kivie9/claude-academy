@@ -76,14 +76,19 @@ Walk through these five factors in sequence. For each one, ask whether the facto
 If prompting feels unreliable, the instinct for many engineers is to reach for fine-tuning. On Claude, that's usually the wrong first move. Work through this sequence first:
 
 - Optimize the prompt. Most reliability problems are prompt problems.
+
 - Add tool use or retrieval if the prompt alone isn't enough.
+
 - Move to a stronger pattern like an evaluator-optimizer if quality still isn't where it needs to be.
+
 - Only then consider fine-tuning.
 
 Fine-tuning does have a place, but in specific situations:
 
 - The task runs at very high volume and inference cost is the real constraint.
+
 - Latency is critical and a smaller specialized model will outperform a prompted general one.
+
 - The output needs to follow a consistent format and prompting hasn't solved it reliably.
 
 Outside those situations, fine-tuning locks you to a fixed model version and narrows your options without much to show for it. Treat it as the last step in a deliberate progression, not a quick fix for a prompt that isn't working yet.

@@ -11,7 +11,9 @@
 By the end of this lesson you'll be able to:
 
 - Set up a routine in one message with day, time, and format
+
 - Shape a routine by replying to its first post
+
 - List, change, pause, or stop the routines in a channel
 
 Some work should happen continuously, on a schedule you choose, without you having to ask each time. This may look like a weekly report built from your team's tools, or a daily check that posts only when something needs attention.
@@ -21,7 +23,9 @@ Claude can [run recurring work as routines](https://claude.com/docs/claude-tag/u
 Types of [routines](https://claude.com/docs/claude-tag/users/proactivity):
 
 - **Weekly or daily reports:** A status digest, a summary of decisions made, a list of what's blocked or waiting.
+
 - **Continuous monitoring:** [Watch a channel](https://claude.com/docs/claude-tag/users/proactivity#watch-channels) or repository for specific changes. When Claude finds something, it posts an alert or summary here.
+
 - **Regular checks:** Review what's pending, flag anything overdue or at risk, surface patterns that matter.
 
 Instead of needing to tag Claude for the same task every week, you set it up once and it runs without you. Claude can keep watch in the channels and tools no one on the team has time to check.
@@ -41,7 +45,9 @@ When the first result arrives, reply in that thread with what you want different
 Routines belong to the channel. Each one posts there for everyone to see, and anyone in the channel can list or change them:
 
 - **List:** ask `@Claude what routines do you have set up in this channel?` or send [@Claude !scheduled](https://claude.com/docs/claude-tag/users/commands#list-the-routines-in-a-channel).
+
 - **Change or pause:** describe the change, such as "pause the Monday digest until I say I'm back."
+
 - **Stop:** name the routine, such as "stop the Friday status."
 
 A routine [keeps running even if the person who set it up leaves](https://claude.com/docs/claude-tag/users/proactivity#manage-standing-work) the channel or the organization, and anyone still in the channel can pause or stop it.
@@ -55,8 +61,11 @@ A routine [keeps running even if the person who set it up leaves](https://claude
 *In your workspace · 5 minutes*
 
 1. Pick something small you ask for every week.
+
 2. Send it in one message: what to read, what to post, when (day and time), the [format](https://claude.com/docs/claude-tag/users/good-habits#specify-the-output-format-for-anything-recurring), and what to do when there is nothing to report.
+
 3. Ask `@Claude what routines do you have set up in this channel?` to confirm.
+
 4. When the first post lands, reply in its thread with one change.
 
 **Done when:** the routine list shows what you meant, and the first post's thread has your change.

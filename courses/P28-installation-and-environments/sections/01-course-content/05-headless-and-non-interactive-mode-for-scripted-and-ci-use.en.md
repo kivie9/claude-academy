@@ -193,7 +193,9 @@ Run this from your CLI environment (Environment 1). What you're verifying: (1) t
 Success Criteria
 
 - `claude --version` returns a version string in all three environments.
+
 - IDE extension loads without errors and responds to a simple query.
+
 - The headless `-p` command produces output in both CLI and container contexts.
 
 **What you'll learn by doing this:** Why dev containers are a client advantage (reproducible, isolated, version-locked), what "headless" actually means in practice (non-interactive execution that powers CI pipelines), and where the gaps are in your environment (usually authentication in containers or shell context).

@@ -26,8 +26,11 @@ Diligence nghĩa là xác định trước các ngưỡng giới hạn đó, đ�
 Hãy chốt danh sách này từ trước và xem như nguyên tắc bất di bất dịch:
 
 - Sản phẩm bàn giao chính thức cho khách hàng
+
 - Các phép tính trọng yếu về tài chính hoặc phục vụ kiểm toán
+
 - Mọi nội dung liên quan đến dữ liệu được quản lý, bảo mật hoặc có độ nhạy cảm cao
+
 - Thông cáo công chúng hoặc văn bản pháp lý nơi một phát ngôn sai gây hệ quả kéo dài
 
 ## Lặp lại tinh chỉnh hay chuyển cho con người

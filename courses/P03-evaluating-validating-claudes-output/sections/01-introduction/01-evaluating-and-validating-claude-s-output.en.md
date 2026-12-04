@@ -22,12 +22,17 @@ Two competencies from the AI Fluency Framework anchor the module. Discernment is
 
 ## By the end of this module, you will be able to:
 
-- 1Evaluate Claude-generated output for accuracy and completeness.
-- 2Identify hallucinations, inconsistencies, and biases in responses.
-- 3Apply fact-checking and validation techniques.
-- 4Determine when human review or additional verification is required.
-- 5Edit, adapt, refine, and compare output for the intended audience.
-- 6Select appropriate output formats and organize information for optimal results.
+- Evaluate Claude-generated output for accuracy and completeness.
+
+- Identify hallucinations, inconsistencies, and biases in responses.
+
+- Apply fact-checking and validation techniques.
+
+- Determine when human review or additional verification is required.
+
+- Edit, adapt, refine, and compare output for the intended audience.
+
+- Select appropriate output formats and organize information for optimal results.
 
 ## The deal in this module
 

@@ -24,8 +24,11 @@ Diligence means knowing those thresholds in advance, so the decision to escalate
 Decide these in advance and treat them as fixed:
 
 - Final client deliverables
+
 - Audit-critical or financially material calculations
+
 - Anything involving regulated, confidential, or highly sensitive data
+
 - Public or legal communications where a misstatement carries lasting consequence
 
 ## Iteration versus escalation

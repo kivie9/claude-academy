@@ -41,7 +41,11 @@ Sources
 All product behavior descriptions are based on claude.ai features as of June 2026. Feature availability and behavior should be verified against current Anthropic documentation at publish.
 
 - Claude Help Center: Projects, Skills, Memory, file creation, usage limits, [support.claude.com](https://support.claude.com/)
+
 - Anthropic docs: prompt engineering overview, model comparison, [platform.claude.com/docs](https://platform.claude.com/docs)
+
 - Model tier characteristics: verify the current model lineup, names, default model, and capability descriptions in-product before finalizing
+
 - Memory import (experimental): confirm GA status and availability by account tier before finalizing Lesson 4 content
+
 - Code Execution: confirm current file output types and sandbox egress controls before finalizing Lesson 4 content

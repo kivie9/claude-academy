@@ -69,6 +69,9 @@ Code Execution là môi trường tính toán cô lập (sandbox) của Claude. 
 Hãy dùng Code Execution thay vì yêu cầu Claude tự nhẩm tính khi:
 
 - Bất kỳ đầu ra số học nào sẽ được sử dụng hoặc đưa vào báo cáo (phép tính, dự phóng, tổng hợp số liệu)
+
 - Dữ liệu cần được biến đổi hoặc làm sạch (chuẩn hóa ngày tháng, khử trùng lặp, định dạng trường dữ liệu)
+
 - Đầu ra cần là biểu đồ hoặc hình ảnh trực quan hóa
+
 - Đầu ra cần là một tệp thực sự tải xuống được (.xlsx, .pptx, .docx, .pdf)

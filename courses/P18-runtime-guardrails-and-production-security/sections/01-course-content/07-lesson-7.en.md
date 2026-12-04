@@ -11,7 +11,9 @@
 By the end of this lesson you'll be able to:
 
 - Name the three gates that allow connector usage and understand how to configure what you have control over
+
 - Explain how enterprise-managed authorization (EMA) lets you provision connector access centrally
+
 - Explain read versus write access, and decide which connectors each group gets and at what depth
 
 This is still the second of the five decisions, Access. You’ve decided which product surfaces and capabilities your groups can access; now you decide which tools and data sources Claude can reach.
@@ -37,7 +39,9 @@ Each group’s connector access is set on its custom role’s Connectors tab. Cu
 Within your two gates you hold three controls:
 
 1. The connectors you add to your organization.
+
 2. Per-group scoping: which groups get each one.
+
 3. Where a connector offers it, the access depth: read-only or read-write. In the product, a connector’s write and delete tools are each set to “Always allow”, “Needs approval”, or “Blocked”, so blocking them holds it read-only.
 
 When accessing a connector, Claude inherits the member’s own permissions from the connected service: if a member can’t access a specific file, channel, or record in the source system, that permission boundary carries through the connector too.
@@ -84,10 +88,15 @@ Connector settings are freely reversible: the connectors you’ve added, each gr
 When you’ve made the call, set up your organization’s connectors. The connectors you add and each group’s connector scoping live with your groups and their role assignments in Organization settings, and, where you use EMA, that is where the member gate becomes yours to stand up centrally as well.
 
 - **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**: what a connector is and does from the member side: the thing you are gating.
+
 - **[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)**: how a custom connector is built and added, so you know what you are approving.
+
 - **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans)**: how custom roles control which connectors each group can use.
+
 - **[Authorize MCP connectors for your entire organization](https://support.claude.com/en/articles/15537633-authorize-mcp-connectors-for-your-entire-organization)**: enterprise-managed authorization — what it does, which connectors and identity providers support it, and how to set it up.
+
 - **[Enterprise-managed authorization (MCP documentation)](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization)**: the standard behind EMA.
+
 - **[Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing)**: Claude Code’s network reach: the sandbox’s allowed domains in its managed settings, which your platform lead owns.
 
 ## Lesson activity
@@ -101,6 +110,7 @@ Fill the connector table in your companion: connector, who gets it, and depth (r
 ## Downloads
 
 - Work-along companion (Word)The editable Word version of the rollout plan you fill in lesson by lesson.[Download](https://academy.claude.com/assets/content/fd001d260f6d1b7b/work-along-companion.docx)
+
 - Work-along companion (PDF)The same rollout plan as a fillable PDF.[Download](https://academy.claude.com/assets/content/0d2d1869d53330fd/work-along-companion.pdf)
 
 ## What’s next

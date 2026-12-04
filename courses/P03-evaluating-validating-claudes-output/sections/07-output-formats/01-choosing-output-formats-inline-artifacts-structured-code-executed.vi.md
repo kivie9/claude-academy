@@ -13,7 +13,9 @@
 ## Chọn định dạng theo mục đích
 
 - **Inline (Nội tuyến).** Dùng cho các câu trả lời hội thoại bạn sẽ xử lý tiếp ngay trong khung chat. Nhanh, bám sát ngữ cảnh, không nhằm làm tài liệu độc lập.
+
 - **Artifacts.** Dùng cho tài liệu và mã nguồn: một khối riêng biệt có thể chỉnh sửa để bạn tinh chỉnh và tái sử dụng. Đây là nơi phù hợp cho sản phẩm bàn giao thay vì một câu trả lời lướt qua.
+
 - **Định dạng có cấu trúc (Structured formats).** Dùng cho dữ liệu: các bảng biểu và lược đồ định nghĩa sẵn để công cụ phía sau hoặc người đọc sử dụng trực tiếp.
 
 ## Code Execution như lộ trình cho đầu ra đã kiểm chứng

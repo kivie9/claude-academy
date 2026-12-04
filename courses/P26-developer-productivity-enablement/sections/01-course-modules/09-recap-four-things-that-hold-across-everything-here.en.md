@@ -37,6 +37,9 @@ You can take a deployment from a stakeholder's first sentence through design, in
 ### Sources
 
 - Anthropic Skilljar, Building with the Claude API: tool use, API integration mechanics, and baseline Skills concepts carried into team distribution.
+
 - [Claude Code configuration docs](https://code.claude.com/docs/en/settings) (code.claude.com): CLAUDE.md instructions vs. enforceable settings, permissions, hooks, MCP, and managed settings.
+
 - [Claude Code Skills](https://code.claude.com/docs/en/skills) and [organization Skills provisioning docs](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization): Skill package structure, project Skills, plugin-based distribution, and owner-provisioned org-wide availability.
+
 - Organization plugin management (support.code.com): Plugin marketplaces, group assignment, install preferences, required/default install, hide/deprecate behavior, manual upload, Github sync, update, and removal mechnics.

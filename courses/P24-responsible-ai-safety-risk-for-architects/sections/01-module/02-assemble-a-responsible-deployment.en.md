@@ -11,9 +11,13 @@
 You built each layer on its own across the module. Here is the stack you are assembling, in order:
 
 - Trained behavior shapes baseline safety; your application policy defines domain-specific rules; the runtime controls below enforce those rules in operation.
+
 - Runtime screening and authorization sit on the request path and stop disallowed content and unpermitted actions.
+
 - Fairness and transparency controls address unequal outcomes at their source and ensure each decision can be reconstructed. They depend on effective logging.
+
 - Human-review routing sends the decisions a model should not finalize alone to a person, by stakes. It depends on the same logging.
+
 - The control register ties each obligation to a control, an owner, and an evidence artifact.
 
 The brief

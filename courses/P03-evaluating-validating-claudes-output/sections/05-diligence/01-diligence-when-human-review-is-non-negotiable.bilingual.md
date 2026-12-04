@@ -49,14 +49,23 @@
 
 > **EN:**
 > - Final client deliverables
-> - Audit-critical or financially material calculations
-> - Anything involving regulated, confidential, or highly sensitive data
-> - Public or legal communications where a misstatement carries lasting consequence
 
 **VI:** - Sản phẩm bàn giao chính thức cho khách hàng
-- Các phép tính trọng yếu về tài chính hoặc phục vụ kiểm toán
-- Mọi nội dung liên quan đến dữ liệu được quản lý, bảo mật hoặc có độ nhạy cảm cao
-- Thông cáo công chúng hoặc văn bản pháp lý nơi một phát ngôn sai gây hệ quả kéo dài
+
+> **EN:**
+> - Audit-critical or financially material calculations
+
+**VI:** - Các phép tính trọng yếu về tài chính hoặc phục vụ kiểm toán
+
+> **EN:**
+> - Anything involving regulated, confidential, or highly sensitive data
+
+**VI:** - Mọi nội dung liên quan đến dữ liệu được quản lý, bảo mật hoặc có độ nhạy cảm cao
+
+> **EN:**
+> - Public or legal communications where a misstatement carries lasting consequence
+
+**VI:** - Thông cáo công chúng hoặc văn bản pháp lý nơi một phát ngôn sai gây hệ quả kéo dài
 
 ## Iteration versus escalation
 ## Lặp lại tinh chỉnh hay chuyển cho con người

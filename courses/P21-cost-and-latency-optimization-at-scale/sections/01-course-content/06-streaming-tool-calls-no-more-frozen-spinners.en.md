@@ -58,5 +58,7 @@ Here is Meridian's streaming request. `on_status` is a function you write that s
 ## Key takeaways
 
 - A streamed tool call arrives with the tool's name first, then its input in pieces.
+
 - As soon as `content_block_start` arrives, show the chosen tool in words your user understands.
+
 - `stream.get_final_message()` returns the finished response, so the rest of your tool loop doesn't change.

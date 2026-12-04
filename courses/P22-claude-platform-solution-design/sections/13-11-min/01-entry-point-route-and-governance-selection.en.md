@@ -9,7 +9,9 @@
 You've chosen the model and the shape, and now it is time to choose how a partner consumes Claude. Choosing how a partner consumes Claude involves three separate decisions, made in sequence. Getting them in the right order prevents the most common architecture mistakes.
 
 - Which entry point fits the work?
+
 - Which build-time interface suits the team?
+
 - Which delivery route fits the partner's cloud commitments?
 
 The three layers (entry points, build-time interfaces, and delivery routes) were taught as vocabulary in the foundations section. This screen is the selection work: choosing among them under real constraints.

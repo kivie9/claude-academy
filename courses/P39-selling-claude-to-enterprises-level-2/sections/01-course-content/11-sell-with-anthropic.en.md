@@ -11,7 +11,9 @@
 In this lesson
 
 - Run the five checks before you ask Anthropic to join a deal
+
 - Choose between a Deal Referral and a Services Registration
+
 - Explain how partner funding works, and what to leave to Anthropic on pricing
 
 Selling with Anthropic has its own rules: when to bring Anthropic into a deal, how to register your work, how partner funding works, and what to leave to Anthropic on pricing. Program rules change, so check the Claude Partner Network Program Guide for the details. You'll find it in the Content section of the [Claude Partner Hub](https://partnerhub.claude.com).
@@ -40,6 +42,7 @@ If a deal doesn't pass all five yet, keep working it and tell your Anthropic par
 How you submit them also depends on your partner program. Check the Program Guide or ask your Anthropic partner manager. Here's what to do for your program:
 
 - **Services partners:** In the [Claude Partner Hub](https://partnerhub.claude.com), submit whichever types your organization is eligible for.
+
 - **Authorized resell partners (pilot):** Resale deals go through deal registration, which is separate from a Deal Referral and isn't open yet. It starts on the Effective Date, the program launch date given in your launch notice. Until then, any resale you're already authorized to do stays under your existing agreement. To get ready, gather the end customer's name, the estimated deal value, the products and use case, the timeline, and your primary contact. For details, see Section 4.3 of the Program Guide, Reseller Edition.
 
 ## 3. Partner funding
@@ -47,8 +50,11 @@ How you submit them also depends on your partner program. Check the Program Guid
 On certain Claude Enterprise deals, Anthropic pays part of the cost for you to deliver services. This is called Partner Delivery Funding, and it's for services partners at the Select level and above. Anthropic pays your organization, not the customer, and you use the full amount to lower what you charge the customer for that work.
 
 - Anthropic's account team requests the funding on deals that qualify. You don't apply for it yourself.
+
 - Funding amounts are set once the deal closes. Never quote or promise an amount.
+
 - You scope and price the whole project with the customer, and the customer pays whatever the funding doesn't cover.
+
 - Before funded work begins, you need signed agreements with Anthropic, including one for that project, and Anthropic needs your statement of work.
 
 ## 4. What you can discuss, and what Anthropic owns

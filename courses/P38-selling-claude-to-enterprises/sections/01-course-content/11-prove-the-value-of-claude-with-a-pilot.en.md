@@ -11,7 +11,9 @@
 In this lesson
 
 - Set up a pilot with one or two use cases, a named owner, and an agreed measure of success
+
 - Document the current process before the pilot starts, so there's something to compare against
+
 - Run the use case twice, with a person checking Claude's work and a weekly check-in
 
 AI deals are usually won in the pilot, because customers need to watch Claude work on their own tasks, get comfortable with it, and then spot where else to use it.

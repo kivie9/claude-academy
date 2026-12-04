@@ -12,11 +12,15 @@ This module gives you the specific tools that separate a prototype from a produc
 
 By the end of this module, you will be able to:
 
-- 1Define success criteria and build an eval suite before writing the first line of production code, distinguishing model-based from code-based evals, selecting eval workflow stages, and using evals as the gating mechanism for any change to a production system.
-- 2Work through the POC-to-production checklist, mapping cost and latency to a budget, specifying reliability patterns (retries, fallbacks, circuit breakers), naming failure modes for the chosen architecture, and articulating the mitigation for each, including how to make agents (systems that use tools, reason across turns, and take multi-step actions) production-reliable.
-- 3Create a use case by estimating call volume, token consumption, and cost, assess technical feasibility against the four AI properties from AI Capabilities and Limitations, and translate a business problem into a scoped solution architecture with explicit boundary conditions.
-- 4Architect a Claude deployment that is ready for the enterprise by specifying integration patterns for compliance (regulated-industry constraints, BAA coverage, data-residency), identity (SSO/OAuth), authorization, data handling, and observability instrumentation. Place the right integration point (API, SDK, MCP, Claude Code) at each integration point.
-- 5Plan and interpret an A/B test or structured experiment on a live Claude system, setting the hypothesis, selecting metrics, estimating the required sample size, and reading a result without overclaiming.
+- Define success criteria and build an eval suite before writing the first line of production code, distinguishing model-based from code-based evals, selecting eval workflow stages, and using evals as the gating mechanism for any change to a production system.
+
+- Work through the POC-to-production checklist, mapping cost and latency to a budget, specifying reliability patterns (retries, fallbacks, circuit breakers), naming failure modes for the chosen architecture, and articulating the mitigation for each, including how to make agents (systems that use tools, reason across turns, and take multi-step actions) production-reliable.
+
+- Create a use case by estimating call volume, token consumption, and cost, assess technical feasibility against the four AI properties from AI Capabilities and Limitations, and translate a business problem into a scoped solution architecture with explicit boundary conditions.
+
+- Architect a Claude deployment that is ready for the enterprise by specifying integration patterns for compliance (regulated-industry constraints, BAA coverage, data-residency), identity (SSO/OAuth), authorization, data handling, and observability instrumentation. Place the right integration point (API, SDK, MCP, Claude Code) at each integration point.
+
+- Plan and interpret an A/B test or structured experiment on a live Claude system, setting the hypothesis, selecting metrics, estimating the required sample size, and reading a result without overclaiming.
 
 This module assumes a strong systems background and builds directly on Module 1. It skips foundational concepts and goes deep on the decisions that separate a prototype from a production system.
 

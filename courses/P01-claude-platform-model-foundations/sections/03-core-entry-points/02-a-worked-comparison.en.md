@@ -21,7 +21,9 @@ She builds a Project. The project background, team structure, and stakeholder li
 Ask three questions:
 
 - Does this task recur?
+
 - Is the background context the same across sessions?
+
 - Is the output format consistent?
 
 If the answer is yes to two or more, build the Project. The setup time is recovered within two or three sessions.

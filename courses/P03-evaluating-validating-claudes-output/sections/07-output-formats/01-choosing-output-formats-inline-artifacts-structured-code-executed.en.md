@@ -11,7 +11,9 @@ The output format is a reliability decision, not just a presentation choice. The
 ## Format by purpose
 
 - **Inline.** For conversational responses you will act on within the chat. Quick, contextual, not meant to be a standalone artifact.
+
 - **Artifacts.** For documents and code: a separate, editable block you will refine and reuse. The right home for a deliverable rather than a reply.
+
 - **Structured formats.** For data: tables and defined schemas that downstream tools or readers can consume directly.
 
 ## Code execution as the verified-output path

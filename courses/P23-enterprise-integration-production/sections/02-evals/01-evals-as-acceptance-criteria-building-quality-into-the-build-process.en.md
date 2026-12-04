@@ -17,7 +17,9 @@ An **eval**, or evaluation, is a structured test that checks whether your system
 Writing your eval suite before you write production code forces three things to happen that are otherwise easy to defer:
 
 - First, state what success means in measurable terms
+
 - Second, expose design assumptions early, when changing them is still cheap
+
 - Third, give yourself a gate that can determine whether a model swap, a prompt change, or a new retrieval strategy measurably improved the system
 
 An eval suite belongs at the beginning of your build, defined before production code is written, rather than at the end as a QA step. In fact, if you cannot write an eval for behavior, then you have no reliable way to measure whether that behavior is present. This means that every change you make to the system isn't verifiable. Adding an eval suite at the beginning allows you to verify throughout the entire build.
@@ -41,7 +43,9 @@ Not every behavior you need to evaluate can be checked the same way. Some behavi
 The three types of evals have different speed-versus-flexibility tradeoffs:
 
 - **Code-based evals** run deterministic checks in milliseconds and cost almost nothing.
+
 - **Model-based evals** use a judge model to assess outputs that require interpretation and cost roughly as much as the model call itself.
+
 - **Human-review evals** rely on human judgment for high-stakes or novel behaviors where neither code nor a model judge can be trusted to evaluate reliably. Human-review evals are the slowest and most expensive option.
 
 | Eval type | How it works | When to use it | Cost | Limitation |
@@ -55,7 +59,9 @@ The three types of evals have different speed-versus-flexibility tradeoffs:
 Not every behavior should be graded the same way, and the choice of grading method follows a deliberate ladder. Reach for the cheapest reliable method first and climb only when the behavior demands it.
 
 - **Code-based grading, wherever the behavior allows it.** Deterministic checks, including schema validation, exact match, length, and presence, run in milliseconds, cost almost nothing, and never drift. If a behavior can be checked in code, then it should be.
+
 - **LLM-as-judge, when the behavior needs interpretation.** Use a judge model for outputs that require judgment. Make the judging rigorous by using detailed rubrics, constrained verdicts (a small fixed set of labels rather than free-form scores), calibration against human-labeled examples, and grading with a *different* model than the one whose outputs you're evaluating, to avoid self-preference.
+
 - **Human grading, as the last resort.** Reserve human review for high-stakes or novel behaviors where neither code nor a calibrated judge is trustworthy yet. It is the most expensive and least scalable option.
 
 Judge calibration: the step many teams skip
@@ -69,8 +75,11 @@ Favor volume over perfection. Many automatically gradable cases beat a handful o
 A business requirement like "summarize claims accurately" does not really tell you what to measure. The process of turning it into an eval criterion has the following steps:
 
 - **Identify the behavior specifically:** "Summarize claims accurately" should be updated to "extract the filer's name, claim number, incident date, and claimed amount from each document."
+
 - **Set the threshold:** Decide what counts as passing. If, for example, your thresholds are 100% accuracy on structured fields, less than 2% hallucination rate, and response within schema 99.5% of the time, those numbers should come from the business requirement. Don't just choose what your first prototype happens to achieve; find guidance on setting eval thresholds at *platform.claude.com/docs/en/test-and-evaluate/develop-tests*.
+
 - **Identify the failure modes:** Continuing with the same example, an output that might not be acceptable can include a fake claim number, a missing incident date, or a value from the wrong claim. Each failure mode is a category in your eval dataset.
+
 - **Include adversarial inputs:** It should include documents with missing fields, handwritten sections, unusual formatting, and non-standard layouts. If your golden dataset contains only clean inputs, then your eval scores will not predict production performance.
 
 ### Evals as the gating mechanism for change

@@ -11,6 +11,7 @@
 In this lesson
 
 - Be honest about when Claude can be wrong, and explain what makes it more accurate
+
 - Answer questions about other AI tools by offering a test on the customer's own work
 
 Customers will ask whether Claude makes things up, and how it compares with the AI tools they already have. Be honest that it can be wrong, and explain how setting it up well makes it more accurate. When other AI tools come up, offer a test on the customer's own work.
@@ -22,8 +23,11 @@ Be honest: Claude can make things up. Claude is usually right, but it can be con
 Accuracy depends on the model and on how Claude is set up. Anthropic's own guidance is to:
 
 - Give Claude the customer's own documents to work from, and tell it to stick to them.
+
 - Ask Claude to cite or quote its source for each claim.
+
 - Let Claude say "I don't know" rather than guess.
+
 - Keep a person checking anything high-stakes before it's used.
 
 As in *Answer questions about data and risk*, also recommend that a person check anything Claude writes before it reaches the customer's own customers.

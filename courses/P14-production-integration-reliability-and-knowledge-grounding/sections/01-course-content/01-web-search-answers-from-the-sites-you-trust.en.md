@@ -55,5 +55,7 @@ Meridian's program puts these steps together. In the program, `excerpt` holds th
 ## Key takeaways
 
 - Web search is a server tool, so you add one entry to `tools` and don't write a handler. Claude usually does all its searching during one request.
+
 - `allowed_domains` limits search results to the sites you name.
+
 - On Claude 4.6 and later models, dynamic filtering is on by default in `web_search_20260209` and later versions, so only relevant content reaches the context window.

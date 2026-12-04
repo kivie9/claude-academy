@@ -15,8 +15,11 @@
 By the end of this lesson you'll be able to:
 
 - Share skills with your team by committing them to a Git repository
+
 - Distribute skills across projects through plugins and marketplaces
+
 - Deploy skills organization-wide using enterprise managed settings
+
 - Configure custom subagents to use specific skills
 
 ## Sharing skills
@@ -26,9 +29,13 @@ Skills become much more valuable when they're shared across a team or organizati
 ## Key takeaways
 
 - **Project skills** in `.claude/skills` are shared automatically through Git — anyone who clones the repo gets them
+
 - **Plugins** let you distribute skills across repositories via marketplaces for broader community use
+
 - **Enterprise managed settings** deploy skills organization-wide with the highest priority, ideal for mandatory standards and compliance
+
 - **Subagents don't see the skills you've already invoked**. If they have the Skill tool, they can still find and invoke skills
+
 - Built-in agents (like Explore and Plan) **don't preload skills**. Only custom subagents can list skills to load at startup, in their `skills` field
 
 Skills become much more valuable when they're shared. A PR review skill that only you use is helpful, but that same skill shared across your entire team standardizes code review and creates a consistent experience across your organization. Let's look at the different ways you can distribute skills.
@@ -40,7 +47,9 @@ The simplest sharing method is committing skills directly to your repository. Pl
 When you push updates, everyone gets them on the next pull. This approach works well for:
 
 - Team coding standards
+
 - Project-specific workflows
+
 - Skills that reference your codebase structure
 
 The `.claude` directory contains your agents, hooks, skills, and settings — all version-controlled and shared with the team through normal Git workflows.
@@ -85,7 +94,9 @@ Here's something that surprises people: a subagent doesn't see the skills you've
 There are important distinctions to understand:
 
 - **Built-in agents** (like Explore and Plan) don't preload skills
+
 - **Custom subagents** you define can preload the skills you list in their `skills` field. If you give one a `tools` list, keep `Skill` in it so the subagent can still invoke unlisted skills
+
 - Preloaded skills are loaded in full when the subagent starts, not on demand like in the main conversation
 
 To create a custom subagent with skills, add an agent markdown file in `.claude/agents`. You can write the file yourself or ask Claude to create it for you. If `.claude/agents` didn't exist when your session started, restart Claude Code to load the new subagent. The screenshot below shows the `/agents` wizard, which was removed in Claude Code v2.1.198.
@@ -110,12 +121,15 @@ When you delegate to this subagent, it has both skills loaded and applies them t
 This pattern works really well when:
 
 - You want isolated task delegation with specific expertise
+
 - Different subagents need different skills (frontend reviewer vs. backend reviewer)
+
 - You want to enforce standards in delegated work without relying on prompts
 
 ## Lesson reflection
 
 - Which sharing method (repository, plugin, enterprise) makes the most sense for the skills you've been thinking about building?
+
 - Do you have workflows where custom subagents with specific skills would improve consistency in delegated work?
 
 ## What's next

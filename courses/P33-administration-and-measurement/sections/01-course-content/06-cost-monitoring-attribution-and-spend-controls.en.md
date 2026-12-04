@@ -69,6 +69,7 @@ claude_code.cost.usage emits a running USD spend value at the end of each Claude
 The companion metric
 
 - **claude_code.token.usage** breaks spend into token counts by type: input, output, cacheRead, and cacheCreation, all attributed with the same model and team labels as the cost metric.
+
 - Use token.usage when a client needs to understand the composition of their cost, not just the total. Cache read versus cache creation ratios tell you whether session design is efficient.
 
 **The metric is emitted per session, not per request.** A long session accumulates as it runs. Query your SIEM for the session total, not individual data points, when building cost reports.
@@ -84,12 +85,15 @@ Every cost.usage data point carries a set of built-in attributes, plus any custo
 Built-in attributes on every data point
 
 - **model**: which Claude model was used (e.g. claude-sonnet-4-6)
+
 - **query_source**: where the request originated: human, subtask, or tool_use
+
 - **agent.name, skill.name, plugin.name, mcp_server.name, mcp_tool.name**: when the session used these features, the relevant name is tagged automatically
 
 Custom labels via MDM
 
 - Set **OTEL_RESOURCE_ATTRIBUTES="department=engineering,team.id=platform,cost_center=eng-123"** in the managed settings file to add org-defined labels to every metric from devices in that scope.
+
 - Deploy different attribute values per team by scoping the MDM profile. All metrics from a developer in the Platform team carry team.id=platform automatically.
 
 **Custom attributes are additive.** They do not replace the built-in attributes. A data point will carry both the model label and your custom cost_center label simultaneously.
@@ -105,7 +109,9 @@ The cost.usage metric reports **estimated spend.** It is a client-side approxima
 What this means in practice
 
 - Use the OTel cost metric for charge-back allocation, team budgeting, and trend monitoring.
+
 - Use the API provider's billing dashboard for the actual invoice number. Never quote the OTel figure as the billable amount to a finance team.
+
 - Variance is typically small but can appear during model pricing changes or when caching behavior shifts. Reconcile against official billing quarterly.
 
 **This caveat belongs in every cost monitoring briefing to the client.** It prevents a mismatch between the "spend by team" number the SIEM reports and the line item on the invoice.

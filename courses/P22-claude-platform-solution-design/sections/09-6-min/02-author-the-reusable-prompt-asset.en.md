@@ -13,7 +13,9 @@ A partner's support organization runs the same operation hundreds of times a day
 Draft the reusable prompt asset. Make the three design decisions below and write a brief rationale for each:
 
 1. Where does the stable prefix end and the per-request content begin? Name the breakpoint placement and explain why.
+
 2. How do you enforce the never-promise-a-refund guardrail structurally, not just as a stated instruction? Describe the output contract constraint.
+
 3. Should this ship as a template or a Skill? Name the packaging choice and state the reason.
 
 Write your answer, then reveal the model answer below. Feel free to ask Claude to compare what you've written with the provided answer.

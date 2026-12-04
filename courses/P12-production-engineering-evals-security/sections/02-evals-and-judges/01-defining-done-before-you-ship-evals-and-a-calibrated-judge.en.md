@@ -19,8 +19,11 @@ The reason the document comes first is that every production layer in this modul
 A useful design document holds four decisions, each stated concretely enough that someone could check the built system against it:
 
 - 1**Success criteria** name what the feature must produce. State the output for representative cases in terms specific enough to grade, because a vague goal like "summarize the thread" cannot be checked while "a two-sentence summary that lists every action item and its owner" can. These criteria are what your eval set is built from, so writing them first is what makes the eval possible.
+
 - 2**Failure handling** names the failures the system must survive and what it does for each. List the errors production will throw, mark each one retriable or terminal, and say what the user gets when a failure cannot be recovered. Deciding this on paper is what stops the first real rate-limit response from being the moment you discover you have no error path.
+
 - 3**Cost and latency budget** names the ceiling the system must stay under and the reliability floor it cannot trade away. Set hard cost and latency budgets before architecture is determined. Write the per-request budget, the monthly cost ceiling, and the latency target, along with the minimum reliability the design must hold. Setting these numbers before you build is what lets you check the architecture against the budget before a line of code is written.
+
 - 4**Trust boundary** names which inputs are untrusted and what the system is allowed to do. Write down which content the agent reads that someone else can write, and the smallest set of actions and access the feature needs to do its job. Naming the boundary on paper is what turns least privilege into a design decision you can enforce with a hook rather than a setting you remember to add later.
 
 If you build an agentic coding tool, this document is also what you hand in before it writes anything. Plan the work first and capture the result as a written artifact, then implement against it. A tool given clear success criteria and explicit constraints makes fewer assumptions and produces code you can check against the document you already agreed on. The rest of this module teaches each of the four decisions in turn, and the cumulative task at the end asks you to harden a system against all four at once.
@@ -42,7 +45,9 @@ The score on its own is not inherently good or bad. The first attempt scoring tw
 The grader is the part that turns an output into a measurable signal, usually a number between one and ten. There are three ways to produce that signal, and choosing the wrong one is where eval effort gets wasted.
 
 - 1**Exact or string match** works when the output has one correct form. A classifier that must return one label, or a function that must return a known value, can be checked character by character. It is the cheapest grader and the most brittle: any acceptable paraphrase of an open-ended answer fails it. It is the wrong tool anytime the output can be phrased more than one way.
+
 - 2**Code-graded checks** work when a function can validate the output. Valid JSON, parseable Python, a number inside a range, a response that contains a required field: each of these is a check you can write in code that returns a pass or a fail. The output does not have to match a fixed string, only satisfy a rule. This method catches format and syntax failures a string match would miss, and a human would find tedious to check by hand.
+
 - 3**LLM-as-judge** works for open-ended outputs where quality matters but cannot be evaluated through pattern matching. You give a second model the output and a rubric, and it returns a score with reasoning. This is the only method that scales questions like "is this summary faithful?" or "did this answer follow the instructions?" because no code rule captures those. It is also the most expensive and the noisiest, so using it when a code check would suffice adds cost and variance for no gain.
 
 A code grader is often just a parse attempt. If the output parses into the required format, it scores well, while if it throws an error, it scores zero. That is enough to catch a whole class of format failures cheaply.

@@ -16,10 +16,13 @@ There is a second half to the discipline: maintenance. Configurations age. A sta
 
 ## By the end of this module, you will be able to:
 
-- 1Configure Claude Projects with instructions and knowledge sources.
-- 2Manage uploaded knowledge and connectors such as Google Drive and Gmail.
-- 3Create effective system-level instructions.
-- 4Inform, maintain, and update configurations, knowledge sources, and instructions.
+- Configure Claude Projects with instructions and knowledge sources.
+
+- Manage uploaded knowledge and connectors such as Google Drive and Gmail.
+
+- Create effective system-level instructions.
+
+- Inform, maintain, and update configurations, knowledge sources, and instructions.
 
 The deal in this module
 

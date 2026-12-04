@@ -11,8 +11,11 @@
 In this lesson
 
 - Find the next use cases after a successful first one
+
 - Explain how accounts usually grow, from pillar one (smarter employees) to pillar two (faster processes)
+
 - Ask about the four parts of a good pillar two process
+
 - Bring in security, legal, and IT from the start of each new use case
 
 After a successful first use case, keep looking for the next one. Every next step with the customer is sold on the result of the one before.
@@ -22,7 +25,9 @@ After a successful first use case, keep looking for the next one. Every next ste
 The pilot proved your first use case. Start there:
 
 - Ask the team that ran the pilot what else takes up their time.
+
 - Look for other teams that do the same kind of work, and offer them the same use case.
+
 - Look at the steps just before and after Claude's part of the process. They're often the next thing Claude could take on.
 
 Bring in security, legal, and IT from the start of each new use case. Bringing them in late is how it stalls.

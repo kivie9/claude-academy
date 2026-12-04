@@ -16,10 +16,13 @@ Học phần này xem việc viết prompt là một kỹ năng giao tiếp có 
 
 ## Sau khi hoàn thành học phần này, bạn sẽ có thể:
 
-- 1. Tạo các prompt hiệu quả cho tác vụ kinh doanh và kỹ thuật bằng cấu trúc thành phần có thể lặp lại.
-- 2. Áp dụng kỹ thuật phân rã tác vụ (task decomposition) để tổ chức các yêu cầu phức tạp, nhiều phần.
-- 3. Lặp lại và tinh chỉnh prompt theo hướng chẩn đoán nguyên nhân để nâng cao chất lượng đầu ra.
-- 4. Điều chỉnh chiến lược viết prompt theo từng loại tác vụ: phân tích, nghiên cứu, soạn thảo hoặc động não (brainstorming).
+- Tạo các prompt hiệu quả cho tác vụ kinh doanh và kỹ thuật bằng cấu trúc thành phần có thể lặp lại.
+
+- Áp dụng kỹ thuật phân rã tác vụ (task decomposition) để tổ chức các yêu cầu phức tạp, nhiều phần.
+
+- Lặp lại và tinh chỉnh prompt theo hướng chẩn đoán nguyên nhân để nâng cao chất lượng đầu ra.
+
+- Điều chỉnh chiến lược viết prompt theo từng loại tác vụ: phân tích, nghiên cứu, soạn thảo hoặc động não (brainstorming).
 
 Thông điệp cốt lõi của học phần
 

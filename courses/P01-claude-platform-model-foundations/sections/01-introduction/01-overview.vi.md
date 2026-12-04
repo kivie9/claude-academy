@@ -16,10 +16,13 @@ Học phần này xây dựng khung tư duy cho bốn quyết định cốt lõi
 
 ## Sau khi hoàn thành học phần này, bạn sẽ có thể:
 
-- 1. Chọn đúng điểm truy cập (entry point) và bộ tính năng của Claude phù hợp cho từng tác vụ chuyên môn.
-- 2. Phân biệt Haiku, Sonnet và Opus dựa trên đặc điểm năng lực và mức độ phù hợp với tác vụ.
-- 3. Đối chiếu việc lựa chọn model với yêu cầu tác vụ, bao gồm sự đánh đổi giữa chất lượng, tốc độ và khối lượng xử lý.
-- 4. Kiểm soát giới hạn ngữ cảnh và sử dụng tính năng Memory để duy trì tính liên tục giữa các phiên làm việc.
+- Chọn đúng điểm truy cập (entry point) và bộ tính năng của Claude phù hợp cho từng tác vụ chuyên môn.
+
+- Phân biệt Haiku, Sonnet và Opus dựa trên đặc điểm năng lực và mức độ phù hợp với tác vụ.
+
+- Đối chiếu việc lựa chọn model với yêu cầu tác vụ, bao gồm sự đánh đổi giữa chất lượng, tốc độ và khối lượng xử lý.
+
+- Kiểm soát giới hạn ngữ cảnh và sử dụng tính năng Memory để duy trì tính liên tục giữa các phiên làm việc.
 
 Nội dung học phần này bao gồm
 

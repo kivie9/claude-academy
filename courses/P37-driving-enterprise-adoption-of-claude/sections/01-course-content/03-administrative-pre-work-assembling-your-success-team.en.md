@@ -9,7 +9,9 @@ The right team makes all the difference. Before technical setup begins, you'll i
 **Your Three Critical Decisions:**
 
 1. Build your cross-functional project team
+
 2. Choose who gets which type of seat in your organization
+
 3. Lock in your launch date
 
 ## Identify Your Project Team
@@ -19,31 +21,41 @@ The right team makes all the difference. Before technical setup begins, you'll i
 **Project Manager***(3-5 hrs/week during Activation)*
 
 - Your rollout orchestrator and Anthropic's primary contact
+
 - Coordinates all stakeholders and solves implementation challenges
+
 - Can come from any background - priority and commitment matter most!
 
 **Executive Sponsor***(30 mins/week during Activation)*
 
 - Champions adoption from the top, driving organizational buy-in
+
 - Often COO, CEO, or AI Transformation lead
+
 - This role is proven to significantly boost AI rollout success rates
 
 **IT Lead***(1-2 hrs/week during Activation)*
 
 - Configures SSO, organization settings, and provisioning
+
 - Typically serves as Primary Owner (or manages service account)
+
 - Essential for seamless technical integration
 
 **Enablement Lead***(3-5 hrs/week during Activation)*
 
 - Integrates Claude into onboarding and training programs
+
 - Launches "Train the Trainer" and Champions programs
+
 - Can merge with Project Manager role in smaller organizations
 
 **Internal Communications Lead***(1-3 hrs/week during Activation)*
 
 - Crafts messaging that drives cultural transformation
+
 - Aligns launch timing with company communications calendar
+
 - Ensures Claude becomes part of your organizational story
 
 **Post-Activation:** All roles drop to 1-4 hours monthly for ongoing optimization.
@@ -57,12 +69,15 @@ The right team makes all the difference. Before technical setup begins, you'll i
 **User Seat Distribution Options:**
 
 - **Full deployment:** License everyone from day one for maximum impact
+
 - **Phased approach:** Start with high-value departments and use cases
 
 **Key Questions for Phased Deployment:**
 
 - Which teams are already demanding AI solutions?
+
 - What initial use cases deliver quick wins?
+
 - How will cross-functional collaboration work across licensed/unlicensed users?
 
 **Premium Seats:** Reserve for power users needing Claude Code access and higher usage limits.
@@ -74,7 +89,9 @@ The right team makes all the difference. Before technical setup begins, you'll i
 **Smart Launch Strategies:**
 
 - Align with company-wide meetings for amplified reach
+
 - Allow 2-8 weeks from procurement (varies by complexity)
+
 - Plan "Claude is coming" communications to build anticipation
 
 ## AI Governance: Building for the Future

@@ -43,7 +43,11 @@ Nguồn tham khảo
 Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế của tính năng cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai.
 
 - Claude Help Center: Projects, Skills, Memory, tạo tệp, giới hạn sử dụng, [support.claude.com](https://support.claude.com/)
+
 - Tài liệu Anthropic: tổng quan prompt engineering, so sánh model, [platform.claude.com/docs](https://platform.claude.com/docs)
+
 - Đặc tính cấp model: kiểm tra danh sách model hiện hành, tên gọi, model mặc định và mô tả năng lực ngay trong sản phẩm trước khi chốt
+
 - Nhập Memory (thử nghiệm): xác nhận trạng thái GA và mức độ hỗ trợ theo từng gói tài khoản trước khi hoàn thiện nội dung Bài 4
+
 - Code Execution: xác nhận các định dạng tệp đầu ra hiện hành và cơ chế kiểm soát kết nối ra ngoài của sandbox trước khi hoàn thiện nội dung Bài 4

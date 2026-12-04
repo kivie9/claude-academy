@@ -21,10 +21,15 @@ Here's how they sit in the loop. A session starts, prompts come in, tools get ca
 The ones worth knowing:
 
 - **PreToolUse** fires before a tool call. This is your enforcement primitive. It's the one that can stop something before it happens.
+
 - **PostToolUse** fires after a successful tool call. This is usually where auto-formatting or an auto-lint goes.
+
 - **Stop** fires when Claude wants to end its turn. You can refuse and say "no, you're not done yet" if some condition isn't met. There's a matching **SubagentStop** for when a sub-agent finishes.
+
 - **PreCompact** and **PostCompact** fire before and after compaction.
+
 - **InstructionsLoaded** fires when a CLAUDE.md or rule file loads. Handy for auditing what actually made it into context.
+
 - **SessionStart** fires at the start and primes the environment. Use the `startup` source if you only want it on fresh starts.
 
 One thing that trips people up: to re-inject context after compaction, don't use PostCompact. Use SessionStart with the `compact` matcher. That's the one that actually gets its output back into the conversation.
@@ -34,7 +39,9 @@ One thing that trips people up: to re-inject context after compaction, don't use
 PreToolUse is where the real power is, because it can block a tool call before it runs. The way you talk back to Claude is by printing JSON and exiting zero. The key field is `permissionDecision`, and it takes one of three values:
 
 - `allow` — let the call through
+
 - `deny` — stop the call
+
 - `ask` — hand it back to the user to decide
 
 There's technically a fourth value, `defer`, but it only applies to non-interactive `-p` runs where a calling process pauses the tool and resumes it later. You'll rarely reach for it.
@@ -61,7 +68,9 @@ Notice `updatedInput`. Instead of blocking a call, you can rewrite it. That's ho
 Not every hook needs to speak JSON. For simpler hooks, exit codes do the job. There are three numbers that matter.
 
 - **0 is success.** If standard out is JSON, Claude parses it. Plain text is ignored on most events, but on SessionStart, UserPromptSubmit, and UserPromptExpansion, plain text gets added to context. That's exactly what makes a state-preserver hook work.
+
 - **2 is a blocking error.** Standard error gets fed back to Claude as context. This is the blocking exit code almost everywhere.
+
 - **Anything else** is non-blocking. Standard error gets logged, and Claude carries on.
 
 The one that catches people out is exit code 1. It *feels* like an error, but it does not block. Claude runs the command anyway. So if you meant to stop something, exit 2, not 1.

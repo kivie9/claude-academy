@@ -83,7 +83,9 @@ Here's the core difference: with a raw loop or the Agent SDK, your code runs the
 ### Choose Managed Agents when
 
 - **The task runs long.** Execution measured in minutes or hours is awkward to hold open in your own process, and the managed loop is built for exactly that.
+
 - **You want a managed sandbox.** If you'd otherwise be building and securing an execution environment for tool calls, using Managed Agents takes a large piece of infrastructure off your plate.
+
 - **You'd rather not build the loop, the sandbox, and the tool-execution layer at all**, and you're willing to define the agent as an API resource instead.
 
 The constraint that decides it for regulated work
@@ -103,8 +105,11 @@ Managed Agent sessions are stateful and stored server-side. That storage is the 
 The four steps below define a working agent loop no matter which path you build on. When you write the loop against the Messages API, you implement all four yourself. When you use the Agent SDK, it provides the structure for registering tools, setting the system prompt, and iterating the loop, and your code still handles tool execution. The steps are the same; what differs is how much you write versus inherit.
 
 - **Register tools:** Each tool follows the same schema structure. The SDK registers them against the agent, so Claude knows what is available.
+
 - **Set the system prompt:** Scope it to the agent's task. A broad system prompt produces broader, less reliable tool routing. A system prompt that names the specific task and the tools available for it produces more consistent behavior.
+
 - **Handle the tool-use loop:** Whether you iterate the loop yourself or the SDK iterates it for you, your code handles execution. Every tool call Claude issues must be executed by your code and returned in a tool-result block.
+
 - **Define exit conditions:** The agent loop runs until it receives a stop condition. Without explicit exit conditions, the agent will continue requesting tool calls beyond what the task requires. You should define when done means done.
 
 ## Loop wiring checklist: verify these regardless of path

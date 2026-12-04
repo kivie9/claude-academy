@@ -10,9 +10,11 @@ The first four modules made you an Architect who can take a deployment from a st
 
 By the end of this module you will be able to:
 
-- 1Configure Claude tooling and environments for a team including the shared configuration, the rollout pattern, the Skills distribution strategy, and the spend controls that belong in team setup.
-- 2Improve developer workflows with AI tooling and define the review discipline that keeps AI-generated work trustworthy before it reaches production.
-- 3Support debugging and operational issue resolution by connecting symptoms to architecture causes and building the team toward self-sufficiency.
+- Configure Claude tooling and environments for a team including the shared configuration, the rollout pattern, the Skills distribution strategy, and the spend controls that belong in team setup.
+
+- Improve developer workflows with AI tooling and define the review discipline that keeps AI-generated work trustworthy before it reaches production.
+
+- Support debugging and operational issue resolution by connecting symptoms to architecture causes and building the team toward self-sufficiency.
 
 This module is about enablement
 

@@ -11,7 +11,9 @@
 By the end of this lesson you'll be able to:
 
 - Explain how Claude Enterprise bills
+
 - Use the levers that move spend without adjusting a cap
+
 - Set your spend-governance posture: your defaults, your review cadence, and your rule for approving increases
 
 This is still the fourth of the five decisions, Spend. You’ve set the three cap levels. Now you put them to use. Managing spend has three parts: how you’re billed, the settings that move spend before any cap is reached, and the review habit that tells you which to change. The aim is that a cap-increase request becomes a prompt to look, not an automatic yes.
@@ -27,8 +29,11 @@ What matters for this lesson: consumption, not just headcount, drives the bill, 
 Spend caps set ceilings; these settings decide how fast your groups approach them.
 
 - **The model default and the effort level:** Lesson 6 covered where these settings live; the spend consequence matters here. Most members never touch the picker, so if that default is the most capable model at a high effort level, it’s your most expensive configuration and the one most of your usage will run on. Setting a mid-range model as the default (organization-wide, or per role, as Lesson 6 set up), choosing a moderate default effort level, and capping effort for the whole organization or for a role’s routine work move more spend than most cap changes.
+
 - **Organization instructions as guidance at the point of use:** your organization instructions reach members inside the conversation, at the moment cost is incurred, rather than in a document they’d have to find. A few instructions that can help with consumption: keep answers to the short version unless the member asks for more; work from the files the task needs rather than everything attached; reserve the highest effort for work that needs it. This is soft steering that can shape Claude’s output, not a hard limit.
+
 - **Customizations as a reuse lever:** a skill loads only when a task calls for it, which is less token-intensive than re-sharing the prompt every time, and more consistent. Projects offer something similar: their instructions and files persist for everyone the project is shared with, though that context is present in each project conversation rather than loaded on demand.
+
 - **Member agentic usage habits:** with agentic work, a task started and left running keeps drawing from the pool even if its owner no longer manages the task. In Cowork, for example, scheduled tasks keep consuming on their cadence whether or not anyone is watching. Your admin levers here are broad ones: “Run Cowork in the cloud” (off by default on Enterprise plans) decides whether Cowork sessions can run on Anthropic’s infrastructure, and a member’s spend cap pauses their usage once they reach it. Members on the [unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization) are the exception: they run agentic work on Anthropic’s infrastructure even with that setting off. The fix is a member habit: scope the task, point it at the files that matter, and regularly review your scheduled tasks and delete the ones you no longer need — the same way you’d stop compiling a recurring report nobody reads.
 
 ## Reviewing before you raise
@@ -36,7 +41,9 @@ Spend caps set ceilings; these settings decide how fast your groups approach the
 Three habits keep spend managed instead of merely capped.
 
 1. **Question every increase:** before you approve a request, ensure that the extra spend is justified rather than a symptom.
+
 2. **Question every repeat, too:** a repeated raise on the same group’s cap can mean usage is growing, or it can mean the cap was set below what members actually need, which blocks real work rather than reducing underlying spend. The review’s job is to ask which is happening: adjust the settings when usage is the symptom and re-base the cap when the cap is.
+
 3. **Review the caps on a cadence, in both directions:** which members and groups are reaching their caps, and which are underutilizing, so you can pre-empt requests instead of reacting to them and make adjustments that better balance spend across the organization.
 
 ## Reading your spend
@@ -66,6 +73,7 @@ What is your spend-governance posture: where the defaults sit, how often you rev
 This decision is a judgment call, not a list of options. Two calls make it: how often you review, and whether any group’s spend needs its own review on top.
 
 1. **How often you review:** start monthly, because once the defaults are set, spend moves slowly, and a monthly pass over the analytics dashboard is enough to catch a trend while you still have levers to pull. Tighten to weekly or biweekly while the picture is still forming (e.g., during the first months of a rollout, a new surface or group coming online, a budget with no headroom, etc.) and stretch back out when the need for changes begins to plateau.
+
 2. **Whether a regulated group needs its own review:** a regulated group whose spend needs separate oversight should have its own review and its own owners, on top of whichever cadence the rest of the organization runs.
 
 ## 3 · If you change this later
@@ -77,8 +85,11 @@ The default model, the effort caps, and the review cadence are all settings you 
 When you’ve made the call, the default and effort caps live in your organization settings, the organization instructions live where you set them in Lesson 8, and the review runs off the analytics dashboard.
 
 - **[Claude Enterprise consumption guide](https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide)**: how usage is metered, plus Analytics chat, the Analytics API, and organization instructions: the reading behind every spend review.
+
 - **[How am I billed for my Enterprise plan?](https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan)**: how the bill is calculated, so a raise or a cut lands where you expect.
+
 - **[Manage model access for your organization](https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization)**: organization-wide and per-role model access and effort caps, the lever behind the model-mix habit.
+
 - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)**: buying, tracking, and topping up the credit pool.
 
 ## Lesson activity
@@ -92,6 +103,7 @@ Write down your organization-wide default model, default effort level, and per-m
 ## Downloads
 
 - Work-along companion (Word)The editable Word version of the rollout plan you fill in lesson by lesson.[Download](https://academy.claude.com/assets/content/fd001d260f6d1b7b/work-along-companion.docx)
+
 - Work-along companion (PDF)The same rollout plan as a fillable PDF.[Download](https://academy.claude.com/assets/content/0d2d1869d53330fd/work-along-companion.pdf)
 
 ## What’s next

@@ -68,7 +68,9 @@ The critical invariant is that every tool_use block from an assistant turn must 
 A tool schema has three parts, including name, description, and input_schema. The description determines whether Claude selects the tool correctly or not.
 
 1. **Name:** A short identifier that should be specific. For example, `get_account_balance` is more useful to Claude than `get_data`.
+
 2. **Description:** A critical part that Claude reads to decide whether a tool is required or not. You should always write the description in two parts, including when to and when not to use the tool: A description that says "use this to find information" will cause wrong selections because Claude cannot distinguish it from any other tool that retrieves something. A description that says "use this to retrieve the current balance for a specific account ID and do not use this for transaction history" gives Claude an exclusion condition to work with and is appropriately descriptive.
+
 3. **input_schema:** Defines the parameters (the inputs your tool function accepts) using JSON Schema. You should mark parameters as required when Claude requires them to call the tool correctly. You can mark parameters as optional when the tool can operate without them. Overlapping parameter types between tools is the most common source of wrong-tool calls.
 
 ## Decision table: Schema design choices
@@ -116,6 +118,7 @@ One practical implication worth noting: MCP servers add tool definitions to the 
 If you are using the API MCP Connector, you control loading cost through an `mcp_toolset` object in the tools array. The `mcp_toolset` carries a `default_config` block that applies to every tool on the server, and you can override individual tools through configs keyed by tool name. Two settings matter for context cost:
 
 - The `defer_loading` boolean, set inside `default_config` or a per-tool entry in configs, delays loading a tool definition until the model needs it, which reduces upfront context cost when you connect a server with a large tool list.
+
 - The `enabled` boolean turns individual tools on or off, so you can register a server but expose only the tools you want the model to see. The MCP Connector requires the `mcp-client-2025-11-20` beta header to be set on the request.
 
 Without that header, the mcp_toolset configuration will not apply as described here.

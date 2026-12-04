@@ -20,11 +20,15 @@ This module is about making that choice well. The anchoring competency from the 
 
 ## By the end of this module, you will be able to:
 
-- 1Apply Claude to analyze requirements and use cases.
-- 2Leverage Claude for research, planning, and process optimization.
-- 3Use Claude to support solution design, development, and iteration.
-- 4Integrate Claude into existing workflows to augment or redesign them.
-- 5Communicate Claude's value and limitations to stakeholders accurately.
+- Apply Claude to analyze requirements and use cases.
+
+- Leverage Claude for research, planning, and process optimization.
+
+- Use Claude to support solution design, development, and iteration.
+
+- Integrate Claude into existing workflows to augment or redesign them.
+
+- Communicate Claude's value and limitations to stakeholders accurately.
 
 The deal in this module
 

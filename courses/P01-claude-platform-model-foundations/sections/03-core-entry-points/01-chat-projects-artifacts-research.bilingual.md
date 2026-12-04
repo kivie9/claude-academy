@@ -34,12 +34,18 @@
 
 > **EN:**
 > - **Standing instructions:** what Claude should know and do consistently across every conversation in this space
-> - **Knowledge base:** documents, policies, and reference files uploaded once so Claude can draw on them without re-uploading each session
-> - **Conversation history:** each Project maintains its own conversation list, separate from your global conversation history. Conversations within a Project share the Project's instructions and knowledge base, but they do not share context with each other.
 
 **VI:** - **Chỉ dẫn cố định (Standing instructions):** những gì Claude cần biết và thực hiện nhất quán trong mọi cuộc hội thoại thuộc không gian này
-- **Kho tri thức (Knowledge base):** tài liệu, chính sách và tệp tham chiếu chỉ cần tải lên một lần để Claude sử dụng mà không phải tải lại ở mỗi phiên
-- **Lịch sử hội thoại:** mỗi Project duy trì danh sách hội thoại riêng, tách biệt với lịch sử hội thoại chung của bạn. Các cuộc trò chuyện trong cùng một Project dùng chung chỉ dẫn và kho tri thức của Project đó, nhưng không tự chia sẻ ngữ cảnh trực tiếp giữa các đoạn chat với nhau.
+
+> **EN:**
+> - **Knowledge base:** documents, policies, and reference files uploaded once so Claude can draw on them without re-uploading each session
+
+**VI:** - **Kho tri thức (Knowledge base):** tài liệu, chính sách và tệp tham chiếu chỉ cần tải lên một lần để Claude sử dụng mà không phải tải lại ở mỗi phiên
+
+> **EN:**
+> - **Conversation history:** each Project maintains its own conversation list, separate from your global conversation history. Conversations within a Project share the Project's instructions and knowledge base, but they do not share context with each other.
+
+**VI:** - **Lịch sử hội thoại:** mỗi Project duy trì danh sách hội thoại riêng, tách biệt với lịch sử hội thoại chung của bạn. Các cuộc trò chuyện trong cùng một Project dùng chung chỉ dẫn và kho tri thức của Project đó, nhưng không tự chia sẻ ngữ cảnh trực tiếp giữa các đoạn chat với nhau.
 
 > **EN:**
 > Projects solve the most common productivity drain in AI-assisted professional work: re-explaining the same background every session. Set the context once in the Project's standing instructions and knowledge base. Every conversation that follows starts with that context already in place.

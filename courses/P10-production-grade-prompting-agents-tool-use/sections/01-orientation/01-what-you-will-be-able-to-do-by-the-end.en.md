@@ -14,14 +14,21 @@ Each topic in this module addresses a specific failure mode that is frequently o
 
 ## By the end of this module, you will be able to:
 
-- 1Write production-ready prompts using system prompts, XML tags, few-shot examples, and output constraints, and diagnose why a prompt underperforms when first-pass results miss the mark.
-- 2Decide when to enable extended thinking, calibrate its effort setting, and handle thinking blocks correctly across tool-use turns.
-- 3Define and implement a tool schema that Claude selects correctly, construct the tool-use loop, handle multi-turn message blocks, and distinguish when to use a single tool call versus multiple parallel calls.
-- 4Consume a streamed response, assemble streamed events into complete content blocks, and recover cleanly when a stream is interrupted partway through.
-- 5Apply context engineering techniques including managing the context window, compacting, clearing history between tasks, and subagent handoffs, to keep multi-turn agent sessions within budget without losing task continuity.
-- 6Build a production agent by choosing between workflow and agent patterns, wiring tools and context into a working loop, selecting a wiring path that fits your deployment constraints, and adding Human-in-the-loop (HITL) checkpoints where actions are irreversible.
-- 7Manage agent memory across sessions using persistent storage patterns and choosing the right memory scope so that agent state survives across turns without inflating context cost.
-- 8Send images and PDFs to Claude using the correct message block structure, apply the Files API for reusable assets, and submit high-volume workloads using the Message Batches API so they complete asynchronously.
+- Write production-ready prompts using system prompts, XML tags, few-shot examples, and output constraints, and diagnose why a prompt underperforms when first-pass results miss the mark.
+
+- Decide when to enable extended thinking, calibrate its effort setting, and handle thinking blocks correctly across tool-use turns.
+
+- Define and implement a tool schema that Claude selects correctly, construct the tool-use loop, handle multi-turn message blocks, and distinguish when to use a single tool call versus multiple parallel calls.
+
+- Consume a streamed response, assemble streamed events into complete content blocks, and recover cleanly when a stream is interrupted partway through.
+
+- Apply context engineering techniques including managing the context window, compacting, clearing history between tasks, and subagent handoffs, to keep multi-turn agent sessions within budget without losing task continuity.
+
+- Build a production agent by choosing between workflow and agent patterns, wiring tools and context into a working loop, selecting a wiring path that fits your deployment constraints, and adding Human-in-the-loop (HITL) checkpoints where actions are irreversible.
+
+- Manage agent memory across sessions using persistent storage patterns and choosing the right memory scope so that agent state survives across turns without inflating context cost.
+
+- Send images and PDFs to Claude using the correct message block structure, apply the Files API for reusable assets, and submit high-volume workloads using the Message Batches API so they complete asynchronously.
 
 *This module is for the Developer who is ready to use Claude to take a prototype and turn it into a full production system that holds up during real usage. You are practical, code-forward, and pattern-oriented. This module assumes you are already comfortable writing code; it does not teach programming fundamentals, and it is not about using Claude casually in a chat window. It teaches the engineering decisions around the model: how to structure prompts, define tools, handle streaming safely, manage context and memory, and build agent loops that stay reliable, affordable, and controllable once deployed.*
 

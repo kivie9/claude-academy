@@ -17,10 +17,15 @@ You've already met a few of these modes. Every time you hit shift-tab, you cycle
 Here's the full set. Each mode draws a different line between what runs freely and what needs your sign-off.
 
 - **Manual** reads only, without prompting. Everything else asks first.
+
 - **Accept edits** runs reads, file edits, and common file system bash commands without asking. This is for iterating on code that you review after the fact.
+
 - **Plan** researches and proposes changes without editing anything. Reads run freely, and when auto mode is available, auto's classifier reviews the commands Claude runs to explore and lets the approved ones run without a prompt.
+
 - **Auto** accepts everything, with a separate classifier model reviewing most actions before they run.
+
 - **Don't ask** allows file reads inside your working directories and pre-approved tools. Anything that would prompt is auto-denied.
+
 - **Bypass permissions** skips all checks. This is the equivalent of the dangerously-skip-permissions flag. Only run it inside an isolated container or virtual machine.
 
 ## Cycling with shift-tab
@@ -34,8 +39,11 @@ Auto is the hands-off mode. Claude runs on its own, but before most actions exec
 Here's the kind of thing it's designed to block:
 
 - Production deploys and migrations
+
 - Force pushing, or piping downloaded code straight into a shell
+
 - Sending sensitive data to external endpoints
+
 - Irreversibly destroying files that existed before the session
 
 And it waves through the everyday work: local edits in your project, installing dependencies from your lock file, read-only requests, and pushing to your own branch.
@@ -47,6 +55,7 @@ The classifier checks intent, not correctness. It won't catch whether the code a
 That's why you pair auto mode with a stop hook that runs your tests. The two work together:
 
 - Auto mode watches what Claude is *trying* to do while it runs.
+
 - The stop hook confirms the code actually runs once Claude finishes.
 
 One guards intent before most actions, the other guards correctness after. Auto mode's guardrails are still evolving, so check the docs for the current block and allow lists.
@@ -60,7 +69,9 @@ Don't ask is the right move whenever no human is around to approve prompts: CI p
 There are several permission modes, and you reach the everyday ones by cycling shift-tab. To sum it up:
 
 - **Auto** is the hands-off mode. The classifier checks intent before most actions, and a stop hook checks correctness after.
+
 - **Don't ask** covers unattended pipelines where no one is there to approve.
+
 - **Bypass permissions** belongs only inside isolated containers and VMs.
 
 Pick the mode that fits what you're doing, and let Claude run at that level.

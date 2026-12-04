@@ -9,5 +9,7 @@
 By the end of this lesson you'll be able to:
 
 - *Answer a client who asks whether to switch to Claude Fable 5.1: what to move, what to keep, and what to test first*
+
 - *Name which of a client's model decisions to revisit for Claude Fable 5.1, and which to keep*
+
 - *Say which evals you will run before a migration, and where to point a client on data retention*

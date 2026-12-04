@@ -21,12 +21,18 @@
 
 > **EN:**
 > - **Inline.** For conversational responses you will act on within the chat. Quick, contextual, not meant to be a standalone artifact.
-> - **Artifacts.** For documents and code: a separate, editable block you will refine and reuse. The right home for a deliverable rather than a reply.
-> - **Structured formats.** For data: tables and defined schemas that downstream tools or readers can consume directly.
 
 **VI:** - **Inline (Nội tuyến).** Dùng cho các câu trả lời hội thoại bạn sẽ xử lý tiếp ngay trong khung chat. Nhanh, bám sát ngữ cảnh, không nhằm làm tài liệu độc lập.
-- **Artifacts.** Dùng cho tài liệu và mã nguồn: một khối riêng biệt có thể chỉnh sửa để bạn tinh chỉnh và tái sử dụng. Đây là nơi phù hợp cho sản phẩm bàn giao thay vì một câu trả lời lướt qua.
-- **Định dạng có cấu trúc (Structured formats).** Dùng cho dữ liệu: các bảng biểu và lược đồ định nghĩa sẵn để công cụ phía sau hoặc người đọc sử dụng trực tiếp.
+
+> **EN:**
+> - **Artifacts.** For documents and code: a separate, editable block you will refine and reuse. The right home for a deliverable rather than a reply.
+
+**VI:** - **Artifacts.** Dùng cho tài liệu và mã nguồn: một khối riêng biệt có thể chỉnh sửa để bạn tinh chỉnh và tái sử dụng. Đây là nơi phù hợp cho sản phẩm bàn giao thay vì một câu trả lời lướt qua.
+
+> **EN:**
+> - **Structured formats.** For data: tables and defined schemas that downstream tools or readers can consume directly.
+
+**VI:** - **Định dạng có cấu trúc (Structured formats).** Dùng cho dữ liệu: các bảng biểu và lược đồ định nghĩa sẵn để công cụ phía sau hoặc người đọc sử dụng trực tiếp.
 
 ## Code execution as the verified-output path
 ## Code Execution như lộ trình cho đầu ra đã kiểm chứng

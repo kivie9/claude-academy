@@ -102,6 +102,9 @@ The snippets above fit into Meridian's loop below. The script has already set up
 ## Key takeaways
 
 - Run every tool call in a response, and run them at the same time when they don't depend on each other.
+
 - Send back one `tool_result` for each tool call, and put them all in one user message.
+
 - Don't send each result in its own message, because that reduces parallel tool use.
+
 - Send a failure back as a result with `is_error: true`, so one bad tool call doesn't stop the loop.

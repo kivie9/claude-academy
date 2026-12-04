@@ -63,7 +63,8 @@ const OPEN_CLAUDE_RE = /^\[([^\]]+)\]\((https:\/\/claude\.ai\/new[^)]*)\)$/i;
 const PRO_TIP_RE = /^Pro[- ]?tip$/i;
 const ARROW_RE = /^[↓→]$/;
 
-const OBJECTIVES_RE = /^(what you['’]ll learn|in this lesson|learning objectives)/i;
+const OBJECTIVES_RE =
+  /^(what you['’]ll learn|in this lesson|learning objectives|by the end of this (module|lesson))/i;
 const TAKEAWAYS_RE = /^(key takeaways|recap|the bottom line|summary)$/i;
 const REFLECTION_RE =
   /^(lesson reflection|exercises?|lesson activity|try it( now)?|put it into practice|before you move on)/i;

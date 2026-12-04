@@ -21,7 +21,9 @@ The key part is that the infrastructure is Anthropic's. There's no machine of yo
 A scheduled task doesn't need a schedule. It can fire on a few kinds of triggers:
 
 - A cron schedule, like every morning at 9am.
+
 - An HTTP POST to its API endpoint, so your own code can kick it off.
+
 - A GitHub event, like a new pull request landing.
 
 Anything that's the same prompt on a recurring trigger is a good fit. A morning dependency audit. A PR triager that fires when a new pull request comes in. A daily scan of your Sentry tickets to figure out what's most urgent.
@@ -43,7 +45,9 @@ Same idea, either entry point. Pick whichever fits your flow.
 Before you lean on cloud scheduled tasks for anything important, keep these three limits in mind.
 
 - **Cloud scheduled tasks are a research preview.** Behavior and limits will keep moving, so don't be surprised if things change.
+
 - **A recurring schedule runs at most hourly.** If you need something more frequent, a cloud scheduled task isn't the tool.
+
 - **Runs start from a fresh clone of your default branch and push to a `claude/` branch, unless your prompt names another branch.** When a GitHub pull request event triggers the run, the pull request's repository starts from the pull request's head commit instead, as long as it's the first repository in the scheduled task. To control which branches a run can push to, use branch protection rules or rulesets on GitHub. GitHub applies them to the GitHub access you connected, so a rule your access can bypass won't block the push.
 
 ## Headless mode: when you need your own environment
@@ -92,7 +96,9 @@ The last step on the spectrum is the Agent SDK. This gets you a library that emb
 Both languages expose a `query` function and the same primitives as the CLI. You pass a prompt plus options, like:
 
 - `allowedTools` to control what Claude can do,
+
 - a system prompt,
+
 - and a permission mode.
 
 Then you iterate over the messages Claude streams back and handle them however your app needs. It's the same engine as the CLI, just callable from inside your product.
@@ -102,8 +108,11 @@ Then you iterate over the messages Claude streams back and handle them however y
 Here's the quick decision guide:
 
 - **Cloud scheduled tasks** are the default for repeat work. They run on Anthropic's infrastructure with nothing for you to host.
+
 - **Headless mode with `-p`** is for when the job needs your pipeline and you want to pipe data through a script.
+
 - **`--bare`** is for when CI needs the same setup on every machine.
+
 - **The Agent SDK** is for when the work belongs inside your own product.
 
 Start with cloud scheduled tasks. Drop down the spectrum only when the job needs the extra control.

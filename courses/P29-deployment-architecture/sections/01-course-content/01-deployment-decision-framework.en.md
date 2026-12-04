@@ -21,7 +21,9 @@ Why this decision is hard to reverse
 Where the client's Claude Code traffic runs determines who bills them, how users authenticate, where usage data lands, and which features exist at all.
 
 - **Procurement** signs against the billing route
+
 - **Security** reviews the auth model
+
 - **Finance** builds chargeback on the cost-tracking surface
 
 Reversing the path after rollout means re-running all three workstreams, which is why on a standard 30-day activation this recommendation lands in **pre-kickoff**, the two weeks before Day 0, alongside the security questionnaire and org-level setup, not in a mid-engagement change request. Treat it the way you'd treat a platform selection in any modernization engagement: a one-way door unless someone pays to walk back through it.
@@ -121,6 +123,7 @@ The client's perimeter, the client's tooling
 Traffic and billing inside infrastructure the client already governs. IAM they already audit, cost tooling finance already uses, commitments procurement already signed. The cost: no bundled Claude on the web, no ZDR, and a handful of capability gaps you will flag in Lesson 3.2. Two consequences hit the activation directly:
 
 - **Own model version pinning:** unpinned aliases resolve to defaults that can lag new releases or break users when a model isn't enabled in their account yet; pin versions in managed settings before rollout
+
 - **Build the usage dashboard:** cost reporting gets assembled from Cost Explorer, GCP Billing, or Azure Cost Management, or centralized through the gateway pattern in Lesson 3.4
 
 Claude for Enterprise direct
@@ -140,8 +143,11 @@ Enterprise direct
 Identity is the long pole
 
 - **Configure** SSO and domain capture with the client's IdP team
+
 - **Map** seat list and role assignments
+
 - **Apply** managed policy settings
+
 - **Submit** ZDR enablement request to the Anthropic account team if required; it is confirmed per organization
 
 Amazon Bedrock
@@ -149,8 +155,11 @@ Amazon Bedrock
 Account plumbing, mostly same-day
 
 - **Submit** use-case form per AWS account (access is immediate)
+
 - **Create** IAM policy for model invocation and inference profiles
+
 - **Enable** Claude models in target regions
+
 - **Pin model IDs** in shared settings before anyone installs
 
 Google Vertex AI
@@ -158,8 +167,11 @@ Google Vertex AI
 File the access request on Day 1
 
 - **Enable** Vertex AI API on the project
+
 - **Request** Claude access in Model Garden (approval can take **24 to 48 hours**)
+
 - **Confirm** quota in the target region
+
 - **Pin** model IDs in shared settings
 
 The approval wait is the reason this can't start the week of kickoff.
@@ -169,8 +181,11 @@ Microsoft Foundry
 Provision deployments, fix the versions
 
 - **Provision** Foundry resource
+
 - **Create** Claude model deployments with **fixed versions** rather than auto-update
+
 - **Agree** Entra ID roles or API key handling with the identity team
+
 - **Pin** deployment names in settings
 
 Next: **Scenario: make the call**

@@ -11,7 +11,9 @@
 In this lesson
 
 - Explain what a model is, and why the model a task runs on changes its cost
+
 - Answer "Which model should we start on?"
+
 - Explain what an agent is, and why agents make usage grow
 
 Customers will ask which model to start on, and why some AI work costs more than other work. To answer, you need to know what a model and an agent are.

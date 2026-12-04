@@ -15,6 +15,7 @@ Beyond memory scope, the blueprint groups several agent design patterns under th
 Memory scope sets what an agent knows when a new session starts. Making the wrong choice has two failure modes, and they pull in opposite directions:
 
 - Too much state in-context inflates every API call, because the model re-reads the full conversation on every turn and the bill scales with session length.
+
 - Too little state in-persistent storage strips the agent of memory across sessions, because anything not written down disappears the moment the conversation ends.
 
 | Scope | What persists | Cost | When to use | What you lose |

@@ -13,7 +13,9 @@ A control that screens requests can fail the same way any dependency fails. It c
 A guarded request path has a few decision points, each answering a different question.
 
 - **Input screening** runs before the model call and decides whether the request should reach the model at all.
+
 - **Output screening** runs before the response reaches the user and decides whether what the model produced is safe to return.
+
 - **Tool-call authorization** runs before any action with side effects, such as sending an email, writing to a database, or issuing a refund, and determines whether this caller may perform this action in this context.
 
 Because they sit at different points and check different things, a control at one place does nothing for the others, which is why a single filter cannot cover the whole path.

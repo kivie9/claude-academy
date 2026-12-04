@@ -30,15 +30,24 @@
 ## Sau khi hoàn thành học phần này, bạn sẽ có thể:
 
 > **EN:**
-> - 1Create effective prompts for business and technical tasks using a repeatable component structure.
-> - 2Apply task decomposition techniques to structure complex, multi-part requests.
-> - 3Iterate prompts diagnostically to improve output quality.
-> - 4Adapt prompting strategy to the task type: analysis, research, drafting, or brainstorming.
+> - Create effective prompts for business and technical tasks using a repeatable component structure.
 
-**VI:** - 1. Tạo các prompt hiệu quả cho tác vụ kinh doanh và kỹ thuật bằng cấu trúc thành phần có thể lặp lại.
-- 2. Áp dụng kỹ thuật phân rã tác vụ (task decomposition) để tổ chức các yêu cầu phức tạp, nhiều phần.
-- 3. Lặp lại và tinh chỉnh prompt theo hướng chẩn đoán nguyên nhân để nâng cao chất lượng đầu ra.
-- 4. Điều chỉnh chiến lược viết prompt theo từng loại tác vụ: phân tích, nghiên cứu, soạn thảo hoặc động não (brainstorming).
+**VI:** - Tạo các prompt hiệu quả cho tác vụ kinh doanh và kỹ thuật bằng cấu trúc thành phần có thể lặp lại.
+
+> **EN:**
+> - Apply task decomposition techniques to structure complex, multi-part requests.
+
+**VI:** - Áp dụng kỹ thuật phân rã tác vụ (task decomposition) để tổ chức các yêu cầu phức tạp, nhiều phần.
+
+> **EN:**
+> - Iterate prompts diagnostically to improve output quality.
+
+**VI:** - Lặp lại và tinh chỉnh prompt theo hướng chẩn đoán nguyên nhân để nâng cao chất lượng đầu ra.
+
+> **EN:**
+> - Adapt prompting strategy to the task type: analysis, research, drafting, or brainstorming.
+
+**VI:** - Điều chỉnh chiến lược viết prompt theo từng loại tác vụ: phân tích, nghiên cứu, soạn thảo hoặc động não (brainstorming).
 
 > **EN:**
 > The deal in this module

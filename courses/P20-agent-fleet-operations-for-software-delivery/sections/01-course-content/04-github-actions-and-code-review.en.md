@@ -19,7 +19,9 @@ An Owner of your Claude organization enables it from the Claude Code admin setti
 From there the Owner installs the Claude GitHub app, picks which repos it watches, and decides when it runs. If the Owner isn't also an owner of the GitHub organization, one has to install and link the app first. You have a few choices for timing:
 
 - Once when a PR opens
+
 - On every push to the PR
+
 - Only when someone comments `@claude review`
 
 Once it's on, everything runs on Anthropic's infrastructure. A set of review agents analyzes the diff against your full codebase, not just the changed lines in isolation. Then it posts findings as inline comments on the specific lines, tagged by severity, with a summary table in the check run.
@@ -33,7 +35,9 @@ The nice part is it deduplicates and ranks the findings. So instead of a wall of
 A couple of things to keep in mind about the boundaries here:
 
 - It never approves or blocks the PR. The judgment call stays with a human. Claude flags things; you decide.
+
 - It doesn't push fixes. The service posts findings only.
+
 - It's available on Team and Enterprise plans.
 
 Since the service only posts findings, acting on one is your move: fix the code and push. To check your fix before you push, run `/code-review` from your own terminal. It runs its own review of your diff, and its `--fix` flag applies that review's findings to your working tree.
@@ -47,10 +51,15 @@ Setup starts inside Claude Code. Run the `/install-github-app` command. You'll n
 The action itself is `anthropics/claude-code-action@v1`. Here are the inputs you'll actually use:
 
 - `anthropic_api_key` — required when the run calls the Claude API, unless you authenticate with `claude_code_oauth_token` (from a Claude subscription) or with workload identity federation (set up through a Claude Console service account, so no stored secret). Not used with the cloud providers below.
+
 - `github_token` — optional. Leave it out and the action authenticates as the Claude GitHub app you installed at setup. Pass a token only to override that.
+
 - `trigger_phrase` — what the action listens for in comments. Defaults to `@claude`.
+
 - `use_bedrock` / `use_vertex` / `use_foundry` — route the run through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry instead of the Claude API, signing in with your cloud account rather than an API key.
+
 - `prompt` — the instruction for an automated run. Set it and Claude runs on the event without waiting for a mention. Leave it out and the action waits for the trigger phrase.
+
 - `claude_args` — a string of CLI arguments passed straight through to Claude Code.
 
 ## A workflow that responds to @claude
@@ -78,7 +87,9 @@ When the action runs, you can watch it work through the steps in the Actions tab
 The `claude_args` line is where the fine-tuning happens. A few knobs worth knowing:
 
 - `--max-turns 5` puts a hard cap on the agent loop, so it can't run forever.
+
 - Permission mode. For an unattended job you'll want it to not stop and ask, since there's no one there to answer.
+
 - Allowed tools. Give the job exactly what it needs and nothing more. For a report, that means read-only.
 
 ## Which one should you use?
@@ -86,6 +97,7 @@ The `claude_args` line is where the fine-tuning happens. A few knobs worth knowi
 Here's the short version:
 
 - For PR reviews, take the managed path. Enable Code Review, let the GitHub app post inline findings, then fix the code and push.
+
 - Reach for the action when the job is more than review. Use `/install-github-app` for setup, one workflow for `@claude` mentions, one for cron, and all the tuning lives in `claude_args`.
 
 Start with the managed service. Move to the action the moment you need Claude to actually do something in CI, not just comment on it.

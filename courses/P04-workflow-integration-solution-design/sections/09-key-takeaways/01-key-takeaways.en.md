@@ -43,5 +43,7 @@ Sources
 All product behavior descriptions are based on claude.ai features as of June 2026. Feature availability and behavior should be verified against current Anthropic documentation at publish:
 
 - AI Fluency Framework: Delegation competency
+
 - Claude Help Center: Projects, Skills, code execution, and artifacts in workflows, [support.claude.com](https://support.claude.com)
+
 - Anthropic docs: building with Claude for analysis and planning, [platform.claude.com/docs](https://platform.claude.com/docs)

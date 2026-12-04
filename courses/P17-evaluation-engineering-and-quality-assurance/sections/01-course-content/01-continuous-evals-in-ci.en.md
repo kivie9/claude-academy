@@ -13,14 +13,19 @@ Depending on the use case, some teams may prefer to run these evals offline on a
 ## Getting started
 
 - **Prerequisites**: The `CLAUDE.md` and feedback loop (**Stage 4: Test**).
+
 - **Infrastructure**: CI that can run Claude Code non-interactively, and an API key with budget for eval runs.
 
 ## How to execute it
 
 1. The platform engineer collects 20 to 50 real tasks from recent work, each with its expected or accepted outcome.
+
 2. Write each task as an eval, meaning the prompt plus the checks that define acceptable (tests pass, lint clean, behavior unchanged, policy followed).
+
 3. The suite runs non-interactively in CI on a schedule and on any change to `CLAUDE.md`, skills, or hooks, since that configuration steers the agent and deserves the regression testing that code gets.
+
 4. Gate configuration changes on the results. A skill change that drops the pass rate gets reviewed before it merges.
+
 5. Each production incident gets an eval, written by the team that owned the incident, and stays in the suite as a regression test.
 
 ## What it looks like
@@ -207,4 +212,5 @@ Evals give QA a gate that keeps up with agent output. The pass-rate threshold is
 ## How to measure it
 
 - **Leading indicator**: The eval pass rate over time, reported by the suite on every run, and how long a production incident takes to become a permanent eval.
+
 - **Lagging indicator**: Regressions caught in CI compared with regressions found in production derived from the incident tracker.

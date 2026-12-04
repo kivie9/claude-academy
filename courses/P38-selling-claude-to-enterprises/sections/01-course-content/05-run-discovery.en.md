@@ -11,14 +11,19 @@
 In this lesson
 
 - Ask the questions that find use cases for Claude
+
 - Bring in the approvers, including security, legal, and IT, early
+
 - Answer early pricing questions about Claude Enterprise
 
 Customers usually start with pillar one before they move on to pillars two and three. So discovery looks for use cases in pillar one (smarter employees) or pillar two (faster processes). It ends with a list of pilot ideas and one or two picked for the pilot. To get there, your discovery should:
 
 1. Identify use cases for Claude
+
 2. Identify the approvers
+
 3. Confirm the timing and budget for the project
+
 4. Get the customer excited to do a pilot
 
 ## 1. Identify use cases for Claude

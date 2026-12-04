@@ -115,7 +115,9 @@ Sources
 All product and exam descriptions are based on the Anthropic Claude Associate blueprint (v1.3) and claude.ai features as of June 2026. Verify against current Anthropic documentation and the current Pearson exam specification at publish:
 
 - Anthropic Claude Associate certification blueprint and exam specification: confirm question count, section weights, and format before finalizing
+
 - AI Fluency Framework: Description, Discernment, Diligence, Delegation
+
 - Certification family: Claude Developer and Claude Architect path scope, confirm current boundary descriptions
 
 Disclaimer / Notice for Educational Content

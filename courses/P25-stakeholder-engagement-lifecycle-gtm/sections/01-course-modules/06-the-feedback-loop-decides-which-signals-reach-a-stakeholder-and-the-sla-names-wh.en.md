@@ -23,9 +23,13 @@ The feedback loop sits on top of observability to answer five questions:
 **Signals → Triage → Decide → Act → Review**
 
 - 1**Signals:** What is the system showing us?
+
 - 2**Triage:** What needs attention now, and what can wait?
+
 - 3**Decide:** Does the issue need a team fix, a stakeholder review, or no action?
+
 - 4**Act:** What correction, guardrail update, or escalation is required?
+
 - 5**Review:** Did the response work and does the rule need to change?
 
 Think of it like a control room in a train station. The sensors can tell you where the trains are late, but someone still must decide whether a delay is minor, whether passengers need to be informed, and whether the schedule needs to change. That judgment layer is what makes the system manageable instead of just measurable.
@@ -34,15 +38,19 @@ An SLA names three things, and the thresholds come from somewhere tangible.
 
 Once the feedback loop decides that something matters, the SLA defines what happens when it crosses the line. An SLA is a commitment that makes three things clear:
 
-- 1What are we measuring?
-- 2What counts as a breach?
-- 3What happens when a breach occurs?
+- What are we measuring?
+
+- What counts as a breach?
+
+- What happens when a breach occurs?
 
 The threshold should never be arbitrary. It should trace back to something tangible:
 
-- 1Latency should reflect the user experience expectation identified earlier
-- 2Availability should reflect how critical the deployment is to the business
-- 3Quality should reflect the eval results and acceptance criteria already established
+- Latency should reflect the user experience expectation identified earlier
+
+- Availability should reflect how critical the deployment is to the business
+
+- Quality should reflect the eval results and acceptance criteria already established
 
 That traceability matters because it keeps the SLA defensible. If the number cannot be tied to one of those sources, it is probably just a target someone chose because it sounded reasonable.
 

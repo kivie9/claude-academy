@@ -33,8 +33,11 @@ Admin Console
 What you can pull
 
 - Daily and weekly active users
+
 - Sessions per user over time
+
 - Org-level spend (per-user cost requires OTel)
+
 - Seat assignment and utilization rate
 
 OTel Pipeline
@@ -48,8 +51,11 @@ OTel Pipeline
 Key metrics available
 
 - **session.count** and **active_time.total**
+
 - **lines_of_code.count** and **commit.count**
+
 - **pull_request.count**
+
 - **cost.usage** and **token.usage**
 
 **Analytics Chat** is also available in the Admin Console — a conversational interface for querying usage data without writing reports or exporting CSVs. Ask "which teams had the highest session counts last week?" directly in the console. It surfaces the same underlying data as the Analytics dashboard; the interface is what changes.

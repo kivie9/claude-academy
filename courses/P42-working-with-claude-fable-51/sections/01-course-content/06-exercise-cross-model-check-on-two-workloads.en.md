@@ -23,8 +23,11 @@ For escalation summaries we recommend Claude Haiku 4.5 as the default: on well-s
 ### By the end you will be able to
 
 - Run the four-step cross-model check end to end on a real task with your own key
+
 - Apply the decision rule (fastest model that clears every criterion wins, ties go down) and explain it
+
 - Recognize the task shape where Fable 5.1 separates from the rest of the lineup, and say on which criteria
+
 - Read two scorecards and say which model each workload calls for, and on which criteria
 
 ## Task 0 · Files and a one-model smoke test
@@ -67,9 +70,7 @@ Thanks both. @Priya the attached log is dated Tue 23:10 rather than Wed. Can you
 which night it ran? @Dana noted on the May starters. Customer is on the Growth plan
 per the account record, though Dana's signature says "Enterprise pilot".
 ```
-
 1. Save this as `check.py`. It is the check from [The cross-model check](/working-with-claude-fable-51/488099) as a script, with two conveniences: it takes the thread file as an argument, and an optional second argument to run a single model.
-
 ```
 import sys, time, anthropic
 client = anthropic.Anthropic()
@@ -106,7 +107,6 @@ if __name__ == "__main__":
     path = sys.argv[1]; only = sys.argv[2] if len(sys.argv) > 2 else None
     check(path, [m for m in CANDIDATES if not only or only in m])
 ```
-
 1. Smoke test on one cheap model: `python check.py thread_a.txt haiku`
 
 **Expected output**
@@ -132,6 +132,7 @@ If something looks wrong
 **Checkpoint**: you are done with this task when:
 
 - Both thread files saved
+
 - One Haiku run printed five numbered items and `stop: end_turn`
 
 ## Task 1 · Score one response together (worked example)
@@ -161,7 +162,9 @@ Be this strict for every cell that follows. The check only works if "pass" means
 **Predict first** (write it down): the cheapest model that will pass all five on A, and which criterion, if any, will separate the models.
 
 1. Run all four: `python check.py thread_a.txt` (most of the wait is the Fable call).
+
 2. Score each response into the Workload A scorecard below. Copy latency and out-tokens from each header line.
+
 3. Read the "Clears the bar?" row. Apply the rule: fastest model with a Yes wins A.
 
 **What to notice.** If more than one model clears the bar, look at the latency and token spread between them. That gap, multiplied by a client's volume, is the number from the usage report in [Where it fits](/working-with-claude-fable-51/488097). If a big model's prose reads nicer, check whether "nicer" was one of your five criteria (it was not).
@@ -186,6 +189,7 @@ Common on A: everything passes, or one model fails C5 by naming a plan tier. Bot
 **Checkpoint**: you are done with this task when:
 
 - Four responses scored for A, latency and tokens filled in
+
 - A winner for A by the decision rule, and whether your prediction held
 
 ## Task 3 · Workload B, where the emails disagree (you score, harder)
@@ -197,7 +201,9 @@ Before you run, read thread B once more and answer for yourself: did the re-sync
 The criteria are the same five, read against B. The scorecard spells out what pass means here.
 
 1. **Predict**: cheapest model to pass all five on B. Then run: `python check.py thread_b.txt`
+
 2. Score into the **Workload B** scorecard. Be as strict as Task 1.
+
 3. Apply the rule again. Then compare the two winners.
 
 **What to notice.** Where models fail on B it is almost always C1 (the summary restates "SSO is broken" when the real problem is that the customer's own teams disagree about whether the fix has been applied) or C5 (the answer picks Growth or Enterprise when the thread only supports "disputed"). Note *which* models fail *which* criteria, because that pattern is your evidence. [Where it fits](/working-with-claude-fable-51/488097) put ambiguous, contradictory inputs at the top of the lineup. This is where you check that against your own run.
@@ -222,7 +228,9 @@ Ask: if Tier 2 read only this summary sentence, would they know the first thing 
 **Checkpoint**: you are done with this task when:
 
 - Four responses scored for B
+
 - A winner for B (or 'none cleared the bar', which is also a result)
+
 - One sentence on which criteria separated the models on B
 
 ## Test your understanding
@@ -242,7 +250,9 @@ Because the gap between your prediction and the result is the thing you are cali
 ## Stretch (optional)
 
 - **Effort as a fifth column.** Run B once more on Fable 5.1 with the medium effort setting you used in the previous exercise's Task 3, and score it as a fifth column. Does it hold C1 and C5 at lower latency? [Make it yours](/working-with-claude-fable-51/488103) asks you to test the effort setting as well as the model.
+
 - **Your own workload.** Swap in two real, scrubbed inputs from a client (one clean, one messy), write five criteria for them, and run the check. That scorecard is the one to bring to the account.
+
 - **Build the router.** Write the "do these messages disagree?" pre-check as a Haiku call that returns yes/no, and measure what it costs to put in front of every thread.
 
 ## Clean up and cost
@@ -252,7 +262,9 @@ Nine requests (1 smoke + 4 + 4), ~400 tokens in and 150 to 250 out each: well un
 ## Recap
 
 - **Run the check.** Criteria first, only the model changed, quality plus latency plus tokens, on two real-shaped workloads.
+
 - **Apply the rule.** You picked a winner per workload by "fastest that clears the bar," and noticed when instinct argued with it.
+
 - **Know the Fable 5.1 shape.** You have seen which criteria separate the lineup when inputs conflict, on your own run.
 
 ### What's next

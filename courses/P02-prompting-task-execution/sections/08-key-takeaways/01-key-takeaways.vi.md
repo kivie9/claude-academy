@@ -45,5 +45,7 @@ Nguồn tham khảo
 Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:
 
 - Tài liệu Anthropic: tổng quan prompt engineering và các thực hành tốt nhất, [platform.claude.com/docs](https://platform.claude.com/docs)
+
 - AI Fluency Framework: năng lực Description, nền tảng cấu trúc cho việc viết prompt
+
 - Claude Help Center: Code Execution cho tính toán có kiểm chứng, [support.claude.com](https://support.claude.com)

@@ -10,11 +10,15 @@ The last three modules took you from a business problem to a designed, integrate
 
 This module covers that work. By the end you will be able to:
 
-- 1Run a structured discovery conversation with a non-technical stakeholder and translate what you learn into architectural requirements and documented assumptions, so the design traces back to the business case rather than to your own technical preference.
-- 2Present an architectural tradeoff in terms a business stakeholder can action on by pairing each choice with a cost, a risk, and what a reversal would take, so executive and procurement reviews reach a decision instead of stalling.
-- 3Build and operate a stakeholder feedback loop across the deployment lifecycle naming what triggers review, what an SLA breach requires, and when to iterate versus re-architect, with governance checkpoints built into the same loop.
-- 4Partner Track[Partner-Track Relevant, not tested by the Architect exam; retained for partner-track learners] Lead the Architect's role in a partner go-to-market motion through discovery, a scenario-based demo, technical objection handling, and joint scoping with the Anthropic Applied AI team, so an enterprise opportunity does not stall on questions only you can answer.
-- 5Select the deployment entry point and cross-platform strategy for a multi-platform production system comparing the direct API, Bedrock, Vertex, and third-party routes on latency, compliance, and cost, and then produce an outcome document that makes the value legible to a non-technical sponsor and reusable as partner IP.
+- Run a structured discovery conversation with a non-technical stakeholder and translate what you learn into architectural requirements and documented assumptions, so the design traces back to the business case rather than to your own technical preference.
+
+- Present an architectural tradeoff in terms a business stakeholder can action on by pairing each choice with a cost, a risk, and what a reversal would take, so executive and procurement reviews reach a decision instead of stalling.
+
+- Build and operate a stakeholder feedback loop across the deployment lifecycle naming what triggers review, what an SLA breach requires, and when to iterate versus re-architect, with governance checkpoints built into the same loop.
+
+- Partner Track[Partner-Track Relevant, not tested by the Architect exam; retained for partner-track learners] Lead the Architect's role in a partner go-to-market motion through discovery, a scenario-based demo, technical objection handling, and joint scoping with the Anthropic Applied AI team, so an enterprise opportunity does not stall on questions only you can answer.
+
+- Select the deployment entry point and cross-platform strategy for a multi-platform production system comparing the direct API, Bedrock, Vertex, and third-party routes on latency, compliance, and cost, and then produce an outcome document that makes the value legible to a non-technical sponsor and reusable as partner IP.
 
 The work maps onto the sections that follow:
 

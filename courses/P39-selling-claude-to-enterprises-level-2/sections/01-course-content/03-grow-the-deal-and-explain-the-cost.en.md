@@ -11,7 +11,9 @@
 In this lesson
 
 - Find more opportunities for Claude around the customer's first use case
+
 - Explain the two parts of Claude Enterprise pricing, seats and usage
+
 - Explain what makes usage cost go up or down, without guessing a number
 
 One use case usually leads to more work, and as the work grows, the customer will ask what it costs. In *Show where Claude sits and what it connects to*, the bank's software sends each email to Claude, Claude drafts a reply, and a rep checks it. Because Claude runs the process and a person checks the result, it's pillar two (faster processes). Most customers start with pillar one (smarter employees). This bank started with its inbox, so its next opportunities are likely to be pillar one work around it. *Expand within the customer* covers the next teams and processes.
@@ -45,7 +47,9 @@ Seats are a great way to get in the door and get your customer comfortable with 
 When the customer asks what usage will cost, don't guess. Ask the Anthropic account team for an estimate, and have the customer track usage during the pilot, so real numbers replace the estimate before a wider rollout. You can still explain, in plain terms, what makes the cost of usage, or of the Claude API, go up or down:
 
 - **How hard the work is.** Simple, high-volume work like sorting emails runs on a smaller, cheaper model. Harder work needs a larger model, which costs more. For example, reading a 100-page loan agreement and spotting which terms break the bank's lending rules takes careful reasoning across the whole document. For more, see [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model).
+
 - **How much Claude reads and writes.** Usage is billed by how much text Claude reads and writes, so reading and replying to a short email costs much less than reviewing a 200-page contract.
+
 - **How often it runs, and how many steps it takes.** One email is inexpensive. Thousands a week cost more. When Claude works as an agent, each step is more work, so a process with many steps costs more than a single reply.
 
 Customers also choose who they buy from and how they pay for usage:

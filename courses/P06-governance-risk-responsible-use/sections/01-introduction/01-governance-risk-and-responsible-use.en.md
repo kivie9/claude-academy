@@ -14,10 +14,13 @@ That is the framing for this module: governance is a practitioner skill. The pol
 
 ## By the end of this module, you will be able to:
 
-- 1Identify appropriate and inappropriate use cases.
-- 2Apply data sensitivity, privacy, and regulatory considerations to Claude use.
-- 3Follow organizational AI policies and governance standards.
-- 4Understand the ethical implications of AI usage.
+- Identify appropriate and inappropriate use cases.
+
+- Apply data sensitivity, privacy, and regulatory considerations to Claude use.
+
+- Follow organizational AI policies and governance standards.
+
+- Understand the ethical implications of AI usage.
 
 The deal in this module
 

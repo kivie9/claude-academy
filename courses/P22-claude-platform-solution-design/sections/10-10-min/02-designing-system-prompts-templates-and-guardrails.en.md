@@ -21,7 +21,9 @@ A template is a system prompt with parameterized slots (the parts that change pe
 Description is one of the four AI Fluency competencies, the discipline of telling the model precisely what you want: the scope of the task, the format of the output, and the constraints that bound it. Applied to prompt design, Description is what separates a prompt that works in a demo from one that holds in production. A well-described prompt names:
 
 - **The scope:** What is in and out of bounds
+
 - **The format:** The exact output contract
+
 - **The constraints:** The rules that must never be violated
 
 Underspecification is a gap the model fills with its own assumption, differently each time, and is the key failure to watch out for.

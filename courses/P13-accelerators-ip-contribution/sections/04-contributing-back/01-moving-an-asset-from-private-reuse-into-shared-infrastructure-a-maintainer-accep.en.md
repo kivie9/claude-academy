@@ -18,10 +18,13 @@ Contributing back means moving an asset from private reuse to shared infrastruct
 
 A maintainer accepts a contribution they can verify. The bar is set by what they need to check, not by how clever the code is. Four things make that verification possible:
 
-- 1The code does one thing. A sprawling contribution forces a reviewer to reconstruct your intent before evaluating it.
-- 2An example shows it running. A reviewer should not have to build a harness to see the behavior.
-- 3A test proves it works. A test lets a maintainer verify the result without reproducing the reasoning themselves.
-- 4A short statement names the assumptions. Otherwise, the first failure becomes the maintainer's problem.
+- The code does one thing. A sprawling contribution forces a reviewer to reconstruct your intent before evaluating it.
+
+- An example shows it running. A reviewer should not have to build a harness to see the behavior.
+
+- A test proves it works. A test lets a maintainer verify the result without reproducing the reasoning themselves.
+
+- A short statement names the assumptions. Otherwise, the first failure becomes the maintainer's problem.
 
 ### Rights and attribution come before technical review
 

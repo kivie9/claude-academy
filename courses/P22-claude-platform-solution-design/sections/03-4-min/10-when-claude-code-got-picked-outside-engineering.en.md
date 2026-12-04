@@ -15,7 +15,9 @@ Claude Code makes a strong first impression. It can execute complex, multi-step 
 A regional bank wanted what they called an "operations assistant" for their branch staff. The work required looking up customer balances, scheduling appointments, and answering policy questions. The proposed architecture had three components:
 
 - Claude Code running on branch laptops, with a CLAUDE.md file maintained per branch to encode local conventions.
+
 - MCP servers for the customer database, the appointment system, and the policy corpus, each exposed via the standardized protocol.
+
 - Subagents handling compliance checks on every interaction, with their own restricted tool entry point.
 
 ## The annotation across the diagram

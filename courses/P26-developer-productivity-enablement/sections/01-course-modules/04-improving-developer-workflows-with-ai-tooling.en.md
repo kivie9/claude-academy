@@ -23,6 +23,7 @@ Where Claude helps at each workflow stage, and the review discipline it still ne
 Two failure modes show up again and again
 
 - 1**Lumpy adoption:** This occurs when a few developers use AI tooling heavily and the rest barely touch it, so the team never realizes the real gain of the tool and the practice never standardizes. The champion-and-batch rollout from the previous topic is a great way to avoid this: it spreads usage deliberately instead of leaving it all to early adopters.
+
 - 2**Stalling at basic chat:** The team uses Claude as a question-answering box and never advances to the higher-value workflows such as tool use, repository-aware assistance, packaged skills because no one enabled them past the first step. Providing a team with access is not adoption; you need to configure for real enablement within current workflows.
 
 Diligence: the discipline that keeps AI-generated work trustworthy

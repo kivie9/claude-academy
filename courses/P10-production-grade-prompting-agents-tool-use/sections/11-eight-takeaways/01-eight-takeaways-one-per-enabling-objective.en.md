@@ -61,10 +61,15 @@ This module established the Developer primitive library, including five interact
 ## Sources
 
 - Claude 101 (Skilljar): Prompting foundations, tool-use basics, agents and workflows overview, context window concepts.
+
 - Claude Code 101 In Action (Skilljar): Context management (/compact, /clear), Claude Code agent loop, production agent patterns.
+
 - AI Fluency Framework Foundations (Skilljar): Prompting techniques, few-shot examples, constraint specification.
+
 - Building with the Claude API (Skilljar): Tool schemas, message block structure, streaming, structured outputs, Files API, batch API, agent construction.
+
 - [platform.claude.com](https://platform.claude.com): Canonical reference for tool-use, agents, context, MCP, API mechanics. Pull at publish and re-verify.
+
 - [Anthropic Blog: "Building Effective Agents"](https://www.anthropic.com/research/building-effective-agents): Workflow sub-patterns (chaining, routing, parallelization, evaluator-optimizer), agent design guidance.
 
 ## You can now take a Claude prototype into production.

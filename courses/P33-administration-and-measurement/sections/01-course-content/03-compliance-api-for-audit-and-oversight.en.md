@@ -149,8 +149,11 @@ Primary Owners enable the Compliance API from the organization settings. No engi
 Enablement steps
 
 - Navigate to **Organization settings › API**
+
 - Click **Enable** under Compliance API
+
 - Click **+ Create key** to generate a compliance access key
+
 - Copy and store the key securely. It is shown once.
 
 **Scope keys to the integration that needs them.** Create a separate key for each DLP tool, SIEM, or e-discovery platform. This limits blast radius if a key needs to be rotated.
@@ -166,6 +169,7 @@ Claude Platform admins enable the Compliance API from within the platform consol
 Reference
 
 - Platform docs: **platform.claude.com/docs/en/manage-claude/compliance-api**
+
 - API reference: **platform.claude.com/docs/en/api/compliance**
 
 **Access required.** The platform docs require a platform login. For client engagements, confirm whether the client is on Enterprise or Platform before directing them to enablement steps. The workflow differs.
@@ -181,9 +185,13 @@ Compliance API setup belongs in the pre-launch phase alongside SSO and user prov
 Checklist items
 
 - Compliance API enabled and access key created
+
 - Audit log access confirmed via Organization settings › Data and Privacy
+
 - Data retention policy documented and configured
+
 - Legal hold process agreed with legal and compliance teams
+
 - DLP or SIEM integration wired if required by security policy
 
 **Do not skip this during kickoff.** Clients who complete compliance setup before go-live avoid the slower remediation path of pulling historical data after an incident or audit request arrives.

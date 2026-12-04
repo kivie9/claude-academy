@@ -13,8 +13,11 @@ Runtime controls stop disallowed outputs from leaving the system, ensuring users
 Fairness becomes easier to design for once you stop treating it as a single attribute of the model and start treating it as something that enters at specific, identifiable points. In a Claude system there are four common entry points:
 
 1. The **retrieval corpus** can over-represent or under-represent groups, so the context the model sees is already skewed.
+
 2. The **framing of the prompt** can encode an assumption that pushes outcomes in one direction.
+
 3. The **examples used in few-shot prompting** can carry the same skew the corpus does.
+
 4. And the **downstream routing**, what happens to the model's output after it is produced, can direct some groups down different paths.
 
 Each of these is an injection point you can inspect, which is what makes fairness a true architectural property.
@@ -36,8 +39,11 @@ To replay and explain a single decision, capture the inputs that drove it, the r
 Consider a credit-decision support system. Review the checklist once and the criteria stop being abstract:
 
 - Which of the four entry points could skew this outcome, and is each instrumented?
+
 - For an adverse decision, can you produce the inputs and the reason in terms the applicant can act on?
+
 - If a regulator asks whether similar applicants were treated comparably, can you query the log and provide an answer?
+
 - Can your team pull the full trace for any flagged decision?
 
 A 'no' anywhere is a design gap.

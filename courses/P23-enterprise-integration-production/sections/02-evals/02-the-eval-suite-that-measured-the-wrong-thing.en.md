@@ -25,7 +25,9 @@ When the prompt changed, the eval suite kept passing, but only because the golde
 ### The decisions that led us here
 
 - **The eval dataset was built from convenient inputs rather than a representative sample.** An eval suite that does not cover the input distribution it will face in production is measuring a different system than the one you are shipping.
+
 - **The eval input set was not updated after the prompt was changed.** The eval was still passing every time because it was assessing behavior the prompt no longer produced. The scores looked stable because nothing was testing what had changed.
+
 - **Manual spot-checks were treated as an eval substitute.** Spot-checks can confirm that a specific input produces a specific output, but they cannot tell you whether the system behaves correctly on unknown inputs.
 
 What to Watch Out for

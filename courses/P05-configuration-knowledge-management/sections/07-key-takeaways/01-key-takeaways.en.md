@@ -43,6 +43,9 @@ Sources
 All product behavior descriptions are based on claude.ai features as of June 2026. Feature availability and behavior should be verified against current Anthropic documentation at publish:
 
 - Claude Help Center: Projects, knowledge base, Skills, Memory, connectors, [support.claude.com](https://support.claude.com)
+
 - Connector list, capability boundaries, and org-directory routing: confirm current behavior before finalizing Lesson 3
+
 - Skills versioning behavior and Memory export/reset: confirm current claude.ai behavior before finalizing Lesson 5
+
 - Team/Enterprise Project sharing and org-level Memory controls: confirm tier availability

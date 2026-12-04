@@ -106,9 +106,15 @@
 
 > **EN:**
 > - AI Fluency Framework: Discernment and Diligence competencies and behavioral indicators
-> - Anthropic docs: reducing hallucinations, citations, and verification guidance, [platform.claude.com/docs](https://platform.claude.com/docs)
-> - Claude Help Center: Code execution and Claude for Excel cell-level citations, [support.claude.com](https://support.claude.com)
 
 **VI:** - AI Fluency Framework: các năng lực Discernment và Diligence cùng hệ thống chỉ báo hành vi
-- Tài liệu Anthropic: giảm thiểu ảo giác, trích dẫn nguồn và hướng dẫn kiểm chứng, [platform.claude.com/docs](https://platform.claude.com/docs)
-- Claude Help Center: Code Execution và trích dẫn cấp độ ô tính trong Claude for Excel, [support.claude.com](https://support.claude.com)
+
+> **EN:**
+> - Anthropic docs: reducing hallucinations, citations, and verification guidance, [platform.claude.com/docs](https://platform.claude.com/docs)
+
+**VI:** - Tài liệu Anthropic: giảm thiểu ảo giác, trích dẫn nguồn và hướng dẫn kiểm chứng, [platform.claude.com/docs](https://platform.claude.com/docs)
+
+> **EN:**
+> - Claude Help Center: Code execution and Claude for Excel cell-level citations, [support.claude.com](https://support.claude.com)
+
+**VI:** - Claude Help Center: Code Execution và trích dẫn cấp độ ô tính trong Claude for Excel, [support.claude.com](https://support.claude.com)

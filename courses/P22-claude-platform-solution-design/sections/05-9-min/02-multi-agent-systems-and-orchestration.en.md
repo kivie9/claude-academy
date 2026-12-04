@@ -31,6 +31,7 @@ The most common multi-agent shape is a fan-out. For example: A parent agent face
 In a multi-agent system, the architectural question to ask is 'Where is each failure mode recoverable?'.
 
 - A subagent failure is usually recoverable: if one unit fails, the orchestrator can retry it, route it elsewhere, or drop it and flag the gap, while the rest of the work proceeds.
+
 - An orchestrator failure is usually not recoverable: if the agent that owns the goal and holds the synthesis loses its thread, the whole run fails, and partial subagent work may be stranded.
 
 Design for this asymmetry, make subagent work idempotent and retryable, and protect the orchestrator's state.

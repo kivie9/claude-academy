@@ -35,7 +35,9 @@ When a hybrid index returns two ranked lists, they must be merged into one. Reci
 Every retrieval design makes trade-offs among three things:
 
 - **Retrieval quality:** Does the right chunk come back?
+
 - **Latency:** How long does retrieval add to each request?
+
 - **Maintenance:** How much does the pipeline cost to keep correct as the corpus grows and changes?
 
 Smaller chunks and hybrid indexing tend to raise quality and latency together; larger chunks and dense-only indexing lower latency and maintenance but miss exact-match queries. There is no universally right point, only the point that fits this corpus and these queries, stated as a trade-off you can defend.

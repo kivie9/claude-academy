@@ -23,7 +23,9 @@ On a 30-day activation, pre-kickoff runs from Day -14 to Day 0. That window is w
 The common failure pattern is not a missing feature. It is the wrong person in the wrong role. An IT contact who was assigned Admin by default cannot configure SSO or provision seats, regardless of how technically capable they are. A developer with a Standard seat on a legacy plan cannot authenticate to Claude Code at all. A newly provisioned org with a $0 spend limit will reject every API call. These are all role and configuration problems, not deployment problems. They are fixable in five minutes if you catch them in discovery. They generate half-day escalations if you catch them at kickoff.
 
 - **Confirm roles** before you hand any setup work to IT: Admin cannot do what the name implies
+
 - **Check seat types** before developers install: Standard seats block Claude Code authentication entirely
+
 - **Set spend limits** before anyone makes an API call: the default on usage-based plans is $0
 
 Working rule
@@ -131,8 +133,11 @@ One per org. Holds the highest level of authority in Claude Enterprise. Usually 
 Can do
 
 - Provision and purchase seats
+
 - Request data exports
+
 - Transfer ownership to another user
+
 - Everything an Owner can do
 
 **Often the hardest person to schedule.** Get them confirmed and calendar-blocked before pre-kickoff week. Seat provisioning cannot proceed without them.
@@ -148,9 +153,13 @@ Your primary IT admin counterpart on most engagements. The role that handles the
 Can do
 
 - Configure SSO and SCIM
+
 - Access audit logs
+
 - Manage data retention settings
+
 - View usage analytics
+
 - Invite or remove Admins and Owners
 
 If the IT contact can only hold one role, it needs to be **Owner, not Admin.** Owners can configure SSO; Admins cannot.
@@ -166,12 +175,15 @@ A limited-access role. The name implies more control than it actually provides.
 Can do
 
 - Invite and remove members
+
 - View usage analytics (Enterprise only, not Team)
 
 Cannot do
 
 - Configure SSO or SCIM
+
 - Provision or purchase seats
+
 - Access audit logs
 
 **Most common pre-kickoff gap.** Client orgs routinely assign Admin to IT logistics contacts by default. Catch this in discovery, not on kickoff morning.
@@ -187,7 +199,9 @@ The role every developer and end user holds once provisioned. No administrative 
 Can do
 
 - Create and manage chats
+
 - Use projects
+
 - Access Claude Code (with the right seat type)
 
 No admin settings are visible or accessible at this role level. Developers receive this role by default when they are added to the org.

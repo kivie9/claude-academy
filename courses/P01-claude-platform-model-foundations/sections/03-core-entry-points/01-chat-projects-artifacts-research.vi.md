@@ -19,7 +19,9 @@ Claude xuất hiện trong một giao diện thống nhất, nhưng giao diện 
 **Projects** là các không gian làm việc bền vững. Một Project lưu giữ ba thành phần:
 
 - **Chỉ dẫn cố định (Standing instructions):** những gì Claude cần biết và thực hiện nhất quán trong mọi cuộc hội thoại thuộc không gian này
+
 - **Kho tri thức (Knowledge base):** tài liệu, chính sách và tệp tham chiếu chỉ cần tải lên một lần để Claude sử dụng mà không phải tải lại ở mỗi phiên
+
 - **Lịch sử hội thoại:** mỗi Project duy trì danh sách hội thoại riêng, tách biệt với lịch sử hội thoại chung của bạn. Các cuộc trò chuyện trong cùng một Project dùng chung chỉ dẫn và kho tri thức của Project đó, nhưng không tự chia sẻ ngữ cảnh trực tiếp giữa các đoạn chat với nhau.
 
 Projects giải quyết sự lãng phí năng suất phổ biến nhất khi làm việc chuyên môn cùng AI: phải giải thích lại cùng một bối cảnh ở mỗi phiên. Bạn chỉ cần thiết lập ngữ cảnh một lần trong phần chỉ dẫn cố định và kho tri thức của Project. Mọi cuộc trò chuyện sau đó đều khởi đầu với đầy đủ ngữ cảnh đã sẵn sàng.

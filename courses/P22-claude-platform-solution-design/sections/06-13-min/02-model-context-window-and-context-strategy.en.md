@@ -13,8 +13,11 @@ By this point you should have a pattern and a reference architecture, but not a 
 The following terms often get used interchangeably in practice but conflating them produces reference architecture mistakes. Take time to carefully review each term in detail:
 
 - **Context window.** The model's active attention space. Everything inside the context window is available for reasoning and everything outside it doesn't exist to the model. The context window resets between calls unless your application explicitly manages continuity.
+
 - **Retrieval.** Fetched external knowledge, pulled at query time from a corpus the model doesn't hold in memory. Retrieval augments the context window; it doesn't replace it. The model only sees what the retriever surfaces.
+
 - **Persistent application state.** Owned and managed by your system, not the model. Order status, user records, account balances. The model does not have inherent access and requires a tool call to get it.
+
 - **Summaries and memory layers.** Application-managed continuity across turns or sessions. The model has no native memory between calls, so anything that persists does so because your application stored it and passed it back in. This is an architectural choice, not a model capability.
 
 ## Model selection: start with Sonnet, move deliberately
@@ -48,8 +51,11 @@ Monolithic, load the full required context into a single prompt
 **Where it earns its place:**
 
 - Bounded tasks with predictable input size.
+
 - Stable prefixes that benefit from prompt caching.
+
 - Single-shot Q&A where retrieval latency isn't worth paying.
+
 - Reasoning that genuinely requires simultaneous access to all material.
 
 **Where it breaks down:** Conversations or tool loops where context accumulates turn over turn. Cost and latency scale linearly with input length. Attention quality can degrade on very long contexts well before the hard limit is reached.
@@ -59,7 +65,9 @@ Progressive, carry forward only what the next step needs
 **Where it earns its place:**
 
 - Multi-turn dialogue and iterative refinement.
+
 - Agent loops where each step depends mainly on recent state.
+
 - Workflows that decompose into stages with narrow, well-defined handoffs.
 
 The right default for most production workloads.
@@ -67,7 +75,9 @@ The right default for most production workloads.
 **Where it breaks down:**
 
 - Tasks requiring long-range coherence across the full history.
+
 - Decisions that depend on detail dropped in an earlier turn.
+
 - Prompt caching is harder when carried-forward context mutates each turn.
 
 The exact input the model saw at step N is no longer reconstructable, which complicates debugging.
@@ -77,15 +87,21 @@ Retrieval (RAG), fetch relevant chunks from an external store at query time
 **Where it earns its place:**
 
 - Knowledge bases too large to fit in context.
+
 - Sources that change faster than the prompt is redeployed.
+
 - Domains where any single query needs only a small slice of available material.
+
 - Cases where source citation is a requirement.
 
 **Where it breaks down:**
 
 - Queries requiring synthesis across many documents the retriever scores independently.
+
 - Chunking that splits semantic units like tables, code blocks, or multi-paragraph arguments.
+
 - Recall failures where the correct document never enters the top-k.
+
 - Retrieval quality becomes a system you must evaluate and maintain.
 
 Compaction, periodically summarize or compress accumulated context
@@ -93,14 +109,19 @@ Compaction, periodically summarize or compress accumulated context
 **Where it earns its place:**
 
 - Long-running agents and conversations where the full transcript is wasteful but recent state matters.
+
 - Phase transitions in multi-step workflows that can checkpoint to a clean summary.
+
 - Sessions that would otherwise hit context limits mid-task.
 
 **Where it breaks down:**
 
 - Summaries that drop load-bearing detail: exact identifiers, numeric values, prior decisions, edge cases mentioned once.
+
 - The summarizer is itself a model call with latency, cost, and failure modes.
+
 - Compaction is largely one-way.
+
 - Measuring summary fidelity against the original transcript is an unsolved evaluation problem.
 
 ## In practice, strategies may be combined
@@ -119,8 +140,11 @@ Notice that no single strategy could carry this workload. Monolithic alone hits 
 The architectural takeaway: when designing a context system, ask yourself these separate questions:
 
 - What does the model need at the start? → drives the monolithic baseline
+
 - What does it need from the most recent steps? → drives the progressive window
+
 - What might it need to fetch on demand? → drives the retrieval layer
+
 - What earlier material can be compressed without losing decision-relevant detail? → drives the compaction policy
 
 Context strategy and context sizing are separate decisions that interact but don't determine each other. Treating them as one is where most context-management designs go wrong.
@@ -136,7 +160,9 @@ Once that distinction is clear, the decision rule is straightforward. Extended t
 Any change to the model is a change to the system's behavior. A swap between two models is a code deployment and should be treated as such. At a minimum you need three things:
 
 - A curated test set of prompts with known-good outputs that covers the real distribution of work the system sees
+
 - A grading function (model-graded against a rubric, or programmatic where you can express the check in code)
+
 - A delta threshold set in advance below which you do not ship. Set the threshold before you run the eval. If you set it after, you are not setting a standard, you are writing the acceptance criteria after the build.
 
 Worked case: a Sonnet to Haiku downgrade, done well
@@ -146,9 +172,13 @@ The case below shows the full sequence of a model downgrade run against a real p
 A document-intelligence pipeline has been running on Sonnet for six months and has used their entire budget. Now the team wants to move to Haiku.
 
 - The team builds an eval set of 250 representative documents with hand-validated extraction targets, stratified across the document types that show up in production traffic. The sample is sized so that per-document-type scores remain meaningful, not just the overall average.
+
 - The team runs both models against the same set and scores each extraction with the same grading rubric.
+
 - The regression signature comes back as follows: Sonnet scores 0.94 on average, Haiku scores 0.86 on average, and the variance is concentrated in two document types where Haiku scores 0.71 and 0.74 respectively. The rest of the document types come in within tolerance.
+
 - The rollback criterion was set in advance: if any single document type drops below 0.85, the migration is rejected. Two document types crossed that line, so the migration as proposed is rejected.
+
 - The salvage move is to route those two document types to Sonnet via the existing classifier, and route the other types to Haiku. Cost drops materially without taking the regression on the difficult document types.
 
 Rather than the specific scores, your takeaway from this case should be focused on how the rollback criterion was decided before the data came in. This meant when the data came in, the team did not have to negotiate with itself, and the eval set surfaced a partial-migration option that a single overall score would have hidden.

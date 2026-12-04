@@ -14,10 +14,13 @@ This module treats prompting as a communication discipline with learnable struct
 
 ## By the end of this module, you will be able to:
 
-- 1Create effective prompts for business and technical tasks using a repeatable component structure.
-- 2Apply task decomposition techniques to structure complex, multi-part requests.
-- 3Iterate prompts diagnostically to improve output quality.
-- 4Adapt prompting strategy to the task type: analysis, research, drafting, or brainstorming.
+- Create effective prompts for business and technical tasks using a repeatable component structure.
+
+- Apply task decomposition techniques to structure complex, multi-part requests.
+
+- Iterate prompts diagnostically to improve output quality.
+
+- Adapt prompting strategy to the task type: analysis, research, drafting, or brainstorming.
 
 The deal in this module
 

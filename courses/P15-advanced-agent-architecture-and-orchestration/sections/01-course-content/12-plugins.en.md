@@ -43,6 +43,7 @@ Before you install, check the plugin's details. Claude Code shows you what it wi
 Two things worth knowing about where plugins come from:
 
 - A plugin gets onto the community marketplace because the person who wrote it sent it to Anthropic.
+
 - The official marketplace is curated on its own separate track.
 
 But listed isn't the same as trusted. So the rule stands: install plugins and add marketplaces only from sources you truly trust, and check what a plugin actually does before turning it on.
@@ -66,7 +67,9 @@ Now the other side. Once you've built a `.claude` directory that works, don't ma
 The good news is you don't have to restructure anything. A plugin uses the same `.claude` shape you already use:
 
 - One folder per skill.
+
 - One markdown file per subagent under `agents`.
+
 - `hooks/hooks.json` and `.mcp.json`, at the plugin root.
 
 The directory structure does most of the work. Claude Code discovers components by convention.
@@ -89,6 +92,7 @@ On top of that, there's an optional manifest. It lives at `.claude-plugin/plugin
 The manifest is optional. Leave it out and Claude Code still discovers your components by directory convention. But a couple of details are worth knowing:
 
 - **Name is the only required field.** It namespaces your skills as `/plugin-name:skill-name`, so a skill in this plugin runs as `/svg-splitter-review:<skill-name>`. That keeps your skills from colliding with anyone else's.
+
 - **Version it like any other dependency.** That's what makes updates and version tracking work across your team.
 
 ## The takeaway
@@ -96,6 +100,7 @@ The manifest is optional. Leave it out and Claude Code still discovers your comp
 Two simple rules cover most of this:
 
 - When you use plugins, read before you install. A plugin runs code with your privileges, so look at its hooks, agents, and MCP servers first.
+
 - When you build one, package your `.claude` the moment it works. One manifest, one install.
 
 That's the whole point. One installable unit, and the setup you trust reaches your entire team.

@@ -51,6 +51,7 @@ Configuration detail ahead: developers and architects, this is yours. Business-f
 Proxy env vars are OS-level and cannot be set via Claude Code's settings files. To deploy them org-wide, use MDM: **Jamf or Kandji** on macOS, **Windows registry policy** on Windows. Two boundaries to know before the client asks:
 
 - **Rule out SOCKS proxies:** not supported; if the client runs SOCKS for other engineering tools, it's not a viable path for Claude Code
+
 - **Escalate NTLM or Kerberos auth to the gateway:** Claude Code can't speak either protocol directly; an LLM gateway that handles enterprise auth becomes the answer, which is one more reason 3.4 matters
 
 Next: **TLS inspection and trust**

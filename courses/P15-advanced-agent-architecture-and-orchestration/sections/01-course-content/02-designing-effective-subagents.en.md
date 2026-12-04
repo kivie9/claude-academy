@@ -33,6 +33,7 @@ This same technique works across different types of subagents. For example, addi
 The single most important improvement you can make to a subagent is defining an output format in its system prompt. This does two things:
 
 - It creates natural stopping points -- the subagent knows it's done when it has filled in each section of the format.
+
 - It prevents the subagent from running too long. Without a defined output, subagents struggle to decide when enough research has been done and tend to run much longer than necessary.
 
 Here's an example of a structured output format for a code review subagent:
@@ -40,10 +41,15 @@ Here's an example of a structured output format for a code review subagent:
 Provide your review in a structured format:
 
 1. Summary: Brief overview of what you reviewed and overall assessment
+
 2. Critical Issues: Any security vulnerabilities, data integrity risks, or logic errors that must be fixed immediately
+
 3. Major Issues: Quality problems, architecture misalignment, or significant performance concerns
+
 4. Minor Issues: Style inconsistencies, documentation gaps, or minor optimizations
+
 5. Recommendations: Suggestions for improvement, refactoring opportunities, or best practices to apply
+
 6. Approval Status: Clear statement of whether the code is ready to merge/deploy or requires changes
 
 [Open in Claude Code](claude://code/new?q=Provide%20your%20review%20in%20a%20structured%20format%3A%0A%0ASummary%3A%20Brief%20overview%20of%20what%20you%20reviewed%20and%20overall%20assessment%0A%0ACritical%20Issues%3A%20Any%20security%20vulnerabilities%2C%20data%20integrity%20risks%2C%20or%20logic%20errors%20that%20must%20be%20fixed%20immediately%0A%0AMajor%20Issues%3A%20Quality%20problems%2C%20architecture%20misalignment%2C%20or%20significant%20performance%20concerns%0A%0AMinor%20Issues%3A%20Style%20inconsistencies%2C%20documentation%20gaps%2C%20or%20minor%20optimizations%0A%0ARecommendations%3A%20Suggestions%20for%20improvement%2C%20refactoring%20opportunities%2C%20or%20best%20practices%20to%20apply%0A%0AApproval%20Status%3A%20Clear%20statement%20of%20whether%20the%20code%20is%20ready%20to%20merge%2Fdeploy%20or%20requires%20changes)
@@ -57,8 +63,11 @@ When a subagent discovers a workaround during its work -- like solving a depende
 The kinds of things you want surfaced include:
 
 - Setup issues or environment quirks
+
 - Workarounds discovered during the task
+
 - Commands that needed special flags or configuration
+
 - Dependencies or imports that caused problems
 
 The way to get this information is to explicitly ask for it in the output format. Adding an "Obstacles Encountered" section to your output template surfaces this information reliably.
@@ -76,7 +85,9 @@ Not every subagent needs access to every tool. Think about what a subagent actua
 Here's how to think about tool access for common subagent types:
 
 - **Research / read-only subagent** -- Only needs `Glob`, `Grep`, and `Read`. Cannot accidentally modify files.
+
 - **Code reviewer** -- Needs `Bash` access to run `git diff` and see what changed, but still doesn't need `Edit` or `Write`.
+
 - **Styling / code modification agent** -- This is where you give `Edit` and `Write` access, because the subagent's job is to actually change your code.
 
 ## Putting It All Together
@@ -84,8 +95,11 @@ Here's how to think about tool access for common subagent types:
 Effective subagents share four characteristics:
 
 1. **Specific descriptions** -- The description controls when the subagent is launched and what instructions it receives. Write it to steer both.
+
 2. **Structured output** -- Define an output format in the system prompt so the subagent knows when it's done and returns information the main thread can use.
+
 3. **Obstacle reporting** -- Include a section in the output format for workarounds, quirks, and problems so the main thread doesn't have to rediscover them.
+
 4. **Limited tool access** -- Only give a subagent the tools it actually needs. Read-only for research, bash for reviewers, edit/write only for agents that should change code.
 
 Each of these patterns is simple on its own, but together they turn a subagent from something that vaguely tries to help into a focused, predictable worker that finishes on time and reports back clearly.

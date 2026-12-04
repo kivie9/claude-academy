@@ -11,6 +11,7 @@
 By the end of this lesson you'll be able to:
 
 - Explain what an eval is and why it matters before you share or rely on a skill
+
 - Run a lightweight eval through skill-creator
 
 ## Why this matters
@@ -28,6 +29,7 @@ When you build a skill with skill-creator — Claude's built-in helper for creat
 Skill-creator comes up with two or more realistic prompts someone might use with your skill. For each prompt, it produces a pair of outputs:
 
 - One where Claude uses your skill
+
 - One where Claude answers the same prompt *without* your skill
 
 That second one is the comparison point. It's there so you can see, side by side, what difference your skill is actually making — not just "is this output okay," but "is this output better than what Claude would have done on its own."
@@ -35,6 +37,7 @@ That second one is the comparison point. It's there so you can see, side by side
 Review each pair and give feedback in plain English, right on the review page. As you read each pair, you're really just answering two questions:
 
 - Is the skill version the one I'd use? If yes, great — note what made it better so the skill keeps doing that.
+
 - If not, what's missing or off? Be specific. "The tone is too formal" or "it skipped the executive summary" gives Claude something to act on; "this isn't quite right" doesn't.
 
 Once you submit your feedback, Claude revises the skill for you based on what you said.

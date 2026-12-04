@@ -15,7 +15,9 @@ Every conversation has a working-memory limit. As messages and uploaded document
 Signs a conversation needs intervention:
 
 - Claude stops following instructions it followed correctly earlier in the same session
+
 - Responses address only the most recent exchange without reference to earlier decisions or context
+
 - Accuracy drops in ways that are consistent with missing early-session context
 
 ## Three responses when context degrades Restart. Start a new conversation. The Project's standing instructions and knowledge base carry forward automatically. The conversation thread does not. Restarting is the right call when the current session has drifted beyond recovery, or when you are beginning a genuinely new task within the same workstream. Summarize. Before starting a new conversation, ask Claude to produce a summary of the current state: decisions made, work in progress, and open questions. Paste that summary at the start of the new conversation as context. This preserves thread continuity without carrying a degraded context window into the next session. Persist. For information that should be available across all future sessions, save it to Memory or update the Project knowledge base. Saving the right information at the right moment is more efficient than re-entering it repeatedly. A well-maintained Project with current knowledge base entries reduces the impact of individual session context limits.

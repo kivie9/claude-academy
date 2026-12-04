@@ -15,7 +15,9 @@ When Claude picks the wrong tool, look first at the tool's definition. The video
 Say your tool loop works, and then one of these happens:
 
 - Claude calls the wrong tool.
+
 - It makes three tool calls for one fact.
+
 - It passes `0142` where your code wants `MEG-2026-0142`.
 
 Claude never receives the function that runs your tool. It sees only the definition you send and the results you return. **So when Claude misuses a tool, look at the definition first.**
@@ -57,10 +59,12 @@ Here is the rewritten definition of Meridian's project tool. It has four parts.
   ]
 }
 ```
-
 - `name` is what Claude calls the tool by.
+
 - `description` is plain text that you write and Claude reads. It's cut short here and shown in full in the next section.
+
 - `input_schema` lists the tool's parameters in JSON Schema, each with a name, a type, and its own description. `required` says which ones must be given.
+
 - `input_examples` is optional. It shows Claude what a good input looks like, such as a full job number. Each example must be valid against `input_schema`, or the API returns a 400 error.
 
 Claude decides whether to make a tool call by reading the user's request and each tool's description.
@@ -72,8 +76,11 @@ Claude decides whether to make a tool call by reading the user's request and eac
 Aim for at least three to four sentences, more if the tool is complex. Cover four things:
 
 1. What the tool does
+
 2. When to use it, and when not to
+
 3. What each parameter means
+
 4. What it doesn't return
 
 Here is Meridian's full description:
@@ -127,6 +134,9 @@ Meridian's eval checks whether Claude calls the right tools. It has 30 questions
 ## Key takeaways
 
 - Write descriptions of at least three to four sentences, and say when not to use the tool.
+
 - Combine overlapping tools into one tool with parameters.
+
 - Measure changes with an eval.
+
 - To fix one failure, change only the part at fault.

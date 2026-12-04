@@ -11,7 +11,9 @@
 By the end of this lesson you'll be able to:
 
 - Explain what the Compliance API records, what it doesn’t, and how it differs from audit logs and full data exports
+
 - Decide whether to route OpenTelemetry export to your observability stack as an operational complement to the Compliance API
+
 - Choose a retention window matched to your existing data policy and propose inference hooks for content that shouldn’t reach Claude at all
 
 This is the fifth of the five decisions, Visibility. You’ve set what your rollout costs. This lesson covers visibility: the three pieces (the Compliance API, OpenTelemetry, and retention) and the one decision among them that’s hard to walk back.
@@ -29,6 +31,7 @@ The Compliance API is the content-carrying record. It covers Claude chat and ext
 The Compliance API is easy to confuse with two other records:
 
 - **Audit logs are metadata-only.** They record events (who did what when: admin and member actions) with no prompts and no completions. The Compliance API includes audit log events too, so one record carries both, but the distinction still matters: when someone asks for content, metadata alone is the wrong answer.
+
 - **Full data exports are a separate Primary Owner capability**, for pulling your organization’s data wholesale rather than reviewing it case by case.
 
 The Primary Owner enables the Compliance API. Access keys are scoped when they’re created: a Primary Owner key can cover every organization under the parent, while an Owner key covers that Owner’s organization only. A Primary Owner can also create a key scoped to a single organization (a child of the parent), not only a parent-wide one — scope is a per-key choice at creation, not fixed by role. The decision that matters after that is who reads it: a record no one reviews isn’t actually a control. Many companies already have a place where security logs go (a SIEM or your security tooling’s central collection point) with an owner who reviews them. Route the Compliance API there, and Claude becomes one more source in a review process that already exists.
@@ -44,7 +47,9 @@ Retention is how long conversation content is kept before deletion. Left at the 
 Activity feed events and session transcripts reached through the Compliance API follow their own retention model:
 
 - Activity feed: six years regardless of the window you set.
+
 - Remote session transcripts (Cowork sessions started on claude.ai on the web or mobile, which run in the cloud in Anthropic-managed environments, and each run of a Cowork scheduled task in the cloud): six years, unless a member deletes the session sooner.
+
 - Local session transcripts from Cowork and Claude Code: your custom window when you set a finite one, or six years when you don’t; in organizations with HIPAA readiness enabled, 30 days from capture, even if your custom window is longer.
 
 Chat, file, and project content follows the window you set, so a short window limits what members keep and what the Compliance API can return.
@@ -82,12 +87,19 @@ The Compliance API and OpenTelemetry are toggles and destinations you can change
 When you’ve made the call, retention and the Compliance API are set in Organization settings, and the Primary Owner turns the Compliance API on.
 
 - **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)**: setting your organization-wide retention window.
+
 - **[Access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**: enabling the record and routing it into the review you already run.
+
 - **[Access audit logs](https://support.claude.com/en/articles/9970975-access-audit-logs)**: the record of admin and member actions, which you pull through the Compliance API alongside the conversation record.
+
 - **[View usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**: the adoption read (Lesson 12).
+
 - **[Cowork monitoring](https://claude.com/docs/cowork/monitoring)**: what Cowork’s export carries, and the device setting that decides whether it includes prompts, responses, and tool inputs.
+
 - **[Monitoring](https://code.claude.com/docs/en/monitoring-usage)**: enabling and configuring OpenTelemetry export for Claude Code.
+
 - **[Inference hooks overview](https://support.claude.com/en/articles/16059458-inference-hooks-overview)**: proposing a pre-answer allow-or-deny gate for content that shouldn’t reach Claude at all.
+
 - **[Get started with Claude Compliance API integrations](https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations)**: the CASB, DLP, eDiscovery, and SIEM integrations vendors have built on the Compliance API.
 
 ## Lesson activity
@@ -95,8 +107,11 @@ When you’ve made the call, retention and the Compliance API are set in Organiz
 This is one of the two decisions that usually escalates, so the companion section doubles as the brief you hand the visibility owner from Lesson 2. The risk lead makes the call for this one. Assemble it in four parts:
 
 1. The three pieces (conversation content, operational telemetry, retention), the process at your company it plugs into, and the person who owns that process. Any piece with no existing process is one where you’d be building a review process from scratch. Flag it before rollout, because those take the longest to stand up.
+
 2. Your recommended retention window and the existing policy it matches.
+
 3. Your Compliance API recommendation, with the name of whoever would read it.
+
 4. Where telemetry lands.
 
 **What to bring your visibility owner**: the three pieces, your retention recommendation, your Compliance API recommendation and who would read it, and where telemetry lands. Hand it to the visibility owner you named in Lesson 2, and record their call when it comes back.
@@ -106,6 +121,7 @@ This is one of the two decisions that usually escalates, so the companion sectio
 ## Downloads
 
 - Work-along companion (Word)The editable Word version of the rollout plan you fill in lesson by lesson.[Download](https://academy.claude.com/assets/content/fd001d260f6d1b7b/work-along-companion.docx)
+
 - Work-along companion (PDF)The same rollout plan as a fillable PDF.[Download](https://academy.claude.com/assets/content/0d2d1869d53330fd/work-along-companion.pdf)
 
 ## What’s next
