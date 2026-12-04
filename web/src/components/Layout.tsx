@@ -224,12 +224,15 @@ export const Layout: React.FC = () => {
         onMouseEnter={() => handleHoverEnter(key)}
         onMouseLeave={handleHoverLeave}
       >
-        <div className="flex items-center">
+        <div
+          className="inline-flex h-9 items-center rounded-md transition-colors"
+          style={activeStyle(active, 'var(--ink-secondary)')}
+        >
           <Link
             to={toFallback}
             onClick={() => setOpenMenu(null)}
-            className="inline-flex items-center gap-1.5 rounded-l-md pl-2.5 pr-1.5 py-2 text-sm font-medium no-underline transition-colors hover:opacity-85"
-            style={activeStyle(active, 'var(--ink-secondary)')}
+            className="inline-flex h-full items-center gap-1.5 pl-3 pr-1 text-sm font-medium no-underline hover:opacity-80"
+            style={{ color: 'inherit' }}
           >
             {icon}
             <span>{label}</span>
@@ -239,8 +242,8 @@ export const Layout: React.FC = () => {
             aria-label={`Mở menu con ${label}`}
             aria-expanded={isOpen}
             onClick={() => setOpenMenu((prev) => (prev === key ? null : key))}
-            className="inline-flex items-center justify-center rounded-r-md pl-0.5 pr-2 py-2 text-sm transition-colors hover:opacity-85"
-            style={activeStyle(active, 'var(--ink-secondary)')}
+            className="inline-flex h-full items-center justify-center pl-1 pr-2.5 text-sm hover:opacity-80"
+            style={{ color: 'inherit' }}
           >
             <ChevronDown
               className={`h-3.5 w-3.5 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
@@ -345,7 +348,7 @@ export const Layout: React.FC = () => {
               )}
               <NavLink
                 to={ROUTES.DASHBOARD}
-                className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium no-underline transition-colors hover:opacity-85"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium no-underline transition-colors hover:opacity-80"
                 style={activeStyle(isDashboardActive, 'var(--ink-secondary)')}
                 title="Tiến độ & Sổ tay học tập"
               >
