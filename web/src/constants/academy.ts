@@ -68,6 +68,7 @@ export const AUTH_RULES = {
 
 export const READING_MODE_OPTIONS: readonly { id: ReadingMode; label: string }[] = [
   { id: 'vi', label: 'Tiếng Việt (VI)' },
+  { id: 'peek', label: 'Soi gốc (EN)' },
   { id: 'side-by-side', label: 'Song song (EN | VI)' },
   { id: 'interleaved', label: 'Xen kẽ (EN ↓ VI)' },
   { id: 'en', label: 'Tiếng Anh (EN)' },

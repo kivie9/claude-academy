@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Captions, ChevronDown, ChevronRight } from 'lucide-react';
 import type { ReadingMode, TranscriptItem } from '../../types/academy';
+import { BilingualPeekBlock } from './BilingualPeekBlock';
 import { ViReadOnlyText } from './LessonSectionView';
 
 interface LessonTranscriptProps {
@@ -69,28 +70,58 @@ export const LessonTranscript: React.FC<LessonTranscriptProps> = React.memo(
                 </div>
               );
 
+              const hasDiffPeek = Boolean(viTr.trim() && tr.en.trim() !== viTr.trim());
+
               if (readingMode === 'en') {
                 return (
                   <div key={tr.id} className="pt-3 first:pt-0">
-                    {enBlock}
+                    <BilingualPeekBlock
+                      mode="en"
+                      peekLabel="VI"
+                      hasPeek={hasDiffPeek}
+                      primary={enBlock}
+                      peek={
+                        <p
+                          className="text-sm leading-relaxed"
+                          style={{ color: 'var(--ink-prose)' }}
+                        >
+                          {viTr}
+                        </p>
+                      }
+                    />
                   </div>
                 );
               }
 
-              if (readingMode === 'vi') {
+              if (readingMode === 'vi' || readingMode === 'peek') {
                 return (
                   <div key={tr.id} className="pt-3 first:pt-0">
-                    {viTr.trim() ? (
-                      <p
-                        className="text-[15px] leading-relaxed"
-                        style={{ fontSize: `${fontSize}px`, color: 'var(--ink-prose)' }}
-                      >
-                        {timestampBadge}
-                        {viTr}
-                      </p>
-                    ) : (
-                      <div className="opacity-70">{enBlock}</div>
-                    )}
+                    <BilingualPeekBlock
+                      mode={readingMode}
+                      peekLabel="EN"
+                      hasPeek={hasDiffPeek}
+                      primary={
+                        viTr.trim() ? (
+                          <p
+                            className="text-[15px] leading-relaxed"
+                            style={{ fontSize: `${fontSize}px`, color: 'var(--ink-prose)' }}
+                          >
+                            {timestampBadge}
+                            {viTr}
+                          </p>
+                        ) : (
+                          <div className="opacity-70">{enBlock}</div>
+                        )
+                      }
+                      peek={
+                        <p
+                          className="text-sm leading-relaxed"
+                          style={{ color: 'var(--ink-prose)' }}
+                        >
+                          {tr.en}
+                        </p>
+                      }
+                    />
                   </div>
                 );
               }

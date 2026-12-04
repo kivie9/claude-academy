@@ -5,6 +5,7 @@ import type { ParsedBlockItem, ParsedLessonSection } from '../../lib/lessonSecti
 import { isStandaloneImageBlock } from '../../lib/markdown';
 import type { LessonBlock, ReadingMode } from '../../types/academy';
 import { MarkdownView } from '../MarkdownView';
+import { BilingualPeekBlock } from './BilingualPeekBlock';
 
 const BULLET_PREFIX_RE = /^[-*]\s+/;
 
@@ -36,7 +37,7 @@ interface LessonSectionViewProps {
 
 export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
   ({ sections, readingMode, fontSize, lessonTitle, hasBlocks, isQuiz, lessonUrl }) => {
-    const preferVi = readingMode === 'vi';
+    const preferVi = readingMode === 'vi' || readingMode === 'peek';
     const isSideBySide = readingMode === 'side-by-side';
 
     const renderRawBlockByMode = (block: LessonBlock, promptBadge?: boolean): React.ReactNode => {
@@ -62,33 +63,53 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
         </span>
       ) : null;
 
+      const hasDiffPeek = Boolean(viText.trim() && block.en.trim() !== viText.trim());
+
       if (readingMode === 'en') {
         return (
-          <div key={block.id}>
-            {badge}
-            <MarkdownView content={block.en} fontSize={fontSize} />
-          </div>
+          <BilingualPeekBlock
+            key={block.id}
+            mode="en"
+            peekLabel="VI"
+            hasPeek={hasDiffPeek}
+            primary={
+              <div>
+                {badge}
+                <MarkdownView content={block.en} fontSize={fontSize} />
+              </div>
+            }
+            peek={<MarkdownView content={viText} fontSize={Math.max(13, fontSize - 1)} />}
+          />
         );
       }
 
-      if (readingMode === 'vi') {
+      if (readingMode === 'vi' || readingMode === 'peek') {
         return (
-          <div key={block.id}>
-            {badge}
-            {viText.trim() ? (
-              <MarkdownView content={viText} fontSize={fontSize} />
-            ) : (
-              <div className="opacity-70">
-                <span
-                  className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-medium"
-                  style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
-                >
-                  Chưa dịch — hiển thị gốc EN
-                </span>
-                <MarkdownView content={block.en} fontSize={fontSize} />
+          <BilingualPeekBlock
+            key={block.id}
+            mode={readingMode}
+            peekLabel="EN"
+            hasPeek={hasDiffPeek}
+            primary={
+              <div>
+                {badge}
+                {viText.trim() ? (
+                  <MarkdownView content={viText} fontSize={fontSize} />
+                ) : (
+                  <div className="opacity-70">
+                    <span
+                      className="mb-1 inline-block rounded px-1.5 py-0.5 text-[10px] font-medium"
+                      style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+                    >
+                      Chưa dịch — hiển thị gốc EN
+                    </span>
+                    <MarkdownView content={block.en} fontSize={fontSize} />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
+            }
+            peek={<MarkdownView content={block.en} fontSize={Math.max(13, fontSize - 1)} />}
+          />
         );
       }
 
@@ -284,13 +305,30 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
         );
       }
       const text = preferVi ? sec.titleVi || sec.titleEn : sec.titleEn;
+      const hasHeadingPeek = Boolean(
+        sec.titleVi && sec.titleEn && sec.titleVi.trim() !== sec.titleEn.trim()
+      );
+      const peekMode = readingMode === 'en' ? 'en' : readingMode === 'peek' ? 'peek' : 'vi';
       return (
-        <h2
-          className={`font-serif-editorial font-medium leading-tight mb-4 ${sizeClass}`}
-          style={{ color: 'var(--ink)' }}
-        >
-          {text}
-        </h2>
+        <BilingualPeekBlock
+          mode={peekMode}
+          peekLabel={preferVi ? 'EN' : 'VI'}
+          hasPeek={hasHeadingPeek}
+          className="mb-4"
+          primary={
+            <h2
+              className={`font-serif-editorial font-medium leading-tight ${sizeClass}`}
+              style={{ color: 'var(--ink)' }}
+            >
+              {text}
+            </h2>
+          }
+          peek={
+            <div className="text-sm font-medium" style={{ color: 'var(--ink)' }}>
+              {preferVi ? sec.titleEn : sec.titleVi}
+            </div>
+          }
+        />
       );
     };
 
@@ -454,20 +492,44 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
                         </div>
                       </div>
                     ) : (
-                      <div className="min-w-0 flex-1">
-                        <div
-                          className="text-[15px] font-semibold leading-snug"
-                          style={{ color: 'var(--ink)' }}
-                        >
-                          {preferVi ? titleVi : titleEn}
-                        </div>
-                        <p
-                          className="mt-1 text-sm leading-relaxed"
-                          style={{ color: 'var(--ink-secondary)' }}
-                        >
-                          {preferVi ? descVi || descEn : descEn}
-                        </p>
-                      </div>
+                      <BilingualPeekBlock
+                        mode={readingMode === 'en' ? 'en' : readingMode === 'peek' ? 'peek' : 'vi'}
+                        peekLabel={preferVi ? 'EN' : 'VI'}
+                        hasPeek={Boolean(descVi && (titleVi !== titleEn || descVi !== descEn))}
+                        className="min-w-0 flex-1"
+                        primary={
+                          <div>
+                            <div
+                              className="text-[15px] font-semibold leading-snug"
+                              style={{ color: 'var(--ink)' }}
+                            >
+                              {preferVi ? titleVi : titleEn}
+                            </div>
+                            <p
+                              className="mt-1 text-sm leading-relaxed"
+                              style={{ color: 'var(--ink-secondary)' }}
+                            >
+                              {preferVi ? descVi || descEn : descEn}
+                            </p>
+                          </div>
+                        }
+                        peek={
+                          <div>
+                            <div
+                              className="text-sm font-semibold leading-snug"
+                              style={{ color: 'var(--ink)' }}
+                            >
+                              {preferVi ? titleEn : titleVi}
+                            </div>
+                            <p
+                              className="mt-1 text-xs leading-relaxed"
+                              style={{ color: 'var(--ink-secondary)' }}
+                            >
+                              {preferVi ? descEn : descVi}
+                            </p>
+                          </div>
+                        }
+                      />
                     )}
                   </li>
                 );
@@ -594,6 +656,23 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
 
     return (
       <div className="mt-4">
+        {readingMode === 'peek' && (
+          <div
+            className="mt-4 mb-2 rounded-lg border px-3.5 py-2 text-xs"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface-tint)',
+              color: 'var(--ink-secondary)',
+            }}
+          >
+            <span className="hidden sm:inline">
+              <strong>Chế độ Soi gốc:</strong> Rê chuột vào bất kỳ đoạn nào để xem nhanh tiếng Anh · Bấm vào đoạn hoặc nút <code className="font-mono-tabular">EN</code> để ghim cố định.
+            </span>
+            <span className="sm:hidden">
+              <strong>Chế độ Soi gốc:</strong> Chạm vào bất kỳ đoạn nào hoặc nút <code className="font-mono-tabular">EN</code> để mở/đóng bản gốc tiếng Anh.
+            </span>
+          </div>
+        )}
         {isSideBySide && (
           <div
             className="mt-6 hidden lg:grid grid-cols-2 gap-8 border-b pb-2 text-xs font-semibold uppercase tracking-wider"

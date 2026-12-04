@@ -31,7 +31,7 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
     totalLessons,
   }) => {
     const [activeTocId, setActiveTocId] = useState<string>(tocItems[0]?.id ?? '');
-    const preferVi = readingMode === 'vi';
+    const preferVi = readingMode === 'vi' || readingMode === 'peek';
 
     useEffect(() => {
       if (tocItems.length === 0) {

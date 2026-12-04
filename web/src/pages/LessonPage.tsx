@@ -51,6 +51,7 @@ const SHORTCUT_MODES: Record<string, ReadingMode> = {
   '2': 'interleaved',
   '3': 'en',
   '4': 'vi',
+  '5': 'peek',
 };
 
 export const LessonPage: React.FC = () => {
@@ -240,7 +241,7 @@ export const LessonPage: React.FC = () => {
     return <PageSkeleton maxWidthClass="max-w-6xl" />;
   }
 
-  const preferVi = prefs.readingMode === 'vi';
+  const preferVi = prefs.readingMode === 'vi' || prefs.readingMode === 'peek';
   const isSideBySide = prefs.readingMode === 'side-by-side';
 
   return (

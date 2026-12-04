@@ -1,4 +1,4 @@
-export type ReadingMode = 'side-by-side' | 'interleaved' | 'en' | 'vi';
+export type ReadingMode = 'side-by-side' | 'interleaved' | 'en' | 'vi' | 'peek';
 
 export interface LessonBlock {
   id: string;
