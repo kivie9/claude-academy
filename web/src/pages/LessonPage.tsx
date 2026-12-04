@@ -106,6 +106,21 @@ export const LessonPage: React.FC = () => {
     resumeSectionRef.current = saved.lastSectionId;
     recordLastVisited(course.id, course.title, lesson.slug, lesson.title);
 
+    const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (hashId) {
+      skipScrollSaveUntilRef.current = Date.now() + READING_TRACKING.SCROLL_SKIP_MS;
+      setResumeBannerPct(null);
+      const timerId = window.setTimeout(() => {
+        const targetEl = document.getElementById(hashId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }
+      }, READING_TRACKING.RESUME_DELAY_MS);
+      return () => window.clearTimeout(timerId);
+    }
+
     const shouldAutoResume =
       searchParams.get('resume') === '1' &&
       !saved.completed &&

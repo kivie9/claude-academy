@@ -38,7 +38,10 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
         setActiveTocId('');
         return;
       }
-      setActiveTocId(tocItems[0].id);
+      const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      setActiveTocId(
+        tocItems.some((t) => t.id === initialHash) ? initialHash : tocItems[0].id
+      );
 
       const elements = tocItems
         .map((t) => document.getElementById(t.id))
@@ -59,7 +62,22 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
       );
 
       for (const el of elements) observer.observe(el);
-      return () => observer.disconnect();
+
+      const onHashChange = () => {
+        const nextHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+        if (!nextHash) return;
+        const el = document.getElementById(nextHash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActiveTocId(nextHash);
+        }
+      };
+      window.addEventListener('hashchange', onHashChange);
+
+      return () => {
+        observer.disconnect();
+        window.removeEventListener('hashchange', onHashChange);
+      };
     }, [tocItems, readingMode, lessonSlug]);
 
     if (tocItems.length < TOC_CONFIG.MIN_ITEMS) {
@@ -100,6 +118,7 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
                         e.preventDefault();
                         const el = document.getElementById(item.id);
                         if (el) {
+                          window.history.pushState(null, '', `#${item.id}`);
                           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                           setActiveTocId(item.id);
                         }
