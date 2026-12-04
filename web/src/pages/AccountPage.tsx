@@ -310,7 +310,7 @@ export const AccountPage: React.FC = () => {
               {syncStatus === 'offline' ? <CloudOff className="h-5 w-5" /> : <Cloud className="h-5 w-5" />}
             </div>
             <div>
-              <h2 className="font-serif-editorial text-lg font-medium">Trạng thái đồng bộ Cloudflare D1</h2>
+              <h2 className="font-serif-editorial text-lg font-medium">Trạng thái đồng bộ</h2>
               <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-secondary)' }}>
                 {syncStatus === 'syncing' && 'Đang đồng bộ dữ liệu...'}
                 {syncStatus === 'synced' &&
