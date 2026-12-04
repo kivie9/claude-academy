@@ -21,7 +21,6 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [placeBelow, setPlaceBelow] = useState(false);
-  const [hovered, setHovered] = useState(false);
 
   const blockRef = useRef<HTMLDivElement>(null);
   const openTimerRef = useRef<number | null>(null);
@@ -85,16 +84,6 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
     setPinned((v) => !v);
   };
 
-  const handleBlockPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    setHovered(true);
-  };
-
-  const handleBlockPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    setHovered(false);
-  };
-
   const handleBlockClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (mode !== 'peek') return;
     const selection = window.getSelection()?.toString().trim();
@@ -111,20 +100,8 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
   return (
     <div
       ref={blockRef}
-      onPointerEnter={handleBlockPointerEnter}
-      onPointerLeave={handleBlockPointerLeave}
       onClick={handleBlockClick}
-      className={`group relative ${
-        isPeekMode ? 'border-l-2 pl-3 -ml-3 transition-colors cursor-pointer' : ''
-      } ${className}`}
-      style={
-        isPeekMode
-          ? {
-              borderColor:
-                pinned || hovered ? 'var(--accent)' : 'var(--border-strong)',
-            }
-          : undefined
-      }
+      className={`group relative ${isPeekMode ? 'cursor-pointer' : ''} ${className}`}
     >
       {/* Subtle corner EN/VI pill */}
       <button
