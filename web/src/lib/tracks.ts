@@ -75,7 +75,7 @@ export function resolvePinnedTrack(
     const courses = cert.courses
       .map((r) => byId.get(r.courseId))
       .filter((c): c is CourseSummary => Boolean(c));
-    return summarize(activeId, 'cert', cert.title, `${ROUTES.CERTIFICATIONS}#${cert.id}`, courses);
+    return summarize(activeId, 'cert', cert.title, ROUTES.certificationPath(cert.id), courses);
   }
 
   if (activeId.startsWith('role:')) {
@@ -85,7 +85,7 @@ export function resolvePinnedTrack(
     const courses = role.courses
       .map((r) => byId.get(r.courseId))
       .filter((c): c is CourseSummary => Boolean(c));
-    return summarize(activeId, 'role', role.title, `${ROUTES.ROADMAPS}?tab=roles#${role.id}`, courses);
+    return summarize(activeId, 'role', role.title, ROUTES.rolePath(role.id), courses);
   }
 
   const rm = catalog.roadmaps.find((r) => r.id === activeId);

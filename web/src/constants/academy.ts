@@ -80,13 +80,17 @@ export const READING_MODE_OPTIONS: readonly { id: ReadingMode; label: string }[]
 export const ROUTES = {
   HOME: '/',
   CERTIFICATIONS: '/certifications',
+  CERTIFICATION_PATTERN: '/certifications/:certId',
   ROADMAPS: '/roadmaps',
+  ROLE_PATTERN: '/roadmaps/role/:roleId',
   UPDATES: '/updates',
   DASHBOARD: '/dashboard',
   NOTEBOOK: '/notebook',
   ACCOUNT: '/account',
   COURSE_PATTERN: '/course/:courseId',
   LESSON_PATTERN: '/course/:courseId/:lessonSlug',
+  certificationPath: (certId: string): string => `/certifications/${certId}`,
+  rolePath: (roleId: string): string => `/roadmaps/role/${roleId}`,
   coursePath: (courseId: string): string => `/course/${courseId}`,
   lessonPath: (courseId: string, lessonSlug: string): string =>
     `/course/${courseId}/${lessonSlug}`,

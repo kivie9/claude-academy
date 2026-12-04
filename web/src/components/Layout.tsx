@@ -75,8 +75,10 @@ export const Layout: React.FC = () => {
     pathname === ROUTES.HOME ||
     pathname.startsWith('/course/') ||
     pathname === ROUTES.UPDATES;
-  const isCertsActive = pathname === ROUTES.CERTIFICATIONS;
-  const isRoadmapsActive = pathname === ROUTES.ROADMAPS;
+  const isCertsActive =
+    pathname === ROUTES.CERTIFICATIONS || pathname.startsWith('/certifications/');
+  const isRoadmapsActive =
+    pathname === ROUTES.ROADMAPS || pathname.startsWith('/roadmaps/');
   const isDashboardActive = pathname === ROUTES.DASHBOARD || pathname === ROUTES.NOTEBOOK;
   const syncDotColor = SYNC_DOT_COLORS[syncStatus];
 
@@ -111,46 +113,88 @@ export const Layout: React.FC = () => {
       {
         to: ROUTES.CERTIFICATIONS,
         label: 'Tất cả Chứng chỉ & Huy hiệu (6)',
-        desc: 'Ma trận 3 vai trò × 2 cấp độ + Badge',
+        desc: 'Xem tổng quan & tiến độ từng chứng chỉ',
         icon: <Award className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
       },
       {
-        to: `${ROUTES.CERTIFICATIONS}#claude-certified-associate-foundations`,
+        to: ROUTES.certificationPath('claude-certified-associate-foundations'),
         label: 'Associate – Foundations',
         desc: '8 khóa · Tư vấn & vận hành Claude',
         icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
       },
       {
-        to: `${ROUTES.CERTIFICATIONS}#claude-certified-developer-foundations`,
-        label: 'Developer – Foundations & Pro',
-        desc: '5 khóa Foundations + 8 khóa Professional',
+        to: ROUTES.certificationPath('claude-certified-developer-foundations'),
+        label: 'Developer – Foundations',
+        desc: '5 khóa · API, Agent, MCP & Evals',
         icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
       },
       {
-        to: `${ROUTES.CERTIFICATIONS}#claude-certified-architect-foundations`,
-        label: 'Architect – Foundations & Pro',
-        desc: '7 khóa VI sẵn có + 5 khóa Professional',
+        to: ROUTES.certificationPath('claude-certified-developer-professional'),
+        label: 'Developer – Professional',
+        desc: '8 khóa · Vận hành Production ở quy mô lớn',
+        icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: ROUTES.certificationPath('claude-certified-architect-foundations'),
+        label: 'Architect – Foundations',
+        desc: '7 khóa · Đã dịch đầy đủ VI',
         icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} />,
       },
       {
-        to: `${ROUTES.CERTIFICATIONS}#partner-badge-claude-code`,
+        to: ROUTES.certificationPath('claude-certified-architect-professional'),
+        label: 'Architect – Professional',
+        desc: '5 khóa · Kiến trúc giải pháp & GTM',
+        icon: <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: ROUTES.certificationPath('partner-badge-claude-code'),
         label: 'Partner Badge: Claude Code',
-        desc: '10 học phần triển khai Claude Code',
+        desc: '10 học phần · Delivery Readiness',
         icon: <Award className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} />,
       },
     ],
     roadmaps: [
       {
-        to: `${ROUTES.ROADMAPS}?tab=roles`,
-        label: 'Lộ trình theo Vai trò (5 Roles)',
-        desc: 'Associate, Developer, Architect, FDE, Sales',
-        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+        to: ROUTES.ROADMAPS,
+        label: 'Tất cả Vai trò & Lộ trình',
+        desc: 'Chọn lộ trình phù hợp công việc của bạn',
+        icon: <Compass className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
+      },
+      {
+        to: ROUTES.rolePath('claude-associate'),
+        label: 'Claude Associate',
+        desc: '8 khóa · Tư vấn & chuẩn hóa quy trình',
+        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+      {
+        to: ROUTES.rolePath('claude-developer'),
+        label: 'Claude Developer',
+        desc: '9 khóa · Xây dựng & đánh giá Agent',
+        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+      {
+        to: ROUTES.rolePath('claude-architect'),
+        label: 'Claude Architect',
+        desc: '10 khóa · Thiết kế kiến trúc giải pháp',
+        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+      {
+        to: ROUTES.rolePath('claude-fde'),
+        label: 'Forward Deployed Engineer (FDE)',
+        desc: '10 khóa · Triển khai pilot thực địa',
+        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+      },
+      {
+        to: ROUTES.rolePath('claude-sales'),
+        label: 'Claude Sales',
+        desc: '2 khóa · Tư vấn & bán giải pháp Enterprise',
+        icon: <Briefcase className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
       },
       {
         to: `${ROUTES.ROADMAPS}?tab=topics`,
         label: 'Lộ trình theo Chủ đề (5 Nhánh)',
         desc: 'Daily Work, Claude Code, API, Enterprise, Fluency',
-        icon: <Compass className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />,
+        icon: <Layers className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />,
       },
     ],
   };
@@ -253,7 +297,7 @@ export const Layout: React.FC = () => {
 
         {isOpen && (
           <div
-            className="absolute left-0 top-full z-50 mt-1.5 w-72 rounded-xl border p-1.5"
+            className="absolute left-0 top-full z-50 mt-1.5 w-80 max-h-[75vh] overflow-y-auto rounded-xl border p-1.5"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--border-strong)',
@@ -261,13 +305,16 @@ export const Layout: React.FC = () => {
             }}
             role="menu"
           >
-            {submenus[key].map((item) => (
+            {submenus[key].map((item, idx) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpenMenu(null)}
                 role="menuitem"
-                className="flex items-start gap-2.5 rounded-lg px-3 py-2.5 no-underline transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                className={`flex items-start gap-2.5 rounded-lg px-3 py-2 no-underline transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05] ${
+                  idx === 0 ? 'mb-1 border-b pb-2.5' : ''
+                }`}
+                style={idx === 0 ? { borderColor: 'var(--border)' } : undefined}
               >
                 <span className="mt-0.5">{item.icon}</span>
                 <span className="min-w-0">

@@ -7,6 +7,7 @@ import {
   Bookmark,
   Captions,
   CheckCircle2,
+  ChevronDown,
   Compass,
   Filter,
   Flame,
@@ -53,6 +54,16 @@ export const HomePage: React.FC = () => {
   const [trackFilter, setTrackFilter] = useState<string>(FILTER_ALL);
   const [progressFilter, setProgressFilter] = useState<'all' | 'active' | 'review' | 'done'>('all');
   const [queryText, setQueryText] = useState('');
+  const [expandedCourses, setExpandedCourses] = useState<Set<string>>(() => new Set());
+
+  const toggleCourseChapters = (courseId: string) => {
+    setExpandedCourses((prev) => {
+      const next = new Set(prev);
+      if (next.has(courseId)) next.delete(courseId);
+      else next.add(courseId);
+      return next;
+    });
+  };
 
   usePageMeta(null);
 
@@ -535,13 +546,13 @@ export const HomePage: React.FC = () => {
             const summary =
               course.taglineVi || course.aboutVi?.[0] || course.tagline || course.about[0] || '';
             const courseCerts = course.certifications || [];
+            const isExpanded = expandedCourses.has(course.id);
 
             return (
-              <Link
+              <div
                 key={course.id}
-                to={ROUTES.coursePath(course.id)}
                 onMouseEnter={() => prefetchCourse(course.id)}
-                className="card-interactive group flex flex-col justify-between p-5 no-underline"
+                className="card-interactive flex flex-col justify-between p-5"
                 style={{ color: 'var(--ink)' }}
               >
                 <div>
@@ -589,30 +600,37 @@ export const HomePage: React.FC = () => {
                     ) : null}
                   </div>
 
-                  <h2 className="font-serif-editorial mt-3 text-xl font-medium leading-snug group-hover:underline decoration-1 underline-offset-4">
-                    {customTitleVi || course.title}
-                  </h2>
-                  {customTitleVi && customTitleVi !== course.title && (
-                    <p className="mt-0.5 text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
-                      {course.title}
-                    </p>
-                  )}
+                  <Link
+                    to={ROUTES.coursePath(course.id)}
+                    className="group block no-underline"
+                    style={{ color: 'var(--ink)' }}
+                  >
+                    <h2 className="font-serif-editorial mt-3 text-xl font-medium leading-snug group-hover:underline decoration-1 underline-offset-4">
+                      {customTitleVi || course.title}
+                    </h2>
+                    {customTitleVi && customTitleVi !== course.title && (
+                      <p className="mt-0.5 text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
+                        {course.title}
+                      </p>
+                    )}
 
-                  {summary && (
-                    <p
-                      className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      {summary}
-                    </p>
-                  )}
+                    {summary && (
+                      <p
+                        className="mt-2 line-clamp-2 text-[13.5px] leading-relaxed"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        {summary}
+                      </p>
+                    )}
+                  </Link>
 
                   {courseCerts.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">
                       {courseCerts.slice(0, 2).map((cid) => (
-                        <span
+                        <Link
                           key={cid}
-                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-medium"
+                          to={ROUTES.certificationPath(cid)}
+                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10.5px] font-medium no-underline hover:underline"
                           style={{
                             backgroundColor: 'var(--surface-tint)',
                             border: '1px solid var(--border)',
@@ -621,7 +639,7 @@ export const HomePage: React.FC = () => {
                         >
                           <Award className="h-2.5 w-2.5 shrink-0" style={{ color: 'var(--accent)' }} />
                           <span>{shortCertLabel(cid)}</span>
-                        </span>
+                        </Link>
                       ))}
                       {courseCerts.length > 2 && (
                         <span className="text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
@@ -637,9 +655,23 @@ export const HomePage: React.FC = () => {
                     className="flex flex-wrap items-center justify-between gap-2 text-xs"
                     style={{ color: 'var(--ink-secondary)' }}
                   >
-                    <span className="font-mono-tabular">
-                      {course.totalSections} chương · {course.totalLessons} bài
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => toggleCourseChapters(course.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 -ml-1.5 font-mono-tabular transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
+                      style={{ color: isExpanded ? 'var(--accent)' : 'var(--ink-secondary)' }}
+                      title="Bấm để xem danh sách các chương"
+                    >
+                      <span>
+                        {course.totalSections} chương · {course.totalLessons} bài
+                      </span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
                     <div className="flex items-center gap-2.5">
                       {course.totalTranscripts > 0 && (
                         <span
@@ -680,6 +712,39 @@ export const HomePage: React.FC = () => {
                     </div>
                   </div>
 
+                  {isExpanded && course.sectionTitles && course.sectionTitles.length > 0 && (
+                    <div
+                      className="mt-3 rounded-lg border p-2.5 space-y-1.5 text-xs"
+                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
+                    >
+                      <ul className="space-y-1 max-h-48 overflow-y-auto pr-1">
+                        {course.sectionTitles.map((sec) => (
+                          <li key={sec.index} className="flex items-baseline justify-between gap-2">
+                            <span className="truncate" style={{ color: 'var(--ink)' }}>
+                              <span className="font-mono-tabular mr-1" style={{ color: 'var(--ink-muted)' }}>
+                                {sec.index}.
+                              </span>
+                              {sec.titleVi || sec.title}
+                            </span>
+                            <span className="font-mono-tabular shrink-0 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                              {sec.lessonCount}b
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="pt-1.5 border-t flex justify-end" style={{ borderColor: 'var(--border)' }}>
+                        <Link
+                          to={ROUTES.coursePath(course.id)}
+                          className="inline-flex items-center gap-1 text-[11.5px] font-semibold no-underline hover:underline"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          <span>Mở chi tiết khóa học</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="mt-2.5 flex items-center gap-2">
                     <div
                       className="h-1.5 flex-1 overflow-hidden rounded-full"
@@ -706,7 +771,7 @@ export const HomePage: React.FC = () => {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

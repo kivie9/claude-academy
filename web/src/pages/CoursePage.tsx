@@ -198,7 +198,7 @@ export const CoursePage: React.FC = () => {
             {(course.certifications || []).map((cid) => (
               <Link
                 key={cid}
-                to={`${ROUTES.CERTIFICATIONS}#${cid}`}
+                to={ROUTES.certificationPath(cid)}
                 className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-medium no-underline hover:underline"
                 style={{
                   borderColor: 'var(--border)',
@@ -213,7 +213,7 @@ export const CoursePage: React.FC = () => {
             {(course.roles || []).map((rid) => (
               <Link
                 key={rid}
-                to={`${ROUTES.ROADMAPS}?tab=roles#${rid}`}
+                to={ROUTES.rolePath(rid)}
                 className="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-medium no-underline hover:underline"
                 style={{
                   borderColor: 'var(--border)',
