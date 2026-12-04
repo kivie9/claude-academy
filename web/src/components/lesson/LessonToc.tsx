@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TOC_CONFIG } from '../../constants/academy';
 import type { SectionKind } from '../../lib/lessonSections';
 import type { ReadingMode } from '../../types/academy';
@@ -31,6 +31,7 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
     totalLessons,
   }) => {
     const [activeTocId, setActiveTocId] = useState<string>(tocItems[0]?.id ?? '');
+    const skipHashSyncUntilRef = useRef<number>(0);
     const preferVi = readingMode === 'vi' || readingMode === 'peek';
 
     useEffect(() => {
@@ -38,6 +39,7 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
         setActiveTocId('');
         return;
       }
+      skipHashSyncUntilRef.current = Date.now() + 700;
       const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
       setActiveTocId(
         tocItems.some((t) => t.id === initialHash) ? initialHash : tocItems[0].id
@@ -68,6 +70,7 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
         if (!nextHash) return;
         const el = document.getElementById(nextHash);
         if (el) {
+          skipHashSyncUntilRef.current = Date.now() + 700;
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           setActiveTocId(nextHash);
         }
@@ -79,6 +82,44 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
         window.removeEventListener('hashchange', onHashChange);
       };
     }, [tocItems, readingMode, lessonSlug]);
+
+    // Debounced replaceState URL hash sync while scrolling
+    useEffect(() => {
+      if (tocItems.length < TOC_CONFIG.MIN_ITEMS) return;
+      let timer: number | null = null;
+
+      const syncHash = () => {
+        if (Date.now() < skipHashSyncUntilRef.current) return;
+        const basePath = window.location.pathname + window.location.search;
+        if (window.scrollY < 160) {
+          if (window.location.hash) {
+            window.history.replaceState(null, '', basePath);
+          }
+          return;
+        }
+        if (activeTocId) {
+          const nextHash = `#${activeTocId}`;
+          if (window.location.hash !== nextHash) {
+            window.history.replaceState(null, '', `${basePath}${nextHash}`);
+          }
+        }
+      };
+
+      const scheduleSync = () => {
+        if (timer !== null) window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          timer = null;
+          syncHash();
+        }, 300);
+      };
+
+      scheduleSync();
+      window.addEventListener('scroll', scheduleSync, { passive: true });
+      return () => {
+        if (timer !== null) window.clearTimeout(timer);
+        window.removeEventListener('scroll', scheduleSync);
+      };
+    }, [activeTocId, tocItems.length]);
 
     if (tocItems.length < TOC_CONFIG.MIN_ITEMS) {
       return null;
@@ -118,6 +159,7 @@ export const LessonToc: React.FC<LessonTocProps> = React.memo(
                         e.preventDefault();
                         const el = document.getElementById(item.id);
                         if (el) {
+                          skipHashSyncUntilRef.current = Date.now() + 700;
                           window.history.pushState(null, '', `#${item.id}`);
                           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                           setActiveTocId(item.id);
