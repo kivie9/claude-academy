@@ -1,0 +1,32 @@
+{
+  "course": {
+    "titleVi": "Chứng chỉ Đối tác Claude: Bài đánh giá Claude Code",
+    "taglineVi": "Cột mốc kiểm tra cuối cùng trước khi bạn đạt huy hiệu Chuyên môn Đối tác: Claude Code. Ba mươi bốn câu hỏi dựa trên tình huống được rút ra từ cả tám khóa học, mỗi câu đều bắt nguồn từ một quyết định khách hàng thực tế bạn sẽ cần đưa ra trong dự án.",
+    "aboutVi": [
+      "Bài đánh giá Tổng hợp (Capstone Assessment) là bước cuối cùng trong lộ trình học Chuyên môn Đối tác: Claude Code. Bài đánh giá bỏ qua việc kiểm tra trí nhớ định nghĩa và thay vào đó đặt bạn vào các tình huống khách hàng thực tế, kiểu tình huống mà đáp án đúng phụ thuộc vào ngữ cảnh chứ không phải học thuộc lòng.",
+      "Ba mươi bốn câu hỏi, chọn một và chọn nhiều đáp án, rút ra từ cả tám khóa học. Mỗi tình huống đều bám sát những gì bạn thực sự gặp trong một đợt kích hoạt:",
+      "Hoàn thành thành công bài đánh giá, và bạn sẽ đạt được Chứng chỉ Đối tác Claude: Claude Code."
+    ],
+    "prerequisitesVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Tổng quan Bài đánh giá",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-claude-partner-badge-claude-code-assessment": {
+      "titleVi": "Chứng chỉ Đối tác Claude: Bài đánh giá Claude Code",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Cột mốc kiểm tra cuối cùng trước khi bạn đạt huy hiệu Chuyên môn Đối tác: Claude Code. Ba mươi bốn câu hỏi dựa trên tình huống được rút ra từ cả tám khóa học, mỗi câu đều bắt nguồn từ một quyết định khách hàng thực tế bạn sẽ cần đưa ra trong dự án.",
+        "b-1": "Bài đánh giá Tổng hợp (Capstone Assessment) là bước cuối cùng trong lộ trình học Chuyên môn Đối tác: Claude Code. Bài đánh giá bỏ qua việc kiểm tra trí nhớ định nghĩa và thay vào đó đặt bạn vào các tình huống khách hàng thực tế, kiểu tình huống mà đáp án đúng phụ thuộc vào ngữ cảnh chứ không phải học thuộc lòng.",
+        "b-2": "Ba mươi bốn câu hỏi, chọn một và chọn nhiều đáp án, rút ra từ cả tám khóa học. Mỗi tình huống đều bám sát những gì bạn thực sự gặp trong một đợt kích hoạt:",
+        "b-3": "Hoàn thành thành công bài đánh giá, và bạn sẽ đạt được Chứng chỉ Đối tác Claude: Claude Code.",
+        "b-4": "> **Lưu ý:** Đây là bài đánh giá chính thức có tính điểm của Đối tác trên Anthropic Partner Academy. Hãy mở liên kết gốc phía trên khi bạn đã sẵn sàng làm bài đánh giá."
+      },
+      "transcript": {}
+    }
+  }
+}
