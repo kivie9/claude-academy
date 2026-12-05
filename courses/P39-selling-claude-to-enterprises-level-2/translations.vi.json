@@ -1,0 +1,260 @@
+{
+  "course": {
+    "titleVi": "Giới thiệu về bán hàng cùng Claude - Phần 2",
+    "taglineVi": "Chỉ cho khách hàng thấy Claude phù hợp ở đâu và chi phí ra sao, trả lời các câu hỏi về dữ liệu, rủi ro và độ chính xác, mở rộng bên trong khách hàng và đồng hành bán hàng cùng Anthropic.",
+    "aboutVi": [
+      "Chỉ cho khách hàng thấy Claude phù hợp ở đâu và chi phí ra sao, trả lời các câu hỏi về dữ liệu, rủi ro và độ chính xác, mở rộng bên trong khách hàng và đồng hành bán hàng cùng Anthropic.",
+      "Khóa học này dành cho ai",
+      "Các chuyên viên kinh doanh đã hoàn thành Phần 1 của loạt giới thiệu này. Các tình huống khách hàng đều là ví dụ giả định, vì vậy đừng trích dẫn số liệu của chúng cho khách hàng. Sản phẩm, mô hình và quy định chương trình có thể thay đổi, nên hãy kiểm tra với quản lý đối tác Anthropic của bạn để đảm bảo thông tin còn hiện hành trước khi chia sẻ.",
+      "Những gì bạn sẽ học. Sau khi hoàn thành khóa học này, bạn sẽ có thể:"
+    ],
+    "prerequisitesVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-show-where-claude-sits-and-what-it-connects-to": {
+      "titleVi": "Chỉ ra vị trí của Claude và những gì nó kết nối tới",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "01 Chỉ ra vị trí của Claude và những gì nó kết nối tới (workflow). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "12 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Phác thảo trên bảng trắng vị trí của Claude trong quy trình của khách hàng",
+        "b-4": "- Chỉ ra cách Claude kết nối với dữ liệu mà nó cần",
+        "b-5": "- Giải thích những gì Claude có thể nhìn thấy khi được kết nối tới công cụ của khách hàng",
+        "b-6": "Một khi khách hàng đã nghiêm túc, họ muốn biết Claude nằm ở đâu trong quy trình của họ và dữ liệu của họ đi đâu. Hãy vẽ quy trình và dữ liệu Claude cần lên bảng trắng, sau đó giải thích cách Claude kết nối với công cụ của họ và những gì nó có thể thấy.",
+        "b-7": "## 1. Vị trí của Claude trong quy trình",
+        "b-8": "Khi khách hàng hỏi Claude sẽ nằm ở đâu trong quy trình của họ, hãy vẽ nó lên bảng trắng. Dưới đây là một ví dụ bạn có thể áp dụng cho các cơ hội của riêng mình.",
+        "b-9": "Giả sử một ngân hàng muốn Claude giúp đội ngũ dịch vụ trả lời email khách hàng nhanh hơn. Hiện tại, một nhân viên đọc và trả lời từng email trong hộp thư hỗ trợ, từng cái một. Bạn được yêu cầu cải thiện quy trình này bằng Claude. Đây là các bước, và vị trí của Claude:",
+        "b-10": "Hộp thư, nhân sự và các hệ thống vốn đã là của ngân hàng. Các mảnh ghép mới là kết nối chuyển từng email sang cho Claude — thứ mà lập trình viên của ngân hàng hoặc đội ngũ dịch vụ của bạn có thể xây dựng — và bản nháp của Claude nằm ở giữa. Một người vẫn kiểm tra kết quả trước khi bất cứ thứ gì được gửi đi.",
+        "b-11": "Đây là cách vẽ bảng trắng vị trí của Claude cho bất kỳ cơ hội nào:",
+        "b-12": "Trong cuộc họp tiếp theo, hãy vẽ vòng lặp này cho chính quy trình của khách hàng và nhờ họ chỉnh sửa giúp bạn.",
+        "b-13": "## 2. Nơi Claude lấy dữ liệu",
+        "b-14": "Bạn cũng sẽ muốn chỉ ra cách Claude kết nối với dữ liệu nó cần. Trong ví dụ ngân hàng, nó trông như thế này:",
+        "b-15": "Đây là cùng sơ đồ đó cho bất kỳ cơ hội nào:",
+        "b-16": "Claude chạm tới các nguồn đó theo một trong hai cách. Trong ứng dụng Claude, nó dùng các trình kết nối (connectors), liên kết Claude với công cụ công ty vốn đang dùng như Microsoft 365, Google Drive hoặc Slack. Khi phần mềm riêng của khách hàng gửi công việc tới Claude, như hộp thư của ngân hàng, lập trình viên của họ truyền dữ liệu vào qua Claude API.",
+        "b-17": "Bạn sẽ thường được hỏi dữ liệu của khách hàng đi đâu và ai nắm giữ nó. Dữ liệu vẫn nằm trong hệ thống riêng của khách hàng cho đến khi được truyền cho Claude. Bên nào xử lý dữ liệu từ đó phụ thuộc vào nơi Claude chạy, điều mà bài *Trả lời câu hỏi về dữ liệu và rủi ro* sẽ bao phủ.",
+        "b-18": "## 3. Kết nối Claude với công cụ của khách hàng",
+        "b-19": "Connectors cho phép Claude làm việc với thông tin thật của khách hàng, để mọi người không phải sao chép và dán thủ công vào. Chúng được xây dựng trên MCP (Model Context Protocol), một tiêu chuẩn mở mà Anthropic phát hành năm 2024, nên không bị bó buộc vào riêng Claude.",
+        "b-20": "Khách hàng có thể hỏi liệu Claude có nhìn thấy mọi thứ mà nó kết nối tới không. Điều đó phụ thuộc vào cách từng connector đăng nhập:",
+        "b-21": "| Điều CNTT hỏi | Điều cần nói với họ |\n| --- | --- |\n| Claude có thể thấy gì? | Với các connector mà từng người tự đăng nhập, Claude chỉ thấy những gì người đó vốn đã có quyền thấy. Một connector tùy chỉnh thiết lập bằng một tài khoản đăng nhập dùng chung sẽ thấy những gì tài khoản đó thấy, nên CNTT cần kiểm tra cách từng connector đăng nhập. |\n| Ai quyết định connector nào được bật? | Quản trị viên của khách hàng chọn những connector nào được phép dùng, và có thể giới hạn chúng ở chế độ chỉ đọc. |\n| Còn các connector do công ty khác xây dựng thì sao? | Chúng tuân theo điều khoản của công ty kia, nên đội CNTT của khách hàng sẽ thẩm định chúng như bất kỳ nhà cung cấp nào khác. |",
+        "b-22": "## Tóm tắt",
+        "b-23": "Vẽ chính quy trình của khách hàng với Claude nằm ở một bước và có người kiểm tra kết quả, chỉ ra dữ liệu Claude cần cũng như nguồn gốc của nó, và giải thích rằng với các connector từng người tự đăng nhập, Claude chỉ nhìn thấy những gì người đó vốn đã được phép thấy.",
+        "b-24": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-02-knowledge-check-show-where-claude-sits-and-what-it-connects-to": {
+      "titleVi": "Kiểm tra kiến thức: Chỉ ra vị trí của Claude và những gì nó kết nối tới",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-03-grow-the-deal-and-explain-the-cost": {
+      "titleVi": "Mở rộng thương vụ và giải thích chi phí",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "02 Mở rộng thương vụ và giải thích chi phí (cost). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "11 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Tìm thêm cơ hội cho Claude xoay quanh trường hợp sử dụng đầu tiên của khách hàng",
+        "b-4": "- Giải thích hai phần trong biểu phí Claude Enterprise: ghế (seats) và mức sử dụng (usage)",
+        "b-5": "- Giải thích điều gì làm chi phí sử dụng tăng hoặc giảm, mà không đoán mò con số",
+        "b-6": "Một trường hợp sử dụng thường dẫn tới nhiều công việc hơn, và khi khối lượng tăng lên, khách hàng sẽ hỏi chi phí là bao nhiêu. Trong bài *Chỉ ra vị trí của Claude và những gì nó kết nối tới*, phần mềm của ngân hàng gửi từng email cho Claude, Claude soạn bản nháp trả lời và nhân viên kiểm tra lại. Vì Claude chạy quy trình và con người kiểm tra kết quả, đó là trụ cột hai (quy trình nhanh hơn). Hầu hết khách hàng bắt đầu với trụ cột một (nhân viên thông minh hơn). Ngân hàng này bắt đầu với hộp thư, nên các cơ hội tiếp theo của họ nhiều khả năng là công việc trụ cột một xoay quanh hộp thư đó. Bài *Mở rộng bên trong khách hàng* bao phủ các nhóm và quy trình tiếp theo.",
+        "b-7": "## 1. Tìm thêm việc cho Claude trong cùng một nhóm",
+        "b-8": "Bất kể trường hợp sử dụng đầu tiên là gì, hãy tìm thêm việc ở trụ cột một và hai, vì trụ cột ba thường đến sau. Dưới đây là các sản phẩm Claude có thể phù hợp:",
+        "b-9": "| Sản phẩm | Cách khách hàng sử dụng |\n| --- | --- |\n| Ứng dụng Claude | Mọi người nhờ Claude hỗ trợ công việc riêng của họ trên web, desktop và di động |\n| Claude Code | Lập trình viên dùng Claude để viết, sửa và bảo trì phần mềm |\n| Claude kết nối với hệ thống của khách hàng (Claude API) | Phần mềm của khách hàng tự động gửi việc cho Claude, như hộp thư của ngân hàng. |",
+        "b-10": "Giờ hãy tìm xem Claude còn có thể giúp ở đâu nữa — đầu tiên là trong đội ngũ dịch vụ, sau đó là với các lập trình viên hỗ trợ hộp thư đó. Các ô màu cam cho thấy những cơ hội bổ sung:",
+        "b-11": "Một dự án đã trở thành nhiều cơ hội, và một thương vụ lớn hơn.",
+        "b-12": "## 2. Chi phí là bao nhiêu?",
+        "b-13": "Chi phí của Claude phụ thuộc vào cách khách hàng sử dụng. Claude Enterprise, gói mà hầu hết doanh nghiệp bắt đầu, gồm hai phần: ghế sử dụng và mức sử dụng. Claude API là một sản phẩm riêng biệt. Dưới đây là cách thanh toán cho từng loại:",
+        "b-14": "| Thứ họ trả tiền | Cách thanh toán |\n| --- | --- |\n| Ghế Claude Enterprise | Đơn giá theo người, thanh toán hàng năm, có số lượng ghế tối thiểu. Một ghế cấp cho người đó quyền truy cập ứng dụng Claude và Claude Code. |\n| Mức sử dụng Claude Enterprise | Tính phí theo lượng công việc Claude thực hiện, thường hàng tháng. Việc nhân viên dùng ứng dụng Claude và lập trình viên dùng Claude Code đều tính vào phần này. |\n| Claude API | Không tính theo ghế. Tính phí theo mức sử dụng, theo biểu giá API. Anthropic xác nhận biểu giá và điều khoản. |",
+        "b-15": "Ghế sử dụng là cách tuyệt vời để bước qua cánh cửa và giúp khách hàng làm quen với Claude. Mức sử dụng mới là nơi thương vụ của bạn tăng trưởng, khi Claude làm ngày càng nhiều việc cho khách hàng. Hộp thư của ngân hàng chạy trên Claude API, nên ngân hàng trả theo biểu giá API cho phần đó. Các trưởng nhóm, nhân viên và lập trình viên trong các ô màu cam sẽ cần ghế Claude Enterprise.",
+        "b-16": "Khi khách hàng hỏi mức sử dụng sẽ tốn bao nhiêu, đừng đoán mò. Hãy nhờ đội ngũ phụ trách tài khoản của Anthropic đưa ra ước tính, và để khách hàng theo dõi mức sử dụng trong đợt thí điểm, nhờ đó số liệu thực tế sẽ thay thế ước tính trước khi triển khai rộng hơn. Bạn vẫn có thể giải thích bằng ngôn ngữ dễ hiểu điều gì làm chi phí sử dụng, hoặc chi phí Claude API, tăng hay giảm:",
+        "b-17": "- **Độ khó của công việc.** Công việc đơn giản, khối lượng lớn như phân loại email chạy trên mô hình nhỏ hơn, rẻ hơn. Công việc khó hơn cần mô hình lớn hơn, tốn chi phí cao hơn. Ví dụ, đọc một hợp đồng vay 100 trang và phát hiện điều khoản nào vi phạm quy tắc cho vay của ngân hàng đòi hỏi suy luận cẩn trọng xuyên suốt toàn bộ tài liệu. Xem thêm tại [Chọn đúng mô hình](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model).",
+        "b-18": "- **Lượng văn bản Claude đọc và viết.** Mức sử dụng được tính theo lượng văn bản Claude đọc và viết, nên đọc và trả lời một email ngắn tốn ít hơn nhiều so với rà soát một hợp đồng 200 trang.",
+        "b-19": "- **Tần suất chạy và số bước thực hiện.** Một email rất rẻ. Hàng nghìn email mỗi tuần tốn hơn. Khi Claude làm việc như một agent, mỗi bước là thêm công việc, nên một quy trình nhiều bước tốn chi phí hơn một câu trả lời đơn lẻ.",
+        "b-20": "Khách hàng cũng chọn bên bán và cách thanh toán cho mức sử dụng:",
+        "b-21": "| Điểm khác biệt | Các lựa chọn |\n| --- | --- |\n| Mua từ ai | Claude Enterprise: trực tiếp từ Anthropic, hoặc qua AWS Marketplace, nơi khoản chi có thể được tính vào cam kết chi tiêu đã thỏa thuận với AWS (commit), tùy theo hợp đồng AWS của họ. Lập trình viên cũng có thể dùng các mô hình Claude trên AWS, Google Cloud và Microsoft Azure. |\n| Cách thanh toán mức sử dụng | Claude Enterprise: dùng bao nhiêu trả bấy nhiêu, hoặc có thể trao đổi với Anthropic để cam kết trước một mức chi tiêu cố định. Anthropic sẽ báo giá chi tiết. |",
+        "b-22": "## Tóm tắt",
+        "b-23": "Một trường hợp sử dụng có thể dẫn tới nhiều cơ hội hơn, bắt đầu từ chính nhóm đó. Ghế sử dụng giúp bạn mở cửa, và mức sử dụng tăng lên khi Claude làm nhiều việc hơn cho khách hàng. Giải thích các yếu tố làm dịch chuyển chi phí sử dụng, và để phần con số cho đội ngũ tài khoản và đợt thí điểm.",
+        "b-24": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-04-knowledge-check-grow-the-deal-and-explain-the-cost": {
+      "titleVi": "Kiểm tra kiến thức: Mở rộng thương vụ và giải thích chi phí",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-05-answer-questions-about-data-and-risk": {
+      "titleVi": "Trả lời câu hỏi về dữ liệu và rủi ro",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "03 Trả lời câu hỏi về dữ liệu và rủi ro (data-risk). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "10 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Trả lời ai xử lý dữ liệu của khách hàng và dữ liệu được xử lý, lưu trữ ở đâu, đồng thời lấy câu trả lời bằng văn bản từ đội ngũ tài khoản cho luật sư của khách hàng",
+        "b-4": "- Giải thích tại sao con người vẫn phải kiểm tra công việc của Claude, và Chính sách Sử dụng quy định gì về các trường hợp rủi ro cao",
+        "b-5": "- Hướng khách hàng tới bằng chứng mà không hứa hẹn quá mức",
+        "b-6": "Một khi thương vụ trở nên nghiêm túc, luật sư, đội tuân thủ và CNTT của khách hàng sẽ hỏi ai xử lý dữ liệu của họ và chuyện gì xảy ra khi Claude sai. Hãy trả lời dựa trên điều khoản bằng văn bản của Anthropic, không bao giờ dựa vào trí nhớ, và khuyến nghị luôn có người kiểm tra công việc của Claude. Một số câu hỏi cần chuyển cho đội ngũ phụ trách tài khoản của Anthropic để có câu trả lời bằng văn bản, chẳng hạn như liệu Anthropic có dùng dữ liệu của họ để cải thiện mô hình không, hoặc ai chịu trách nhiệm khi Claude sai.",
+        "b-7": "## 1. Ai xử lý dữ liệu, và dữ liệu đi đâu",
+        "b-8": "Bốn câu hỏi sau xuất hiện nhiều nhất, và nơi Claude chạy sẽ làm thay đổi một số câu trả lời:",
+        "b-9": "| Họ hỏi | Điều cần nói với họ |\n| --- | --- |\n| Ai xử lý dữ liệu của chúng tôi? | Dữ liệu của khách hàng nằm trong hệ thống riêng của họ cho đến khi được truyền cho Claude. Từ đó trở đi, tùy thuộc vào nơi Claude chạy. Trên Claude Enterprise hoặc Claude API mua từ Anthropic, Anthropic xử lý dữ liệu. Trên Amazon Bedrock (dịch vụ dùng mô hình AI của AWS), AWS xử lý. Đối với Claude Enterprise mua qua AWS Marketplace, hoặc Claude mua theo bất kỳ cách nào khác, đội ngũ phụ trách tài khoản của Anthropic sẽ xác nhận bằng văn bản bên nào xử lý dữ liệu. |\n| Dữ liệu của chúng tôi được xử lý và lưu trữ ở đâu? | Nếu khách hàng mua trực tiếp từ Anthropic, dữ liệu của họ được lưu trữ tại Hoa Kỳ. Yêu cầu có thể được xử lý ở một số khu vực, bao gồm Hoa Kỳ, Châu Âu, Châu Á và Úc. Một số khách hàng có thể bật chế độ chỉ xử lý tại Hoa Kỳ cho yêu cầu của họ — có mức giá cao hơn, đi kèm điều kiện và vận hành khác nhau giữa Claude Enterprise và Claude API. Đối với các mô hình Claude dùng qua nhà cung cấp đám mây, tùy chọn khu vực phụ thuộc vào mô hình và gói đám mây. Đội ngũ phụ trách tài khoản của Anthropic xác nhận tất cả chi tiết này bằng văn bản. |\n| Dữ liệu được giữ trong bao lâu? | Gửi cho luật sư của khách hàng các điều khoản bằng văn bản của Anthropic. Chúng có những ngoại lệ mà luật sư sẽ muốn đọc kỹ, vì vậy đừng bao giờ đưa ra con số từ trí nhớ. |\n| Các bạn có dùng dữ liệu của chúng tôi để làm mô hình tốt hơn không? | Đừng tự trả lời câu hỏi này, vì luật sư của khách hàng cần câu chữ chính xác. Họ sẽ nhận câu trả lời bằng văn bản từ đội ngũ phụ trách tài khoản của Anthropic. |",
+        "b-10": "## 2. Trả lời câu hỏi về rủi ro mà không hứa hẹn quá mức",
+        "b-11": "Câu hỏi về rủi ro xoay quanh chuyện gì xảy ra khi Claude làm sai điều gì đó, và ai chịu trách nhiệm.",
+        "b-12": "| Việc cần làm | Cách thực hiện |\n| --- | --- |\n| Giữ người kiểm tra công việc của Claude | Khuyến nghị một người kiểm tra bất cứ thứ gì Claude viết trước khi nó tới tay khách hàng của khách hàng, ngay cả sau khi đợt thí điểm đã chạy tốt. Bước kiểm tra này bắt được câu trả lời sai đầy tự tin trước khi khách hàng nhìn thấy. |\n| Biết rằng một số mục đích sử dụng có rủi ro cao | Quy tắc sử dụng Claude của Anthropic (Chính sách Sử dụng) liệt kê một số mục đích là rủi ro cao, như quyết định về khoản vay hoặc mức độ tín nhiệm. Với các trường hợp đó, một người có chuyên môn phải rà soát công việc của Claude trước khi dùng, và người nhận lời khuyên hoặc quyết định phải được thông báo rằng AI đã được sử dụng. Đội tuân thủ của khách hàng sẽ đối chiếu mục đích dùng với chính sách, nên đừng tự mình phán xét. Hãy gửi chính sách cho họ. |\n| Chuyển câu hỏi trách nhiệm cho đội ngũ tài khoản | Nếu khách hàng hỏi về quyền sở hữu pháp lý hoặc trách nhiệm pháp lý, chẳng hạn ai chịu trách nhiệm khi Claude sai, luật sư của họ sẽ nhận câu trả lời bằng văn bản từ đội ngũ tài khoản. |\n| Hướng tới bằng chứng | Khách hàng có thể yêu cầu báo cáo và chứng nhận bảo mật của Anthropic qua Trust Center của Anthropic. |\n| Không bao giờ hứa quá mức | Không bao giờ nói Claude \"tuân thủ hoàn toàn\", và không bao giờ khẳng định cơ quan quản lý sẽ chấp nhận điều gì. |",
+        "b-13": "Bạn có thể được hỏi liệu ai đó có thể đánh lừa Claude bằng cách giấu hướng dẫn trong thứ nó đọc — như email, trang web hoặc tài liệu — hay không. Đây gọi là chèn prompt (prompt injection), và có thể xuất hiện sớm trong giai đoạn khám phá. Anthropic xây dựng các lớp phòng vệ chống lại nó, nhưng không có AI agent nào miễn nhiễm hoàn toàn. Biện pháp bảo vệ tốt nhất là chỉ cấp cho Claude quyền truy cập vào đúng những gì tác vụ cần, và giữ con người phê duyệt các hành động quan trọng.",
+        "b-14": "## Tóm tắt",
+        "b-15": "Trả lời câu hỏi dữ liệu và rủi ro từ những gì Anthropic có bằng văn bản, và giữ người kiểm tra công việc của Claude. Chuyển các câu hỏi về việc dùng dữ liệu cải thiện mô hình hoặc trách nhiệm pháp lý cho đội ngũ tài khoản để trả lời bằng văn bản. Câu trả lời rõ ràng giúp đội ngũ rủi ro, tuân thủ và CNTT của khách hàng phê duyệt thương vụ sớm hơn.",
+        "b-16": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-06-knowledge-check-answer-questions-about-data-and-risk": {
+      "titleVi": "Kiểm tra kiến thức: Trả lời câu hỏi về dữ liệu và rủi ro",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-07-answer-questions-about-accuracy-and-other-ai-tools": {
+      "titleVi": "Trả lời câu hỏi về độ chính xác và các công cụ AI khác",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "04 Trả lời câu hỏi về độ chính xác và các công cụ AI khác (accuracy). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "9 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Trung thực về những lúc Claude có thể sai, và giải thích điều gì giúp nó chính xác hơn",
+        "b-4": "- Trả lời câu hỏi về các công cụ AI khác bằng cách đề nghị thử nghiệm trên chính công việc của khách hàng",
+        "b-5": "Khách hàng sẽ hỏi liệu Claude có bịa đặt thông tin không, và nó so sánh ra sao với các công cụ AI họ vốn đã có. Hãy trung thực rằng nó có thể sai, và giải thích cách thiết lập tốt giúp nó chính xác hơn. Khi các công cụ AI khác được nhắc tới, hãy đề nghị một bài thử nghiệm trên chính công việc của khách hàng.",
+        "b-6": "## 1. Khi nào Claude có thể sai, và cách giảm thiểu",
+        "b-7": "Hãy trung thực: Claude có thể bịa đặt thông tin. Claude thường đúng, nhưng nó có thể sai một cách đầy tự tin, đặc biệt ở các chi tiết cụ thể như tên riêng, ngày tháng, số liệu và trích dẫn.",
+        "b-8": "Độ chính xác phụ thuộc vào mô hình và cách Claude được thiết lập. Hướng dẫn của chính Anthropic là:",
+        "b-9": "- Đưa cho Claude chính tài liệu của khách hàng để làm việc, và yêu cầu nó bám sát vào đó.",
+        "b-10": "- Yêu cầu Claude trích dẫn hoặc dẫn nguồn cho từng nhận định.",
+        "b-11": "- Cho phép Claude nói \"Tôi không biết\" thay vì đoán mò.",
+        "b-12": "- Giữ con người kiểm tra bất cứ thứ gì có mức độ rủi ro cao trước khi sử dụng.",
+        "b-13": "Như trong bài *Trả lời câu hỏi về dữ liệu và rủi ro*, cũng hãy khuyến nghị một người kiểm tra bất cứ thứ gì Claude viết trước khi nó đến tay khách hàng của khách hàng.",
+        "b-14": "Không bao giờ hứa hẹn không có lỗi hay cam kết một tỷ lệ chính xác cố định. Thay vào đó, hãy đề nghị thử nghiệm Claude trên chính công việc của khách hàng.",
+        "b-15": "## 2. Khi các công cụ AI khác được nhắc tới",
+        "b-16": "Như trong bài *Giới thiệu Claude*, ở Phần 1 của loạt giới thiệu này, đừng đưa ra khẳng định về các công cụ AI khác. Mọi câu trả lời dưới đây đều kết thúc bằng một bài thử nghiệm, và điều thay đổi là cách bạn dẫn dắt tới đó:",
+        "b-17": "| Họ nói | Việc bạn làm |\n| --- | --- |\n| \"Chúng tôi đã có Copilot\" (hoặc Gemini). | Hỏi họ đang dùng nó cho việc gì hôm nay, và tìm những việc nó chưa làm được. Sau đó đề nghị thử nghiệm trên chính công việc đó, và để họ tự quyết định. |\n| \"Copilot vốn đã cung cấp Claude cho chúng tôi rồi.\" | Hỏi xem nhóm nào đang dùng nó và cho việc gì. Sau đó đề nghị thử nghiệm Claude Enterprise trên công việc đó, và để các nhóm đó tự quyết định. |\n| \"Tại sao không dùng OpenAI?\" | Đề nghị thử nghiệm cả hai trên chính công việc của khách hàng, bao gồm cả các ví dụ khó, và để họ tự quyết định. Đừng trích dẫn giá, điểm số hay tỷ lệ vượt qua bài thi, vì bạn không thể bảo chứng chúng trên công việc của khách hàng. |\n| \"Tại sao không tự xây AI nội bộ?\" | Một số công ty muốn tải một mô hình miễn phí (gọi là mô hình mã nguồn mở) và chạy trên máy tính riêng, để không dính tới bên ngoài. Hỏi xem họ muốn giữ gì nội bộ. Sau đó đề nghị thử nghiệm trên công việc của họ, và đặt kết quả bên cạnh chi phí mua và vận hành phần cứng cũng như duy trì mô hình hoạt động. |\n| \"Chúng tôi dùng nhiều nhà cung cấp AI.\" | Một số công ty xây hệ thống gửi từng tác vụ tới một mô hình AI khác nhau. Điều đó bình thường, và Claude có thể là một trong các mô hình đó. Đề nghị thử nghiệm trên phần việc mà Claude sẽ đảm nhận. |",
+        "b-18": "## Tóm tắt",
+        "b-19": "Trung thực rằng Claude có thể sai, thiết lập nó làm việc dựa trên tài liệu riêng của khách hàng và giữ người kiểm tra kết quả. Khi các công cụ AI khác được nhắc tới, hãy đề nghị thử nghiệm trên chính công việc của khách hàng và để họ tự quyết định.",
+        "b-20": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-08-knowledge-check-answer-questions-about-accuracy-and-other-ai-tools": {
+      "titleVi": "Kiểm tra kiến thức: Trả lời câu hỏi về độ chính xác và các công cụ AI khác",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-09-expand-within-the-customer": {
+      "titleVi": "Mở rộng bên trong khách hàng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "05 Mở rộng bên trong khách hàng (expand). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "9 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Tìm các trường hợp sử dụng tiếp theo sau trường hợp đầu tiên thành công",
+        "b-4": "- Giải thích cách các tài khoản thường tăng trưởng, từ trụ cột một (nhân viên thông minh hơn) sang trụ cột hai (quy trình nhanh hơn)",
+        "b-5": "- Hỏi về bốn thành phần của một quy trình trụ cột hai tốt",
+        "b-6": "- Đưa bảo mật, pháp chế và CNTT vào ngay từ đầu của mỗi trường hợp sử dụng mới",
+        "b-7": "Sau trường hợp sử dụng đầu tiên thành công, hãy tiếp tục tìm trường hợp tiếp theo. Mọi bước tiếp theo với khách hàng đều được bán dựa trên kết quả của bước trước đó.",
+        "b-8": "## Tìm trường hợp sử dụng tiếp theo",
+        "b-9": "Đợt thí điểm đã chứng minh trường hợp sử dụng đầu tiên. Hãy bắt đầu từ đó:",
+        "b-10": "- Hỏi nhóm đã chạy thí điểm xem còn việc gì khác đang ngốn thời gian của họ.",
+        "b-11": "- Tìm các nhóm khác làm cùng loại công việc, và đề xuất cho họ cùng trường hợp sử dụng đó.",
+        "b-12": "- Nhìn vào các bước ngay trước và ngay sau phần việc của Claude trong quy trình. Chúng thường là thứ tiếp theo Claude có thể đảm nhận.",
+        "b-13": "Đưa bảo mật, pháp chế và CNTT vào ngay từ đầu mỗi trường hợp sử dụng mới. Đưa họ vào muộn chính là cách khiến thương vụ bị đình trệ.",
+        "b-14": "## Cách các tài khoản tăng trưởng",
+        "b-15": "Hầu hết khách hàng bắt đầu với trụ cột một (nhân viên thông minh hơn), rồi mở rộng sang trụ cột hai (quy trình nhanh hơn). Theo thời gian, Claude có thể chạy nhiều quy trình hơn cho khách hàng như một agent, với con người kiểm tra kết quả. Nhiều quy trình trong số này phải kết nối với hệ thống và dữ liệu của khách hàng, nên đây là nơi phần lớn công việc dịch vụ của bạn sẽ đến.",
+        "b-16": "Trụ cột ba (sản phẩm chuyển đổi) thường đến sau. Nếu khách hàng nhắc tới nó, hãy ghi nhận và đưa kỹ sư giải pháp của bạn vào.",
+        "b-17": "## Tìm các quy trình trụ cột hai tốt",
+        "b-18": "Các quy trình trụ cột hai tốt có khối lượng lớn, lặp lại thường xuyên và dữ liệu chúng cần đã sẵn sàng để dùng. Hãy hỏi khách hàng: \"Quy trình nào sẽ giải phóng nhiều năng lực nhất, cắt giảm chi phí hoặc tăng doanh thu?\" Mọi quy trình tốt đều có cùng bốn thành phần, vì vậy hãy hỏi về từng phần:",
+        "b-19": "| Thành phần | Câu hỏi |\n| --- | --- |\n| Một trình kích hoạt (trigger) | \"Công việc thủ công đang chất đống ở đâu mỗi tuần?\" |\n| Claude chạy các bước | \"Nó chạm vào những hệ thống và dữ liệu nào?\" |\n| Một người ký duyệt | \"Ai đang sở hữu quy trình này hôm nay?\" |\n| Một chỉ số dịch chuyển | \"Con số nào cần dịch chuyển đầu tiên?\" |",
+        "b-20": "Dưới đây là một số ví dụ:",
+        "b-21": "| Nhóm | Trình kích hoạt | Những gì Claude làm | Ai ký duyệt | Chỉ số dịch chuyển |\n| --- | --- | --- | --- | --- |\n| Kinh doanh (Sales) | Có khách hàng tiềm năng (lead) mới | Chấm điểm, điều phối và soạn bản tóm tắt tài khoản | Nhân viên kinh doanh kiểm tra bản tóm tắt trước khi đặt lịch họp | Số giờ từ lúc có lead tới cuộc họp đầu tiên |\n| Pháp chế | Có hợp đồng gửi đến | Rà soát đối chiếu quy tắc công ty và đánh dấu các sửa đổi | Luật sư rà soát và phê duyệt bản chỉnh sửa | Số ngày để rà soát một hợp đồng |\n| Kỹ thuật | Có cảnh báo sự cố nổ ra | Tìm nguyên nhân khả dĩ và đề xuất bản sửa | Kỹ sư trực (on-call) phê duyệt | Số phút để xử lý một cảnh báo |",
+        "b-22": "Đặt mục tiêu rời cuộc họp với hai hoặc ba quy trình, mỗi quy trình có một chủ sở hữu được chỉ đích danh.",
+        "b-23": "## Tóm tắt",
+        "b-24": "Tài khoản thường tăng trưởng từ trụ cột một (nhân viên thông minh hơn) sang trụ cột hai (quy trình nhanh hơn), nơi Claude có thể chạy trọn vẹn quy trình như một agent. Hỏi về bốn thành phần của mỗi quy trình, và đưa bảo mật, pháp chế và CNTT vào ngay từ đầu mỗi trường hợp sử dụng mới.",
+        "b-25": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-10-knowledge-check-expand-within-the-customer": {
+      "titleVi": "Kiểm tra kiến thức: Mở rộng bên trong khách hàng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-11-sell-with-anthropic": {
+      "titleVi": "Bán hàng cùng Anthropic",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "06 Bán hàng cùng Anthropic (with-anthropic). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "10 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Chạy năm bước kiểm tra trước khi đề nghị Anthropic tham gia một thương vụ",
+        "b-4": "- Chọn giữa Giới thiệu Thương vụ (Deal Referral) và Đăng ký Dịch vụ (Services Registration)",
+        "b-5": "- Giải thích cách tài trợ đối tác vận hành, và những gì cần để lại cho Anthropic về giá cả",
+        "b-6": "Bán hàng cùng Anthropic có quy tắc riêng: khi nào đưa Anthropic vào thương vụ, cách đăng ký công việc của bạn, cách tài trợ đối tác vận hành và những gì cần để Anthropic lo về giá cả. Quy định chương trình có thể thay đổi, nên hãy kiểm tra Hướng dẫn Chương trình Mạng lưới Đối tác Claude (Claude Partner Network Program Guide) để biết chi tiết. Bạn sẽ tìm thấy nó trong mục Nội dung của [Claude Partner Hub](https://partnerhub.claude.com).",
+        "b-7": "## 1. Năm bước kiểm tra trước khi đưa Anthropic vào thương vụ",
+        "b-8": "Nếu tổ chức của bạn là đối tác Preferred hoặc Global Premier trong Claude Partner Network, Anthropic có thể cử nhân sự của mình tham gia thương vụ của bạn, như kiến trúc sư giải pháp, kỹ sư AI ứng dụng hoặc nhà tài trợ điều hành. Anthropic quyết định theo từng thương vụ. Ở các hạng khác, hãy kiểm tra Hướng dẫn Chương trình. Trước khi đề nghị Anthropic tham gia, hãy đảm bảo cơ hội của bạn vượt qua năm bước kiểm tra này:",
+        "b-9": "| Kiểm tra | Tại sao quan trọng |\n| --- | --- |\n| Một nhà tài trợ định danh phía khách hàng nắm giữ ngân sách | Có người có thể gật đầu và chi trả cho dự án |\n| Một trường hợp sử dụng bạn mô tả được trong một câu và gắn với một trong ba trụ cột | Anthropic thấy rõ khách hàng đang mua gì, và tại sao |\n| Khách hàng biết bạn đang trao đổi với Anthropic và đã đồng ý bước tiếp theo | Anthropic bước vào một cuộc trò chuyện mà khách hàng đã mong đợi |\n| Một giai đoạn đầu thực tế chỉ bao phủ đúng người dùng trong phạm vi | Giai đoạn đầu có thể khởi chạy sớm và cho thấy kết quả |\n| Chính đội ngũ của bạn phụ trách tài khoản dùng Claude mỗi ngày | Bạn có thể nói từ chính trải nghiệm thực tế của mình |",
+        "b-10": "Nếu thương vụ chưa đạt cả năm điều kiện, hãy tiếp tục làm việc thêm và báo cho quản lý đối tác Anthropic của bạn. Nếu bạn chưa có người phụ trách, hãy hỏi PAM AI — trợ lý trong Claude Partner Hub — xem cần làm gì tiếp theo. Anthropic sẽ nói \"chưa phải lúc\" khi bạn nhờ tìm giúp cơ hội, tham gia cuộc họp lãnh đạo mà chưa có gì phía sau, hoặc trả lời hồ sơ mời thầu (RFP), vì đội ngũ tài khoản chỉ có thể hỗ trợ khi thương vụ đã vượt qua năm bước kiểm tra.",
+        "b-11": "## 2. Giới thiệu Thương vụ hay Đăng ký Dịch vụ",
+        "b-12": "| Loại | Khi nào dùng | Ai có thể nộp |\n| --- | --- | --- |\n| Giới thiệu Thương vụ (Deal Referral) | Bạn đã tìm thấy khách hàng muốn mua Claude hoặc mở rộng cách họ sử dụng, và bạn muốn Anthropic đồng hành bán hàng cùng mình | Đối tác Preferred và Global Premier |\n| Đăng ký Dịch vụ (Services Registration) | Bạn đang thực hiện công việc dịch vụ cho một khách hàng Claude. Nó ghi nhận tổ chức của bạn là đối tác thực hiện công việc. | Đối tác ở mọi hạng |",
+        "b-13": "Cách bạn nộp hồ sơ cũng phụ thuộc vào chương trình đối tác của bạn. Kiểm tra Hướng dẫn Chương trình hoặc hỏi quản lý đối tác Anthropic. Dưới đây là việc cần làm cho chương trình của bạn:",
+        "b-14": "- **Đối tác Dịch vụ:** Trong [Claude Partner Hub](https://partnerhub.claude.com), hãy nộp bất kỳ loại nào tổ chức của bạn đủ điều kiện.",
+        "b-15": "- **Đối tác bán lại được ủy quyền (thí điểm):** Các thương vụ bán lại đi qua đăng ký thương vụ (deal registration), tách biệt với Deal Referral và hiện chưa mở. Nó bắt đầu vào Ngày Hiệu lực (Effective Date) — ngày ra mắt chương trình được nêu trong thông báo ra mắt của bạn. Cho tới lúc đó, mọi hoạt động bán lại bạn vốn được ủy quyền vẫn tuân theo thỏa thuận hiện tại. Để sẵn sàng, hãy thu thập tên khách hàng cuối, giá trị thương vụ ước tính, sản phẩm và trường hợp sử dụng, mốc thời gian và đầu mối liên hệ chính của bạn. Xem chi tiết tại Mục 4.3 của Hướng dẫn Chương trình, Phiên bản Đại lý bán lại.",
+        "b-16": "## 3. Tài trợ Đối tác (Partner funding)",
+        "b-17": "Trong một số thương vụ Claude Enterprise nhất định, Anthropic chi trả một phần chi phí để bạn cung cấp dịch vụ. Khoản này gọi là Partner Delivery Funding, và dành cho đối tác dịch vụ từ hạng Select trở lên. Anthropic thanh toán cho tổ chức của bạn, không phải cho khách hàng, và bạn dùng toàn bộ số tiền đó để giảm trừ vào khoản phí tính cho khách hàng đối với công việc đó.",
+        "b-18": "- Đội ngũ tài khoản của Anthropic sẽ yêu cầu khoản tài trợ cho các thương vụ đủ điều kiện. Bạn không tự nộp đơn xin khoản này.",
+        "b-19": "- Mức tài trợ được chốt sau khi thương vụ đóng. Không bao giờ báo trước hoặc hứa hẹn một con số cụ thể.",
+        "b-20": "- Bạn xác định phạm vi và định giá toàn bộ dự án với khách hàng, và khách hàng trả phần chênh lệch mà khoản tài trợ không bao phủ.",
+        "b-21": "- Trước khi công việc được tài trợ bắt đầu, bạn cần các thỏa thuận đã ký với Anthropic (bao gồm một thỏa thuận cho dự án đó), và Anthropic cần bản mô tả công việc (SOW) của bạn.",
+        "b-22": "## 4. Những gì bạn có thể trao đổi, và những gì Anthropic nắm giữ",
+        "b-23": "| Bạn có thể trao đổi thoải mái | Phần Anthropic sẽ đảm nhận |\n| --- | --- |\n| Claude Enterprise được mua theo ghế, cộng thêm mức sử dụng | Mọi mức giá, chiết khấu, số ghế tối thiểu hoặc điều khoản hợp đồng, trừ khi bạn là đối tác bán lại được ủy quyền. Hãy nói: \"Anthropic sẽ báo giá phần đó. Để tôi mời họ tham gia.\" |\n| Khách hàng có thể mua Claude Enterprise trực tiếp từ Anthropic hoặc qua AWS Marketplace, và lập trình viên có thể dùng mô hình Claude trên AWS, Google Cloud và Microsoft Azure | Bất kỳ con số tài trợ nào, kể cả một khoảng ước lượng |\n| Tư cách thành viên và hạng hiện tại của tổ chức bạn trong Claude Partner Network (CPN) | Lộ trình sản phẩm, các mô hình chưa phát hành và tài liệu bảo mật ngoài Anthropic Trust Center |\n|  | Thông cáo báo chí, bài đăng mạng xã hội hoặc bất cứ thứ gì có logo của Anthropic. Hãy hỏi quản lý đối tác Anthropic của bạn trước. |",
+        "b-24": "## Tóm tắt",
+        "b-25": "Chạy năm bước kiểm tra trước khi đưa Anthropic vào, đăng ký thương vụ hoặc công việc dịch vụ của bạn, không bao giờ báo trước số tiền tài trợ, và để phần giá cả cũng như chiết khấu cho Anthropic, trừ khi bạn là đối tác bán lại được ủy quyền.",
+        "b-26": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-12-knowledge-check-sell-with-anthropic": {
+      "titleVi": "Kiểm tra kiến thức: Bán hàng cùng Anthropic",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-13-bringing-it-all-together": {
+      "titleVi": "Tổng kết toàn bộ bức tranh",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    }
+  }
+}
