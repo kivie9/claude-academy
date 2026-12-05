@@ -1,0 +1,255 @@
+{
+  "course": {
+    "titleVi": "Giới thiệu về bán hàng cùng Claude - Phần 1",
+    "taglineVi": "Giới thiệu Claude, tìm ra nơi công cụ giúp ích cho doanh nghiệp, đề xuất gói phù hợp và thiết lập đợt thí điểm chứng minh giá trị.",
+    "aboutVi": [
+      "Giới thiệu Claude, tìm ra nơi công cụ giúp ích cho doanh nghiệp, đề xuất gói phù hợp và thiết lập đợt thí điểm chứng minh giá trị.",
+      "Khóa học này dành cho ai",
+      "Các chuyên viên kinh doanh đã từng chốt các thương vụ chuyển đổi số nhưng còn mới với việc bán giải pháp AI. Khóa học này bao phủ những gì thay đổi khi sản phẩm là AI. Các tình huống khách hàng đều là ví dụ giả định, vì vậy đừng trích dẫn số liệu của chúng cho khách hàng. Sản phẩm, mô hình và quy định chương trình có thể thay đổi, nên hãy kiểm tra với quản lý đối tác Anthropic của bạn để đảm bảo thông tin còn hiện hành trước khi chia sẻ.",
+      "Những gì bạn sẽ học. Sau khi hoàn thành khóa học này, bạn sẽ có thể:"
+    ],
+    "prerequisitesVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-pitch-claude": {
+      "titleVi": "Giới thiệu (Pitch) Claude",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "02 Giới thiệu Claude (pitch). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "12 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Trả lời ba câu hỏi mà mọi doanh nghiệp đều đặt ra về bất kỳ AI nào",
+        "b-4": "- Xử lý câu hỏi về các công cụ AI khác mà không đưa ra khẳng định thiếu căn cứ về chúng",
+        "b-5": "- Thực hiện bài giới thiệu (pitch) 60 giây cho Claude",
+        "b-6": "Một doanh nghiệp đặt ba câu hỏi về bất kỳ AI nào trước khi mua: Chúng tôi có thể tin tưởng nó không? Nó có hoạt động trong môi trường hiện tại của chúng tôi không? Nó có giúp chúng tôi đạt mục tiêu không? Bài giới thiệu của bạn phải trả lời được cả ba.",
+        "b-7": "## 1. Chúng tôi có thể tin tưởng Claude không?",
+        "b-8": "Về cốt lõi, Anthropic là một công ty nghiên cứu an toàn AI. Điều đó quan trọng vì AI càng hữu ích thì nó càng cần nhiều quyền truy cập vào tệp, hệ thống và dữ liệu của doanh nghiệp. Anthropic xây dựng an toàn ở ba cấp độ:",
+        "b-9": "| Cấp độ | Ý nghĩa |\n| --- | --- |\n| Mô hình | Claude được huấn luyện để trung thực và kháng cự lại những người cố gắng đánh lừa nó. |\n| Các kiểm soát | Quản trị viên của khách hàng có thể đặt giới hạn về những gì Claude có thể truy cập và thực hiện. |\n| Công ty | Anthropic công bố Chính sách Mở rộng Có Trách nhiệm (Responsible Scaling Policy) để quản lý rủi ro của AI tiên tiến. Công ty cũng công bố system card cho từng mô hình ghi lại kết quả kiểm thử an toàn, bao gồm cả kiểm thử với bên thứ ba. |",
+        "b-10": "Đối với doanh nghiệp, sự an toàn đó mang lại ba điều.",
+        "b-11": "**An toàn dữ liệu doanh nghiệp là ưu tiên hàng đầu.** Doanh nghiệp sở hữu dữ liệu của mình. Anthropic xây dựng các lớp phòng vệ chống lại việc đánh lừa Claude làm rò rỉ thông tin hoặc hành xử sai, nhưng không có AI nào miễn nhiễm hoàn toàn. Claude Enterprise, gói mà hầu hết doanh nghiệp bắt đầu sử dụng, bổ sung các kiểm soát mà CNTT kỳ vọng như đăng nhập một lần (SSO) và nhật ký kiểm toán.",
+        "b-12": "**Bằng chứng cho các ngành nghề chịu quản lý chặt.** Đội ngũ bảo mật tại ngân hàng, công ty bảo hiểm và tổ chức y tế có thể yêu cầu bộ bằng chứng này qua Trust Center của Anthropic và kiểm tra:",
+        "b-13": "| Bằng chứng | Phạm vi bao phủ |\n| --- | --- |\n| Báo cáo SOC 2 | Cách Anthropic giữ an toàn cho dữ liệu khách hàng |\n| ISO 27001 | Cách Anthropic quản lý an toàn thông tin |\n| ISO 42001 | Cách Anthropic quản lý AI một cách có trách nhiệm |\n| Tùy chọn sẵn sàng HIPAA | Khả dụng cho dữ liệu bệnh nhân trong y tế, khi có Thỏa thuận Đối tác Kinh doanh (BAA) đã ký và thiết lập bắt buộc. Đội ngũ phụ trách tài khoản của Anthropic sẽ xác nhận sản phẩm và tính năng nào được bao phủ. |",
+        "b-14": "**Sự trung thực.** Claude được huấn luyện để nói rõ khi nó không chắc chắn về câu trả lời thay vì tự bịa ra. Điều đó tối quan trọng với doanh nghiệp, nơi một câu trả lời sai có thể gây thiệt hại lớn. Claude thường đúng, nhưng như mọi AI khác, nó vẫn có thể sai một cách tự tin, vì vậy luôn cần con người kiểm tra lại kết quả.",
+        "b-15": "## 2. Claude có hoạt động trong môi trường hiện tại của chúng tôi không?",
+        "b-16": "Claude Enterprise là gói sẵn sàng sử dụng đưa Claude đến toàn bộ doanh nghiệp. Nhân viên dùng cho công việc hàng ngày, và lập trình viên dùng để xây dựng phần mềm. Sản phẩm được bán trực tiếp bởi Anthropic và qua AWS Marketplace.",
+        "b-17": "Công ty muốn Claude chạy toàn bộ quy trình từ chính hệ thống của mình sẽ bổ sung Claude API, kết nối phần mềm của họ với Claude. Lập trình viên cũng có thể dùng các mô hình Claude thông qua AWS, Google Cloud và Microsoft Azure. Bên nào xử lý dữ liệu khách hàng phụ thuộc vào gói họ mua, và đội ngũ phụ trách tài khoản của Anthropic sẽ xác nhận điều đó.",
+        "b-18": "Claude cũng kết nối tới các công cụ mà doanh nghiệp và đội ngũ đã sử dụng, như lưu trữ tệp và trò chuyện. Bài *Chọn đúng sản phẩm Claude* bao phủ các sản phẩm và kết nối này.",
+        "b-19": "## 3. Claude có giúp chúng tôi đạt mục tiêu không?",
+        "b-20": "Claude được xây dựng cho công việc thực tế. Nó mạnh nhất ở khả năng suy luận, lập trình, viết lách và phân tích, đồng thời có thể tự xử lý các tác vụ dài, nhiều bước. Nó giúp doanh nghiệp theo ba cách: giúp nhân viên năng suất hơn, có thể chạy trọn vẹn một quy trình từ đầu đến cuối và giúp doanh nghiệp xây dựng sản phẩm mới cho khách hàng. Bài *Nhận diện cơ hội theo trụ cột* bao phủ ba cách này, gọi là ba trụ cột.",
+        "b-21": "Các doanh nghiệp đã sử dụng theo cách này:",
+        "b-22": "| Công ty | Những gì họ đã làm với Claude |\n| --- | --- |\n| Novo Nordisk | Rút ngắn thời gian tạo tài liệu nghiên cứu lâm sàng từ hơn 10 tuần xuống còn 10 phút |\n| Ramp | Các kỹ sư của họ đã triển khai hơn một triệu dòng mã do AI gợi ý trong 30 ngày |",
+        "b-23": "## Khi khách hàng nhắc đến các công cụ AI khác",
+        "b-24": "Đừng đưa ra khẳng định về OpenAI hay bất kỳ bên nào khác. Một lời khẳng định chỉ là lời nói từ phía bạn, còn nhân sự của khách hàng sẽ tin vào kết quả họ tự mắt thấy hơn bất cứ điều gì bạn nói. Hãy đề nghị thử nghiệm Claude trên chính công việc của khách hàng, chạy song song đối chiếu nếu họ muốn, và để đội ngũ của họ tự đánh giá kết quả.",
+        "b-25": "## Bài giới thiệu (pitch) 60 giây của bạn",
+        "b-26": "Bài giới thiệu này trả lời ba câu hỏi theo đúng thứ tự. Hãy biến nó thành phong cách của riêng bạn.",
+        "b-27": "Bài giới thiệu 60 giây",
+        "b-28": "\"Claude được phát triển bởi Anthropic, một công ty AI xây dựng trên nền tảng nghiên cứu an toàn, và các công ty trong những ngành chịu quản lý chặt hiện đã sử dụng nó.",
+        "b-29": "Anthropic có báo cáo SOC 2 và chứng nhận ISO 27001, mang lại cho đội bảo mật và pháp chế của bạn đầy đủ cơ sở để thẩm định. Claude có tùy chọn sẵn sàng HIPAA cho dữ liệu bệnh nhân, kèm BAA đã ký và thiết lập bắt buộc. Claude cũng được huấn luyện để báo cho bạn biết khi nó không chắc chắn, điều rất quan trọng khi một câu trả lời sai có thể trả giá đắt.",
+        "b-30": "Nó khớp với cách bạn làm việc hôm nay. Claude khả dụng qua AWS, Google Cloud và Microsoft Azure, đồng thời kết nối với các công cụ đội ngũ của bạn vốn đang dùng.",
+        "b-31": "Và nó mang lại kết quả thực tế. Novo Nordisk đã rút ngắn thời gian tạo tài liệu nghiên cứu lâm sàng từ hơn 10 tuần xuống còn 10 phút. Nhân viên của bạn hoàn thành nhiều việc hơn, toàn bộ quy trình chạy nhanh hơn, và khi sẵn sàng, bạn có thể xây dựng sản phẩm mới cho khách hàng của mình.\"",
+        "b-32": "## Tóm tắt",
+        "b-33": "Trả lời ba câu hỏi mà mọi doanh nghiệp đặt ra về AI. Để trả lời liệu họ có thể tin tưởng Claude không, hãy chỉ ra bằng chứng đội bảo mật có thể kiểm tra và giải thích rằng Claude được huấn luyện để nói rõ khi không chắc chắn. Sau đó nêu các nền tảng đám mây nơi Claude khả dụng, nói rõ khả năng kết nối tới công cụ họ đang dùng, và chia sẻ kết quả các doanh nghiệp khác đã đạt được.",
+        "b-34": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-02-knowledge-check-pitch-claude": {
+      "titleVi": "Kiểm tra kiến thức: Giới thiệu Claude",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-03-identify-opportunities-by-pillar": {
+      "titleVi": "Nhận diện cơ hội theo trụ cột",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "03 Nhận diện cơ hội theo trụ cột (pillars). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "8 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Gọi tên ba trụ cột và thứ tự khách hàng thường áp dụng chúng",
+        "b-4": "- Phân loại ý tưởng của khách hàng vào một trụ cột bằng cách hỏi ai dùng Claude và nó đảm nhận bao nhiêu phần việc",
+        "b-5": "- Gieo hạt cho các sản phẩm mang tính chuyển đổi mà không cố bán ngay từ ngày đầu tiên",
+        "b-6": "Một doanh nghiệp sử dụng Claude theo ba cách, gọi là ba trụ cột. Hãy gắn mọi cơ hội Claude vào một trong số đó. Khách hàng thường áp dụng theo thứ tự này:",
+        "b-7": "| Trụ cột | Ý nghĩa |\n| --- | --- |\n| Trụ cột một: Nhân viên thông minh hơn | Từng nhân viên dùng Claude để hoàn thành nhiều việc hơn trong công việc riêng của họ. Đây là điểm khởi đầu dễ nhất. Không cần xây dựng gì thêm, nên công ty có thể đưa Claude đến tay nhân sự nhanh chóng. |\n| Trụ cột hai: Quy trình nhanh hơn | Thay vì giúp một người với một tác vụ, Claude chạy trọn vẹn một quy trình từ đầu đến cuối, như đọc mọi email khách hàng gửi đến và chuẩn bị phản hồi để con người duyệt, hoặc lập báo cáo cuối tháng hàng tháng, giúp mọi người lấy lại hàng giờ đồng hồ. |\n| Trụ cột ba: Sản phẩm chuyển đổi | Claude trở thành một phần trong thứ công ty bán ra. Nó vận hành các sản phẩm và tính năng mới mà chính khách hàng của công ty sử dụng. Ví dụ, Descript, một công ty chỉnh sửa video, đã tích hợp trình chỉnh sửa AI vào sản phẩm bằng Claude. Khách hàng của họ mô tả chỉnh sửa mong muốn, và trình chỉnh sửa AI thực hiện nó. |",
+        "b-8": "## Phân loại ý tưởng dựa trên người sử dụng Claude",
+        "b-9": "Khi khách hàng chia sẻ một ý tưởng, hãy hỏi ai sử dụng Claude và nó làm bao nhiêu phần việc:",
+        "b-10": "| Nếu... | Ý tưởng phù hợp với |\n| --- | --- |\n| Claude giúp một người làm tác vụ của riêng họ, và người đó hoàn thiện nốt | Trụ cột một: Nhân viên thông minh hơn |\n| Claude làm toàn bộ quy trình, từ đầu đến cuối, và con người kiểm tra kết quả | Trụ cột hai: Quy trình nhanh hơn |\n| Chính khách hàng của khách hàng bạn sử dụng nó | Trụ cột ba: Sản phẩm chuyển đổi |",
+        "b-11": "Để phân biệt trụ cột ba, hãy hỏi ai dùng Claude. Nếu ứng dụng của một công ty du lịch dùng Claude để gợi ý chuyến đi cho khách hàng, đó là trụ cột ba, vì khách hàng của công ty sử dụng nó. Nếu kỹ sư của công ty dùng Claude để hỗ trợ viết mã cho ứng dụng đó, đó là trụ cột một, vì nó giúp nhân viên làm công việc riêng của họ.",
+        "b-12": "## Gieo hạt cho các sản phẩm mang tính chuyển đổi",
+        "b-13": "Bạn không cần bán trụ cột ba ngay từ ngày đầu. Hầu hết khách hàng bắt đầu với Claude Enterprise và trụ cột một, nơi nhân viên dùng Claude trong công việc riêng của mình. Khách hàng sẽ tiến tới trụ cột ba một khi hai trụ cột đầu đã vận hành trơn tru. Mỗi bước xây tiếp trên bước trước, nên giá trị mang lại cho doanh nghiệp ngày càng lớn.",
+        "b-14": "Để gieo hạt cho tương lai, bạn có thể nói: \"Một khi các nhóm và quy trình của bạn đã vận hành trên Claude, bước tiếp theo là xây dựng sản phẩm của bạn trên nền tảng đó.\"",
+        "b-15": "## Tóm tắt",
+        "b-16": "Doanh nghiệp thường áp dụng Claude theo thứ tự ba trụ cột: trụ cột một (nhân viên thông minh hơn), rồi trụ cột hai (quy trình nhanh hơn), rồi trụ cột ba (sản phẩm chuyển đổi). Để phân biệt chúng, hãy hỏi ai sử dụng Claude và nó đảm nhận bao nhiêu phần công việc.",
+        "b-17": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-04-knowledge-check-identify-opportunities-by-pillar": {
+      "titleVi": "Kiểm tra kiến thức: Nhận diện cơ hội theo trụ cột",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-05-run-discovery": {
+      "titleVi": "Thực hiện khám phá nhu cầu (Discovery)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "04 Thực hiện khám phá nhu cầu (discovery). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "10 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Đặt những câu hỏi giúp tìm ra trường hợp sử dụng cho Claude",
+        "b-4": "- Đưa các bên phê duyệt — bao gồm bảo mật, pháp chế và CNTT — vào sớm",
+        "b-5": "- Trả lời các câu hỏi ban đầu về giá của Claude Enterprise",
+        "b-6": "Khách hàng thường bắt đầu với trụ cột một trước khi chuyển sang trụ cột hai và ba. Vì vậy, bước khám phá tìm kiếm trường hợp sử dụng ở trụ cột một (nhân viên thông minh hơn) hoặc trụ cột hai (quy trình nhanh hơn). Bước này kết thúc bằng một danh sách ý tưởng thí điểm và chọn ra một hoặc hai ý tưởng cho đợt thí điểm. Để đạt tới đó, buổi khám phá của bạn cần:",
+        "b-7": "1. Xác định các trường hợp sử dụng cho Claude",
+        "b-8": "2. Xác định các bên phê duyệt",
+        "b-9": "3. Xác nhận thời gian và ngân sách cho dự án",
+        "b-10": "4. Khiến khách hàng hào hứng thực hiện một đợt thí điểm",
+        "b-11": "## 1. Xác định các trường hợp sử dụng cho Claude",
+        "b-12": "Đặt bốn câu hỏi sau để tìm xem Claude có thể giúp ở đâu:",
+        "b-13": "| Hỏi | Điều đó cho bạn biết gì |\n| --- | --- |\n| \"Nhân sự của bạn hiện đang dùng AI cho việc gì?\" | Họ đang ở đâu trên hành trình AI, và mức độ tự tin của họ với AI |\n| \"Các nhóm của bạn đang tốn hàng giờ để đọc, viết hoặc trả lời cùng một câu hỏi ở đâu?\" | Nơi Claude có thể giúp nhân viên làm việc riêng hiệu quả hơn (trụ cột một), đây là điểm khởi đầu dễ nhất |\n| \"Những tác vụ nào ai đó đang làm theo cùng một cách, lặp đi lặp lại mỗi lần?\" | Nơi Claude có thể chạy trọn vẹn quy trình từ đầu đến cuối (trụ cột hai). Tác vụ lặp lại càng thường xuyên, tác động càng lớn. |\n| \"Ai đang phụ trách mảng AI tại công ty bạn hiện nay?\" | Ai đang là người dẫn dắt, và họ đã sẵn sàng hành động đến đâu |",
+        "b-14": "## 2. Xác định các bên phê duyệt",
+        "b-15": "Đưa bộ phận bảo mật, pháp chế và CNTT vào sớm hơn nhiều so với thói quen thông thường của bạn, vì Claude chạm tới dữ liệu công ty. Hãy hỏi: \"Ai là người phải phê duyệt một công cụ AI mới tại đây?\" và gặp gỡ những người đó sớm.",
+        "b-16": "Đội ngũ CNTT và bảo mật của khách hàng sẽ muốn biết làm sao họ giữ được quyền kiểm soát. Đây là những gì Claude Enterprise mang lại cho họ:",
+        "b-17": "| CNTT và bảo mật muốn kiểm soát | Trên Claude Enterprise |\n| --- | --- |\n| Ai có thể đăng nhập | Nhân viên đăng nhập vào Claude qua đăng nhập một lần (SSO) của chính công ty, và người dùng được thêm/xóa tự động |\n| Mọi người có thể dùng gì và chi tiêu bao nhiêu | Quản trị viên đặt vai trò, có thể bật hoặc tắt các tính năng như Claude Code cho từng nhóm khác nhau và có thể đặt hạn mức chi tiêu |\n| Mọi người có thể dùng từ đâu | Quyền truy cập có thể được giới hạn trong mạng công ty (đang ở giai đoạn beta) |\n| Chuyện gì đã xảy ra, và khi nào | Quản trị viên có thể xuất nhật ký kiểm toán hoạt động, và đội bảo mật có thể kéo hoạt động về công cụ của riêng họ qua Compliance API |",
+        "b-18": "## 3. Xác nhận thời gian và ngân sách cho dự án",
+        "b-19": "Hãy hỏi: \"Khi nào bạn muốn hệ thống này đi vào vận hành, và đã có ngân sách dành riêng cho nó chưa?\" Khi xác nhận thời gian và ngân sách, bạn có thể sẽ nhận được câu hỏi về giá. Claude Enterprise được trả phí theo ghế (seats), thanh toán hàng năm, cộng thêm mức sử dụng (usage), được tính khi Claude thực hiện công việc cho khách hàng. Đội ngũ phụ trách tài khoản của Anthropic sẽ cung cấp báo giá và tổng chi phí cho bạn, trừ khi bạn là đối tác bán lại được ủy quyền.",
+        "b-20": "## 4. Khiến khách hàng hào hứng thực hiện một đợt thí điểm",
+        "b-21": "Một đợt thí điểm cho phép khách hàng tận mắt thấy Claude làm chính công việc của họ trước khi cam kết, và việc nhìn thấy điều đó chính là thứ khiến họ hào hứng. Hãy ngồi lại cùng khách hàng để liệt kê các ý tưởng nơi Claude có thể giúp, và sắp xếp các ý tưởng đó xoay quanh ba trụ cột. Sau đó chọn một hoặc hai ý tưởng từ trụ cột một (nhân viên thông minh hơn) hoặc trụ cột hai (quy trình nhanh hơn) cho đợt thí điểm.",
+        "b-22": "Trước khi bước khám phá kết thúc, hãy thống nhất một thước đo thành công, chẳng hạn giảm số giờ dành cho mỗi báo cáo. Thiếu thước đo đó, đợt thí điểm không có cách thức thống nhất nào để chứng minh hiệu quả. Bài *Chứng minh giá trị của Claude bằng một đợt thí điểm* bao phủ cách theo dõi và đánh giá nó.",
+        "b-23": "## Tóm tắt",
+        "b-24": "Khám phá tốt sẽ tìm ra trường hợp sử dụng, các bên phê duyệt, thời gian và ngân sách, đồng thời kết thúc bằng danh sách ý tưởng thí điểm với một hoặc hai ý tưởng được chọn. Đưa bảo mật, pháp chế và CNTT vào sớm giúp thương vụ không bị đình trệ.",
+        "b-25": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-06-knowledge-check-run-discovery": {
+      "titleVi": "Kiểm tra kiến thức: Thực hiện khám phá nhu cầu",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-07-pick-the-right-claude-product": {
+      "titleVi": "Chọn đúng sản phẩm Claude",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "05 Chọn đúng sản phẩm Claude (products). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "10 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Gọi tên các sản phẩm Claude cốt lõi và đối tượng sử dụng của từng sản phẩm",
+        "b-4": "- Giải thích Claude Enterprise bao gồm những gì và tại sao doanh nghiệp quan tâm",
+        "b-5": "- Đề xuất sản phẩm Claude khớp với nhu cầu của khách hàng",
+        "b-6": "Claude Enterprise đáp ứng nhu cầu của hầu hết doanh nghiệp, vì vậy đây là gói bạn sẽ đề xuất thường xuyên nhất.",
+        "b-7": "## Các sản phẩm Claude cốt lõi",
+        "b-8": "| Sản phẩm Claude | Bản chất |\n| --- | --- |\n| Ứng dụng Claude (The Claude app) | Thứ nhân viên mở trên web, desktop và di động. Họ có thể hỏi nhanh một câu, hoặc giao cho Claude cả một tác vụ và nhận lại kết quả hoàn chỉnh. |\n| Claude Code | Giúp lập trình viên viết, sửa và bảo trì phần mềm |\n| Claude API | Một sản phẩm tách biệt kết nối phần mềm riêng của công ty với Claude, để hệ thống của họ chạy tác vụ tự động |",
+        "b-9": "## Claude Enterprise bao gồm những gì",
+        "b-10": "Claude Enterprise bao gồm ứng dụng Claude và Claude Code, nên nó bao phủ cả nhân viên văn phòng lẫn lập trình viên. Nó cũng bao gồm mọi thứ trong bảng này:",
+        "b-11": "| Những gì được bao gồm thêm | Chức năng | Tại sao doanh nghiệp quan tâm |\n| --- | --- | --- |\n| Claude trong các ứng dụng Microsoft 365 và Google Workspace | Đưa Claude vào bên trong Excel, PowerPoint và Word. Claude cho Outlook và Claude trong Google Docs, Sheets và Slides đang ở giai đoạn beta. | Nhân viên có thể dùng Claude ngay trong các ứng dụng họ vốn dùng hàng ngày |\n| Claude Design | Biến một prompt thành hình ảnh trực quan, nguyên mẫu và slide | Nhân viên có thể tạo bản nháp đầu tiên để chia sẻ và phát triển tiếp |\n| Claude trong Chrome | Hoạt động trong trình duyệt, nơi nó có thể điều hướng, nhấp chuột và điền biểu mẫu | Nhân viên có thể giao bớt các việc lặp lại trên website và kiểm tra lại kết quả |\n| Connectors | Liên kết Claude với các công cụ như Google Drive và Slack | Claude tìm kiếm và tổng hợp những gì doanh nghiệp vốn đã biết, giúp nhân viên không phải lục lọi từng tệp |\n| Skills | Lưu lại các mẫu, tiêu chuẩn và quy trình của công ty để Claude tuân theo | Giúp các nhóm làm việc nhất quán hơn |\n| Memory | Ghi nhớ ngữ cảnh của các cuộc hội thoại trước đó | Nhân viên tốn ít thời gian giải thích lại cùng một thứ |\n| Kiểm soát bảo mật và quản trị | Đăng nhập một lần (SSO), quản lý người dùng và chi tiêu, nhật ký kiểm toán, cài đặt lưu giữ dữ liệu, và đối với các tổ chức đủ điều kiện, khóa mã hóa do khách hàng tự quản lý | CNTT và bảo mật có thể gật đầu đồng ý và vẫn giữ trọn quyền kiểm soát |",
+        "b-12": "## Khi nào nên bổ sung Claude API",
+        "b-13": "Claude API là một sản phẩm riêng biệt. Nó không nằm trong Claude Enterprise và được tính phí riêng. Khách hàng bổ sung nó khi lập trình viên muốn kết nối Claude với phần mềm nội bộ của công ty. Đội ngũ phụ trách tài khoản của Anthropic có thể thiết lập nó song song với Claude Enterprise.",
+        "b-14": "Để biết khách hàng có cần nó không, hãy hỏi công việc đến từ đâu. Một tác vụ trọn vẹn do một người giao cho Claude, như báo cáo hàng tháng, chạy trong ứng dụng Claude. Công việc đến từ chính hệ thống của công ty, như mọi email trong hộp thư chung hoặc hệ thống xử lý yêu cầu bồi thường, cần Claude API để chuyển tiếp tới Claude.",
+        "b-15": "Xây dựng Claude vào chính sản phẩm của khách hàng (trụ cột ba, sản phẩm chuyển đổi) cũng chạy trên Claude API. Hãy nhắc tới nó như một bước tương lai, và đưa kỹ sư giải pháp (solutions engineer) của bạn vào khi khách hàng đã sẵn sàng.",
+        "b-16": "## Tóm tắt",
+        "b-17": "Hầu hết khách hàng bắt đầu với Claude Enterprise. Nó bao phủ nhân viên và lập trình viên, đồng thời kết nối với các công cụ doanh nghiệp vốn đang dùng. Khi doanh nghiệp sẵn sàng kết nối Claude vào hệ thống nội bộ hoặc tích hợp vào sản phẩm của họ, họ sẽ bổ sung Claude API.",
+        "b-18": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-08-knowledge-check-pick-the-right-claude-product": {
+      "titleVi": "Kiểm tra kiến thức: Chọn đúng sản phẩm Claude",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-09-models-and-agents": {
+      "titleVi": "Mô hình và Agent",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "06 Mô hình và agent (models). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "11 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Giải thích mô hình là gì, và tại sao mô hình chạy tác vụ lại làm thay đổi chi phí",
+        "b-4": "- Trả lời câu hỏi \"Chúng ta nên bắt đầu với mô hình nào?\"",
+        "b-5": "- Giải thích agent là gì, và tại sao agent làm mức sử dụng tăng lên",
+        "b-6": "Khách hàng sẽ hỏi nên bắt đầu với mô hình nào, và tại sao một số tác vụ AI tốn kém hơn tác vụ khác. Để trả lời, bạn cần biết mô hình và agent là gì.",
+        "b-7": "## Mô hình (Model) là gì?",
+        "b-8": "Mô hình là bộ não của AI. Nó được huấn luyện trên lượng văn bản và mã nguồn khổng lồ, nên có thể hiểu yêu cầu rồi viết, phân tích hoặc suy luận để đi tới câu trả lời. Các mô hình của Anthropic đều mang tên Claude, và có bốn phân hạng: Haiku, Sonnet, Opus và Fable. Mỗi phân hạng mang lại sự cân bằng khác nhau giữa năng lực, tốc độ và chi phí. Mọi sản phẩm Claude đều chạy trên một trong số đó.",
+        "b-9": "Mô hình có năng lực cao hơn tốn nhiều chi phí sử dụng hơn, vì vậy hãy ghép đúng mô hình cho từng trường hợp sử dụng của khách hàng. Ví dụ, xây dựng lại hệ thống phần mềm cũ của công ty — vốn có thể chạy hàng giờ trên hàng nghìn tệp — đòi hỏi mô hình có năng lực cao hơn. Phân loại hàng nghìn email khách hàng lại chạy tốt trên mô hình nhanh nhất, rẻ nhất.",
+        "b-10": "## Ghép phân hạng mô hình với công việc",
+        "b-11": "Tên và phiên bản mô hình thay đổi sau mỗi vài tháng, nhưng sự đánh đổi thì tương tự: mô hình mạnh hơn thường tốn chi phí cao hơn và có thể mất nhiều thời gian hơn. Điều quan trọng là mô hình mạnh đến đâu, nhanh đến đâu và tốn bao nhiêu chi phí.",
+        "b-12": "| Phân hạng | Phù hợp nhất cho | Đánh đổi |\n| --- | --- | --- |\n| Fable | Những công việc đòi hỏi khắt khe nhất | Năng lực cao nhất, và chi phí cao nhất |\n| Opus | Công việc phức tạp | Năng lực rất cao, và chi phí thấp hơn Fable |\n| Sonnet | Công việc hàng ngày cũng cần tốc độ | Cân bằng giữa năng lực, tốc độ và chi phí |\n| Haiku | Công việc đơn giản với khối lượng lớn | Nhanh nhất và rẻ nhất, cho công việc không đòi hỏi cao hơn |",
+        "b-13": "## Nếu khách hàng hỏi nên bắt đầu với mô hình nào",
+        "b-14": "Điều này phụ thuộc vào nơi họ sử dụng Claude:",
+        "b-15": "| Nơi sử dụng | Ai chọn mô hình |\n| --- | --- |\n| Claude Enterprise | Các cuộc hội thoại mới bắt đầu trên một mô hình mặc định. Quản trị viên có thể giữ mặc định khuyến nghị của Anthropic (tự động chuyển sang mô hình mới hơn khi ra mắt), hoặc chọn một mô hình cụ thể (giữ nguyên cho đến khi họ đổi). |\n| Claude API | Lập trình viên của họ tự chọn, với sự hỗ trợ từ kỹ sư giải pháp của bạn. Tài liệu hướng dẫn của Anthropic, Chọn đúng mô hình, gợi ý bắt đầu hầu hết công việc trên Opus, hoặc trên Haiku khi chi phí hay tốc độ là ưu tiên hàng đầu. |",
+        "b-16": "Doanh nghiệp nên bắt đầu với mô hình được Anthropic khuyến nghị cho tác vụ đó. Sau đó họ nên kiểm thử nó trên chính công việc của mình, dùng các ví dụ thực tế và một định nghĩa thống nhất về thế nào là kết quả tốt. Bài kiểm thử này gọi là đánh giá, hay \"eval\".",
+        "b-17": "Mô hình đúng là mô hình mang lại kết quả đủ tốt ở tổng chi phí thấp nhất. Doanh nghiệp có thể dùng mô hình nhỏ hơn cho việc đơn giản, khối lượng lớn và mô hình lớn hơn cho việc khó hơn. Cách này gọi là định tuyến mô hình (model routing).",
+        "b-18": "## Agent là gì?",
+        "b-19": "Agent là việc Claude chạy một quy trình từ đầu đến cuối, với con người phê duyệt các bước then chốt và kiểm tra kết quả. Đây là trụ cột hai (quy trình nhanh hơn).",
+        "b-20": "Một agent có thể tra cứu bản ghi, tìm kiếm thông tin hoặc tạo tệp, rồi tự quyết định bước tiếp theo. Trong ứng dụng Claude, Claude xử lý tác vụ nhiều bước xuyên suốt các tệp và ứng dụng được kết nối, hiển thị từng bước của nó và có thể tạm dừng chờ con người phê duyệt. Quản trị viên của khách hàng quyết định Claude được tự làm đến đâu và khi nào con người phải duyệt.",
+        "b-21": "Agent cũng là lý do mức sử dụng tăng lên. Mức sử dụng được tính phí khi Claude thực hiện công việc, và một agent thực hiện nhiều bước để hoàn tất quy trình nên sẽ tốn chi phí hơn.",
+        "b-22": "## Tóm tắt",
+        "b-23": "Ghép mô hình với trường hợp sử dụng dựa trên mức độ năng lực, tốc độ và chi phí cần thiết, để doanh nghiệp đạt được kết quả mong muốn mà không trả thừa chi phí. Agent là Claude chạy một quy trình từ đầu đến cuối, với con người phê duyệt các bước then chốt và kiểm tra kết quả.",
+        "b-24": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-10-knowledge-check-models-and-agents": {
+      "titleVi": "Kiểm tra kiến thức: Mô hình và Agent",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-11-prove-the-value-of-claude-with-a-pilot": {
+      "titleVi": "Chứng minh giá trị của Claude bằng một đợt thí điểm",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "07 Chứng minh giá trị của Claude bằng một đợt thí điểm (pilot). Dán vào bài học HTML Skilljar. Được tạo bởi engine/skilljar.py ngày 2026-11-09 từ bản dựng khóa học.",
+        "b-1": "10 phút",
+        "b-2": "Trong bài học này",
+        "b-3": "- Thiết lập một đợt thí điểm với một hoặc hai trường hợp sử dụng, một chủ sở hữu được chỉ đích danh và một thước đo thành công đã thống nhất",
+        "b-4": "- Lập tài liệu quy trình hiện tại trước khi thí điểm bắt đầu, để có cơ sở đối chiếu so sánh",
+        "b-5": "- Chạy trường hợp sử dụng hai vòng, có người kiểm tra kết quả của Claude và họp kiểm tra hàng tuần",
+        "b-6": "Các thương vụ AI thường được chốt thắng ngay trong đợt thí điểm, vì khách hàng cần tận mắt xem Claude làm việc trên chính tác vụ của họ, làm quen với nó và rồi tự nhận ra những nơi khác có thể áp dụng.",
+        "b-7": "## Một đợt thí điểm thành công trông như thế nào",
+        "b-8": "| Một đợt thí điểm thành công có | Tại sao |\n| --- | --- |\n| Một hoặc hai trường hợp sử dụng từ bước khám phá, có chủ sở hữu định danh | Có người bên phía khách hàng chịu trách nhiệm cho kết quả |\n| Một nhóm nhỏ sử dụng Claude trong khoảng thời gian thống nhất từ đầu | Mọi người đều biết khi nào đợt thí điểm kết thúc |\n| Thước đo thành công đã thống nhất trước khi bắt đầu, như giảm số giờ làm mỗi báo cáo hay rút ngắn thời gian phản hồi thắc mắc khách hàng | Bạn và khách hàng đánh giá đợt thí điểm theo cùng một tiêu chuẩn |\n| Quy trình hiện tại được lập tài liệu trước khi bắt đầu | Bạn nhìn thấy các bước Claude loại bỏ, so sánh được thời gian và phát hiện chỗ nào trục trặc |\n| Hai vòng chạy trường hợp sử dụng. Một vòng là một chu kỳ công việc trọn vẹn, như một tháng xử lý bồi thường hoặc một tuần email khách hàng. | Ở vòng đầu tiên, nhân viên học cách dùng Claude và sửa các lỗi thiết lập. Đo lường kết quả ở vòng thứ hai. |\n| Một người kiểm tra công việc của Claude | Claude thường đúng, nhưng có thể sai một cách tự tin, nên cần có người rà soát kết quả trước khi bất cứ thứ gì được gửi ra ngoài |\n| Họp kiểm tra hàng tuần, nơi trưởng nhóm hỏi những gì đã đi qua Claude và điều gì đang cản trở | Vấn đề được xử lý ngay khi đợt thí điểm đang chạy |\n| Bảo mật, pháp chế và CNTT tham gia ngay từ đầu | Claude chạm tới dữ liệu công ty, nên họ phê duyệt trước khi thí điểm bắt đầu |\n| Buổi đánh giá cuối kỳ, nơi bạn và khách hàng so sánh vòng thứ hai với thước đo đã thống nhất và quy trình đã lập tài liệu | Khách hàng thấy rõ giá trị trên chính công việc của họ và có thể tự phát hiện nơi khác để dùng Claude |",
+        "b-9": "Để lập tài liệu quy trình hiện tại, hãy ghi lại các bước mọi người đang làm hôm nay và thời gian thực hiện khi chưa có Claude.",
+        "b-10": "## Tóm tắt",
+        "b-11": "Một đợt thí điểm thành công kiểm thử một hoặc hai trường hợp sử dụng, chạy đủ lâu để thực hiện quy trình hai lần và được đánh giá dựa trên thước đo thành công đã thống nhất, với người kiểm tra kết quả của Claude.",
+        "b-12": "Các tình huống khách hàng trong khóa học này là ví dụ giả định. Đừng trích dẫn số liệu của chúng cho khách hàng."
+      },
+      "transcript": {}
+    },
+    "01-12-knowledge-check-prove-the-value-of-claude-with-a-pilot": {
+      "titleVi": "Kiểm tra kiến thức: Chứng minh giá trị của Claude bằng một đợt thí điểm",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    },
+    "01-13-bringing-it-all-together": {
+      "titleVi": "Tổng kết toàn bộ bức tranh",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    }
+  }
+}
