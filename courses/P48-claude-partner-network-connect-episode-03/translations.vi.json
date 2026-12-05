@@ -1,0 +1,26 @@
+{
+  "course": {
+    "titleVi": "Claude Partner Network Connect: Tập 03",
+    "taglineVi": "Tài nguyên đào tạo độc quyền cho đối tác, cập nhật chương trình chứng chỉ, cái nhìn sâu hơn về Anthropic Partner Academy cùng những tin tức sản phẩm mới nhất từ Anthropic.",
+    "aboutVi": [],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-claude-partner-network-connect-episode-03": {
+      "titleVi": "Claude Partner Network Connect: Tập 03",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Tài nguyên đào tạo độc quyền cho đối tác, cập nhật chương trình chứng chỉ, cái nhìn sâu hơn về Anthropic Partner Academy cùng những tin tức sản phẩm mới nhất từ Anthropic."
+      },
+      "transcript": {}
+    }
+  }
+}
