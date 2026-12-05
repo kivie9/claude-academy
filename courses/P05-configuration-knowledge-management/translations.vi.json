@@ -1,0 +1,263 @@
+{
+  "course": {
+    "titleVi": "Cấu hình & Quản trị Tri thức",
+    "taglineVi": "Học cách cấu hình Claude một lần để mọi cuộc hội thoại tiếp theo đều hưởng lợi từ việc đã có sẵn đúng ngữ cảnh.",
+    "aboutVi": [
+      "Một câu prompt hay chỉ giúp bạn một lần, còn một cấu hình tốt giúp bạn ở mọi lần làm việc. Học phần này tập trung vào khâu thiết lập diễn ra trước mọi cuộc trò chuyện: Project, các chỉ dẫn và các nguồn tri thức đưa đúng ngữ cảnh vào chỗ, để Claude khởi đầu đã nắm thông tin. Phần thiết lập đó cũng chính là thứ giúp nhân rộng kỹ năng từ một cá nhân ra cả đội ngũ. Học phần cũng đề cập đến nhịp bảo trì định kỳ giúp cấu hình không âm thầm trở nên lỗi thời. Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Giới thiệu",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Cấu hình Projects",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Connectors & Tri thức tải lên",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Chỉ dẫn cấp Hệ thống",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Bảo trì Cấu hình",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Học phần 5",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Điểm chính cần nhớ",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Lộ trình Associate",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-configuration-and-knowledge-management": {
+      "titleVi": "Cấu hình & Quản trị Tri thức",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 5 · Giới thiệu · · · 4 phút*",
+        "b-1": "Có một ranh giới rõ ràng giữa việc \"dùng Claude\" và \"vận hành Claude\".",
+        "b-2": "Dùng Claude nghĩa là hôm nay gõ một câu prompt hay. Vận hành Claude nghĩa là xây dựng một môi trường nơi đúng ngữ cảnh, chỉ dẫn và quy trình đã được đặt sẵn vào vị trí, để mọi cuộc trò chuyện đều xuất phát từ một nền tảng đã cấu hình thay vì trang giấy trắng. Cấu hình là đòn bẩy: bạn thiết lập một lần và hưởng lợi ở mọi cuộc hội thoại về sau.",
+        "b-3": "Cấu hình cũng là bước biến kỹ năng cá nhân thành năng lực chung của cả đội ngũ. Khi Project, chỉ dẫn và kho tri thức được tuyển chọn kỹ lưỡng, hai người hỏi cùng một câu sẽ nhận được chất lượng câu trả lời tương đương nhau. Khi thiếu chúng, ai nấy đều phải tự dựng lại ngữ cảnh hằng ngày và câu trả lời bị trôi lệch.",
+        "b-4": "Kỷ luật này còn một nửa thứ hai: bảo trì. Cấu hình cũng cũ đi theo thời gian. Một chỉ dẫn cố định viết cho quy trình quý trước, một kho tri thức chứa đầy tài liệu đã hết hiệu lực, hay một Skill đã trôi lệch so với thực tế đều sẽ âm thầm làm giảm chất lượng đầu ra. Một môi trường cấu hình tốt được dựng lên có chủ đích và được rà soát theo chu kỳ.",
+        "b-5": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-6": "- Cấu hình các Claude Projects với bộ chỉ dẫn và nguồn tri thức phù hợp.",
+        "b-7": "- Quản lý tri thức tải lên và các Connector như Google Drive và Gmail.",
+        "b-8": "- Tạo các chỉ dẫn cấp hệ thống (system-level instructions) hiệu quả.",
+        "b-9": "- Cập nhật, bảo trì và đồng bộ cấu hình, nguồn tri thức cũng như các chỉ dẫn.",
+        "b-10": "Thông điệp cốt lõi của học phần",
+        "b-11": "Thiết lập một lần, hưởng lợi mọi cuộc hội thoại, rồi bảo trì để thông tin luôn đúng. Hãy học cách cấu hình chỉ dẫn, kho tri thức và Memory theo phạm vi của một Project; quản lý các Connector và ranh giới quyền hạn của chúng; viết các chỉ dẫn bền vững có hiệu lực thực sự; và thực hiện các đợt rà soát bảo trì để cấu hình không bị xuống cấp.",
+        "b-12": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-13": "Chúng tôi xây dựng khóa học Associate — Học phần 5: Configuration & Knowledge Management nhằm giúp bạn giải quyết công việc thực tế với Claude. Vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-configuring-claude-projects": {
+      "titleVi": "Cấu hình Claude Projects",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Cấu hình Projects · · · 12 phút*",
+        "b-1": "Một Project có nhiều ngăn cấu hình khác nhau, và kỹ năng nằm ở việc đặt từng phần của một nhu cầu lặp lại vào đúng ngăn của nó. Chỉ dẫn chi phối hành vi, kho tri thức giữ dữ kiện, Skills mang quy trình, còn Memory theo phạm vi giữ tính liên tục. Chọn đúng ngăn cho từng nhu cầu là yếu tố giúp Project vận hành trơn tru.",
+        "b-2": "## Bốn cơ chế cấu hình",
+        "b-3": "Lật từng thẻ để xem nội dung nào thuộc về ngăn đó.",
+        "b-4": "Cơ chế",
+        "b-5": "#### Chỉ dẫn cố định (Standing instructions)",
+        "b-6": "Lật thẻ ↻",
+        "b-7": "Cách Claude cần hành xử xuyên suốt mọi cuộc trò chuyện trong Project: giọng điệu, định dạng mặc định, thói quen kiểm chứng. Đây là quy tắc hành vi, không phải dữ kiện.",
+        "b-8": "Cơ chế",
+        "b-9": "#### Kho tri thức (Knowledge base)",
+        "b-10": "Lật thẻ ↻",
+        "b-11": "Các tài liệu, chính sách và tệp tham chiếu mà Claude cần dựa vào mà không phải tải lên lại. Đây là dữ kiện và tài liệu tham chiếu, không phải quy tắc hành vi.",
+        "b-12": "Cơ chế",
+        "b-13": "#### Skills",
+        "b-14": "Lật thẻ ↻",
+        "b-15": "Các quy trình lặp lại được mà Claude cần tuân theo nhất quán cho một loại tác vụ. Đây là quy trình nhiều bước, không phải chỉ dẫn đơn lẻ. Skills nằm ở cấp tài khoản trong mục Customize chứ không nằm riêng trong một Project nào; một Skill bạn tạo ra có thể tái sử dụng cho bất kỳ Project nào cần đến.",
+        "b-16": "Cơ chế",
+        "b-17": "#### Memory theo phạm vi (Scoped Memory)",
+        "b-18": "Lật thẻ ↻",
+        "b-19": "Tính liên tục bên trong Project, được giữ tách biệt với các Project khác của bạn để ngữ cảnh không bị rò rỉ giữa các luồng công việc.",
+        "b-20": "## Chọn đúng cơ chế",
+        "b-21": "Câu hỏi thường gặp nhất là: nên đặt vào chỉ dẫn, kho tri thức hay Skill? Một quy tắc về hành vi (\"luôn trích dẫn nguồn\") là một chỉ dẫn. Một dữ kiện Claude cần biết (\"bảng màu thương hiệu của chúng tôi gồm các mã hex này\") là tri thức. Một quy trình nhiều bước (\"định dạng các phát hiện theo mẫu báo cáo chuẩn của chúng tôi\") là một Skill — được tạo một lần ở cấp tài khoản trong Customize và tái sử dụng ở bất kỳ Project nào cần, thay vì cấu hình riêng trong một Project duy nhất.",
+        "b-22": "Đưa một quy trình nhiều bước vào phần chỉ dẫn, hoặc đưa một quy tắc hành vi vào kho tri thức, là lỗi cấu hình phổ biến nhất — và khiến Project khó bảo trì hơn hẳn.",
+        "b-23": "## Ví dụ thực tế: không gian làm việc cho tài khoản khách hàng",
+        "b-24": "Mỗi khách hàng một Project",
+        "b-25": "Một chuyên gia tư vấn thiết lập mỗi khách hàng một Project riêng. Với Khách hàng A:",
+        "b-26": "**Chỉ dẫn cố định:** \"Viết bằng văn phong trang trọng. Luôn trích dẫn tài liệu nguồn cho mọi nhận định thực tế. Gắn cờ bất kỳ điểm nào bạn chưa chắc chắn thay vì đoán.\"",
+        "b-27": "**Kho tri thức:** bộ nhận diện thương hiệu của khách hàng, bản mô tả phạm vi công việc (SOW) hiện hành và ba báo cáo tiến độ gần nhất.",
+        "b-28": "**Skill (cấp tài khoản, tái sử dụng tại đây):** trình định dạng báo cáo tiến độ của công ty, nằm trong mục Customize ở cấp tài khoản và sẵn sàng cho mọi Project, nhờ đó bản cập nhật tuần nào cũng ra đúng một cấu trúc.",
+        "b-29": "**Memory theo phạm vi:** tên các bên liên quan của khách hàng và các sở thích cố định — những thông tin này không bao giờ xuất hiện trong Project của Khách hàng B.",
+        "b-30": "Trên gói Team hoặc Enterprise, Project có thể được chia sẻ với nhóm phụ trách theo phân quyền để mọi người cùng làm việc trên một nền tảng cấu hình thống nhất. Memory theo phạm vi Project chính là thứ bảo đảm ngữ cảnh của Khách hàng A không xuất hiện trong cuộc trò chuyện của Khách hàng B — sự tách biệt giúp mô hình mỗi-khách-hàng-một-Project trở nên an toàn.",
+        "b-31": "## Memory theo phạm vi là một cơ chế hạng nhất",
+        "b-32": "Memory rất dễ bị xem nhẹ như một phần phụ, nhưng trong một Project, nó là một ngăn cấu hình quan trọng ngang hàng với các ngăn khác. Chỉ dẫn quy định Claude hành xử thế nào, kho tri thức cho biết điều gì là đúng sự thật, còn Skills mang các quy trình tái sử dụng ở cấp tài khoản để bất kỳ Project nào cần đều dùng được. **Memory theo phạm vi lưu giữ những gì Project đã chốt:** tên các bên liên quan, tùy chọn cố định và các quyết định từ những cuộc trò chuyện trước mà bạn không muốn nhắc lại mỗi lần.",
+        "b-33": "Từ khóa quan trọng là \"theo phạm vi\" (scoped). Memory của một Project được khoanh vùng tách biệt khỏi các Project khác của bạn, nhờ vậy ngữ cảnh tích lũy cho một khách hàng hay luồng công việc không bao giờ lọt sang nơi khác. Sự cô lập này giúp Memory an toàn cho tính liên tục của dữ liệu nhạy cảm hoặc dữ liệu riêng theo khách hàng. Claude nhớ những gì cần nhớ mà không có rủi ro tiết lộ thông tin nhầm đối tượng. Quyết định thông tin nào vào Memory và thông tin nào vào kho tri thức tùy thuộc vào bản chất dữ liệu: dữ kiện tham chiếu ổn định đi vào kho tri thức, còn bản ghi tiến triển các quyết định trong Project đi vào Memory.",
+        "b-34": "## Khi một nhu cầu trải trên hai cơ chế",
+        "b-35": "Quy tắc ghép cặp",
+        "b-36": "Những cấu hình gọn gàng nhất hiếm khi ánh xạ một nhu cầu vào duy nhất một ngăn. Mô thức phổ biến nhất là một quy tắc hành vi đi kèm các dữ kiện mà nó tác động: \"Luôn trích dẫn tài liệu nguồn cho các nhận định thực tế\" là một chỉ dẫn cố định, nhưng bản thân các tài liệu được trích dẫn lại nằm trong kho tri thức. Thiếu một trong hai đều không chạy trọn vẹn: chỉ dẫn sẽ chẳng có gì để trích dẫn nếu thiếu tài liệu, còn tài liệu sẽ bị dùng thiếu nhất quán nếu thiếu chỉ dẫn. Skills cũng ghép cặp tương tự: một Skill báo cáo tiến độ giữ quy trình, còn tài liệu hướng dẫn thương hiệu để đối chiếu định dạng lại nằm trong kho tri thức. Vì vậy khi cấu hình Project, hãy tự hỏi nhu cầu này thuộc ngăn nào và có cần nối hai ngăn lại với nhau không."
+      },
+      "transcript": {}
+    },
+    "03-01-connectors-and-uploaded-knowledge": {
+      "titleVi": "Connectors và Tri thức Tải lên",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Connectors & Tri thức tải lên · · · 8 phút*",
+        "b-1": "Connectors mở rộng tầm với của Claude vào các kho dữ liệu bạn đang làm việc hằng ngày như Google Drive và Gmail. Chúng rất mạnh mẽ, và chúng có ranh giới rõ ràng.",
+        "b-2": "Quản lý chúng như những nguồn dữ liệu được tuyển chọn, đồng thời nắm chính xác từng Connector làm được gì và không làm được gì, là yếu tố giữ cho chúng hữu ích thay vì gây bực bội.",
+        "b-3": "## Kết nối các nguồn bên ngoài",
+        "b-4": "Một Connector cho phép Claude chạm tới một hệ thống bên ngoài mà bạn cấp quyền, chẳng hạn tìm tài liệu trên Drive hoặc tìm một email liên quan. Bạn kiểm soát những gì được phép truy cập, và giữ tập kết nối đó có chọn lọc thay vì bật tất cả theo mặc định.",
+        "b-5": "## Ranh giới năng lực",
+        "b-6": "Mỗi Connector đều có một ranh giới năng lực xác định và hiểu rõ ranh giới đó giúp bạn khỏi lãng phí thời gian. Một Connector email có thể cho phép Claude tìm kiếm và đọc thư nhưng không cho phép gửi thư. Kỳ vọng một hành động vượt quá khả năng của Connector sẽ tạo ra lỗi khó hiểu thay vì thông báo rõ ràng, vì vậy hãy nắm ranh giới của từng Connector trước khi dựng quy trình dựa trên nó.",
+        "b-7": "## Hai cái bẫy thường gặp ngoài thực tế",
+        "b-8": "Nhấp vào từng mục để mở rộng.",
+        "b-9": "Đi nhầm đường dẫn khi thêm Connector",
+        "b-10": "Đường dẫn thêm Connector dễ thấy nhất đôi khi dẫn tới danh mục công khai thay vì các Connector đã được tổ chức của bạn kiểm duyệt. Hãy xác nhận đúng đường dẫn với quản trị viên (admin), đặc biệt trên gói Team hoặc Enterprise, để bạn kết nối đúng nguồn đã phê duyệt chứ không phải bản tương tự bên ngoài.",
+        "b-11": "Nhầm lẫn ranh giới làm chuyển sai đội xử lý sự cố",
+        "b-12": "Khi một Connector chạm giới hạn năng lực, biểu hiện thất bại trông có thể giống một lỗi phần mềm (bug) — đây là tình huống ghi nhận từ thực tế triển khai hơn là hành vi tài liệu mô tả. Báo cáo sự cố khi đó bị chuyển nhầm đội và việc xử lý bị tắc lại. Biết rõ năng lực của từng Connector dừng ở đâu giúp sự cố không bị gắn sai nhãn.",
+        "b-13": "## Giữ tri thức tải lên luôn cập nhật",
+        "b-14": "Tri thức tải lên cần được chăm sóc kỹ lưỡng tương tự nguồn kết nối trực tiếp: giữ luôn mới, đúng trọng tâm và không trùng lặp. Một kho tri thức chứa ba phiên bản của cùng một chính sách sẽ mời gọi Claude trích dẫn nhầm bản cũ. Hãy quản trị nó như một thư mục dùng chung: xóa ngay phiên bản lỗi thời mỗi khi bạn bổ sung bản mới."
+      },
+      "transcript": {}
+    },
+    "04-01-system-level-instructions-that-stick": {
+      "titleVi": "Chỉ dẫn cấp Hệ thống thực sự có hiệu lực",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Chỉ dẫn cấp Hệ thống · · · 8 phút*",
+        "b-1": "Các đội ngũ liên tục đặt cùng một câu hỏi: chúng ta có thể cài sẵn các hàng rào kiểm soát một lần thay vì gõ lại trong mọi cuộc trò chuyện không? Chỉ dẫn bền vững (persistent instructions) chính là cơ chế đó.",
+        "b-2": "Bạn viết các hành vi kiểm chứng, định dạng mặc định và giọng điệu một lần, và mọi cuộc trò chuyện trong Project đều tự động thừa hưởng chúng.",
+        "b-3": "## Viết hàng rào kiểm soát một lần",
+        "b-4": "Những chỉ dẫn giá trị nhất chính là những thứ bình thường bạn phải gõ đi gõ lại liên tục. Hãy đặt các hành vi kiểm chứng thành chỉ dẫn cố định, ví dụ:",
+        "b-5": "\"Trích dẫn tài liệu nguồn cho mọi nhận định thực tế, và nói 'Tôi không biết' thay vì phỏng đoán khi tài liệu không đề cập.\"",
+        "b-6": "Kể từ đó, kỷ luật này tự động áp dụng cho mọi cuộc trò chuyện mà không cần ai phải nhớ để nhắc lại.",
+        "b-7": "## Dự liệu trước các tình huống sử dụng",
+        "b-8": "Chỉ dẫn cố định tốt sẽ nhúng sẵn hướng dẫn về định dạng, giọng điệu và hàng rào an toàn trước khi phát sinh nhu cầu. Nếu Project tạo ra tài liệu gửi khách hàng, chỉ dẫn có thể quy định sẵn định dạng và văn phong ưu tiên ngay từ đầu, giúp bản nháp đầu tiên tiệm cận thành phẩm thay vì lần nào cũng phải sửa cùng một kiểu lỗi.",
+        "b-9": "## Chính xác, nếu không sẽ thất bại trong im lặng",
+        "b-10": "Chỉ dẫn mơ hồ không bao giờ báo lỗi; chúng chỉ âm thầm không phát huy tác dụng. \"Hãy viết chuyên nghiệp\" hầu như chẳng cho Claude điểm tựa nào để hành động. \"Dùng văn phong trang trọng, giải nghĩa mọi từ viết tắt ở lần xuất hiện đầu tiên và giữ mỗi đoạn dưới bốn câu\" đủ cụ thể để thay đổi rõ rệt đầu ra.",
+        "b-11": "Phép thử cho một chỉ dẫn là liệu hai người khác nhau đọc vào có hiểu theo cùng một cách hay không.",
+        "b-12": "## Ví dụ thực tế: trước và sau khi siết chỉ dẫn",
+        "b-13": "Bật chuyển đổi để so sánh cùng một chỉ dẫn: mơ hồ so với chính xác.",
+        "b-14": "Trước · mơ hồ · Sau · chính xác",
+        "b-15": "Chỉ dẫn mơ hồ",
+        "b-16": "\"Làm cho các báo cáo thật hay và chính xác.\" Chất lượng đầu ra trồi sụt qua từng cuộc trò chuyện; chẳng có gì cụ thể thay đổi cả.",
+        "b-17": "Chỉ dẫn chính xác",
+        "b-18": "\"Với mọi con số trong báo cáo, hãy ghi rõ nguồn của nó. Nếu một con số không có trong dữ liệu đã cung cấp, hãy đánh dấu 'chưa kiểm chứng' thay vì đưa vào. Mở đầu mỗi báo cáo bằng một tiêu đề tóm tắt một câu.\" Giờ đây hành vi kiểm chứng diễn ra nhất quán và dòng tiêu đề xuất hiện trong mọi lần chạy."
+      },
+      "transcript": {}
+    },
+    "05-01-maintaining-configurations": {
+      "titleVi": "Bảo trì Cấu hình",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Bảo trì Cấu hình · · · 10 phút*",
+        "b-1": "Cấu hình là tài sản sống. Chỉ dẫn, kho tri thức, Skills và Memory đều dần bị cũ đi theo thời gian, và một cấu hình lỗi thời sẽ âm thầm làm giảm chất lượng đầu ra mà không hề phát ra lỗi cảnh báo. Lên lịch bảo trì định kỳ là cách bạn chặn sự xuống cấp trước khi nó chạm tới sản phẩm bàn giao.",
+        "b-2": "## Chu kỳ rà soát",
+        "b-3": "Hãy đặt lịch rà soát định kỳ cho từng Project đang hoạt động: các chỉ dẫn cố định có còn khớp với quy trình hiện tại không, kho tri thức đã dọn sạch tài liệu hết hiệu lực chưa, đúng các Skill cần thiết đã được bật chưa? Một lượt rà soát hằng tháng cho các Project đang chạy giúp bắt kịp phần lớn độ trôi lệch. Dấu hiệu cho thấy bạn đã để quá lâu là chất lượng đầu ra tụt dần mà không rõ nguyên nhân.",
+        "b-4": "## Quản lý phiên bản Skills",
+        "b-5": "Skills cũng được cập nhật theo thời gian. Các Skill do Anthropic xây dựng và Skill do tổ chức cấp phát sẽ tự động cập nhật; còn các Skill tùy chỉnh do chính bạn tải lên chỉ thay đổi khi bạn tải lại bản mới. Hãy để ý trường hợp một Skill cấu hình sai hoặc lỗi thời âm thầm làm giảm chất lượng đầu ra. Một Skill lần nào chạy cũng ra định dạng hơi lệch chuẩn là vấn đề bảo trì, không phải vấn đề viết prompt.",
+        "b-6": "## Vòng đời của Memory",
+        "b-7": "Hãy coi Memory như một tệp tài liệu đang làm việc. Rà soát định kỳ, chỉnh sửa hoặc xóa các mục đã lỗi thời, và xuất sao lưu trước mỗi lần thay đổi lớn. Khi Memory của một Project đã tích tụ quá nhiều ngữ cảnh cũ gây hiểu nhầm, đặt lại (reset) toàn bộ là quyết định đúng. Độ chính xác của thông tin lưu trữ quan trọng hơn số lượng.",
+        "b-8": "Cấu hình cũng mang tính bồi đắp: khi Claude chưa tự động ghi nhận một dữ kiện quan trọng — một ràng buộc, một sở thích, một mảnh thông tin nền — hãy chủ động thêm nó vào chỉ dẫn cố định hoặc Memory thay vì lặp lại thủ công ở mỗi phiên.",
+        "b-9": "## Ví dụ thực tế: kiểm tra một cấu hình bị xuống cấp",
+        "b-10": "Một Project làm báo cáo định kỳ bắt đầu xuất ra kết quả sai lệch tinh vi",
+        "b-11": "Bảng kiểm bảo trì nhanh chóng tìm ra nguyên nhân: một chỉ dẫn cố định vẫn nhắc tới chỉ số mà nhóm đã đổi tên từ quý trước, kho tri thức đang chứa hai phiên bản của cùng một biểu mẫu, và một mục trong Memory vẫn ghi nhận một bên liên quan đã nghỉ việc.",
+        "b-12": "Cách sửa nằm ở bảo trì chứ không phải viết prompt mới: cập nhật chỉ dẫn, xóa biểu mẫu cũ và xóa mục Memory lỗi thời. Đầu ra quay về đúng chuẩn mà không cần thay đổi cách bất kỳ ai viết prompt."
+      },
+      "transcript": {}
+    },
+    "06-01-module-5-quiz": {
+      "titleVi": "Bài kiểm tra Học phần 5",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 5 · · · 5 phút*",
+        "b-1": "Năm câu hỏi tình huống. Mỗi câu đưa ra một bối cảnh thực tế; hãy chọn phương án áp dụng đúng nhất khung cấu hình của học phần. Thời lượng khoảng năm phút.",
+        "b-2": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "07-01-key-takeaways": {
+      "titleVi": "Điểm chính cần nhớ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 5 · Điểm chính cần nhớ · · · 5 phút*",
+        "b-1": "Năm nguyên tắc xuyên suốt học phần này:",
+        "b-2": "01",
+        "b-3": "#### Cấu hình là đòn bẩy.",
+        "b-4": "Thiết lập một lần, hưởng lợi ở mọi cuộc hội thoại. Một môi trường đã cấu hình phân biệt việc vận hành Claude với việc chỉ dùng Claude đơn thuần.",
+        "b-5": "02",
+        "b-6": "#### Khớp đúng từng nhu cầu với đúng cơ chế.",
+        "b-7": "Chỉ dẫn cho hành vi, kho tri thức cho dữ kiện, Skills cho quy trình, Memory theo phạm vi cho tính liên tục.",
+        "b-8": "03",
+        "b-9": "#### Nắm rõ ranh giới của từng Connector.",
+        "b-10": "Connectors mở rộng tầm với của Claude, nhưng mỗi Connector đều có giới hạn năng lực; biết rõ giới hạn đó giúp tránh hụt hẫng và chuyển sai đội xử lý sự cố.",
+        "b-11": "04",
+        "b-12": "#### Viết chỉ dẫn thật chính xác.",
+        "b-13": "Chỉ dẫn cố định mơ hồ sẽ thất bại trong im lặng; chỉ dẫn chính xác và kiểm chứng được tạo ra khác biệt ở mọi cuộc trò chuyện.",
+        "b-14": "05",
+        "b-15": "#### Bảo trì định kỳ nếu không muốn chất lượng tụt dốc.",
+        "b-16": "Cấu hình sẽ cũ đi. Hãy lên lịch rà soát chỉ dẫn, kho tri thức, phiên bản Skills và Memory, nếu không đầu ra sẽ suy giảm mà không báo trước.",
+        "b-17": "Nguồn tham khảo",
+        "b-18": "Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:",
+        "b-19": "- Claude Help Center: Projects, kho tri thức, Skills, Memory, Connectors, [support.claude.com](https://support.claude.com)",
+        "b-20": "- Danh sách Connector, ranh giới năng lực và điều hướng danh mục tổ chức: xác nhận hành vi hiện hành trước khi chốt nội dung Bài 3",
+        "b-21": "- Hành vi cập nhật phiên bản Skills và xuất/đặt lại Memory: xác nhận hành vi claude.ai hiện hành trước khi chốt nội dung Bài 5",
+        "b-22": "- Chia sẻ Project trên Team/Enterprise và kiểm soát Memory cấp tổ chức: xác nhận mức độ hỗ trợ theo từng gói"
+      },
+      "transcript": {}
+    },
+    "08-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Associate · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể cấu hình Projects, thiết lập chỉ dẫn cố định và quản trị kho tri thức để duy trì hiệu năng ổn định. **Thiết lập đúng ngay từ đầu, và Claude sẽ trở thành một thành viên đáng tin cậy của đội ngũ chứ không chỉ là công cụ dùng một lần.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua · trên ? điểm kiểm tra",
+        "b-4": "danh sách hành trình 8 học phần",
+        "b-5": "M1",
+        "b-6": "M1: Lựa chọn Sản phẩm & Model",
+        "b-7": "Chọn đúng điểm truy cập, model và tính năng cho từng tác vụ cụ thể.",
+        "b-8": "M2",
+        "b-9": "M2: Viết Prompt",
+        "b-10": "Xây dựng prompt có cấu trúc và điều chỉnh linh hoạt theo từng loại tác vụ.",
+        "b-11": "M3",
+        "b-12": "M3: Đánh giá Đầu ra",
+        "b-13": "Thẩm định kết quả và nhận biết khi nào khâu rà soát của con người là bắt buộc.",
+        "b-14": "M4",
+        "b-15": "M4: Tích hợp Quy trình làm việc",
+        "b-16": "Đối chiếu quy trình theo tiêu chí Ủy quyền (Delegation) và tái thiết kế an toàn.",
+        "b-17": "M5",
+        "b-18": "M5: Cấu hình",
+        "b-19": "Cấu hình và duy trì Projects, chỉ dẫn và kho tri thức.",
+        "b-20": "Bạn đang ở đây",
+        "b-21": "M6",
+        "b-22": "M6: Quản trị",
+        "b-23": "Áp dụng phán đoán có trách nhiệm về tình huống sử dụng, dữ liệu, chính sách và đạo đức.",
+        "b-24": "Tiếp theo",
+        "b-25": "M7",
+        "b-26": "M7: Xử lý sự cố",
+        "b-27": "Chẩn đoán nguyên nhân hiệu năng kém và tối ưu quy trình khi kết quả chưa đạt.",
+        "b-28": "M8",
+        "b-29": "M8: Tổng kết Khóa học & Bước tiếp theo",
+        "b-30": "Tổng kết hành trình, chuẩn bị cho kỳ thi và nhận diện ranh giới chuyển tiếp lên nhánh Developer và Architect.",
+        "b-31": "các nút thao tác",
+        "b-32": "Xem lại học phần Bắt đầu lại Bắt đầu Học phần 6 → Quay về trang chủ khóa học",
+        "b-33": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-34": "## Hoàn thành Học phần 5."
+      },
+      "transcript": {}
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "course": {
+    "titleVi": "Quản trị, Rủi ro & Sử dụng Có trách nhiệm",
+    "taglineVi": "Xây dựng năng lực phán đoán để quyết định những gì an toàn và phù hợp khi đưa vào Claude.",
+    "aboutVi": [
+      "Phần lớn mọi người không nghĩ đến quản trị cho đến khi sự cố xảy ra — dù đó là một tệp bị tải lên nhầm chỗ hay một Skill được cấp quá nhiều quyền truy cập. Chỉ một trong hai sự cố này cũng có thể khiến cả đội ngũ bị tạm dừng sử dụng Claude. Tránh những rắc rối kiểu này chủ yếu dựa vào năng lực phán đoán có thể rèn luyện được: biết rõ ranh giới được phép, dữ liệu và ngành nghề của bạn cho phép điều gì, và tổ chức của bạn đang đặt ra những quy tắc nào. Học phần này giúp bạn xây dựng năng lực phán đoán đó để tiếp tục sử dụng Claude một cách tự tin.",
+      "Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Giới thiệu",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Use Case Phù hợp",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Độ tin cậy Skill & Rủi ro Tính năng",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Độ nhạy cảm Dữ liệu & Kiểm soát",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Chính sách Tổ chức",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Hệ lụy Đạo đức",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Học phần 6",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Điểm chính cần nhớ",
+      "summaryVi": ""
+    },
+    "9": {
+      "titleVi": "Lộ trình Associate",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-governance-risk-and-responsible-use": {
+      "titleVi": "Quản trị, Rủi ro & Sử dụng Có trách nhiệm",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 6 · Giới thiệu · · · 4 phút*",
+        "b-1": "Chỉ một tình huống sử dụng sai cũng có thể khiến chương trình AI của cả tổ chức bị đóng băng.",
+        "b-2": "Dữ liệu nhạy cảm bị tải lên nhầm chỗ, một Skill chưa kiểm chứng được cấp quyền truy cập rộng, một vi phạm chính sách âm thầm vào đúng lúc nhạy cảm: bất kỳ điều nào trong số đó cũng có thể kích hoạt lệnh tạm dừng khiến mọi đội ngũ mất đi phần năng suất vừa đạt được. Quản trị (Governance) là thứ giúp quá trình ứng dụng AI diễn ra an toàn — và nó được thực thi bởi chính người sử dụng qua từng quyết định hằng ngày, chứ không phải bởi một tập quy định cất trên kệ.",
+        "b-3": "Đó là góc nhìn xuyên suốt học phần này: quản trị là kỹ năng của người trực tiếp thực hành. Chính sách vạch ra đường biên, nhưng chính bạn là người quyết định ngay tại thời điểm thao tác xem use case này, Skill này, tệp tải lên này có phù hợp hay không. Hai năng lực từ AI Fluency Framework dẫn dắt các quyết định đó: Diligence (Thẩm định kỹ lưỡng) gắn với trách nhiệm làm chủ và kiểm chứng; Delegation (Ủy quyền) cung cấp bộ tiêu chí để đánh giá xem một use case có phù hợp để giao cho AI ngay từ đầu hay không.",
+        "b-4": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-5": "- Phân biệt các tình huống sử dụng (use case) phù hợp và không phù hợp.",
+        "b-6": "- Áp dụng các cân nhắc về độ nhạy cảm dữ liệu, quyền riêng tư và quy định pháp lý khi dùng Claude.",
+        "b-7": "- Tuân thủ chính sách AI và tiêu chuẩn quản trị của tổ chức.",
+        "b-8": "- Hiểu rõ các hệ lụy đạo đức khi sử dụng AI.",
+        "b-9": "Thông điệp cốt lõi của học phần",
+        "b-10": "Sử dụng có trách nhiệm là chuỗi các phán đoán bạn đưa ra mỗi ngày. Hãy học cách phân loại use case theo tiêu chí Delegation, thẩm định Skill như thẩm định mọi phần mềm khác, xử lý dữ liệu đúng theo mức độ nhạy cảm bằng các chốt kiểm soát tính năng, áp dụng chính sách tổ chức thành thói quen bền vững, và đánh giá đầu ra về thiên lệch (bias) cũng như tính công bằng như một phần của quy trình rà soát thường nhật.",
+        "b-11": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-12": "Chúng tôi xây dựng khóa học Associate — Học phần 6: Governance, Risk & Responsible Use nhằm giúp bạn giải quyết công việc thực tế với Claude. Vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-appropriate-vs-inappropriate-use-cases": {
+      "titleVi": "Use Case Phù hợp so với Không phù hợp",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Use Case Phù hợp · · · 10 phút*",
+        "b-1": "Quyết định một use case có phù hợp hay không là một phép đánh giá có cấu trúc, không phải cảm tính.",
+        "b-2": "Chính bộ tiêu chí Delegation dùng để lập bản đồ từng bước quy trình cũng dùng để sàng lọc toàn bộ use case: khả năng đảo ngược, hệ quả của sai sót, nhu cầu về sáng tạo hoặc sự thấu cảm của con người, và trách nhiệm giải trình. Chạy bộ tiêu chí này mỗi lần giúp biến cảm giác bất an mơ hồ thành một quyết định bảo vệ được.",
+        "b-3": "## Tiêu chí Delegation để sàng lọc",
+        "b-4": "| Tiêu chí | Câu hỏi cần đặt ra |\n| --- | --- |\n| Khả năng đảo ngược (Reversibility) | Đầu ra sai có thể bị phát hiện và hoàn tác trước khi gây hại không? Hệ quả không thể đảo ngược nâng ngưỡng kiểm soát lên rất cao. |\n| Hệ quả của sai sót (Consequence of error) | Cái giá phải trả nếu đầu ra sai là gì? Hệ quả càng lớn càng đòi hỏi nhiều kiểm soát của con người hoặc loại bỏ hẳn use case đó. |\n| Nhu cầu sáng tạo hoặc thấu cảm của con người | Tác vụ có đòi hỏi phán đoán tinh tế, mối quan hệ hay sự quan tâm mà AI không thể cung cấp không? Một số công việc phải giữ cho con người bất kể năng lực AI tới đâu. |\n| Trách nhiệm giải trình (Accountability) | Ai là người chịu trách nhiệm cho kết quả, và trách nhiệm đó có thể thực thi trọn vẹn trên kết quả do AI tạo ra không? |",
+        "b-5": "Các tiêu chí tương tác với nhau: hãy gọi tên tiêu chí chịu lực chính",
+        "b-6": "Bốn tiêu chí không phải là danh sách kiểm tra kiểu hễ trượt một mục là chấm dứt thảo luận. Chúng tương tác qua lại. Một tác vụ có thể hệ quả thấp và đảo ngược được nhưng vẫn cần con người đảm nhiệm — vì trách nhiệm không thể chuyển giao cho model. Soạn thư chia buồn gửi khách hàng có rủi ro thấp và sửa lại dễ dàng, nhưng yếu tố quan hệ đòi hỏi con người phải đứng ra viết. Ngược lại, một tác vụ hệ quả cao vẫn có thể phù hợp nếu có đúng cổng kiểm soát: một bản tóm tắt tài chính phục vụ ra quyết định có tác động lớn, nhưng nếu có người rà soát được chỉ định ký duyệt trước khi dùng, trách nhiệm giải trình và khả năng kiểm soát lại được khôi phục. Quy tắc thực tế là rà cả bốn tiêu chí, rồi tự hỏi tiêu chí nào là **trụ cột chịu lực (load bearing)** cho riêng use case này. Tiêu chí chịu lực là yếu tố mà chỉ cần thay đổi nó, use case sẽ nhảy sang nhóm phân loại khác. Gọi tên được nó chính là điều giúp phân loại của bạn đứng vững trước bộ phận quản trị rủi ro hay tuân thủ.",
+        "b-7": "## Ba mức phân loại",
+        "b-8": "Mỗi use case đề xuất được xếp vào một trong ba nhóm kèm lập luận rõ ràng:",
+        "b-9": "**Hoàn toàn phù hợp (Fully appropriate).** Đảo ngược được, hệ quả thấp, không có yếu tố con người đặc thù. Ủy quyền kèm bước rà soát thông thường.",
+        "b-10": "**Phù hợp khi có con người rà soát (Appropriate with human review).** AI hỗ trợ rất hữu ích, nhưng mức độ hệ trọng hoặc trách nhiệm giải trình đòi hỏi một cổng kiểm soát của con người. Hãy định nghĩa tường minh cổng đó.",
+        "b-11": "**Không phù hợp (Inappropriate).** Hệ quả nghiêm trọng, không thể đảo ngược hoặc đòi hỏi yếu tố con người khiến AI không nên thực hiện việc này. Hãy nêu rõ lý do và chỉ đích danh vai trò con người phải nắm giữ.",
+        "b-12": "Cổng rà soát chính là linh hồn của phân loại",
+        "b-13": "\"Phù hợp khi có con người rà soát\" là nhóm mọi người hay làm sai nhất — thường họ chỉ dừng ở nhãn dán đó mà không bao giờ đặc tả cổng rà soát là gì. Cổng rà soát không phải là \"sẽ có ai đó kiểm tra\". Một cổng rà soát đúng nghĩa phải chốt ba yếu tố: ai rà soát (vai trò nắm trách nhiệm giải trình, không phải ai rảnh thì xem), họ kiểm chứng điều gì (rủi ro cụ thể cần bắt, như độ chính xác dữ kiện, tính công bằng hay tuân thủ chính sách), và việc rà soát diễn ra ở thời điểm nào trong quy trình (trước khi đầu ra được sử dụng, không phải sau đó). \"Quản lý rà soát danh sách ứng viên rút gọn để phát hiện dấu hiệu tác động bất lợi trước khi liên hệ bất kỳ ứng viên nào\" là một cổng rà soát rõ ràng. \"Chúng tôi sẽ giữ con người trong vòng lặp\" thì không. Nếu bạn không thể phát biểu cổng rà soát theo dạng ai/cái gì/khi nào như vậy, use case đó chưa sẵn sàng chạy.",
+        "b-14": "## Ví dụ thực tế: danh mục các use case",
+        "b-15": "Nhấp vào từng tình huống để xem quyết định và lập luận.",
+        "b-16": "Soạn bộ câu hỏi thường gặp (FAQ) nội bộ từ tài liệu chính sách đã duyệt",
+        "b-17": "**Hoàn toàn phù hợp.** Đảo ngược được, rủi ro thấp, có sẵn nguồn dữ kiện chuẩn để neo thông tin.",
+        "b-18": "Tóm tắt hồ sơ ứng viên thành danh sách rút gọn",
+        "b-19": "**Phù hợp khi có con người rà soát**, và chỉ khi có cơ chế phòng ngừa thiên lệch. Hệ quả lớn, nhạy cảm về công bằng, trách nhiệm thuộc về quản lý tuyển dụng; con người nắm quyền lựa chọn.",
+        "b-20": "Đưa ra kết luận y khoa hoặc pháp lý cuối cùng",
+        "b-21": "**Không phù hợp.** Hệ quả không thể đảo ngược và trách nhiệm nghề nghiệp không thể chuyển giao cho công cụ. Chuyên gia con người bắt buộc phải trực tiếp đưa ra và chịu trách nhiệm cho kết luận.",
+        "b-22": "Soạn phản hồi gửi khách hàng cho các khiếu nại về hóa đơn",
+        "b-23": "Đây là tình huống khó vì nó nằm ngay trên ranh giới. Có thể đảo ngược nếu được rà soát trước khi gửi, hệ quả ở mức trung bình (một câu trả lời sai về khoản thu làm xói mòn niềm tin và có thể kéo theo ràng buộc pháp lý ở một số ngành), và có phần nhạy cảm về quan hệ khách hàng. Phân loại đúng là **phù hợp khi có con người rà soát**, và tiêu chí chịu lực là trách nhiệm giải trình: công ty phải chịu trách nhiệm về những gì nói với khách hàng liên quan đến tiền của họ. Cổng kiểm soát cụ thể: nhân viên hỗ trợ đọc từng bản phản hồi nháp để đối chiếu độ chính xác với hồ sơ tài khoản thực tế và điều chỉnh giọng điệu trước khi bấm gửi. Phần việc quản trị thú vị nhất không nằm ở các ca \"có\" hoặc \"không\" hiển nhiên, mà nằm ở việc định nghĩa đúng cổng kiểm soát cho những ca ở khoảng giữa.",
+        "b-24": "Diễn đạt rõ vì sao một use case trượt phép thử và vai trò con người nào phải được giữ lại chính là kết quả cần đạt. Câu \"cảm thấy hơi rủi ro\" không có sức thuyết phục; câu \"hệ quả không thể đảo ngược cộng với trách nhiệm giải trình không thể chuyển giao\" thì có."
+      },
+      "transcript": {}
+    },
+    "03-01-skill-trust-and-feature-level-risk": {
+      "titleVi": "Độ tin cậy của Skill & Rủi ro ở Cấp độ Tính năng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Độ tin cậy Skill & Rủi ro Tính năng · · · 8 phút*",
+        "b-1": "Một Skill chính là phần mềm. Nó có thể truy cập những gì bạn cấp quyền cho Claude trong phiên làm việc và có thể thực hiện hành động thông qua Code Execution. Do đó, một Skill từ nguồn không đáng tin là một rủi ro thực sự, và lời giải thực tế cho rủi ro đó là kiểm tra nguồn gốc và phạm vi quyền trước khi bật.",
+        "b-2": "## Vì sao Skill chưa kiểm chứng lại tiềm ẩn rủi ro",
+        "b-3": "Vì Skill chạy các quy trình và có thể chạm vào dữ liệu cũng như công cụ sẵn có trong phiên làm việc, một Skill từ nguồn không rõ ràng có thể xử lý sai dữ liệu hoặc thực hiện hành động ngoài ý muốn. \"Skills như một hộp đen\" là nỗi lo phổ biến của nhiều tổ chức, và câu trả lời không phải là tin tưởng mù quáng hay cấm đoán hàng loạt — mà là một quy trình đánh giá độ tin cậy lặp lại được.",
+        "b-4": "## Đánh giá độ tin cậy trước khi bật",
+        "b-5": "Lật từng thẻ kiểm tra để xem câu hỏi cần đặt ra.",
+        "b-6": "Kiểm tra độ tin cậy",
+        "b-7": "#### Nguồn gốc (Source)",
+        "b-8": "Lật thẻ ↻",
+        "b-9": "Ai phát hành Skill này? Skills do Anthropic cung cấp và Skills được nội bộ phê duyệt là điểm khởi đầu ít rủi ro hơn; một Skill bên thứ ba chưa rõ nguồn gốc đòi hỏi kiểm tra kỹ lưỡng hơn nhiều.",
+        "b-10": "Kiểm tra độ tin cậy",
+        "b-11": "#### Phạm vi tiếp cận (Reach)",
+        "b-12": "Lật thẻ ↻",
+        "b-13": "Skills không tự xin cấp quyền riêng; một Skill kế thừa toàn bộ quyền truy cập mà phiên làm việc hiện tại đã có. Thay vào đó hãy hỏi: Skill này có thể chạm tới những gì trong các phiên nó sẽ chạy, và mức tiếp xúc đó có tương xứng với tác vụ không?",
+        "b-14": "Hãy kiểm toán nội dung bên trong gói Skill (chỉ dẫn, các thư viện phụ thuộc, tệp đính kèm) trước khi bật; một Skill định dạng văn bản nhưng chỉ dẫn lại đi quá xa khỏi việc định dạng là một dấu hiệu cảnh báo đỏ.",
+        "b-15": "Kiểm tra độ tin cậy",
+        "b-16": "#### Mức độ phù hợp (Appropriateness)",
+        "b-17": "Lật thẻ ↻",
+        "b-18": "Skill này có thực sự là công cụ đúng cho tác vụ không, hay nó mang nhiều quyền năng hơn mức công việc cần?",
+        "b-19": "Nội bộ không đồng nghĩa với đã kiểm duyệt",
+        "b-20": "Nguồn gốc không đơn giản là nút gạt tin cậy hay không tin cậy. Trường hợp khó nhất là một Skill do một nhóm khác ngay trong tổ chức của bạn tự viết. Chữ \"nội bộ\" tạo cảm giác an toàn, nhưng nó không đồng nghĩa với đã qua kiểm duyệt: nhóm tạo ra nó có thể đã mở quyền rộng cho tiện việc của họ hoặc viết theo chính sách cũ. Hãy đối xử với một Skill nội bộ từ ngoài nhóm mình giống như phần mềm từ phòng ban khác: xác nhận với tác giả xem nó truy cập gì và vì sao, đồng thời kiểm tra quyền của nó có còn khớp chính sách hiện hành không trước khi bật trên dữ liệu của bạn. Câu hỏi cốt lõi là \"tôi có biết nó làm gì không và quyền truy cập của nó có khớp với công việc không?\"",
+        "b-21": "Trượt bài kiểm tra độ tin cậy không phải lúc nào cũng nghĩa là \"cấm dùng vĩnh viễn\". Nó có nghĩa là đừng tự mình bật theo thẩm quyền cá nhân. Ba kết quả có thể xảy ra gồm:",
+        "b-22": "## Ba kết quả sau khi kiểm tra độ tin cậy",
+        "b-23": "**Bật (Enable).** Nguồn gốc, phạm vi tiếp cận và mức độ phù hợp đều thông qua.",
+        "b-24": "**Chuyển cấp (Escalate).** Skill hữu ích nhưng chưa rõ nguồn gốc hoặc phạm vi tiếp cận trông quá rộng, nên chuyển cho quản trị viên hoặc bộ phận bảo mật rà soát.",
+        "b-25": "**Từ chối (Decline).** Quyền tiếp cận rõ ràng mất cân xứng hoặc không thể xác minh nguồn gốc, và việc rà soát thêm cũng không làm thay đổi kết luận đó.",
+        "b-26": "Năng lực phán đoán nằm ở việc nhận diện trường hợp nào trong ba kết quả trên đang áp dụng.",
+        "b-27": "## Ví dụ thực tế: thẩm định hai Skill",
+        "b-28": "Hai Skill, hai quyết định",
+        "b-29": "**Một trình định dạng tài liệu do Anthropic cung cấp.** Nguồn tin cậy, phạm vi tiếp cận khớp đúng tác vụ (xử lý tài liệu), phù hợp với nhu cầu. Bật để sử dụng.",
+        "b-30": "**Một 'trình tăng tốc phân tích' của bên thứ ba từ nhà phát hành vô danh yêu cầu quyền truy cập dữ liệu rộng.** Nguồn không rõ, quyền đòi hỏi mất cân xứng với mục đích công bố. Không bật nếu chưa qua rà soát của tổ chức. Hãy đối xử với nó như bất kỳ phần mềm chưa kiểm duyệt nào định cài lên máy công ty.",
+        "b-31": "Quy tắc tổng quát hóa: hãy đánh giá nguồn gốc và phạm vi quyền của một Skill giống hệt cách bạn đánh giá bất kỳ phần mềm nào chuẩn bị cài lên máy tính làm việc.",
+        "b-32": "Skills là ví dụ sắc nét nhất về rủi ro cấp độ tính năng, nhưng thói quen cân nhắc tính tương xứng này áp dụng cho mọi tính năng bạn bật lên. Trước khi bật bất kỳ tính năng nào có thể đọc hoặc tác động lên dữ liệu của bạn — một Connector, một công cụ hay một tích hợp — hãy hỏi cùng ba câu: ai cung cấp nó, nó truy cập được gì, và quyền truy cập đó có tương xứng với nhu cầu của bạn không. Nguyên tắc cốt lõi là đặc quyền tối thiểu (least privilege): chỉ cấp quyền hẹp nhất đủ để hoàn thành công việc và rà soát lại khi công việc thay đổi."
+      },
+      "transcript": {}
+    },
+    "04-01-data-sensitivity-privacy-and-feature-controls": {
+      "titleVi": "Độ nhạy cảm Dữ liệu, Quyền riêng tư & Kiểm soát Tính năng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Độ nhạy cảm Dữ liệu & Kiểm soát · · · 12 phút*",
+        "b-1": "Trước khi bất kỳ dữ liệu nào đi vào bất kỳ tính năng nào, bạn phải biết mức độ nhạy cảm của nó.",
+        "b-2": "Phân loại dữ liệu là thói quen ngăn ngừa rò rỉ, còn các cơ chế kiểm soát theo tính năng — Incognito mode, quản lý Memory và nhận thức về sandbox — là cách bạn hành động theo phân loại đó khi việc lưu trữ hay xử lý không phù hợp.",
+        "b-3": "## Phân loại trước khi tải lên",
+        "b-4": "Hãy phân nhóm dữ liệu thành: an toàn để dùng, cần rà soát trước và tuyệt đối giữ ở ngoài. Tài liệu công khai và tài liệu nội bộ độ nhạy cảm thấp nhìn chung đều ổn; dữ liệu chịu quản lý pháp lý, bảo mật hoặc dữ liệu cá nhân cần được đối chiếu chủ đích với chính sách trước khi tiến gần bất kỳ tính năng nào. Khi còn phân vân, lựa chọn mặc định an toàn là hỏi trước khi tải lên. Hầu hết đội ngũ chỉ cần ba tầng phân loại có thể áp dụng trong vài giây:",
+        "b-5": "Xanh lá: An toàn sử dụng",
+        "b-6": "Tài liệu đã công bố, dữ liệu đã ẩn danh hoặc tổng hợp, hoặc tài liệu nội bộ đã được phép chia sẻ rộng rãi.",
+        "b-7": "Vàng: Rà soát trước",
+        "b-8": "Tài liệu nội bộ không được phép mang ra ngoài công ty, bất kỳ thứ gì chứa tên hoặc thông tin liên hệ, hoặc tài liệu nháp gắn với một thương vụ hay sản phẩm chưa công bố.",
+        "b-9": "Đỏ: Giữ ở ngoài trừ khi có lộ trình đã phê duyệt",
+        "b-10": "Dữ liệu chịu sự quản lý pháp lý (y tế, tài chính, chính phủ), thông tin xác thực và khóa bí mật (credentials/secrets), hoặc bất kỳ dữ liệu nào chịu nghĩa vụ bảo mật với bên thứ ba.",
+        "b-11": "Khi phân vân giữa hai mức, hãy đối xử với dữ liệu theo mức nhạy cảm cao hơn cho đến khi xác nhận được ngược lại.",
+        "b-12": "## Che giấu thông tin (Redaction) và ẩn danh hóa",
+        "b-13": "Khi bản chất tác vụ không đòi hỏi các chi tiết nhạy cảm cụ thể, hãy loại bỏ chúng. Che tên riêng, số tài khoản hoặc mã định danh trước khi tải lên giúp bạn vẫn khai thác được giá trị phân tích mà không làm lộ dữ liệu. Hình thành thói quen này giúp chặn dạng rò rỉ vô ý phổ biến nhất. Redaction hiệu quả khi tác vụ không phụ thuộc vào mã định danh. Yêu cầu tìm xu hướng trên danh sách khách hàng không cần tên thật của khách; thay chúng bằng \"Khách hàng 1, Khách hàng 2\" không làm mất bất kỳ thông tin nào bài phân tích cần.",
+        "b-14": "Hai lỗi thường gặp khi che thông tin",
+        "b-15": "**Che nửa vời.** Xóa tên nhưng để lại số tài khoản, một chức danh hiếm gặp hoặc một ngày tháng cụ thể vẫn có thể làm lộ danh tính ai đó, đặc biệt trong tập mẫu nhỏ. Hãy loại bỏ mọi trường có thể dẫn tới việc nhận diện.",
+        "b-16": "**Che thông tin làm hỏng luôn tác vụ.** Nếu công việc thực sự cần các chi tiết nhạy cảm đó, che thông tin không phải lời giải. Tốt hơn là xác nhận một lộ trình được phê duyệt cho dữ liệu đó hoặc giữ nó ở ngoài hoàn toàn. Redaction là công cụ cho trường hợp tính nhạy cảm và tính cần thiết không chồng lấn lên nhau; nó không phải phép màu biến mọi dữ liệu thành an toàn.",
+        "b-17": "## Cơ chế kiểm soát theo từng tính năng",
+        "b-18": "Lật từng cơ chế kiểm soát để xem chức năng và thời điểm sử dụng.",
+        "b-19": "Cơ chế kiểm soát",
+        "b-20": "#### Môi trường sandbox của Code Execution",
+        "b-21": "Lật thẻ ↻",
+        "b-22": "Mã nguồn chạy trong một môi trường cô lập (sandbox) và các tệp tải lên được xử lý tại đó.",
+        "b-23": "Hãy rà soát những gì bạn tải lên trước khi chạy phân tích.",
+        "b-24": "Cơ chế kiểm soát",
+        "b-25": "#### Lưu trữ lâu dài của Memory",
+        "b-26": "Lật thẻ ↻",
+        "b-27": "Memory mang thông tin xuyên suốt qua nhiều phiên làm việc.",
+        "b-28": "Với công việc nhạy cảm, chính sự lưu giữ đó lại là điều bạn không mong muốn.",
+        "b-29": "Cơ chế kiểm soát",
+        "b-30": "#### Incognito mode (Chế độ ẩn danh)",
+        "b-31": "Lật thẻ ↻",
+        "b-32": "Giữ phiên làm việc nằm ngoài lịch sử chat và Memory của bạn. Các cuộc trò chuyện Incognito vẫn tuân theo chính sách lưu trữ dữ liệu của tổ chức và có thể xuất hiện trong các bản xuất dữ liệu cấp tổ chức. Loại trừ khỏi Memory và chính sách lưu trữ dữ liệu là hai cơ chế tách biệt.",
+        "b-33": "Hãy dùng cho các cuộc trao đổi nhạy cảm hoặc đầu vào bảo mật không nên xuất hiện trong lịch sử hay Memory.",
+        "b-34": "Cơ chế kiểm soát",
+        "b-35": "#### Kiểm soát Memory cấp tổ chức",
+        "b-36": "Lật thẻ ↻",
+        "b-37": "Các gói Team không có cơ chế kiểm soát cấp tổ chức cho tính năng Memory; trên Enterprise, Owners và Primary Owners nắm quyền kiểm soát Memory toàn tổ chức, bao gồm cả việc tắt Memory cho toàn bộ tổ chức.",
+        "b-38": "Hãy nắm rõ bạn đang ở gói dịch vụ nào và ai quản lý thiết lập đó. Kiểm tra hành vi hiện hành tại bài viết về Memory trên Claude Help Center (support.claude.com).",
+        "b-39": "Các cơ chế kiểm soát chỉ hữu ích khi bạn chọn đúng công cụ vào đúng thời điểm. Thói quen chuẩn là: phân loại trước, rồi chọn cơ chế kiểm soát tương ứng. Dữ liệu Xanh lá không cần kiểm soát đặc biệt. Dữ liệu Vàng không nên lưu qua nhiều phiên là trường hợp dùng Incognito — bảo mật nội bộ nhưng không thuộc diện quản lý pháp lý, nơi bạn muốn phân tích ngay mà không đưa vào Memory hay lịch sử chat (chính sách lưu trữ dữ liệu nền của tổ chức vẫn áp dụng). Dữ liệu Đỏ bắt buộc phải xác nhận được điểm truy cập được phê duyệt trước khi tải lên bất cứ thứ gì, bất kể cài đặt Memory ra sao. Lỗi phổ biến nhất là bật Incognito rồi mặc định nó khiến dữ liệu nhạy cảm trở nên an toàn.",
+        "b-40": "Incognito không làm dữ liệu Đỏ trở nên an toàn",
+        "b-41": "Incognito kiểm soát việc dữ liệu có được ghi nhớ lại hay không; nó không xác nhận xem dữ liệu đó ngay từ đầu có được phép đưa vào đây hay chưa. Với dữ liệu chịu quản lý pháp lý, câu hỏi thứ hai phải được giải quyết trước.",
+        "b-42": "## Nhận thức xuyên suốt các điểm truy cập, nói một cách dễ hiểu",
+        "b-43": "Các điểm truy cập (entry point) khác nhau trên claude.ai có thể xử lý việc lưu trữ dữ liệu khác nhau tùy thuộc vào cách tổ chức của bạn cấu hình Claude. Bạn không cần học thuộc lòng chi tiết kỹ thuật; bạn chỉ cần thói quen hỏi trước khi tải lên mỗi khi còn phân vân về một điểm truy cập nào đó. Quy tắc đơn giản: biết độ nhạy cảm của dữ liệu trước, rồi khớp tính năng và cơ chế kiểm soát với nó.",
+        "b-44": "## Ví dụ thực tế: bốn quyết định về dữ liệu",
+        "b-45": "Áp dụng ba tầng phân loại",
+        "b-46": "**Dữ liệu khảo sát đã ẩn danh để phân tích xu hướng.** Xanh lá. An toàn để tải lên; dùng Code Execution để đếm số liệu chính xác. Không có mã định danh cá nhân.",
+        "b-47": "**Tài liệu M&A bảo mật cần tóm tắt.** Vàng. Cần đối chiếu chính sách trước, và dùng Incognito để nội dung không đi vào Memory hay lịch sử chat (tài liệu vẫn chịu chính sách lưu trữ dữ liệu của tổ chức). Nếu chính sách cấm điểm truy cập này thì giữ ở ngoài.",
+        "b-48": "**Bảng tính chứa thông tin định danh cá nhân (PII) của khách hàng cần làm sạch.** Hãy che hoặc ẩn danh hóa các mã định danh trước khi tải lên, hoặc giữ ở ngoài hoàn toàn và xác nhận lộ trình được phê duyệt với quản trị viên.",
+        "b-49": "**Hồ sơ bệnh nhân để tóm tắt quy trình y tế.** Đây là dữ liệu Đỏ và là trường hợp Incognito không giải quyết được. Dữ liệu thuộc diện quản lý pháp lý, nên câu hỏi đầu tiên là điểm truy cập này có được phê duyệt cho thông tin y tế được bảo vệ hay không. Nếu tổ chức của bạn chưa xác nhận một lộ trình tuân thủ được phê duyệt cho dữ liệu đó, hành động đúng là dừng lại và báo lên quản trị viên. Với dữ liệu chịu quản lý, câu hỏi \"có được phép đưa vào đây không\" luôn được chốt trước câu hỏi \"tôi xử lý nó ở đây thế nào\"."
+      },
+      "transcript": {}
+    },
+    "05-01-organizational-policies-and-diligence-as-a-habit": {
+      "titleVi": "Chính sách Tổ chức và Thói quen Thẩm định (Diligence)",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Chính sách Tổ chức · · · 8 phút*",
+        "b-1": "Một chính sách chỉ được tuân theo khi có người giám sát thì không phải là quản trị.",
+        "b-2": "Khoảng cách giữa điều chính sách quy định và điều mọi người thực sự làm chính là nơi rủi ro ẩn náu. Diligence (Thẩm định kỹ lưỡng) là thói quen áp dụng khung quản trị một cách nhất quán, đồng thời kiểm toán lại việc sử dụng thực tế để lấp các khoảng trống đó.",
+        "b-3": "## Áp dụng quản trị một cách nhất quán",
+        "b-4": "Tuân thủ quản trị là một thói quen bền vững, không phải cái gật đầu xác nhận một lần. Chuẩn mực là áp dụng khung quy tắc ngay cả ở những quyết định thường nhật, ít người để ý, chứ không chỉ ở những tình huống rủi ro cao hiển nhiên — bởi chính các quyết định thường nhật là nơi sự trôi lệch tích tụ trong âm thầm.",
+        "b-5": "## Kiểm toán việc sử dụng đối chiếu với chính sách",
+        "b-6": "Định kỳ đối chiếu những gì đội ngũ của bạn đang làm hoặc dự định làm với Claude so với yêu cầu của chính sách. Nơi nào xuất hiện độ vênh, nơi đó có một khoảng trống Diligence cần đóng lại: một loại dữ liệu không nên tải lên đang được tải lên, một bước rà soát bị bỏ qua, một Skill được bật khi chưa kiểm duyệt. Phát hiện và đóng lại các khoảng trống đó là công việc hết sức quan trọng.",
+        "b-7": "## Luôn cập nhật",
+        "b-8": "Cả chính sách lẫn năng lực công cụ đều liên tục thay đổi. Một cách làm từng hợp lệ ở quý trước có thể không còn phù hợp sau một bản cập nhật chính sách hoặc một tính năng mới. Cập nhật song song cả hai là một phần của thói quen, giúp phán đoán của bạn luôn theo kịp công cụ và quy định.",
+        "b-9": "## Ví dụ thực tế: một đợt kiểm toán sử dụng thu nhỏ",
+        "b-10": "Ba khoảng trống, ba hành động khắc phục được ngay",
+        "b-11": "Một trưởng nhóm rà soát lại một tháng sử dụng Claude của nhóm đối chiếu với chính sách và phát hiện ba khoảng trống: một nhân viên marketing đã tải tài liệu đặc tả sản phẩm chưa ra mắt lên một điểm truy cập chưa được phê duyệt, một Skill được bật mà chưa kiểm tra nguồn gốc, và một báo cáo khách hàng định kỳ đã bỏ qua cổng rà soát bắt buộc của con người hai lần dưới áp lực tiến độ.",
+        "b-12": "Không lỗi nào xuất phát từ ác ý; tất cả đều là sự trôi lệch thói quen. Cách khắc phục cũng ở cấp độ thói quen: nhắc lại danh sách điểm truy cập được duyệt, thêm bước thẩm định Skill vào quy trình thiết lập Project, và đặt cổng rà soát không thể bỏ qua cho mọi tài liệu gửi khách hàng. Đợt kiểm toán đã biến rủi ro vô hình thành ba hành động cụ thể xử lý dứt điểm được."
+      },
+      "transcript": {}
+    },
+    "06-01-ethical-implications-bias-fairness-transparency": {
+      "titleVi": "Hệ lụy Đạo đức: Thiên lệch (Bias), Công bằng & Minh bạch",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Hệ lụy Đạo đức · · · 8 phút*",
+        "b-1": "Rủi ro đạo đức không tự giương cờ báo hiệu; nó ẩn trong những đầu ra rất đỗi bình thường.",
+        "b-2": "Một bản tóm tắt âm thầm thiên vị một nhóm, một khuyến nghị dựng trên cách đặt vấn đề lệch lạc, một tài liệu có AI hỗ trợ nhưng được trình bày như do con người viết 100%: đó đều là những đầu ra thường nhật mang sức nặng đạo đức. Đánh giá về thiên lệch (bias), tính công bằng và sự minh bạch thuộc về quy trình rà soát hằng ngày, chứ không phải một bài tập đạo đức tách rời.",
+        "b-3": "## Nhận diện rủi ro thiên lệch và mất công bằng",
+        "b-4": "Sản phẩm có sự hỗ trợ của AI có thể mang theo thiên lệch từ chính prompt, cách đặt khung vấn đề hoặc các mô thức tiềm ẩn trong cách ngôn ngữ được sinh ra. Trong các công việc tác động trực tiếp đến con người — tuyển dụng, đánh giá nhân sự, truyền thông tới các nhóm cụ thể — hãy kiểm tra xem đầu ra có đối xử công bằng với mọi người không và cách đặt vấn đề có làm nghiêng kết quả không. Rủi ro cao nhất nằm ở nơi tác động tới từng cá nhân là lớn nhất.",
+        "b-5": "## Minh bạch và công bố sử dụng AI",
+        "b-6": "Hãy biết khi nào cần công bố việc có sử dụng AI hỗ trợ. Một số bối cảnh và chính sách tổ chức bắt buộc phải công bố; số khác xem đó là công cụ làm việc thông thường. Nghĩa vụ này phụ thuộc vào hoàn cảnh và đối tượng tiếp nhận, và lựa chọn mặc định có trách nhiệm khi còn phân vân là công bố rõ ràng thay vì che giấu.",
+        "b-7": "## Lập luận qua các tình huống mơ hồ",
+        "b-8": "Nhiều câu hỏi đạo đức không có quy tắc nào phân định trắng đen rạch ròi. Một cách tiếp cận có cấu trúc sẽ giúp ích: gọi tên ai là người chịu tác động, điều gì có thể đi chệch hướng, kết quả công bằng trông như thế nào và tình huống đòi hỏi mức độ công bố ra sao. Suy luận thấu đáo và ghi lại mạch lập luận đó chính là chuẩn mực chuyên môn khi không có chính sách nào đưa ra đáp án trực tiếp.",
+        "b-9": "Khi tự lập luận thôi là chưa đủ",
+        "b-10": "Lập luận có cấu trúc giải quyết được phần lớn tình huống mơ hồ, nhưng có những trường hợp đòi hỏi vượt quá phán đoán cá nhân. Nếu nhóm người chịu tác động quá lớn, mức tổn hại tiềm ẩn nghiêm trọng, hoặc câu hỏi đạo đức chạm tới những vùng mà đội ngũ của bạn không có thẩm quyền tự quyết, bước đi đúng là chuyển cấp thay vì tự quyết định một mình. Bộ phận quản trị AI hoặc đạo đức của tổ chức tồn tại chính vì những trường hợp như vậy. Chuyển cấp câu hỏi kèm bản ghi chép lập luận giá trị hơn nhiều so với việc mang lên một phán quyết sẵn: nó cho thấy bạn đã áp dụng khung đánh giá, xác định được điểm giới hạn của khung và gắn cờ đúng lỗ hổng cho người có thẩm quyền rà soát.",
+        "b-11": "## Ví dụ thực tế: một tình huống mơ hồ",
+        "b-12": "Tóm tắt đánh giá hiệu suất nhân sự",
+        "b-13": "Một quản lý dùng Claude để soạn bản tóm tắt đánh giá hiệu suất từ ghi chú của chính mình. Việc này có phù hợp không? Thử chạy mạch lập luận: người chịu tác động là nhân viên; rủi ro là cách hành văn tự sinh vô tình đưa vào giọng điệu thiếu công bằng hoặc thiếu nhất quán giữa các bản đánh giá; kết quả công bằng đòi hỏi người quản lý phải kiểm chứng từng bản tóm tắt phản ánh đúng ghi chú gốc và áp dụng một chuẩn mực đồng nhất; và bối cảnh có thể đòi hỏi công bố việc có AI hỗ trợ soạn thảo.",
+        "b-14": "Kết luận là phù hợp khi có con người rà soát và kiểm tra tính công bằng, chứ không phải một câu \"có\" hay \"không\" cứng nhắc. Chính mạch lập luận — chứ không phải kết luận trơ trọi — mới là thứ giúp quyết định đứng vững."
+      },
+      "transcript": {}
+    },
+    "07-01-module-6-quiz-governance-and-responsible-use": {
+      "titleVi": "Bài kiểm tra Học phần 6: Quản trị & Sử dụng Có trách nhiệm",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 6 · · · 5 phút*",
+        "b-1": "Năm câu hỏi tình huống nhấn mạnh vào năng lực phán đoán. Mỗi câu đưa ra một bối cảnh thực tế; hãy chọn phương án áp dụng đúng nhất khung quản trị của học phần. Thời lượng khoảng năm phút.",
+        "b-2": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "08-01-key-takeaways": {
+      "titleVi": "Điểm chính cần nhớ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 6 · Điểm chính cần nhớ · · · 5 phút*",
+        "b-1": "Năm nguyên tắc xuyên suốt học phần này:",
+        "b-2": "01",
+        "b-3": "#### Quản trị là kỹ năng của người trực tiếp thực hành.",
+        "b-4": "Sử dụng có trách nhiệm được thực thi qua từng quyết định bởi chính bạn, không phải bởi tập quy định nằm trên kệ.",
+        "b-5": "02",
+        "b-6": "#### Sàng lọc use case bằng tiêu chí Delegation.",
+        "b-7": "Khả năng đảo ngược, hệ quả sai sót, yếu tố con người và trách nhiệm giải trình giúp phân loại use case thành phù hợp, phù hợp khi có rà soát hoặc không phù hợp.",
+        "b-8": "03",
+        "b-9": "#### Một Skill chính là phần mềm.",
+        "b-10": "Hãy đánh giá nguồn gốc và quyền truy cập trước khi bật, giống như cách bạn thẩm định mọi phần mềm cài lên máy.",
+        "b-11": "04",
+        "b-12": "#### Biết độ nhạy cảm của dữ liệu trước khi đưa vào tính năng.",
+        "b-13": "Phân loại trước, sau đó dùng Incognito, kiểm soát Memory và che giấu thông tin để khớp cách xử lý với mức độ nhạy cảm.",
+        "b-14": "05",
+        "b-15": "#### Rủi ro đạo đức ẩn trong những đầu ra bình thường.",
+        "b-16": "Hãy đánh giá thiên lệch, tính công bằng và nghĩa vụ công bố như một phần của quy trình rà soát thường nhật, đồng thời lập luận thấu đáo các ca mơ hồ.",
+        "b-17": "Nguồn tham khảo",
+        "b-18": "Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:",
+        "b-19": "- AI Fluency Framework: các năng lực Diligence và Delegation",
+        "b-20": "- Claude Help Center: độ tin cậy Skills, Memory, Incognito, xử lý dữ liệu của Code Execution, [support.claude.com](https://support.claude.com)",
+        "b-21": "- Chi tiết kết nối ra ngoài của sandbox Code Execution và xử lý tệp: xác nhận hành vi hiện hành trước khi chốt nội dung Bài 4",
+        "b-22": "- Lưu trữ dữ liệu theo điểm truy cập và các cam kết tuân thủ (HIPAA, FedRAMP, ZDR): chuyển đội phụ trách tài khoản Anthropic xác nhận trước khi chốt"
+      },
+      "transcript": {}
+    },
+    "09-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Associate · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể áp dụng phán đoán về use case, dữ liệu, chính sách và đạo đức cho mọi triển khai Claude. **Quản trị có trách nhiệm, và Claude sẽ luôn vận hành trong đúng ranh giới mà tổ chức của bạn yêu cầu.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 0 trên ? điểm kiểm tra",
+        "b-4": "danh sách hành trình 8 học phần",
+        "b-5": "M1",
+        "b-6": "M1: Lựa chọn Sản phẩm & Model",
+        "b-7": "Chọn đúng điểm truy cập, model và tính năng cho từng tác vụ cụ thể.",
+        "b-8": "M2",
+        "b-9": "M2: Viết Prompt",
+        "b-10": "Xây dựng prompt có cấu trúc và điều chỉnh linh hoạt theo từng loại tác vụ.",
+        "b-11": "M3",
+        "b-12": "M3: Đánh giá Đầu ra",
+        "b-13": "Thẩm định kết quả và nhận biết khi nào khâu rà soát của con người là bắt buộc.",
+        "b-14": "M4",
+        "b-15": "M4: Tích hợp Quy trình làm việc",
+        "b-16": "Đối chiếu quy trình theo tiêu chí Ủy quyền (Delegation) và tái thiết kế an toàn.",
+        "b-17": "M5",
+        "b-18": "M5: Cấu hình",
+        "b-19": "Cấu hình và duy trì Projects, chỉ dẫn và kho tri thức.",
+        "b-20": "M6",
+        "b-21": "M6: Quản trị",
+        "b-22": "Áp dụng phán đoán có trách nhiệm về tình huống sử dụng, dữ liệu, chính sách và đạo đức.",
+        "b-23": "Bạn đang ở đây",
+        "b-24": "M7",
+        "b-25": "M7: Xử lý sự cố",
+        "b-26": "Chẩn đoán nguyên nhân hiệu năng kém và tối ưu quy trình khi kết quả chưa đạt.",
+        "b-27": "Tiếp theo",
+        "b-28": "M8",
+        "b-29": "M8: Tổng kết Khóa học & Bước tiếp theo",
+        "b-30": "Tổng kết hành trình, chuẩn bị cho kỳ thi và nhận diện ranh giới chuyển tiếp lên nhánh Developer và Architect.",
+        "b-31": "các nút thao tác",
+        "b-32": "Xem lại học phần Bắt đầu lại Bắt đầu Học phần 7 → Quay về trang chủ khóa học",
+        "b-33": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-34": "## Hoàn thành Học phần 6."
+      },
+      "transcript": {}
+    }
+  }
+}

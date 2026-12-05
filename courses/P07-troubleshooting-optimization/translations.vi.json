@@ -1,0 +1,232 @@
+{
+  "course": {
+    "titleVi": "Xử lý Sự cố & Tối ưu hóa",
+    "taglineVi": "Chẩn đoán nguyên nhân đầu ra kém hiệu quả, truy vết tận gốc vấn đề và áp dụng các biện pháp khắc phục cần thiết.",
+    "aboutVi": [
+      "Khi một đầu ra gây thất vọng, phần lớn mọi người làm một trong hai việc: bỏ cuộc và kết luận \"Claude không làm được việc này\", hoặc thay đổi ngẫu nhiên đủ thứ cho đến khi may mắn chạy được. Học phần này thay thế cả hai thói quen đó bằng cách hướng dẫn bạn nhận diện các dạng lỗi phổ biến và nâng cấp một cách sửa nhất thời thành giải pháp lâu dài. Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Chẩn đoán Hiệu năng kém",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Điều chỉnh từ Phản hồi",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Tối ưu hóa Quy trình",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Học phần 7",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Điểm chính cần nhớ",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Lộ trình Associate",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-diagnosing-underperforming-prompts-and-outputs": {
+      "titleVi": "Chẩn đoán Prompt và Đầu ra Kém hiệu quả",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Chẩn đoán Hiệu năng kém · · · 10 phút*",
+        "b-1": "Khi một đầu ra gây thất vọng, phần lớn mọi người rơi vào một trong hai phản ứng kém hiệu quả: bỏ cuộc và kết luận \"Claude không làm được việc này\", hoặc loay hoay đổi lung tung đủ thứ cho tới khi tình cờ được. Kỹ năng chẩn đoán thay thế cả hai bằng một trình tự rõ ràng. Đầu ra kém hiệu quả luôn có nguyên nhân gốc tìm được, và chạy đúng trình tự thường biến một ngõ cụt thành cách sửa chỉ mất năm phút.",
+        "b-2": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-3": "- Chẩn đoán vì sao một prompt hoặc đầu ra kém hiệu quả và truy vết về đúng nguyên nhân gốc: thiếu đặc tả, quá tải ngữ cảnh, sai tính năng hoặc model, hay cấu hình lỗi thời.",
+        "b-4": "- Điều chỉnh cách tiếp cận dựa trên đầu ra nhận được, biến các chỉnh sửa lặp lại thành giải pháp bền vững thay vì làm thủ công mãi.",
+        "b-5": "- Tối ưu hóa quy trình làm việc để đạt hiệu suất cao bằng cách đưa ngữ cảnh dùng chung, định dạng và các bước kiểm chứng vào Projects, Skills và chỉ dẫn cố định.",
+        "b-6": "## Các dạng lỗi phổ biến và nguyên nhân gốc",
+        "b-7": "Cả bốn nguyên nhân đều tạo ra đầu ra tệ trông khá giống nhau, vì vậy hãy đọc thời điểm xuất hiện triệu chứng để biết bạn đang ở trường hợp nào. Lật từng thẻ.",
+        "b-8": "Sai ngay phản hồi đầu tiên",
+        "b-9": "#### Thiếu đặc tả (Under-specification)",
+        "b-10": "Lật thẻ ↻",
+        "b-11": "Thiếu đặc tả. Prompt đã bỏ sót ngữ cảnh, ràng buộc hoặc định dạng. Đây là nguyên nhân phổ biến nhất và tốn ít chi phí sửa nhất: chỉ cần bổ sung phần còn thiếu.",
+        "b-12": "Suy giảm theo thời gian",
+        "b-13": "#### Quá tải ngữ cảnh (Context overload)",
+        "b-14": "Lật thẻ ↻",
+        "b-15": "Quá tải ngữ cảnh. Một cuộc hội thoại dài đã tiệm cận giới hạn ngữ cảnh và phần nội dung trước đó đã được tự động tóm tắt để nhường chỗ; chi tiết có thể bị nén bớt nên các chỉ dẫn ban đầu mất hiệu lực. Cách sửa là khởi tạo lại hoặc tóm tắt chuyển tiếp, không phải viết lại prompt hay hơn.",
+        "b-16": "Kiểu lỗi đặc thù",
+        "b-17": "#### Sai tính năng hoặc model",
+        "b-18": "Lật thẻ ↻",
+        "b-19": "Sai tính năng hoặc model. Yêu cầu tính toán bằng văn xuôi thay vì dùng Code Execution, hoặc đòi hỏi phân tích sâu từ một cấp model chọn vì tốc độ. Cách sửa là đổi đúng công cụ, không phải viết thêm prompt.",
+        "b-20": "Trước đây từng chạy tốt",
+        "b-21": "#### Cấu hình lỗi thời (Stale configuration)",
+        "b-22": "Lật thẻ ↻",
+        "b-23": "Cấu hình lỗi thời. Một chỉ dẫn cố định, nguồn tri thức hoặc Skill đã bị cũ so với thực tế và âm thầm làm giảm chất lượng đầu ra. Cách sửa là bảo trì, như đã học ở Học phần 5.",
+        "b-24": "Bốn dạng lỗi này tạo ra những đầu ra tệ trông rất giống nhau, vì vậy kỹ năng cốt lõi là đọc đúng triệu chứng để biết bạn đang gặp lỗi nào. Thiếu đặc tả lộ ra ngay từ phản hồi đầu tiên: đầu ra chưa bao giờ đúng vì prompt ngay từ đầu không mang đủ thông tin cần thiết. Quá tải ngữ cảnh lộ ra giữa chừng một phiên đang tốt: ban đầu chạy ổn rồi tụt dần khi cuộc trò chuyện dài ra. Sai tính năng lộ ra dưới dạng các kiểu lỗi đặc thù, lặp lại: con số sai lệch tinh vi (cần Code Execution) hoặc phân tích nông cạn ở một tác vụ cần chiều sâu (sai cấp model). Cấu hình lỗi thời lộ ra dưới dạng \"tháng trước vẫn chạy tốt\": cùng một thiết lập tháng trước ra kết quả ổn nhưng giờ thì không, vì một thành phần phụ thuộc đã đổi khác. Thời điểm và mô thức triệu chứng — sai từ đầu, suy giảm theo thời gian, lỗi đặc thù hay trước đây từng ổn — mỗi dấu hiệu trỏ tới một cách sửa riêng.",
+        "b-25": "## Khoanh vùng nguyên nhân",
+        "b-26": "Trước khi đổ lỗi cho công cụ, hãy định vị điểm hỏng. Lỗi nằm ở prompt (đặc tả), ở ngữ cảnh (cửa sổ đầy hoặc nạp nhầm tài liệu), ở lựa chọn tính năng (sai điểm truy cập, sai model hoặc không bật Code Execution), hay ở kỳ vọng lệch pha (tác vụ vốn không phải việc Claude làm tốt)? Gọi đúng tên một trong bốn nhóm đó sẽ dẫn thẳng tới cách sửa.",
+        "b-27": "## Trình tự chẩn đoán chuẩn",
+        "b-28": "Hãy chạy lần lượt theo đúng thứ tự này trước khi kết luận Claude không làm được:",
+        "b-29": "1. Đọc lại prompt đối chiếu với năm thành phần: có chỗ nào thiếu đặc tả không?",
+        "b-30": "2. Kiểm tra độ dài cuộc trò chuyện: ngữ cảnh có bị quá tải và cần khởi tạo lại hay tóm tắt không?",
+        "b-31": "3. Kiểm tra tính năng và model: đây có phải phép tính cần Code Execution, hay tác vụ phức tạp đang chạy trên model ưu tiên tốc độ?",
+        "b-32": "4. Kiểm tra cấu hình: các chỉ dẫn, kho tri thức và Skills có còn cập nhật không?",
+        "b-33": "5. Chỉ sau khi loại trừ hết bốn bước trên mới đặt câu hỏi liệu tác vụ có phù hợp hay không.",
+        "b-34": "Trình tự này cố ý xếp cách sửa rẻ nhất lên đầu tiên. Đọc lại prompt chỉ mất vài giây và giải quyết được lỗi phổ biến nhất, nên nó đứng số một. Khởi tạo lại từ bản tóm tắt tốn thêm chút công sức nên đứng thứ hai. Đổi tính năng hoặc model và rà lại cấu hình tốn nhiều công hơn nữa. Đặt câu hỏi tác vụ có phù hợp không nằm cuối cùng vì đó là kết luận đắt đỏ nhất — nó chấm dứt nỗ lực hiện tại nên bạn chỉ nên đi tới đó sau khi đã loại trừ toàn bộ các nguyên nhân rẻ hơn. Phần lớn mọi người làm ngược lại: họ nhảy ngay sang \"đổi model mạnh nhất\" hoặc \"việc này bất khả thi\" ngay từ đầu — một bước đi tốn kém thường không cần thiết. Kỷ luật ở đây là kiềm chế thôi thúc nhảy cóc xuống bước 5.",
+        "b-35": "## Ví dụ thực tế: bộ sưu tập tình huống lỗi",
+        "b-36": "Bốn lỗi, bốn chẩn đoán",
+        "b-37": "**\"Bản tóm tắt cứ bỏ sót các ý chính.\"** Chẩn đoán: thiếu đặc tả. Prompt chưa hề nói rõ thế nào là ý chính. Cách sửa: nêu rõ tiêu chí của \"ý chính\".",
+        "b-38": "**\"Nó ngừng tuân theo định dạng của tôi giữa chừng.\"** Chẩn đoán: quá tải ngữ cảnh trong một phiên dài. Cách sửa: khởi tạo lại từ bản tóm tắt, hoặc lưu định dạng vào chỉ dẫn cố định.",
+        "b-39": "**\"Các con số bị sai lệch nhẹ.\"** Chẩn đoán: sai tính năng. Cách sửa: chuyển phép tính sang Code Execution.",
+        "b-40": "**\"Tháng trước chạy ổn, giờ lại lệch.\"** Chẩn đoán: cấu hình lỗi thời. Cách sửa: chạy bảng kiểm bảo trì ở Học phần 5.",
+        "b-41": "**\"Tôi bảo nó dự đoán doanh số chính xác quý tới và con số bị sai.\"** Chẩn đoán: kỳ vọng lệch pha. Đây chính là ca bước 5 mà trình tự chỉ đi tới sau khi đã loại trừ mọi bước khác. Không chỉnh prompt, khởi tạo lại, đổi tính năng hay đổi cấu hình nào sửa được việc này, vì tác vụ đòi hỏi thứ công cụ không thể làm — dự đoán chính xác một con số tương lai. Cách sửa là định hình lại tác vụ cho phù hợp: yêu cầu đưa ra một khoảng dự báo kèm các giả định nêu rõ, hoặc một mô hình các yếu tố dẫn dắt để bạn tự điều chỉnh. Nhận ra sự lệch pha thực sự cũng là một kỹ năng quan trọng ngang với sửa các lỗi sửa được — nó giúp bạn ngừng đốt thời gian tinh chỉnh prompt cho một đầu ra vốn không tồn tại.",
+        "b-42": "Chạy trọn vẹn từ đầu đến cuối, trình tự này thường chỉ mất một hoặc hai phút và kết thúc ở một trong hai điểm: một cách sửa cụ thể, chi phí thấp (đa số trường hợp), hoặc một kết luận tự tin, có lý lẽ \"tác vụ này cần định hình lại\" (thỉnh thoảng). Kết cục nào cũng là thắng lợi, vì cả hai đều thay thế hai phản ứng mặc định tệ hại bằng một quyết định bạn giải thích được. Thói quen cần rèn là kích hoạt trình tự này tự động ngay khoảnh khắc một đầu ra gây thất vọng, trước khi vội kết luận lỗi tại ai.",
+        "b-43": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-44": "Chúng tôi xây dựng khóa học Associate — Học phần 7: Troubleshooting & Optimization nhằm giúp bạn giải quyết công việc thực tế với Claude. Vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-adjusting-approach-from-feedback-and-results": {
+      "titleVi": "Điều chỉnh Cách tiếp cận từ Phản hồi và Kết quả",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Điều chỉnh từ Phản hồi · · · 7 phút*",
+        "b-1": "Mỗi đầu ra chưa đạt đều là dữ liệu chẩn đoán. Để dữ liệu đó bay hơi — lần nào lỗi lặp lại cũng ngồi sửa tay — là bỏ phí một cơ hội cải tiến. Kỹ năng nằm ở việc chuyển hóa nhận xét phê bình đầu ra thành một điều chỉnh cụ thể, rồi lưu giữ cách sửa đó để nó có hiệu lực lâu dài.",
+        "b-2": "## Xây dựng vòng phản hồi vào công việc lặp lại",
+        "b-3": "Với những công việc bạn làm lặp đi lặp lại, hãy xem đầu ra của mỗi lượt là một tín hiệu về hệ thống thiết lập. Một báo cáo định kỳ tuần nào cũng cần cùng một kiểu sửa tay đang báo cho bạn biết prompt, ngữ cảnh hoặc cấu hình đang thiếu thứ gì đó. Hãy tạo thói quen hỏi nhanh sau mỗi lượt: đầu ra vừa rồi tiết lộ điều gì về hệ thống đã sinh ra nó?",
+        "b-4": "## Chuyển nhận xét thành điều chỉnh cụ thể",
+        "b-5": "Một câu mơ hồ kiểu \"chỗ này chưa ổn lắm\" chẳng cải thiện được gì. Hãy quy đổi nó thành thay đổi chính xác: thành phần nào, ngữ cảnh nào, thiết lập cấu hình nào. \"Quá chung chung\" trở thành \"bổ sung đối tượng đọc vào Context\". \"Sai giọng điệu\" trở thành \"thêm ràng buộc giọng điệu vào chỉ dẫn cố định\". Điều chỉnh đó đủ cụ thể để hành động và kiểm chứng.",
+        "b-6": "Kỹ năng ở đây là biến một phản ứng cảm tính thành một chỉ dẫn hành động. Phản ứng cảm tính gọi tên cảm giác về đầu ra (\"chung chung quá\", \"chưa ổn lắm\", \"lạc đề\"), còn chỉ dẫn gọi tên thứ cần thay đổi để lần sau đầu ra khác đi. Cách chắc chắn nhất để thực hiện bước nhảy này là hỏi: cụ thể thì yếu tố nào phải xuất hiện để đầu ra này đúng, và phần nào trong thiết lập điều khiển yếu tố đó? \"Quá chung chung\" thành \"nêu rõ đối tượng đọc và một hành động cụ thể tôi muốn họ thực hiện\". \"Lạc đề\" thành \"nêu câu hỏi duy nhất mà đầu ra bắt buộc phải trả lời ngay ở đầu\". Mỗi phép chuyển đổi đều trỏ vào một đòn bẩy cụ thể — prompt, ngữ cảnh nạp vào hoặc một thiết lập cấu hình — và đòn bẩy đó chính là nơi đặt cách sửa. Nếu bạn chưa gọi tên được đòn bẩy, nhận xét vẫn chỉ là phản ứng cảm tính, và lần thử tiếp theo vẫn chỉ là đoán mò.",
+        "b-7": "## Lưu giữ lại những gì đã hiệu quả",
+        "b-8": "Khi một cách sửa phát huy tác dụng, đừng bỏ mặc nó trong một cuộc trò chuyện đơn lẻ để rồi thất lạc. Hãy nâng cấp nó: một cách diễn đạt luôn cho ra đúng đầu ra trở thành chỉ dẫn cố định; một cách sửa nhiều bước trở thành một Skill. Lưu giữ cách sửa chính là thứ biến một lượt chạy may mắn thành một cải tiến vĩnh viễn.",
+        "b-9": "Kiểu thất bại tốn kém nhất là tìm ra cách sửa rồi lại đánh mất nó. Một chỉnh sửa phát hiện ra trong phiên làm việc ngày thứ Hai nhưng không được lưu lại sẽ phải được phát hiện lại vào thứ Hai tuần sau và bởi bất kỳ ai chạy tác vụ đó. Mỗi lần phát hiện lại tốn đúng chừng ấy thời gian, nhân lên với số người và số chu kỳ. Lưu cách sửa một lần — thành chỉ dẫn cố định trong Project hoặc thành một Skill — biến một chi phí lặp lại thành chi phí một lần. Phép thử xem một cách sửa có đáng nâng cấp không rất đơn giản: liệu tôi hoặc người khác có cần lại đúng chỉnh sửa này nữa không? Nếu có, chỗ của nó là trong cấu hình. Memory của Claude có thể ghi nhận các thói quen bạn lặp lại, nhưng nó chỉ gắn theo từng người dùng và mang tính hỗ trợ; cấu hình mới là ngôi nhà chủ đích, dùng chung và đáng tin cậy cho một cách sửa.",
+        "b-10": "## Ví dụ thực tế: một cách sửa lặp lại được nâng cấp",
+        "b-11": "Bật chuyển đổi để so sánh cùng một cách sửa khi được lưu giữ với khi bị bỏ lại trong cuộc trò chuyện đơn lẻ.",
+        "b-12": "Đã lưu giữ · Bị thất lạc",
+        "b-13": "Đã lưu giữ",
+        "b-14": "Một nhân viên marketing nhận thấy bản nháp tóm tắt chiến dịch nào cũng phải sửa hai lỗi giống hệt nhau: bỏ sót phân khúc mục tiêu và chôn mất lời kêu gọi hành động (CTA) xuống cuối. Thay vì tuần nào cũng sửa tay cả hai, cô thêm hai chỉ dẫn cố định vào Project làm brief: \"Luôn nêu phân khúc mục tiêu ngay dòng đầu tiên\" và \"Đặt lời kêu gọi hành động trong mục kết luận riêng\". Ngay từ bản nháp kế tiếp, kết quả đã chuẩn. Một vòng phản hồi, được lưu vào cấu hình, đã xóa bỏ một thao tác sửa tay lặp lại hằng tuần.",
+        "b-15": "Bị thất lạc",
+        "b-16": "Đối chiếu với một chuyên viên phân tích tháng nào cũng nhắc thủ công cho Claude rằng báo cáo phải loại trừ các tài khoản thử nghiệm nội bộ. Họ đã tìm ra câu chỉ dẫn đúng ngay từ tháng đầu tiên nhưng chỉ để trong đoạn chat. Sáu tháng sau họ vẫn phải gõ lại câu đó, và khi một đồng nghiệp làm thay, đồng nghiệp không hề biết để nhắc — thế là một bản báo cáo đã bị gửi đi kèm đầy dữ liệu thử nghiệm. Cách sửa đã tồn tại suốt thời gian đó; sai lầm là đã không lưu nó lại."
+      },
+      "transcript": {}
+    },
+    "03-01-optimizing-workflows-for-efficiency-and-effectiveness": {
+      "titleVi": "Tối ưu hóa Quy trình để đạt Hiệu suất & Hiệu quả",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Tối ưu hóa Quy trình · · · 8 phút*",
+        "b-1": "Tối ưu hóa là việc làm có chủ đích, không phải ngẫu nhiên. Bạn đo đạc quy trình, tìm ra điểm ma sát và nâng cấp cách sửa vào cấu hình. Làm tốt việc này, giá trị sẽ cộng hưởng: mỗi thao tác thừa được loại bỏ và mỗi mô thức được chuẩn hóa giúp quy trình nhanh hơn và nhất quán hơn cho mọi người sử dụng.",
+        "b-2": "## Tìm điểm dư thừa và lực cản",
+        "b-3": "Hãy quan sát một quy trình có AI hỗ trợ lặp đi lặp lại để tìm những bước đang lặp một cách không cần thiết: cùng một ngữ cảnh phải dán lại mỗi phiên, cùng một lỗi phải sửa ở mỗi lượt, cùng một khâu định dạng tay vào cuối quy trình. Mỗi điểm đó là một lực cản mà cấu hình có thể xóa bỏ. Lực cản rất dễ sống chung và khó nhìn thấy vì bạn hấp thụ nó từng phiên một. Cách nhận diện là quan sát trọn vẹn một chu kỳ của quy trình và ghi lại mọi bước bạn làm bằng tay mà lần trước bạn cũng đã phải làm. Ba tín hiệu sau trỏ thẳng tới lực cản có thể loại bỏ — lật từng thẻ để xem cách sửa. Nếu chưa thấy lực cản đâu, hãy chạy quy trình một lần với nhiệm vụ duy nhất là ghi ra mọi thao tác thủ công; danh sách đó chính là danh sách tồn đọng cần tối ưu của bạn.",
+        "b-4": "Tín hiệu",
+        "b-5": "#### Sự lặp lại (Repetition)",
+        "b-6": "Lật thẻ ↻",
+        "b-7": "Lần chạy nào bạn cũng phải dán hoặc gõ lại cùng một nội dung.",
+        "b-8": "**Cách sửa:** lưu vào kho tri thức hoặc chỉ dẫn cố định.",
+        "b-9": "Tín hiệu",
+        "b-10": "#### Sự chỉnh sửa (Correction)",
+        "b-11": "Lật thẻ ↻",
+        "b-12": "Đầu ra nào bạn cũng phải sửa đúng một khiếm khuyết giống nhau.",
+        "b-13": "**Cách sửa:** thay đổi cấu hình để khiếm khuyết đó ngừng xuất hiện.",
+        "b-14": "Tín hiệu",
+        "b-15": "#### Độ biến thiên (Variance)",
+        "b-16": "Lật thẻ ↻",
+        "b-17": "Những người khác nhau chạy cùng một tác vụ lại ra kết quả khác nhau.",
+        "b-18": "**Cách sửa:** dùng chung một Skill hoặc kho tri thức để mọi người chạy trên cùng một thiết lập.",
+        "b-19": "## Hợp nhất và nâng cấp lên cấu hình",
+        "b-20": "Hai động tác giải quyết phần lớn công việc. **Hợp nhất (Consolidate)** các bước có thể chạy chung thay vì tách thành nhiều prompt rời rạc. Và **nâng cấp (Promote)** các mô thức lặp lại vào Projects và Skills: ngữ cảnh bạn dán mỗi lần thuộc về kho tri thức hoặc chỉ dẫn cố định; quy trình bạn chạy mỗi lần thuộc về một Skill. Nâng cấp là cách biến một mẹo xoay xở cá nhân thành hiệu suất cho cả đội ngũ.",
+        "b-21": "Việc nâng cấp chỉ phát huy tác dụng khi cách sửa đáp xuống đúng chỗ. Chỉ dẫn cố định dành cho quy tắc luôn phải áp dụng trong một Project (\"luôn bao gồm phân khúc mục tiêu\"). Kho tri thức của Project dành cho tài liệu tham chiếu mọi lần chạy đều cần (\"hướng dẫn giọng văn thương hiệu\", \"danh mục sản phẩm hiện hành\"). Skill dành cho quy trình lặp lại gồm nhiều bước (\"tạo báo cáo tuần theo đúng định dạng và thứ tự này\"). Phép thử nhanh: đây là quy tắc, tài liệu tham chiếu hay quy trình? Quy tắc vào chỉ dẫn, tham chiếu vào kho tri thức, quy trình vào Skills. Đặt nhầm nhà là lý do nhiều \"tối ưu hóa\" không trụ lại được: một quy trình bị ép thành một dòng chỉ dẫn sẽ đánh rơi mất các bước, còn tài liệu tham chiếu nhồi vào chỉ dẫn sẽ làm phình to mọi prompt.",
+        "b-22": "Không phải thay đổi nào cũng là cải tiến, vì vậy hãy nâng cấp một cách thận trọng. Khi chuyển một cách sửa vào cấu hình, hãy chạy thử quy trình vài chu kỳ trong khi vẫn giữ phương án cũ dự phòng trước khi tin cậy hoàn toàn vào thiết lập mới. Nếu phiên bản tối ưu cho đầu ra tệ hơn hoặc khó đoán hơn, bạn muốn phát hiện ra ngay trước khi nó bị gửi đi nhiều lần. Lợi ích cộng dồn của tối ưu hóa là có thật, nhưng chi phí cộng dồn của một thay đổi dở được đúc cứng vào quy trình cả nhóm đang dùng cũng có thật. Hãy chứng minh hiệu quả qua vài lượt chạy rồi mới chốt chính thức.",
+        "b-23": "## Đo lường mức độ cải thiện",
+        "b-24": "Một tối ưu hóa không đo được rất khó thuyết phục hay duy trì. Hãy theo dõi các lợi ích cụ thể: thời gian tiết kiệm mỗi chu kỳ, số vòng chỉnh sửa giảm xuống, độ nhất quán tăng lên giữa những người cùng làm tác vụ. Một quy trình giảm từ 40 phút xuống 25 phút, hoặc từ ba vòng sửa xuống còn một vòng, là cải tiến bạn có thể chỉ rõ bằng số liệu.",
+        "b-25": "Thời gian tiết kiệm là thước đo dễ thấy nhất, nhưng không phải lúc nào cũng là thước đo quan trọng nhất. Với một số quy trình, giá trị thực sự là tính nhất quán (mọi đầu ra đều theo đúng một định dạng và bắt được cùng một loại lỗi, bất kể ai chạy) hoặc chất lượng (ít lỗi lọt tới sản phẩm cuối cùng hơn). Hãy chọn thước đo khớp với lý do quy trình đó quan trọng: báo cáo gửi khách hàng tối ưu tính nhất quán và độ chính xác hơn tốc độ thuần túy; bản nháp nội bộ tối ưu thời gian. Xác định đúng thước đo ngay từ đầu cũng cho bạn biết khi nào nên dừng: tối ưu hóa có điểm suy giảm hiệu suất, và một khi thước đo bạn quan tâm đã đủ tốt, việc tinh chỉnh thêm tự nó lại trở thành một loại lực cản mới.",
+        "b-26": "## Ví dụ thực tế: kiểm toán hiệu suất một quy trình",
+        "b-27": "45 phút → 25 phút",
+        "b-28": "Quy trình báo cáo tuần của một đội ngũ tốn khoảng 45 phút cho mỗi chuyên viên phân tích, và đầu ra thay đổi tùy người chạy. Đợt kiểm toán phát hiện ba lực cản: mỗi chuyên viên đều dán lại cùng một thông tin nền, tự định dạng lại đầu ra bằng tay và mỗi người bắt sót một kiểu khác nhau.",
+        "b-29": "Giải pháp tối ưu: đưa thông tin nền vào kho tri thức dùng chung của Project, thêm một Skill cho định dạng báo cáo, và đặt một chỉ dẫn cố định cho bước kiểm chứng. Kết quả: còn khoảng 25 phút mỗi chuyên viên, định dạng nhất quán toàn đội và giảm hẳn một vòng chỉnh sửa. Lực cản được tìm thấy nhờ quan sát đo đạc quy trình; giá trị tăng thêm đến từ việc nâng cấp các cách sửa vào cấu hình.",
+        "b-30": "Hãy chú ý cách ví dụ này ánh xạ gọn gàng vào đúng ba ngôi nhà nâng cấp: thông tin nền lặp lại (tài liệu tham chiếu) đi vào kho tri thức, định dạng báo cáo (quy trình) đi vào Skill, và bước kiểm chứng (quy tắc) đi vào chỉ dẫn cố định. Đó chính là phép thử quy tắc - tham chiếu - quy trình trong thực tế. Khi bạn tự kiểm toán quy trình của mình, phân loại từng lực cản vào một trong ba ngôi nhà đó là bước biến một danh sách điều gây khó chịu thành tập hợp các thay đổi cụ thể."
+      },
+      "transcript": {}
+    },
+    "04-01-module-7-quiz-troubleshooting-and-optimization": {
+      "titleVi": "Bài kiểm tra Học phần 7: Xử lý Sự cố & Tối ưu hóa",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 7 · · · 5 phút*",
+        "b-1": "Năm câu hỏi tình huống. Mỗi câu đưa ra một bối cảnh thực tế; hãy chọn phương án áp dụng đúng nhất khung chẩn đoán và tối ưu hóa của học phần. Thời lượng khoảng năm phút.",
+        "b-2": "Nộp bài kiểm tra Thử lại Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "05-01-key-takeaways": {
+      "titleVi": "Điểm chính cần nhớ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 7 · Điểm chính cần nhớ · · · 5 phút*",
+        "b-1": "Bốn nguyên tắc xuyên suốt học phần này:",
+        "b-2": "01",
+        "b-3": "#### Đầu ra kém hiệu quả luôn có nguyên nhân tìm được.",
+        "b-4": "Hãy chạy trình tự chẩn đoán — đặc tả, ngữ cảnh, tính năng, cấu hình — trước khi đổ lỗi cho công cụ.",
+        "b-5": "02",
+        "b-6": "#### Khoanh vùng nguyên nhân trước khi sửa.",
+        "b-7": "Gọi đúng tên xem lỗi nằm ở prompt, ngữ cảnh, lựa chọn tính năng hay kỳ vọng lệch pha; nguyên nhân sẽ chỉ thẳng tới cách sửa.",
+        "b-8": "03",
+        "b-9": "#### Mọi đầu ra chưa đạt đều là dữ liệu quý.",
+        "b-10": "Hãy chuyển hóa nhận xét thành một điều chỉnh cụ thể, rồi lưu giữ cách sửa dưới dạng chỉ dẫn hoặc Skill để nó có hiệu lực lâu dài.",
+        "b-11": "04",
+        "b-12": "#### Tối ưu hóa một cách có chủ đích.",
+        "b-13": "Đo đạc quy trình, tìm điểm lực cản, nâng cấp cách sửa vào cấu hình và đo lường mức cải thiện.",
+        "b-14": "Nguồn tham khảo",
+        "b-15": "Mọi mô tả hành vi sản phẩm đều dựa trên tính năng của claude.ai tính đến tháng 6/2026. Tính khả dụng và hành vi thực tế cần được kiểm chứng lại với tài liệu Anthropic hiện hành tại thời điểm triển khai:",
+        "b-16": "- Tài liệu Anthropic: hướng dẫn prompt engineering và xử lý sự cố, [platform.claude.com/docs](https://platform.claude.com/docs)",
+        "b-17": "- Claude Help Center: context window, Projects, Skills, Code Execution, [support.claude.com](https://support.claude.com)",
+        "b-18": "- Tham chiếu chéo: quản lý ngữ cảnh (Học phần 1), lặp lại chẩn đoán (Học phần 2), bảo trì cấu hình (Học phần 5)"
+      },
+      "transcript": {}
+    },
+    "06-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Associate · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể chẩn đoán hiệu năng kém và tối ưu các quy trình làm việc với Claude khi kết quả chưa đạt kỳ vọng. **Xử lý sự cố có hệ thống, và Claude sẽ tốt lên qua từng vòng lặp.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 0 trên ? điểm kiểm tra",
+        "b-4": "danh sách hành trình 8 học phần",
+        "b-5": "M1",
+        "b-6": "M1: Lựa chọn Sản phẩm & Model",
+        "b-7": "Chọn đúng điểm truy cập, model và tính năng cho từng tác vụ cụ thể.",
+        "b-8": "M2",
+        "b-9": "M2: Viết Prompt",
+        "b-10": "Xây dựng prompt có cấu trúc và điều chỉnh linh hoạt theo từng loại tác vụ.",
+        "b-11": "M3",
+        "b-12": "M3: Đánh giá Đầu ra",
+        "b-13": "Thẩm định kết quả và nhận biết khi nào khâu rà soát của con người là bắt buộc.",
+        "b-14": "M4",
+        "b-15": "M4: Tích hợp Quy trình làm việc",
+        "b-16": "Đối chiếu quy trình theo tiêu chí Ủy quyền (Delegation) và tái thiết kế an toàn.",
+        "b-17": "M5",
+        "b-18": "M5: Cấu hình",
+        "b-19": "Cấu hình và duy trì Projects, chỉ dẫn và kho tri thức.",
+        "b-20": "M6",
+        "b-21": "M6: Quản trị",
+        "b-22": "Áp dụng phán đoán có trách nhiệm về tình huống sử dụng, dữ liệu, chính sách và đạo đức.",
+        "b-23": "M7",
+        "b-24": "M7: Xử lý sự cố",
+        "b-25": "Chẩn đoán nguyên nhân hiệu năng kém và tối ưu quy trình khi kết quả chưa đạt.",
+        "b-26": "Bạn đang ở đây",
+        "b-27": "M8",
+        "b-28": "M8: Tổng kết Khóa học & Bước tiếp theo",
+        "b-29": "Tổng kết hành trình, chuẩn bị cho kỳ thi và nhận diện ranh giới chuyển tiếp lên nhánh Developer và Architect.",
+        "b-30": "Tiếp theo",
+        "b-31": "các nút thao tác",
+        "b-32": "Xem lại học phần Bắt đầu lại Bắt đầu Học phần 8 → Quay về trang chủ khóa học",
+        "b-33": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-34": "## Hoàn thành Học phần 7."
+      },
+      "transcript": {}
+    }
+  }
+}
