@@ -1,0 +1,94 @@
+{
+  "course": {
+    "titleVi": "Tích hợp Production, Độ tin cậy và Neo kiến thức (Knowledge Grounding)",
+    "taglineVi": "Giữ cho các tích hợp Claude khối lượng lớn và pipeline truy xuất hoạt động đáng tin cậy qua các sự cố, di trú và thay đổi model.",
+    "aboutVi": [
+      "Một phần tài liệu ôn tập cho chứng chỉ Claude Certified Developer – Professional, dành cho các kỹ sư giàu kinh nghiệm vận hành ứng dụng và agent chạy trên Claude ở quy mô production."
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [
+      "Khuyến nghị có chứng chỉ Claude Developer - Foundations nhưng không bắt buộc; kiến thức trình độ Foundations được giả định sẵn."
+    ],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung Khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-web-search-answers-from-the-sites-you-trust": {
+      "titleVi": "Tìm kiếm web: Câu trả lời từ những trang bạn tin tưởng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Công cụ tìm kiếm web cho phép Claude tìm kiếm trên web trong lúc xử lý yêu cầu của bạn. Lọc động (dynamic filtering) chỉ giữ lại những phần liên quan của kết quả tìm kiếm, giúp bạn tốn ít token hơn cho các yêu cầu tìm kiếm nhiều. Meridian, một công ty tư vấn kỹ thuật hư cấu, trích dẫn các tiêu chuẩn kỹ thuật trong hồ sơ đề xuất của mình.",
+        "b-1": "*Bản demo trong video này được ghi hình vào tháng 9 năm 2026. Nó chạy trên Claude Sonnet 5 (`claude-sonnet-5`). Kết quả có thể khác trên các model mới hơn.*",
+        "b-2": "Claude trả lời dựa trên những gì nó học được khi huấn luyện, nên nó không biết gì về những thứ mới hơn thời điểm đó, hoặc những thứ chưa từng có trong dữ liệu huấn luyện. Khi một câu hỏi cần các sự kiện đó, ai đó phải đi tra cứu, và công việc chân tay đó rơi vào bạn.",
+        "b-3": "**Với công cụ tìm kiếm web, Claude tự làm công việc tra cứu đó, tìm kiếm trên web trong lúc xử lý yêu cầu của bạn và trả lời từ những gì nó tìm thấy.**",
+        "b-4": "Một trong các hồ sơ đề xuất của Meridian trích dẫn bốn tiêu chuẩn kỹ thuật Canada theo từng điều khoản, và Meridian chịu trách nhiệm pháp lý nghề nghiệp nếu bất kỳ tham chiếu nào bị sai. Vì vậy trước khi hồ sơ được gửi đi, Meridian muốn kiểm tra từng tham chiếu đối chiếu với các nguồn chính thức.",
+        "b-5": "## Thêm công cụ vào yêu cầu của bạn",
+        "b-6": "Tìm kiếm web là một công cụ phía máy chủ (server tool). Nó chạy trên hạ tầng của Anthropic, nên bạn không cần viết hàm xử lý cho nó hay gửi lại `tool_result`.",
+        "b-7": "**Thêm công cụ chỉ tốn một mục trong danh sách `tools` của bạn.** Trường `type` của mục đó chọn phiên bản công cụ, và Meridian đặt nó thành `web_search_20260209`. Trường `name` của nó luôn là `web_search`. Tài liệu [tool reference](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference#anthropic-provided-tools) liệt kê các phiên bản hiện hành, vì vậy hãy sao chép giá trị `type` từ đó.",
+        "b-8": "Trên các model Claude 4.6 trở lên, `web_search_20260209` và các phiên bản mới hơn mặc định sử dụng lọc động. Claude chạy mã nguồn để lọc các kết quả tìm kiếm, nên chỉ nội dung liên quan mới đi vào cửa sổ ngữ cảnh.",
+        "b-9": "Claude thường thực hiện toàn bộ việc tìm kiếm trong một yêu cầu duy nhất. Mã của bạn gửi yêu cầu đó và nhận lại câu trả lời hoàn chỉnh.",
+        "b-10": "API có thể tạm dừng một lượt chạy dài và trả về `stop_reason` là `pause_turn`. Khi điều đó xảy ra, hãy gửi lại nội dung phản hồi như một tin nhắn assistant, với cùng `tools`, và Claude sẽ tiếp tục.",
+        "b-11": "[Mỗi lượt tìm kiếm được tính phí riêng](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#usage-and-pricing) bên trên chi phí bạn trả cho token. [Không phải mọi nền tảng đám mây đều cung cấp tính năng tìm kiếm web](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#features-not-supported).",
+        "b-12": "## Chỉ định các trang mà Claude được phép dùng",
+        "b-13": "Cho đến lúc này, chưa có gì trong yêu cầu giới hạn những trang nào Claude có thể tìm kiếm, và đó là vấn đề đối với Meridian. Mạng web công khai đầy rẫy bài đăng diễn đàn và trang bán lại, nhưng Meridian chỉ có thể đứng ra bảo đảm cho các nguồn chính thức.",
+        "b-14": "Vì vậy bạn chỉ định nơi công cụ tìm kiếm được phép tìm. **`allowed_domains` là một trường khác trong mục cấu hình công cụ, và nó giới hạn kết quả tìm kiếm vào đúng những trang bạn nêu tên.** Meridian nêu tên bốn trang. Hai trang thuộc về các cơ quan ban hành các tiêu chuẩn này và cấp chứng nhận theo chúng, `csagroup.org` và `cwbgroup.org`. Hai trang thuộc về chính phủ, `ontario.ca` và `canada.ca`.",
+        "b-15": "`allowed_domains` nhận vào một danh sách. Viết mỗi mục dưới dạng tên miền trần không có `https://`, và các tên miền phụ của nó cũng sẽ được bao gồm.",
+        "b-16": "## Đọc câu trả lời và các nguồn của nó",
+        "b-17": "Câu trả lời của Claude có thể đến trong nhiều khối `text` khác nhau, xen kẽ bởi các lượt tìm kiếm. **Vì vậy hãy ghép tất cả các khối `text` lại để có toàn bộ câu trả lời.**",
+        "b-18": "Mỗi lượt tìm kiếm cũng thêm một khối `web_search_tool_result` vào phản hồi. Nó chứa danh sách kết quả mà lượt tìm kiếm trả về, và mỗi kết quả có `title` cùng `url`.",
+        "b-19": "Trong bốn tham chiếu của Meridian, Claude phát hiện hai tham chiếu chính xác, tham chiếu thứ ba đúng ngoại trừ số tiểu khoản, và tham chiếu thứ tư bị sai.",
+        "b-20": "## Ghép chương trình hoàn chỉnh",
+        "b-21": "Chương trình của Meridian ghép các bước này lại với nhau. Trong chương trình, `excerpt` giữ đoạn trích từ hồ sơ đề xuất, và `QUESTION` giữ câu hỏi của Meridian.",
+        "b-22": "## Điểm cốt lõi cần nhớ",
+        "b-23": "- Tìm kiếm web là một server tool, nên bạn thêm một mục vào `tools` và không phải viết hàm xử lý. Claude thường thực hiện toàn bộ việc tìm kiếm trong một yêu cầu.",
+        "b-24": "- `allowed_domains` giới hạn kết quả tìm kiếm vào các trang bạn chỉ định.",
+        "b-25": "- Trên các model Claude 4.6 trở lên, lọc động được bật mặc định trong `web_search_20260209` và các phiên bản sau đó, nên chỉ nội dung liên quan mới đi vào cửa sổ ngữ cảnh."
+      },
+      "transcript": {}
+    },
+    "01-02-ci-cd-integration-and-deployment": {
+      "titleVi": "Tích hợp CI/CD và triển khai",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Chạy Claude Code không tương tác bên trong pipeline CI/CD, sandbox hóa quá trình thực thi để các agent chạy lâu hoạt động an toàn, cung cấp thao tác triển khai qua tích hợp MCP, và diễn tập các đường hoàn tác (rollback) trước khi agent thực sự cần đến chúng.",
+        "b-1": "## Những gì thay đổi",
+        "b-2": "| Truyền thống | AI-native |\n| --- | --- |\n| Pipeline chạy các script tất định, và bất cứ thứ gì cần phán đoán đều phải đợi con người: ví dụ phân loại bài test chập chờn (flaky test), viết changelog, hoặc tìm hiểu vì sao bản dựng bị gãy. Triển khai và hoàn tác là các sổ tay vận hành mà con người làm theo dưới áp lực. | Claude chạy không tương tác bên trong pipeline cho các bước cần phán đoán, trong một sandbox với thông tin xác thực giới hạn phạm vi. Công cụ triển khai được mở cho agent qua MCP, nên quy trình đã viết và kiểm thử thay đổi cũng có thể phát hành và hoàn tác nó, bên trong các cổng kiểm soát mà tổ chức định nghĩa theo từng môi trường. |",
+        "b-3": "## Bắt đầu",
+        "b-4": "- **Điều kiện tiên quyết**: AI trong vòng lặp đánh giá PR và các hook đóng vai trò cổng phê duyệt, vì các cổng kiểm soát phải tồn tại trước khi tự động hóa đẩy nhanh bất cứ thứ gì đi qua chúng.",
+        "b-5": "- **Hạ tầng**: Một nền tảng CI đã cài `claude-code-action`, hoặc bất kỳ runner nào gọi được `claude -p`; quyền truy cập model qua API, hoặc Amazon Bedrock, Microsoft Foundry, hay Vertex AI nơi lưu lượng phải nằm trong thỏa thuận đám mây của tổ chức; các MCP server cho đích triển khai; hồ sơ sandbox cho các job agent không giữ thông tin xác thực production thường trực.",
+        "b-6": "## Cách thực thi",
+        "b-7": "1. Kỹ sư nền tảng bắt đầu với các bước phán đoán chỉ-đọc. Dùng `claude -p` trong một job pipeline để phân loại bản dựng lỗi, tóm tắt bài test chập chờn, hoặc soạn thảo changelog.",
+        "b-8": "2. Thêm các bước ghi phía sau các cổng kiểm soát hiện có cho những việc như sửa lint, cập nhật tài liệu tự sinh, hoặc xử lý nhận xét review thông qua lượt nhắc `@claude`. Mọi thứ agent viết đều đi vào dưới dạng PR qua cơ chế bảo vệ nhánh (branch protection), và agent không có đường nào để push thẳng lên main.",
+        "b-9": "3. Quá trình thực thi được sandbox hóa. Các job của agent chạy trong container dưới một chính sách mạng với token ngắn hạn giới hạn phạm vi, và mặc định không giữ thông tin xác thực production.",
+        "b-10": "4. Mở thao tác triển khai qua MCP. Deploy, status và rollback trở thành các công cụ, được giới hạn phạm vi theo từng môi trường, để quyền triển khai của agent là một danh sách cho phép (allowlist) thay vì một shell script kèm thông tin xác thực.",
+        "b-11": "5. Phân tầng mức tự chủ theo môi trường. Ở môi trường phát triển, agent triển khai tự do. Trên production, agent chuẩn bị bản phát hành và người quản lý phát hành phê duyệt nó, còn một hook thực thi cổng kiểm soát production. Staging nằm ở khoảng giữa.",
+        "b-12": "6. Hoàn tác (rollback) phải là đường đi được diễn tập nhiều nhất trong pipeline — một lệnh duy nhất mà agent có thể chạy và được tập dượt thường xuyên trên staging. Quy trình khép vòng (**Giai đoạn 6: Duy trì**) gọi thao tác rollback này khi một dải kiểm soát bị vi phạm, nên nó phải được chứng minh trước.",
+        "b-13": "## Hình dạng thực tế",
+        "b-14": "Bước pipeline:",
+        "b-16": "Phần còn lại của ví dụ này là cổng thông tin khách hàng của một công ty bảo hiểm, với thao tác triển khai được mở dưới dạng công cụ và một MCP server cho mỗi môi trường. Một quy tắc cho phép công cụ MCP gọi tên server và công cụ, chứ không gọi tên tham số của công cụ. Vì vậy tách riêng một server cho mỗi môi trường là điều giúp allowlist phân biệt được staging với production. Các server được thiết lập trong `.mcp.json` của dự án:",
+        "b-18": "Mỗi server cung cấp cùng ba công cụ:",
+        "b-19": "| Công cụ | Đầu vào | Kết quả trả về |\n| --- | --- | --- |\n| release | `version`, và trên production có thêm `ticket` | ID bản phát hành, sau khi quá trình triển khai hoàn tất |\n| status | Không có | Chờ đến năm phút sau lần phát hành gần nhất, sau đó trả về tỷ lệ lỗi 5xx của từng endpoint trong khoảng thời gian đó |\n| rollback | Không có | Phiên bản đang hoạt động trở lại |\n",
+        "b-20": "Job staging chạy khi có push lên `main` và phê duyệt trước ba công cụ của server staging, không phê duyệt công cụ nào khác. Nó chỉ giữ token của staging, nên hai server còn lại không nhận được token hợp lệ và sẽ từ chối job. Đây là bước pipeline cho job staging:",
+        "b-22": "Ở chế độ `dontAsk`, Claude Code từ chối mọi lệnh gọi lẽ ra sẽ bật lời nhắc hỏi, nên một công cụ triển khai nằm ngoài danh sách sẽ bị từ chối và job không bao giờ ngồi chờ câu trả lời.",
+        "b-23": "Một hook `PreToolUse` trên các công cụ `release` sẽ quyết định theo từng môi trường. Nó được viết theo mẫu hook làm cổng phê duyệt, và tạo ra ba tầng:",
+        "b-24": "| Môi trường | Công cụ trong allowlist | Điều gì xảy ra với release | Ai phê duyệt |\n| --- | --- | --- | --- |\n| Dev | `release`, `status`, `rollback` | Hook cho phép chạy | Không ai |\n| Staging | `release`, `status`, `rollback` | Hook hỏi lại, hoặc cho phép nếu chạy từ pipeline trên main | Kỹ sư, hoặc lượt merge đã được phê duyệt |\n| Production | `status`, `rollback` | Bị từ chối trừ khi hook cho phép | Người quản lý phát hành, thông qua ticket thay đổi |",
+        "b-25": "Trên production, chế độ `dontAsk` vẫn chạy một lệnh gọi được hook `PreToolUse` phê duyệt, nên khi `release` nằm ngoài allowlist thì câu trả lời `allow` của hook là con đường duy nhất đi qua được. Do đó production thất bại theo hướng đóng an toàn (fail closed), vì một đợt phát hành sẽ bị từ chối nếu hook không chạy được. `rollback` vẫn nằm trên allowlist vì nó là sổ tay xử lý sự cố đã được phê duyệt trước.",
+        "b-26": "Nếu runner mang cài đặt được quản lý với `allowManagedHooksOnly`, hook phải được định nghĩa trong cài đặt quản lý, và với `allowManagedMcpServersOnly`, các server phải nằm trong allowlist được quản lý.",
+        "b-27": "## Cân nhắc về quản trị",
+        "b-28": "Nguyên tắc chi phối là agent có thể hành động tiến tới sát cổng production nhưng không thể vượt qua nó. Các chốt kiểm soát dưới đây thực thi nguyên tắc này.",
+        "b-29": "- **Bảo vệ nhánh (Branch protection)** biến mọi thứ agent viết thành một PR, không có đường đi thẳng vào main.",
+        "b-30": "- **Hook triển khai production** chặn bản phát hành cho đến khi một người quản lý phát hành có tên cụ thể phê duyệt. Mỗi lượt chạy không tương tác hành động dưới danh tính riêng của agent, nên nhật ký pipeline tách bạch được những gì agent làm với những gì kỹ sư kích hoạt nó đã làm.",
+        "b-31": "- **Các tầng phân quyền theo môi trường** đặt giới hạn những gì agent được làm trên đường tiến tới cổng kiểm soát.",
+        "b-32": "## Cách đo lường",
+        "b-33": "- **Chỉ báo sớm (Leading indicator)**: Tỷ lệ các sự cố pipeline được phân loại mà không cần gọi con người trực, lấy từ nhật ký pipeline CI/CD.",
+        "b-34": "- **Chỉ báo trễ (Lagging indicator)**: Các thước đo DevOps Research and Assessment (DORA), vốn đã được hệ thống CI và công cụ triển khai phát ra sẵn."
+      },
+      "transcript": {}
+    }
+  }
+}
