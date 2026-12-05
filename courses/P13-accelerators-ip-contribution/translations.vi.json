@@ -1,0 +1,610 @@
+{
+  "course": {
+    "titleVi": "Accelerator và Đóng góp IP",
+    "taglineVi": "Đóng gói một bản dựng chạy được thành tài sản sống sót qua tái sử dụng, đánh giá và triển khai vượt ra ngoài dự án đã tạo ra nó.",
+    "aboutVi": [
+      "Một bản dựng chạy được một lần thường bị viết lại từ đầu ở dự án tiếp theo. Học phần này trình bày cách đóng gói mã nguồn đã hoàn thiện thành thứ tái sử dụng được, triển khai được và có thể bảo vệ trước những người không trực tiếp viết ra nó. Bạn sẽ học cách biến một giải pháp chạy được thành accelerator tái sử dụng, đóng góp tài sản vào hạ tầng dùng chung, và chọn nơi workload chạy để đứng vững khi được đánh giá.",
+      "Mục tiêu học tập: Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Học phần 5 Developer",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Đóng gói để Tái sử dụng",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Đóng gói accelerator tái sử dụng",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Đóng góp Lại",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Đóng góp lại cho hệ sinh thái",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Yêu cầu & Vòng đời",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Triển khai & Quản lý Phiên bản",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Nền tảng triển khai và quản lý phiên bản",
+      "summaryVi": ""
+    },
+    "9": {
+      "titleVi": "So sánh Nền tảng",
+      "summaryVi": ""
+    },
+    "10": {
+      "titleVi": "So sánh nền tảng về độ trễ, tuân thủ và chi phí",
+      "summaryVi": ""
+    },
+    "11": {
+      "titleVi": "Ranh giới Tin cậy",
+      "summaryVi": ""
+    },
+    "12": {
+      "titleVi": "Ứng dụng đa thành phần và ranh giới tin cậy",
+      "summaryVi": ""
+    },
+    "13": {
+      "titleVi": "Tất cả chủ đề",
+      "summaryVi": ""
+    },
+    "14": {
+      "titleVi": "Thuật ngữ Then chốt",
+      "summaryVi": ""
+    },
+    "15": {
+      "titleVi": "Lộ trình Developer",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-what-you-will-be-able-to-do-by-the-end": {
+      "titleVi": "Những gì bạn sẽ làm được sau khi hoàn thành",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Định hướng · Học phần 5 Developer · · · 2 phút*",
+        "b-1": "Ghi tài liệu bản dựng thật tốt để dự án tiếp theo xây tiếp từ đó thay vì làm lại từ đầu.",
+        "b-2": "Trong ba học phần vừa qua, bạn đã xây dựng một agent chạy production, nối nó vào Claude Code với đúng kiểm soát quyền và ngữ cảnh, và thiết lập các kết nối MCP vượt qua đánh giá bảo mật. Mỗi thứ đó đều là một bản dựng chạy được.",
+        "b-3": "Học phần này nói về chuyện xảy ra với một bản dựng sau khi nó đã chạy. Hoặc bạn viết lại nó từ đầu ở dự án tiếp theo, hoặc bạn đóng gói nó một lần để nhóm sau chỉ việc cấu hình. Con đường thứ hai là thứ giải phóng thời gian của bạn cho công việc mới thay vì lặp đi lặp lại việc dựng lại.",
+        "b-4": "Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-5": "- Đóng gói một giải pháp chạy được thành accelerator tái sử dụng, dù đó là template agent tham số hóa, MCP server cấu hình được, hay bộ eval di động, để dự án tiếp theo cấu hình một tài sản có sẵn thay vì xây lại toàn bộ.",
+        "b-6": "- Đóng góp một công cụ, mẫu thiết kế hoặc bản sửa lỗi trở lại qua các kênh đã được tài liệu hóa và chuẩn bị sẵn sàng để người bảo trì có thể chấp nhận, biến tài sản riêng tư thành hạ tầng dùng chung.",
+        "b-7": "- Chọn nơi một workload Claude chạy giữa API trực tiếp, Amazon Bedrock, Google Vertex AI và các nền tảng bên thứ ba, đồng thời quản lý phiên bản thứ được phát hành để một thay đổi model hoặc prompt không âm thầm làm gãy production.",
+        "b-8": "- So sánh các nền tảng đó về độ trễ, tuân thủ và chi phí để lựa chọn là thứ đội ngũ mua sắm và bảo mật có thể ký duyệt, thay vì một lựa chọn mặc định mà nhóm bạn tiện tay dùng.",
+        "b-9": "- Xây dựng ứng dụng điều phối nhiều bản triển khai Claude vào một quy trình duy nhất và định phạm vi để ranh giới dữ liệu và danh tính giữ vững dưới đánh giá bảo mật hoặc tuân thủ.",
+        "b-10": "*Học phần này dành cho Developer đã có bản dựng chạy được và giờ phải làm cho nó bền lâu. Bạn là người thực tế, thiên về mã nguồn và hướng mẫu thiết kế, và các học phần trước đã giả định cũng như xây dựng dựa trên điều đó. Đến lúc này bạn có thể viết một agent production, cấu hình nó trong Claude Code, nối các kết nối MCP vượt qua đánh giá bảo mật, và chứng minh tất cả bằng eval. Học phần này không dạy lại bất kỳ phần nào trong số đó. Nó bắt đầu ngay tại khoảnh khắc mã của bạn chạy đúng và đặt câu hỏi khó hơn: người khác có tái sử dụng được không, người bảo trì có chấp nhận được không, nó có sống sót qua một đợt cập nhật model không, và đội bảo mật hoặc mua sắm có ký duyệt nơi nó chạy không. Công việc ở đây ít về viết mã hơn mà nhiều về các quyết định giúp mã đã hoàn thiện trở nên tái sử dụng được, triển khai được và bảo vệ được trước những người không viết ra nó.*",
+        "b-11": "\"Quá trình xây dựng\" trong học phần này",
+        "b-12": "Mọi thứ trong học phần này đều xoay quanh một khoảng trống lặp đi lặp lại: một bản dựng chạy được chưa phải là một bản dựng sống sót qua tái sử dụng, đánh giá hoặc triển khai. Ở môi trường phát triển, template đã chạy, đóng góp đã giải quyết vấn đề của bạn, model đã phản hồi, nền tảng dễ xây dựng trên đó, và từng nền tảng đều vượt qua bài test của riêng nó. Không thứ nào trong số đó là trạng thái hoàn tất. Cùng template đó phải cấu hình được cho một nhóm chưa từng nói chuyện với bạn. Cùng đóng góp đó phải xác minh được bởi một người bảo trì không cần tự tái dựng lại gì cả. Cùng model đó phải được ghim phiên bản để một thay đổi ở thượng nguồn là một quyết định chủ động thay vì sự bất ngờ. Cùng nền tảng đó phải vượt qua đánh giá lưu trú dữ liệu và tuân thủ của khách hàng. Cùng các nền tảng kết nối đó phải giữ vững ranh giới tin cậy dưới kiểm toán. Mỗi chủ đề trong học phần này là một phiên bản khác của cùng một bài học: điểm mà mã bắt đầu chạy chính là nơi công việc của học phần này bắt đầu. Nhiều quyết định trong số này hơn bạn tưởng bị chi phối bởi hạ tầng đám mây sẵn có, tư thế tuân thủ và quy trình rà soát của khách hàng.",
+        "b-13": "Tuyên bố miễn trừ trách nhiệm / Lưu ý cho nội dung giáo dục",
+        "b-14": "Chúng tôi xây dựng Học phần 5 khóa Developer: Accelerator và Đóng góp IP nhằm giúp bạn giải quyết công việc thực tế với Claude. Hãy coi đây là nội dung giáo dục. Nội dung này không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh những gì bạn học cho phù hợp với hoàn cảnh của mình. Sản phẩm và dịch vụ của chúng tôi phát triển nhanh chóng, nên một số nội dung có thể chứa sai sót hoặc lỗi thời; hãy nhớ xác minh trên trang web hoặc tài liệu của Anthropic. Các ví dụ và kịch bản dùng trong khóa học mang tính minh họa và thường là hư cấu. Việc tài liệu khóa học nhắc đến một công ty hay sản phẩm không có nghĩa là Anthropic chứng thực họ, họ chứng thực Anthropic, hay chúng tôi có liên kết. Ngoài ra xin lưu ý việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh bởi các điều khoản, chính sách và tài liệu của chúng tôi; nếu có bất kỳ nội dung nào trong khóa học mâu thuẫn với chúng, các văn bản đó sẽ có hiệu lực cao nhất."
+      },
+      "transcript": {}
+    },
+    "02-01-packaging-a-working-build-so-the-next-engagement-starts-from-an-asset": {
+      "titleVi": "Đóng gói một bản dựng chạy được để dự án tiếp theo bắt đầu từ tài sản có sẵn",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Đóng gói để Tái sử dụng · · · 16 phút*",
+        "b-1": "Bạn kết thúc các học phần trước với một bản dựng chạy được: một vòng lặp agent, một MCP server đã cấu hình, một eval chứng minh prompt hoạt động. Thứ tốn thời gian và đắt đỏ nhất trong một nhóm là thời gian kỹ sư bị tiêu tốn vào việc xây dựng lại đúng thứ đó cho khách hàng tiếp theo.",
+        "b-2": "## Tác dụng của accelerator: giữ phần tái sử dụng được và tách phần còn lại ra ngoài",
+        "b-3": "Một **accelerator** là một giải pháp được đóng gói để các dự án tương lai bắt đầu từ một nền tảng đang chạy thay vì từ một repository trống. Theo ngôn ngữ kiến trúc, đây là đóng gói để tái sử dụng: tách mã đặc thù theo dự án khỏi phần lõi tái sử dụng được và tham số hóa phần còn lại. Hãy lấy một bản dựng chạy được, tách những phần đặc thù theo khách hàng ra, và đưa chúng thành các tham số kèm giá trị mặc định được ghi tài liệu. Tài sản đó sau này sẽ được cấu hình thay vì phải viết lại toàn bộ. Đóng gói để tái sử dụng khi bản dựng còn mới sẽ rẻ hơn nhiều so với việc tái dựng lại ý định nhiều tháng sau, khi người biết vì sao một giá trị bị hardcode đã chuyển đi nơi khác.",
+        "b-4": "### Hầu hết công việc tái sử dụng được rơi vào các loại tài sản khác nhau, và mỗi loại đóng gói theo cách riêng",
+        "b-5": "Hầu hết công việc tái sử dụng được rơi vào một trong ba nhóm dùng xuyên suốt học phần này: template, server cấu hình được, hoặc eval di động. Mỗi loại chứa một dạng công việc khác nhau và cần đóng gói theo cách riêng của nó. Chọn nhầm loại có thể làm tài sản trông có vẻ tái sử dụng được nhưng vẫn rất khó áp dụng.",
+        "b-6": "| Loại tài sản | Thứ nó đóng gói | Yêu cầu đóng gói đúng |\n| --- | --- | --- |\n| Agent Template | System prompt, schema công cụ và cấu trúc vòng lặp từ một agent chạy được. | Đưa các giá trị đặc thù miền vào cấu hình kèm giá trị mặc định có tài liệu, để nhóm mới đặt giá trị thay vì sửa vòng lặp. |\n| Gói MCP Server | Các công cụ server cung cấp, kèm đầu vào và phạm vi mà nhóm cài đặt kiểm soát. | Ghi tài liệu từng đầu vào công cụ và cho phép nhóm cài đặt tự đặt phạm vi, để server cài được vào môi trường mới mà không cần sửa mã. |\n| Bộ Eval | Tập kiểm thử có chấm điểm và bảng tiêu chí judge chứng minh tài sản hoạt động. | Giao kèm tập dữ liệu và bảng tiêu chí với nhau để nhóm mới chạy được trong ngữ cảnh của họ và xác nhận tài sản vẫn chạy ở đó. Chính bộ eval đó cũng đóng vai trò cổng kiểm soát khi triển khai. Khi bạn đưa phiên bản model mới lên production, hãy chạy nó đối chiếu với điểm cơ sở đã ghim trước khi phiên bản đó lên chính thức. |",
+        "b-7": "Giao một agent dưới dạng tập hợp các script rời rạc thay vì một template là phiên bản phổ biến nhất của cách làm sai. Các script chạy được nên trông có vẻ tái sử dụng được, nhưng mọi giá trị đặc thù khách hàng bị chôn trong các tệp khác nhau, và nhóm tiếp theo sao chép rồi phân nhánh chúng thay vì cấu hình một tài sản duy nhất.",
+        "b-8": "### Ghi tài liệu cả mã nguồn lẫn các giả định",
+        "b-9": "Mã nguồn mô tả hành vi. Tài liệu bao phủ những gì người xây dựng sau này không thể suy ra chắc chắn từ việc đọc mã nguồn: các giả định tài sản đặt ra về môi trường, các đầu vào nó kỳ vọng, các chế độ lỗi nó đã xử lý sẵn, và bộ eval định nghĩa xem nó còn hoạt động không. Không có phần này, nhóm tiếp theo coi tài sản như một hộp đen và viết lại nó.",
+        "b-10": "### Đóng gói kèm nhật ký kiểm toán như một phần của gói",
+        "b-11": "Người đánh giá của một khách hàng chịu quản lý nghiêm ngặt sẽ hỏi tài sản chạm tới dữ liệu nào, hành động dưới danh tính nào, và để lại nhật ký gì. Một accelerator thiếu những thứ này sẽ qua được bản demo và kẹt cứng ngay ở buổi đánh giá bảo mật đầu tiên. Hãy coi nhật ký kiểm toán là một phần của gói đóng gói.",
+        "b-12": "### Danh sách kiểm tra đóng gói",
+        "b-13": "Giữ danh sách kiểm tra này bên cạnh bản dựng trong khi bạn đóng gói nó. Mỗi cột là một quyết định bạn đưa ra một lần cho mỗi tài sản.",
+        "b-14": "| Loại tài sản | Thứ cần tham số hóa | Thứ cần ghi tài liệu | Thứ cần đóng gói cho kiểm toán |\n| --- | --- | --- | --- |\n| Agent template | Mọi giá trị thay đổi theo khách hàng: prompt, đường dẫn, phạm vi, thông tin xác thực qua tham chiếu và ngưỡng. | Giả định môi trường, đầu vào kỳ vọng, chế độ lỗi đã xử lý và eval định nghĩa thế nào là chạy được. | Dữ liệu được chạm tới, danh tính hành động và nhật ký những gì tài sản đã làm. |\n| MCP Server | Phạm vi, thông tin xác thực qua tham chiếu và đường dẫn theo từng khách hàng. | Đầu vào kỳ vọng cho từng công cụ, ranh giới phạm vi và chế độ lỗi đã xử lý. | Dữ liệu được chạm tới, danh tính hành động và nhật ký những gì tài sản đã làm. |\n| Bộ Eval | Các ngưỡng và đường dẫn tập dữ liệu thay đổi theo khách hàng hoặc môi trường. | Logic bảng tiêu chí, ý nghĩa của điểm số và mức cơ sở mà tài sản được ghim vào. | Dữ liệu được chạm tới, danh tính hành động và nhật ký những gì tài sản đã làm. |",
+        "b-15": "Xử lý tốt",
+        "b-16": "Tham số hóa ngay khi bản dựng còn mới biến một lần bàn giao thành tài sản mà dự án tiếp theo cấu hình chỉ trong vài giờ.",
+        "b-17": "Tăng chi phí hoặc độ phức tạp",
+        "b-18": "Tách phần tổng quát hóa được khỏi phần đặc thù khách hàng và ghi tài liệu các giả định làm tăng thời gian thực sự cho bản dựng đầu tiên.",
+        "b-19": "Dùng cách tiếp cận khác",
+        "b-20": "Đối với một giải pháp dùng một lần mà khách hàng không bao giờ tái sử dụng, chi phí phụ của việc đóng gói là không đáng: hãy bàn giao bản dựng và chuyển tiếp."
+      },
+      "transcript": {}
+    },
+    "02-02-the-template-that-shipped-fast-and-could-not-be-reused": {
+      "titleVi": "Template phát hành rất nhanh nhưng không thể tái sử dụng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Cảnh báo · Đóng gói để Tái sử dụng · · · 2 phút*",
+        "b-1": "Thiết lập",
+        "b-2": "Hardcode giúp giao hàng nhanh hơn và bạn đang chạy đua dưới hạn chót, nên bạn hardcode các giá trị giúp bản demo chạy. Template đã chạy. Đó chính xác là lý do không ai ngó lại nó nữa cho đến khi nhóm tiếp theo cố gắng tái sử dụng.",
+        "b-3": "Đây là một bản phân tích sau sự cố, được viết theo cách một nhóm viết sau khi nỗ lực tái sử dụng thất bại, để bạn nhìn thấy hình thái lỗi trước khi có ai đó gắn nhãn nó là sai lầm.",
+        "b-4": "### Chuyện gì đã xảy ra",
+        "b-5": "Một nhóm xây dựng template agent cho một dự án khách hàng và bàn giao đúng hạn. Để kịp ngày hẹn, các giá trị đặc thù khách hàng đi thẳng vào mã nguồn: đường dẫn repository, tên model, ngưỡng đánh giá, và một loạt mảnh prompt đặc thù cho miền nghiệp vụ của khách hàng đó. Template chạy, dự án đóng lại, và bản dựng đi vào repository dùng chung với nhãn \"tái sử dụng được\".",
+        "b-6": "Nhiều tháng sau, nhóm thứ hai lấy nó về cho một dự án tương tự. Họ không thể cấu hình nó, vì chẳng có gì để cấu hình cả. Mọi giá trị cần thay đổi đều bị nhúng cứng vào trong vòng lặp nơi nhóm thứ hai không thể nhìn thấy nếu không đọc toàn bộ tệp. Không có tài liệu nào nói giá trị nào là đặc thù khách hàng và giá trị nào là trụ đỡ cốt lõi. Cũng không có eval đi kèm, nên ngay cả sau khi họ đoán để sửa, không có gì xác nhận template vẫn chạy trong ngữ cảnh mới. Họ phải viết lại từ đầu.",
+        "b-7": "Vì sao hệ thống gặp lỗi",
+        "b-8": "Bản dựng bị coi là hoàn tất ngay khoảnh khắc nó chạy được thay vì khoảnh khắc nó tái sử dụng được. Hardcode là quyết định hợp lý dưới áp lực hạn chót, và nó chưa từng được xem xét lại. Một template chạy được không tự thông báo rằng nó không thể tái sử dụng. Chi phí chỉ xuất hiện khi nhóm thứ hai phải trả giá bằng việc xây lại thứ mà lẽ ra khâu đóng gói phải ngăn chặn, cùng với thời gian họ mất để phát hiện ra template là ngõ cụt.",
+        "b-9": "Điều cần lưu ý",
+        "b-10": "Một template chạy được chưa phải là template đã đóng gói để tái sử dụng. Đó là hai trạng thái hoàn tất khác nhau. Dấu hiệu cảnh báo là sự vắng mặt của ba thứ: không có tham số ở nơi lẽ ra thuộc về giá trị đặc thù khách hàng, không có tài liệu mô tả các giả định, và không có eval đi kèm chứng minh tài sản vẫn chạy trong ngữ cảnh khác. Hãy đóng gói tài sản khi bản dựng còn mới. Kiến thức về việc thứ gì là đặc thù khách hàng là thứ đắt đỏ nhất để tái dựng sau khi những người nắm giữ nó đã chuyển đi."
+      },
+      "transcript": {}
+    },
+    "03-01-checkpoint-1-fix-the-broken-accelerator-template": {
+      "titleVi": "Kiểm tra nhanh 1: Sửa template accelerator bị lỗi",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · Đóng gói accelerator tái sử dụng · · · 4 phút*",
+        "b-1": "Hãy thử ngay. Bên dưới là một template agent mà nhóm khác được kỳ vọng sẽ tái sử dụng. Nó có một khiếm khuyết: một giá trị đặc thù khách hàng bị hardcode ở nơi lẽ ra phải là tham số.",
+        "b-2": "Template như lúc phát hành",
+        "b-3": "# Mã Python `agent_template.py` bản chưa tham số hóa: `def build_review_agent(): return Agent( model=\"claude-opus-4-8\", system_prompt=SYSTEM_PROMPT, tools=[read_file, run_linter], repo_path=\"/home/acme/checkout-service\", # customer repo )`",
+        "b-4": "(Xác nhận model ID hiện hành tại platform.claude.com/docs/en/about-claude/models vào thời điểm xây dựng.)",
+        "b-5": "Xác định giá trị bị hardcode, sau đó viết chữ ký hàm đã sửa và dòng tham số hóa thay thế nó.",
+        "b-6": "So sánh với đáp án mẫu Bỏ qua lúc này",
+        "b-7": "Đã bỏ qua",
+        "b-8": "Hãy đi tiếp nếu bạn cần, nhưng nhớ quay lại trước bài tập tổng hợp. Một điểm kiểm tra sau này sẽ gài phiên bản của chính lỗi hardcode này cùng hai lỗi khác và sẽ khó phát hiện hơn dưới tải đa lớp."
+      },
+      "transcript": {}
+    },
+    "04-01-moving-an-asset-from-private-reuse-into-shared-infrastructure-a-maintainer-accep": {
+      "titleVi": "Đưa một tài sản từ tái sử dụng nội bộ vào hạ tầng dùng chung được người bảo trì chấp nhận",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Đóng góp Lại · · · 12 phút*",
+        "b-1": "Bạn đã làm sẵn phần lớn công việc giúp một tài sản có thể chia sẻ được. Khi bạn đóng gói nó cho chính nhóm mình tái sử dụng, bạn đã rút các tham số ra, viết xuống các giả định và đóng gói kèm eval. Các tham số cho thấy tài sản cấu hình được thay vì phải viết lại. Các giả định đã ghi tài liệu cho người bảo trì biết tài sản kỳ vọng môi trường nào. Bộ eval đi kèm cho họ cách xác nhận nó vẫn chạy. Một tài sản đóng gói cho tái sử dụng nội bộ đã rất gần với những gì người bảo trì cần để chấp nhận nó.",
+        "b-2": "Kênh đóng góp được thiết kế để tiếp nhận tài sản đã đóng gói đó. Nó mang theo phiên bản, các bước cài đặt và các thành phần như một đơn vị duy nhất, để một nhóm chưa từng nói chuyện với bạn có thể cài đặt và có đúng thiết lập đang chạy tương tự.",
+        "b-3": "## Khớp phần đóng góp với kênh được xây dựng cho nó",
+        "b-4": "Đóng góp lại nghĩa là đưa một tài sản từ tái sử dụng riêng tư vào hạ tầng dùng chung thông qua một kênh được tài liệu hóa. Mỗi kênh được xây cho một loại đóng góp cụ thể. Claude Cookbook là một repository GitHub gồm các triển khai tham chiếu tập trung. Nó được thiết kế cho các triển khai đơn mẫu hoặc đa mẫu tự chứa, được minh họa rõ ràng và chạy từ đầu đến cuối. Các MCP server và công cụ mã nguồn mở mỗi thứ nằm trong repository riêng với quy ước đóng góp riêng. Gửi nguyên một ứng dụng đa thành phần tới Cookbook là sai chỗ. Repository đó được thiết lập để rà soát một mẫu tập trung chứ không phải cả một ứng dụng, nên một bản gửi lớn như vậy không khớp với thứ người đánh giá tìm kiếm và sẽ bị kẹt lại. Bước đầu tiên là khớp phần đóng góp với đúng kênh dành cho nó. Đưa cả ứng dụng vào nơi dành cho một ví dụ tập trung là một trong những lý do phổ biến nhất khiến đóng góp không bao giờ được rà soát.",
+        "b-5": "### Điều gì giúp việc xác minh một đóng góp trở nên khả thi",
+        "b-6": "Người bảo trì chấp nhận một đóng góp mà họ có thể xác minh. Mức chuẩn được đặt bởi những gì họ cần kiểm tra, chứ không phải mã khéo léo đến đâu. Bốn thứ giúp việc xác minh đó khả thi:",
+        "b-7": "- Mã nguồn chỉ làm một việc. Một đóng góp dàn trải buộc người rà soát phải tái dựng ý định của bạn trước khi đánh giá nó.",
+        "b-8": "- Một ví dụ cho thấy nó chạy được. Người rà soát không phải tự dựng bộ khung chạy thử mới thấy được hành vi.",
+        "b-9": "- Một bài kiểm thử chứng minh nó hoạt động. Bài kiểm thử cho phép người bảo trì xác minh kết quả mà không phải tự suy luận lại từ đầu.",
+        "b-10": "- Một tuyên bố ngắn gọi tên các giả định. Nếu không, lỗi đầu tiên sẽ trở thành vấn đề của người bảo trì.",
+        "b-11": "### Quyền và ghi nhận nguồn gốc đi trước đánh giá kỹ thuật",
+        "b-12": "Giấy phép (licensing) và ghi nhận nguồn gốc (attribution) quyết định liệu đóng góp có được chấp nhận hay không, đó là lý do chúng đi trước phần đánh giá kỹ thuật. Mã mang về từ một dự án khách hàng có thể có ràng buộc về nơi nó được phép đi tới. Xác nhận bạn có quyền đóng góp nó, và ghi nhận mọi thứ bạn đã xây dựng dựa trên đó, là cổng đầu tiên đóng góp phải vượt qua. Bỏ qua bước này sẽ biến một đóng góp thành rắc rối mà đội pháp lý phải gỡ rối sau đó.",
+        "b-13": "Ví dụ được xử lý ở đây là ca agent dịch vụ khách hàng. Một mẫu xử lý hội thoại tái sử dụng được, xây trong một dự án, được tách bỏ chi tiết đặc thù khách hàng và chuẩn bị thành một ví dụ tổng quát cho Cookbook. Nhịp đóng góp lại này được chia sẻ qua cả ba vai trò trong chương trình học. Nhiệm vụ của bạn với tư cách Developer là mức độ sẵn sàng kỹ thuật: mã nguồn tập trung, ví dụ, bài kiểm thử, các giả định và kiểm tra quyền. Ngữ cảnh dự án đến từ cả nhóm rộng hơn.",
+        "b-14": "### Tài liệu tham chiếu mức độ sẵn sàng đóng góp",
+        "b-15": "| Kênh | Thứ người bảo trì kiểm tra | Giấy phép và ghi nhận nguồn gốc | Mức chuẩn ví dụ và kiểm thử cần đạt |\n| --- | --- | --- | --- |\n| Cookbook cho một ví dụ tập trung, hoặc repository riêng của công cụ/server cho một công cụ hay bản sửa lỗi. | Rằng mã chỉ làm một việc và họ có thể đọc trọn vẹn nó. | Xác nhận bạn có quyền đóng góp mã từ dự án, có ghi nhận các công trình trước đó. | Một ví dụ chạy được cộng với bài kiểm thử chứng minh hành vi, không chỉ là bản mô tả về nó. |",
+        "b-16": "Xử lý tốt",
+        "b-17": "Một tài sản đã đóng gói chỉ cần thêm ví dụ, bài kiểm thử và kiểm tra quyền là trở thành hạ tầng dùng chung để người khác xây dựng tiếp.",
+        "b-18": "Tăng chi phí hoặc độ phức tạp",
+        "b-19": "Vượt qua mức chuẩn của người bảo trì và cổng giấy phép là công việc thực sự cộng thêm bên trên việc làm cho mã chạy cho riêng bạn.",
+        "b-20": "Dùng cách tiếp cận khác",
+        "b-21": "Khi mã mang theo ràng buộc giấy phép dự án mà bạn không thể gỡ, đừng đóng góp nó: hãy báo cáo lên người phụ trách thay thế."
+      },
+      "transcript": {}
+    },
+    "04-02-the-pull-request-a-maintainer-could-not-verify": {
+      "titleVi": "Pull request mà người bảo trì không thể xác minh",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Cảnh báo · Đóng góp Lại · · · 2 phút*",
+        "b-1": "Thiết lập",
+        "b-2": "Bạn mở đóng góp với chính xác đoạn mã đã giải quyết vấn đề của bạn. Đó là lựa chọn tự nhiên vì nó chạy trong trường hợp của bạn và sẵn có ngay trước mắt. Nó chạy cho bạn, nhưng đó chính xác là lý do nó thiếu mọi thứ mà một người lạ cần để tin tưởng nó.",
+        "b-3": "Đây là một trao đổi từ kênh nội bộ để bạn nghe cách một người bảo trì giải thích sự im lặng trên một pull request.",
+        "b-4": "### Cuộc trao đổi",
+        "b-5": "Lập trình viên: PR của tôi mở ba tuần rồi mà chưa ai review. Mã chạy được, tôi dùng nó mỗi ngày. Vướng ở đâu vậy? Người bảo trì: Có lẽ nó chạy cho bạn. Vấn đề là tôi không thể biết được. Không có bài test nào tôi chạy được, không có ví dụ chứng minh hành vi, và chẳng có gì nói nó giả định điều gì về môi trường. Lập trình viên: Vậy bạn muốn tôi thêm bài test và ví dụ à? Người bảo trì: Đúng. Một đóng góp mà người rà soát không xác minh được sẽ nằm ở cuối hàng đợi cho đến khi ai đó có thời gian tái dựng lại xem nó làm gì. Một PR tập trung có bài test và ví dụ được review rất nhanh vì chẳng còn gì để tôi phải dịch ngược lại nữa.",
+        "b-6": "Vì sao hệ thống gặp lỗi",
+        "b-7": "Mã nguồn vốn đúng. Đóng góp bị kẹt vì người bảo trì không thể xác minh nó nếu không tự tái dựng công việc của lập trình viên. Khoảng trống đó dễ bị bỏ qua vì tác giả đã có sẵn ngữ cảnh bị thiếu. Ví dụ, bài test và tuyên bố giả định đều có vẻ hiển nhiên với người tạo ra mã. Nhưng với người bảo trì thì không, và người rà soát nào phải tự tái dựng ý định thì sẽ luôn xếp nó làm sau cùng.",
+        "b-8": "Điều cần lưu ý",
+        "b-9": "Một pull request bị kẹt ở những gì người rà soát không xác minh được. Trước khi mở đóng góp, hãy thêm ví dụ cho thấy nó chạy, bài test chứng minh hành vi, và tuyên bố ngắn gọi tên những gì nó giả định. Ba đặc điểm đó là thứ đưa một đóng góp từ cuối hàng đợi lên đánh giá nhanh, vì chúng không để lại gì cho người bảo trì phải dịch ngược."
+      },
+      "transcript": {}
+    },
+    "05-01-checkpoint-2-choose-the-contribution-channel-and-the-readiness-fix": {
+      "titleVi": "Kiểm tra nhanh 2: Chọn kênh đóng góp và bản sửa mức độ sẵn sàng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · Đóng góp lại cho hệ sinh thái · · · 3 phút*",
+        "b-1": "Hãy thử ngay. Đọc ba tình huống bên dưới. Ghép mỗi tình huống với kênh được xây dựng cho nó và ghép mỗi tình huống với một hạng mục sẵn sàng mà đoạn mã đang thiếu.",
+        "b-2": "**Tình huống A:** Một công cụ tập trung bọc một API duy nhất thành một hàm gọn gàng. Đoạn mã chỉ có hàm đó và không có gì khác.",
+        "b-3": "**Tình huống B:** Một ứng dụng dịch vụ khách hàng đầy đủ mà lập trình viên muốn chia sẻ trọn vẹn, bao gồm cả UI và các script triển khai.",
+        "b-4": "**Tình huống C:** Một bản sửa lỗi một dòng cho một ví dụ Cookbook hiện có. Đoạn mã là dòng đã sửa, mang về từ một dự án khách hàng.",
+        "b-5": "### Ghép 1: tình huống với kênh",
+        "b-6": "Tình huống A: Một công cụ tập trung bọc một API duy nhất thành một hàm gọn gàng. Đoạn mã chỉ có hàm đó và không có gì khác.",
+        "b-7": "Repository riêng của công cụ · Cookbook, nhưng chỉ sau khi đã tách riêng mẫu tái sử dụng thành một ví dụ tập trung · Repository riêng của ví dụ Cookbook",
+        "b-8": "Tình huống B: Một ứng dụng dịch vụ khách hàng đầy đủ được chia sẻ trọn vẹn, bao gồm cả UI và các script triển khai.",
+        "b-9": "Repository riêng của công cụ · Cookbook, nhưng chỉ sau khi đã tách riêng mẫu tái sử dụng thành một ví dụ tập trung · Repository riêng của ví dụ Cookbook",
+        "b-10": "Tình huống C: Một bản sửa lỗi một dòng cho một ví dụ Cookbook hiện có. Đoạn mã là dòng đã sửa, mang về từ một dự án khách hàng.",
+        "b-11": "Repository riêng của công cụ · Cookbook, nhưng chỉ sau khi đã tách riêng mẫu tái sử dụng thành một ví dụ tập trung · Repository riêng của ví dụ Cookbook",
+        "b-12": "### Ghép 2: tình huống với hạng mục sẵn sàng bị thiếu",
+        "b-13": "Tình huống A: Một công cụ tập trung bọc một API duy nhất thành một hàm gọn gàng. Đoạn mã chỉ có hàm đó và không có gì khác.",
+        "b-14": "Một bài kiểm thử chứng minh lớp bọc hoạt động đúng · Thu gọn về một mẫu tập trung duy nhất, vì cả một ứng dụng không khớp với quy trình rà soát dành cho một mẫu · Kiểm tra quyền, vì mã từ dự án có thể mang ràng buộc giấy phép chặn việc merge trước bất kỳ đánh giá kỹ thuật nào",
+        "b-15": "Tình huống B: Một ứng dụng dịch vụ khách hàng đầy đủ được chia sẻ trọn vẹn, bao gồm cả UI và các script triển khai.",
+        "b-16": "Một bài kiểm thử chứng minh lớp bọc hoạt động đúng · Thu gọn về một mẫu tập trung duy nhất, vì cả một ứng dụng không khớp với quy trình rà soát dành cho một mẫu · Kiểm tra quyền, vì mã từ dự án có thể mang ràng buộc giấy phép chặn việc merge trước bất kỳ đánh giá kỹ thuật nào",
+        "b-17": "Tình huống C: Một bản sửa lỗi một dòng cho một ví dụ Cookbook hiện có. Đoạn mã là dòng đã sửa, mang về từ một dự án khách hàng.",
+        "b-18": "Một bài kiểm thử chứng minh lớp bọc hoạt động đúng · Thu gọn về một mẫu tập trung duy nhất, vì cả một ứng dụng không khớp với quy trình rà soát dành cho một mẫu · Kiểm tra quyền, vì mã từ dự án có thể mang ràng buộc giấy phép chặn việc merge trước bất kỳ đánh giá kỹ thuật nào",
+        "b-19": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "06-01-from-business-requirements-to-functional-and-infrastructure-requirements": {
+      "titleVi": "Từ yêu cầu nghiệp vụ đến yêu cầu chức năng và yêu cầu hạ tầng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Yêu cầu & Vòng đời · · · 8 phút*",
+        "b-1": "Các quyết định nền tảng triển khai tiếp theo đều giả định các yêu cầu đã tồn tại sẵn: quy tắc lưu trú dữ liệu, mục tiêu độ trễ, mô hình danh tính. Màn hình này là nơi các yêu cầu đó xuất phát: biến một bài toán nghiệp vụ thành các yêu cầu chức năng và yêu cầu hạ tầng mà một quyết định triển khai có thể đứng vững khi đối chiếu.",
+        "b-2": "## Thu thập yêu cầu chức năng từ bài toán nghiệp vụ",
+        "b-3": "Yêu cầu chức năng gọi tên những gì hệ thống phải làm, được nêu với đủ chi tiết để kiểm tra. Một bài toán nghiệp vụ (ví dụ: \"giúp nhân viên hỗ trợ trả lời nhanh hơn\") chưa phải là yêu cầu; các yêu cầu chức năng được suy ra từ nó (ví dụ: \"phân loại mỗi ticket vào một trong bốn hàng đợi; soạn thảo phản hồi trích dẫn đúng chính sách liên quan; không bao giờ tự động gửi khi chưa có phê duyệt của con người\"). Kỷ luật ở đây là viết mỗi yêu cầu thành một phát biểu hành vi kiểm tra được. Một mục tiêu mơ hồ không thể dùng để thiết kế hay xác minh, trong khi một mục tiêu cụ thể trở thành một dòng trong eval và một tiêu chí khi rà soát.",
+        "b-4": "## Suy ra yêu cầu hạ tầng",
+        "b-5": "Yêu cầu hạ tầng là các ràng buộc phi chức năng mà bản triển khai phải thỏa mãn. Hầu hết chúng không được nêu thẳng trong bài toán nghiệp vụ; thay vào đó, bạn suy ra chúng bằng cách đặt những câu hỏi mà bài toán nghiệp vụ hàm ý. Độ trễ: phản hồi cần nhanh đến mức nào, đo tại nơi người dùng đứng? Quy mô: bao nhiêu yêu cầu, và ở mức đỉnh là bao nhiêu? Lưu trú dữ liệu: dữ liệu phải được xử lý ở đâu, và theo quy định nào? Danh tính: ai hành động, dưới thông tin xác thực nào, và những gì phải kiểm toán được? Độ trễ, quy mô, lưu trú dữ liệu và danh tính là những yêu cầu hạ tầng thường xuyên quyết định nền tảng triển khai nhất, và chúng dễ thu thập nhất ở lúc khởi đầu, trước khi một nền tảng bị chọn vì những lý do khác.",
+        "b-6": "## Ghi tài liệu yêu cầu để một quyết định có thể bảo vệ được",
+        "b-7": "Các yêu cầu được viết xuống vì quyết định triển khai sẽ được rà soát bởi những người không trực tiếp đi thu thập chúng. Một bản ghi yêu cầu ngắn gọn bao gồm các hành vi chức năng, các ràng buộc hạ tầng và quy định mà mỗi ràng buộc xuất phát từ đó cho phép bạn bảo vệ lựa chọn nền tảng như một hệ quả tất yếu từ yêu cầu thay vì từ sự quen tay. Bản ghi này là đầu vào mà quyết định triển khai ở màn hình tiếp theo đọc vào.",
+        "b-8": "Xử lý tốt",
+        "b-9": "Biến một bài toán nghiệp vụ thành các yêu cầu chức năng và hạ tầng kiểm tra được trước khi bất kỳ nền tảng nào được chọn.",
+        "b-10": "Tăng chi phí hoặc độ phức tạp",
+        "b-11": "Khai thác các ràng buộc hạ tầng từ sớm đòi hỏi một buổi trao đổi định phạm vi mà nhóm thường dễ bị cám dỗ bỏ qua.",
+        "b-12": "Dùng cách tiếp cận khác",
+        "b-13": "Đối với một nguyên mẫu dùng rồi bỏ không qua rà soát và không có dữ liệu chịu quản lý, các ghi chú gọn nhẹ là đủ."
+      },
+      "transcript": {}
+    },
+    "06-02-checkpoint-3-extract-the-requirements": {
+      "titleVi": "Kiểm tra nhanh 3: trích xuất các yêu cầu",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · Yêu cầu & Vòng đời · · · 2 phút*",
+        "b-1": "Hãy thử ngay. Một ngân hàng chịu quản lý tại EU muốn một agent tóm tắt bản chép lời cuộc gọi khách hàng cho đội hỗ trợ của mình, với các bản tóm tắt được rà soát trước khi lưu trữ tại EU.",
+        "b-2": "Câu hỏi 1",
+        "b-3": "Một ngân hàng chịu quản lý tại EU muốn một agent tóm tắt bản chép lời cuộc gọi khách hàng cho đội hỗ trợ. Phương án nào sau đây là một yêu cầu chức năng hợp lệ?",
+        "b-4": "A Agent phải nhanh và chính xác.",
+        "b-5": "B Agent tạo ra một bản tóm tắt được con người phê duyệt trước khi lưu trữ.",
+        "b-6": "C Hệ thống phải được xây dựng bằng nhà cung cấp đám mây đã phê duyệt.",
+        "b-7": "D Dữ liệu bản chép lời không được rời khỏi EU.",
+        "b-8": "Câu hỏi 2",
+        "b-9": "Từ cùng kịch bản đó, phương án nào sau đây là một yêu cầu hạ tầng hợp lệ?",
+        "b-10": "A Agent phải tạo bản tóm tắt đủ nhanh để nhân viên hỗ trợ hành động kịp.",
+        "b-11": "B Agent tóm tắt bản chép lời bằng một mẫu prompt đã phê duyệt trước.",
+        "b-12": "C Dữ liệu bản chép lời được xử lý tại EU.",
+        "b-13": "D Một con người rà soát từng bản tóm tắt trước khi lưu trữ.",
+        "b-14": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "06-03-systems-lifecycle-for-claude-applications": {
+      "titleVi": "Vòng đời hệ thống cho các ứng dụng Claude",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Yêu cầu & Vòng đời · · · 8 phút*",
+        "b-1": "Các yêu cầu bạn vừa thu thập là giai đoạn đầu tiên của một vòng cung dài hơn. Màn hình này gọi tên vòng cung đó là vòng đời hệ thống (systems lifecycle), để công việc triển khai, quản lý phiên bản và ranh giới ở phần còn lại của học phần nằm đúng giai đoạn thay vì xuất hiện như các tác vụ rời rạc.",
+        "b-2": "## Các giai đoạn vòng đời áp dụng cho một ứng dụng Claude",
+        "b-3": "Một ứng dụng Claude đi qua cùng vòng đời như bất kỳ hệ thống kỹ thuật nào, với phần công việc model được ánh xạ lên đó:",
+        "b-4": "- **Yêu cầu (Requirements):** thu thập nhu cầu chức năng và hạ tầng",
+        "b-5": "- **Thiết kế (Design):** chọn nền tảng, model và các ranh giới tin cậy",
+        "b-6": "- **Xây dựng (Build):** viết agent, công cụ và prompt",
+        "b-7": "- **Kiểm thử (Test):** eval, unit, integration và end-to-end check",
+        "b-8": "- **Triển khai (Deploy):** ghim phiên bản, đặt cổng thăng cấp dựa trên eval",
+        "b-9": "- **Vận hành (Operate):** gắn đo lường chi phí, độ trễ và lỗi; thực thi rào chắn",
+        "b-10": "- **Lặp lại cải tiến (Iterate):** đưa các phát hiện từ production quay lại phần yêu cầu",
+        "b-11": "Các giai đoạn này chính là những thứ các học phần trước đã dạy từng phần một. Gọi tên chúng thành một vòng đời là điều cho thấy cách chúng kết nối với nhau.",
+        "b-12": "## Kiểm soát cổng chuyển tiếp giữa các giai đoạn",
+        "b-13": "Một cổng kiểm soát (gate) là quyết định chuyển từ giai đoạn này sang giai đoạn tiếp theo, và đó là nơi một dự án chịu quản lý giữ quyền kiểm soát. Bạn không chuyển từ thiết kế sang xây dựng cho đến khi nền tảng thỏa mãn yêu cầu lưu trú dữ liệu; bạn không chuyển từ triển khai sang production toàn phần cho đến khi phiên bản mới vượt qua eval đối chiếu với mức cơ sở đã ghim. Đặt công việc kỹ thuật vào đúng giai đoạn, và từ chối bỏ qua bất kỳ cổng nào, là điều giúp một ứng dụng Claude luôn rà soát được.",
+        "b-14": "Xử lý tốt",
+        "b-15": "Đặt từng phần việc kỹ thuật vào đúng giai đoạn vòng đời mà nó thuộc về, kèm tài liệu đầu ra và cổng kiểm soát rõ ràng.",
+        "b-16": "Tăng chi phí hoặc độ phức tạp",
+        "b-17": "Đặt cổng kiểm soát giữa các giai đoạn làm tăng thêm các điểm kiểm tra mà một nhóm đang chạy hạn chót dễ muốn bỏ qua.",
+        "b-18": "Dùng cách tiếp cận khác",
+        "b-19": "Một thử nghiệm làm một lần có thể gộp các giai đoạn, nhưng một bản triển khai chịu quản lý thì không thể."
+      },
+      "transcript": {}
+    },
+    "06-04-checkpoint-4-place-the-work-in-the-right-phase": {
+      "titleVi": "Kiểm tra nhanh 4: đặt công việc vào đúng giai đoạn",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · Yêu cầu & Vòng đời · · · 2 phút*",
+        "b-1": "Hãy thử ngay. Đặt mỗi hoạt động vào đúng giai đoạn vòng đời mà nó thuộc về: yêu cầu, thiết kế, kiểm thử, triển khai, vận hành.",
+        "b-2": "(a) ghim model ID đầy đủ và giữ lại phiên bản trước đó",
+        "b-3": "yêu cầu · thiết kế · kiểm thử · triển khai · vận hành",
+        "b-4": "(b) đặt cổng thăng cấp dựa trên kết quả eval trước khi một phiên bản lên production",
+        "b-5": "yêu cầu · thiết kế · kiểm thử · triển khai · vận hành",
+        "b-6": "(c) quyết định dữ liệu phải được xử lý tại một khu vực cụ thể",
+        "b-7": "yêu cầu · thiết kế · kiểm thử · triển khai · vận hành",
+        "b-8": "(d) gắn đo lường chi phí token và độ trễ trên mỗi lệnh gọi trên production",
+        "b-9": "yêu cầu · thiết kế · kiểm thử · triển khai · vận hành",
+        "b-10": "(e) chọn Amazon Bedrock vì khách hàng đặt tư thế tuân thủ của họ ở đó",
+        "b-11": "yêu cầu · thiết kế · kiểm thử · triển khai · vận hành",
+        "b-12": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "07-01-choosing-where-a-claude-workload-runs-and-versioning-what-ships": {
+      "titleVi": "Chọn nơi workload Claude chạy và quản lý phiên bản thứ được phát hành",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Triển khai & Quản lý Phiên bản · · · 15 phút*",
+        "b-1": "Một tài sản đã đóng gói và một tài sản đã đóng góp cả hai mới chỉ là mã nguồn cho đến khi có thứ chạy chúng. Tài sản giờ đối mặt một câu hỏi khác: nó chạy ở đâu và làm sao khóa phiên bản của nó, để một thay đổi ở thượng nguồn không biến thành một thay đổi không được theo dõi trên production. Quyết định nền tảng đó hiếm khi chỉ dựa trên ưu thế kỹ thuật. Trên thực tế, nó thường được định hình bởi nơi khách hàng đã có sẵn hạ tầng đám mây, quản lý danh tính và các thỏa thuận tuân thủ. Câu hỏi đầu tiên thường là về nền tảng nào khách hàng đã tin tưởng và đang vận hành trên đó.",
+        "b-2": "## Đám mây của khách hàng thường quyết định nền tảng",
+        "b-3": "Nền tảng triển khai là môi trường nơi workload Claude chạy. Cùng một model có thể chạy trên nhiều môi trường triển khai khác nhau, và đám mây hiện có của khách hàng thường quyết định môi trường nào. Claude API trực tiếp (first-party) là môi trường riêng của Anthropic và thường nhận các tính năng mới đầu tiên. Claude Platform on AWS được truy cập qua tài khoản AWS của khách hàng bằng chính model ID và vòng đời của Anthropic; phần suy luận (inference) do Anthropic vận hành, nằm ngoài ranh giới AWS. Amazon Bedrock cung cấp hai tích hợp: Claude in Amazon Bedrock dùng Messages API tại `/anthropic/v1/messages` với độ tương đồng tính năng rộng; hãy xác nhận mọi yêu cầu tính năng đặc thù với tài liệu Bedrock vì có danh sách tính năng chưa hỗ trợ, trong khi Claude on Amazon Bedrock (legacy) dùng API `InvokeModel`/`Converse` với định danh phiên bản ARN. Google Vertex AI làm điều tương tự bên trong Google Cloud. Các nền tảng bên thứ ba, chẳng hạn Microsoft Foundry, nhúng Claude vào bên trong sản phẩm mà khách hàng đang dùng sẵn. Microsoft Foundry cung cấp Claude dưới hai hình thức lưu trữ: Hosted on Azure (hiện gồm Claude Opus 4.8, Claude Sonnet 5 và Claude Haiku 4.5, với inference chạy đầu cuối trên hạ tầng Azure, khả dụng rộng rãi) và Hosted on Anthropic (tất cả các model Claude khác trên Foundry, với inference chạy trên hạ tầng do Anthropic vận hành). Các giả định lưu trú dữ liệu cho khách hàng chịu quản lý phụ thuộc vào hình thức lưu trữ của từng model cụ thể. Hãy xác nhận hình thức lưu trữ và danh sách phân chia model hiện hành với Microsoft tại thời điểm xây dựng.",
+        "b-4": "### Danh tính và lưu trú dữ liệu quan trọng đối với bảo mật",
+        "b-5": "Danh tính và vị trí dữ liệu được trả lời bởi nền tảng, không phải bởi mã của bạn. Bedrock dùng danh tính AWS và giữ dữ liệu bên trong ranh giới AWS của khách hàng; Vertex dùng danh tính và ranh giới Google Cloud. Cả hai đều cung cấp định tuyến theo khu vực (regional routing) khi lưu trú dữ liệu là ràng buộc. Khớp nền tảng với thỏa thuận tuân thủ sẵn có của khách hàng giúp tránh phải đánh giá lưu trú dữ liệu lại từ đầu.",
+        "b-6": "### Ghim phiên bản để thay đổi model ở thượng nguồn không trở thành thay đổi âm thầm trên production",
+        "b-7": "Quản lý phiên bản là thứ giữ cho một thay đổi model hoặc prompt không biến thành thay đổi âm thầm trên production. Mỗi model ID của Claude trỏ tới một snapshot model cụ thể. Các bí danh (alias) như Opus và Sonnet rất tiện lợi, nhưng chúng tiến hóa theo thời gian và có thể phân giải về các phiên bản khác nhau qua các nền tảng triển khai. Một model ID đầy đủ được ghim sẽ phân giải về một snapshot cố định. Hãy ghim phiên bản model cụ thể thay vì dùng alias, để một đợt cập nhật model ở thượng nguồn là một quyết định chủ động thay vì thay đổi âm thầm trên production. Sau đó quản lý phiên bản cho prompt và tài sản song song với mã nguồn. Cuối cùng, giữ sẵn phiên bản trước đó để có thể hoàn tác (roll back) khi xảy ra hồi quy. Một bản triển khai không ghim phiên bản khiến mọi cập nhật model ở thượng nguồn trở thành một thay đổi không theo dõi được đối với đầu ra của bạn.",
+        "b-8": "Dòng đầu tiên đi theo một alias di động. Dòng thứ hai ghim cố định snapshot.",
+        "b-9": "# Ví dụ trước bản 4.6 cho thấy alias di động so với snapshot được ghim: `# Pre-4.6 example: a convenience alias can resolve to a new # version without you knowing model = \"claude-haiku-4-5\" # Pre-4.6 pinned snapshot: the version is fixed until you change this line model = \"claude-haiku-4-5-20251001\"`",
+        "b-10": "Đối với Claude 4.6 trở về sau, chỉ riêng model ID đã ghim vào một snapshot cụ thể; đối với các model trước đó, cần có model ID cộng thêm hậu tố ngày. Hãy xác minh quy ước hiện hành tại platform.claude.com vào thời điểm xây dựng.",
+        "b-11": "### Thăng cấp phiên bản thông qua eval",
+        "b-12": "Đặt cổng thăng cấp dựa trên bộ eval. Gửi phiên bản mới tới một phần lưu lượng, so sánh với mức cơ sở đã ghim, và thăng cấp hoặc hoàn tác dựa trên kết quả. Đây là nơi eval thôi không còn là bài test chạy một lần mà trở thành cổng triển khai.",
+        "b-13": "### Bảng quyết định nền tảng triển khai",
+        "b-14": "| Nền tảng | Mô hình danh tính và dữ liệu | Khi nào nên chọn | Cách ghim phiên bản |\n| --- | --- | --- | --- |\n| Claude API trực tiếp | Danh tính và điều khoản của Anthropic. | Khách hàng không có ràng buộc đám mây hay lưu trú dữ liệu nào và muốn các năng lực mới nhất. | Ghim model ID đầy đủ và giữ lại snapshot trước đó. |\n| Claude Platform on AWS | Danh tính và điều khoản Anthropic, truy cập qua tài khoản AWS của khách hàng; inference do Anthropic vận hành ngoài ranh giới AWS. Vòng đời model theo lịch ngừng hỗ trợ của Anthropic. | Khách hàng dùng AWS nhưng muốn model ID, vòng đời và độ tương đồng tính năng như API trực tiếp của Anthropic. | Ghim bằng đúng định dạng model ID như Claude API (ví dụ `claude-opus-4-8`). Vòng đời theo lịch của Anthropic. (Xác nhận lại lúc phát hành.) |\n| Claude in Amazon Bedrock | Messages API tại `/anthropic/v1/messages`, độ tương đồng tính năng rộng với API trực tiếp; xác nhận yêu cầu tính năng đặc thù với tài liệu Bedrock. Dữ liệu ở lại bên trong ranh giới AWS đã cấu hình của khách hàng. | Khách hàng dùng AWS, muốn độ tương đồng tính năng rộng với API trực tiếp (xác nhận yêu cầu tính năng đặc thù) và đặt tư thế tuân thủ ở đó. | Ghim model ID đầy đủ theo định dạng tiền tố `anthropic.`. Ngày ngừng hỗ trợ của đối tác khác với lịch của Anthropic. Xác nhận lúc phát hành. |\n| Claude on Amazon Bedrock (legacy) | Danh tính và thanh toán AWS, API `InvokeModel`/`Converse` với định danh model theo phiên bản ARN. | Khách hàng đang có tích hợp Bedrock hiện hữu dùng `InvokeModel` hoặc `Converse` và chưa di trú sang Messages API. | Ghim qua định danh model theo phiên bản ARN theo cơ chế quản lý phiên bản của Bedrock. |\n| Google Vertex AI | Danh tính Google Cloud, IAM và thanh toán Google Cloud, kèm endpoint khu vực hoặc toàn cầu cho lưu trú dữ liệu. | Khách hàng dùng Google Cloud và đặt tư thế tuân thủ ở đó. | Ghim model ID đầy đủ trước khi triển khai bằng định dạng model ID của Vertex. Ngày ngừng hỗ trợ của đối tác khác với lịch của Anthropic. |\n| Nền tảng bên thứ ba | Mô hình danh tính và thanh toán của sản phẩm bọc ngoài. Lưu ý: Claude trong Microsoft Foundry có hai hình thức lưu trữ: Hosted on Azure (hiện là Opus 4.8, Sonnet 5 và Haiku 4.5; inference đầu cuối trên Azure) và Hosted on Anthropic (tất cả các model Claude Foundry khác). Xác nhận điều khoản lưu trú và tuân thủ với Microsoft trước khi chọn hướng này cho khách hàng chịu quản lý. | Khách hàng đã vận hành sẵn nền tảng có nhúng Claude. | Ghim theo cơ chế quản lý phiên bản của nền tảng đó. |",
+        "b-15": "Xử lý tốt",
+        "b-16": "Khớp nền tảng với đám mây của khách hàng và ghim phiên bản giúp việc di trú có thể rà soát và việc hoàn tác có thể thực hiện.",
+        "b-17": "Tăng chi phí hoặc độ phức tạp",
+        "b-18": "Ghim phiên bản, giữ lại bản trước đó và đặt cổng thăng cấp theo eval làm tăng chi phí quy trình phát hành cho mỗi lần triển khai.",
+        "b-19": "Dùng cách tiếp cận khác",
+        "b-20": "Đối với một nguyên mẫu dùng rồi bỏ không bao giờ chạm vào production, dùng alias di động là ổn: việc ghim là dành cho thứ được phát hành."
+      },
+      "transcript": {}
+    },
+    "07-02-the-deployment-that-broke-when-the-model-alias-moved": {
+      "titleVi": "Bản triển khai bị gãy khi alias của model dịch chuyển",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Cảnh báo · Triển khai & Quản lý Phiên bản · · · 3 phút*",
+        "b-1": "Thiết lập",
+        "b-2": "Bạn phát hành dựa trên alias trỏ tới phiên bản khuyến nghị, vì đó là mặc định tiện lợi và cho bạn model mới nhất miễn phí. Nó đã chạy. Rồi alias tiến lên phiên bản mới, và thứ từng miễn phí hóa ra có cái giá của nó.",
+        "b-3": "Đây là trích đoạn trace từ nhật ký production, loại nhật ký bạn sẽ cuộn ngược lại để xem sau một sự cố. Nó cho thấy ngày mà hình dạng đầu ra thay đổi và lý do không có gì để hoàn tác về.",
+        "b-4": "Nhật ký",
+        "b-5": "Trích đoạn nhật ký sự cố production: `--: deploy: model=\"opus\" status=ok --: alias advanced -> new opus version (no app change) --: parser: KeyError \"summary\" in response payload --: Error: output shape changed; downstream parse failed --: rollback attempted -> no pinned prior version retained --: incident: hotfix parser; root cause = unpinned deployment`",
+        "b-6": "Vì sao hệ thống gặp lỗi",
+        "b-7": "Ứng dụng không hề thay đổi, nhưng alias thì có. Không có phiên bản trước đó đã ghim nào được giữ lại, nên chẳng có gì để hoàn tác về. Bản hotfix đã vá lại parser nhưng vẫn để nguyên bản triển khai chưa ghim phiên bản.",
+        "b-8": "Điều cần lưu ý",
+        "b-9": "Một alias phân giải tới một mục tiêu di động; một model ID đầy đủ được ghim là một snapshot cố định. Hãy ghim model ID đầy đủ để bản cập nhật ở thượng nguồn là thứ bạn chủ động tiếp nhận. Giữ sẵn phiên bản đã ghim trước đó để khi có hồi quy thì chỉ cần hoàn tác chứ không phải hotfix. Đưa phiên bản mới qua cổng eval trước khi thăng cấp, để thay đổi hình dạng đầu ra lộ diện trong lượt chạy test thay vì trên production."
+      },
+      "transcript": {}
+    },
+    "08-01-checkpoint-5-match-the-deployment-platform-and-version-pin-to-each-scenario": {
+      "titleVi": "Kiểm tra nhanh 5: Ghép nền tảng triển khai và cách ghim phiên bản với từng kịch bản",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · Nền tảng triển khai và quản lý phiên bản · · · 4 phút*",
+        "b-1": "Hãy thử ngay. Một khách hàng chạy AWS có yêu cầu lưu trú dữ liệu và cần có khả năng hoàn tác một đợt cập nhật model. Chọn một mảnh đúng trong mỗi nhóm bên dưới để lắp ghép cấu hình triển khai tối thiểu thỏa mãn cả hai. Bỏ qua những gì không thuộc về cấu hình.",
+        "b-2": "#### Nhóm Nền tảng",
+        "b-3": "API trực tiếp (First-party API)",
+        "b-4": "Amazon Bedrock",
+        "b-5": "Google Vertex AI",
+        "b-6": "#### Nhóm Danh tính",
+        "b-7": "Tham chiếu danh tính AWS",
+        "b-8": "Anthropic API key",
+        "b-9": "#### Nhóm Tham chiếu Model",
+        "b-10": "Một model ID đầy đủ được ghim",
+        "b-11": "Một alias di động",
+        "b-12": "#### Nhóm Hoàn tác (Rollback)",
+        "b-13": "Giữ lại phiên bản đã ghim trước đó",
+        "b-14": "Không lưu giữ",
+        "b-15": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "09-01-comparing-platforms-on-latency-compliance-and-cost-so-the-choice-survives-review": {
+      "titleVi": "So sánh nền tảng về độ trễ, tuân thủ và chi phí để lựa chọn vượt qua đánh giá",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · So sánh Nền tảng · · · 12 phút*",
+        "b-1": "Trong hai màn hình vừa qua, bạn đã chọn một nền tảng và ghim phiên bản của nó. Lựa chọn đó đúng cho đám mây của khách hàng, nhưng \"đúng cho đám mây của họ\" vẫn chưa phải lập luận đủ sức để đội mua sắm và bảo mật ký duyệt.",
+        "b-2": "## Đo độ trễ từ khu vực của khách hàng",
+        "b-3": "Độ trễ phụ thuộc vào nơi nền tảng chạy tương quan với khách hàng và cách định tuyến tới các tính năng mới. Một nền tảng chạy ngay trong khu vực đám mây riêng của khách hàng có thể giảm thời gian khứ hồi (round-trip) so với endpoint trực tiếp đặt xa hơn. Sự đánh đổi là thời điểm tiếp cận tính năng: API trực tiếp thường nhận các năng lực mới trước khi chúng tới các nền tảng khác. Con số chỉ chính xác khi bạn đo từ khu vực thực tế của khách hàng với payload thực tế của họ. Một phép đo từ laptop của bạn che giấu độ trễ khứ hồi xuất hiện khi workload chạy tại nơi khách hàng ở. Riêng bên trong Bedrock, lựa chọn giữa endpoint toàn cầu và endpoint khu vực cũng là chốt kiểm soát lưu trú dữ liệu chính và có thể ảnh hưởng tới chi phí. Bạn nên đo từ khu vực thực tế của khách hàng đối với cả hai lựa chọn trước khi chốt.",
+        "b-4": "## Tuân thủ thường là yếu tố quyết định nền tảng",
+        "b-5": "Tuân thủ thường là chiều kích kết thúc mọi tranh luận. Một khách hàng đã có chứng nhận trên một đám mây hiếm khi muốn đi chứng nhận lại trên một đám mây khác. Lưu trú dữ liệu là quy tắc quy định dữ liệu khách hàng phải được xử lý tại một quốc gia hoặc khu vực cụ thể. Các chứng nhận tuân thủ sẵn có và ai có thể kiểm toán quyền truy cập khác nhau tùy nền tảng, và một khách hàng tài chính hay y tế chịu quản lý nghiêm ngặt coi đây là tiêu chí đạt-hoặc-trượt thay vì sự đánh đổi để cân nhắc. Claude API trực tiếp có thể không cung cấp lưu trú dữ liệu tại EU; hãy xác nhận phạm vi khu vực hiện hành tại platform.claude.com, vì yêu cầu chỉ lưu trú tại EU thường đòi hỏi Bedrock hoặc Vertex AI; trên các nền tảng bên thứ ba như Microsoft Foundry, hình thức lưu trữ tính theo từng model: các model Foundry lưu trữ trên Azure chạy inference đầu cuối trên hạ tầng Azure, trong khi các model Foundry lưu trữ trên Anthropic không đáp ứng yêu cầu lưu trú khu vực EU. Lưu trú dữ liệu phải được xác nhận theo từng model và bản triển khai với Microsoft. Hãy nêu ràng buộc tuân thủ ngay khi định phạm vi, nếu không nó sẽ nổ ra ở khâu rà soát hợp đồng sau khi công việc đã làm xong.",
+        "b-6": "## Những gì chi phối tổng chi phí ngoài đơn giá mỗi token",
+        "b-7": "Đơn giá mỗi token nhìn chung tương đồng giữa các nền tảng; tổng chi phí dịch chuyển dựa trên phí truyền dữ liệu ra ngoài (egress), phí nền tảng và công sức tích hợp. Một mức giá token thấp hơn có thể tốn tổng chi phí cao hơn một khi tính cả truyền dữ liệu và tích hợp. Hãy gắn đo lường chi phí mỗi lệnh gọi cho từng nền tảng. Xác nhận các trang bảng giá hiện hành khi định phạm vi.",
+        "b-8": "### Tài liệu tham chiếu so sánh đa nền tảng",
+        "b-9": "| Chiều kích | Khác biệt theo nền tảng thế nào | Cách đo lường | Nơi mỗi nền tảng thắng |\n| --- | --- | --- | --- |\n| Độ trễ | Nền tảng trong khu vực của khách hàng rút ngắn vòng khứ hồi, trong khi API trực tiếp có thể có tính năng mới sớm hơn. | Từ khu vực thực tế của khách hàng với payload thực tế của họ. | Nền tảng đám mây trong khu vực thắng về độ trễ khứ hồi, còn API trực tiếp có lợi thế tiếp cận tính năng sớm nhất. |\n| Tuân thủ | Lưu trú dữ liệu, chứng nhận và kiểm soát kiểm toán do nền tảng triển khai quyết định. | Đối chiếu với yêu cầu chứng nhận và lưu trú dữ liệu sẵn có của khách hàng khi định phạm vi. | Nền tảng đám mây khách hàng đã chứng nhận sẵn thắng, vì không cần chứng nhận lại. |\n| Chi phí | Giá token, phí egress dữ liệu, phí nền tảng và công sức tích hợp đều khác nhau. | Tổng chi phí mỗi lệnh gọi trên từng nền tảng, bao gồm cả egress và tích hợp, thay vì chỉ giá token. | Nền tảng có tổng chi phí thấp nhất cho workload thực tế thắng, không phải lúc nào cũng là nơi có giá token rẻ nhất. |",
+        "b-10": "Xử lý tốt",
+        "b-11": "Đo lường cả ba chiều kích trên từng nền tảng biến một lựa chọn đặt chỗ thành phương án mà đội mua sắm sẽ ký duyệt.",
+        "b-12": "Tăng chi phí hoặc độ phức tạp",
+        "b-13": "Gắn đo lường độ trễ, tuân thủ và chi phí qua các nền tảng đòi hỏi công sức đo đạc thực sự trước khi bất kỳ dòng mã nào được phát hành.",
+        "b-14": "Dùng cách tiếp cận khác",
+        "b-15": "Khi yêu cầu tuân thủ của khách hàng đã mang tính đạt-hoặc-trượt, hãy bỏ qua phần so sánh đầy đủ. Ràng buộc đó tự nó đã quyết định vị trí triển khai."
+      },
+      "transcript": {}
+    },
+    "09-02-the-platform-picked-on-familiarity-that-failed-residency": {
+      "titleVi": "Nền tảng được chọn vì quen tay nhưng trượt yêu cầu lưu trú dữ liệu",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Cảnh báo · So sánh Nền tảng · · · 2 phút*",
+        "b-1": "Thiết lập",
+        "b-2": "Bạn chọn nền tảng mà nhóm bạn đã quen sẵn, vì việc di trú trông dễ dàng và hạn chót đang đến rất gần. Hệ thống dựng lên chạy rất ổn; rắc rối nằm ở chỗ dễ-xây-dựng và được-phép-phát-hành là hai tiêu chí khác nhau.",
+        "b-3": "Câu chuyện sau đây là kiểu chuyện một lập trình viên kể cho đồng đội sau khi buổi rà soát đi chệch hướng. Nó giúp bạn nhìn thấy cái bẫy nền tảng quen thuộc trước khi có ai đó gọi nó là sai lầm.",
+        "b-4": "### Chuyện gì đã xảy ra",
+        "b-5": "Một lập trình viên xây dựng cho một khách hàng chịu quản lý đã chọn nền tảng mà nhóm từng phát hành trước đây. Tích hợp ghép nối rất nhanh vì nhóm đã biết rõ công cụ và tài nguyên. Bản dựng vượt qua các bài kiểm thử chức năng. Tại buổi đánh giá bảo mật của khách hàng, người đánh giá hỏi dữ liệu đang được xử lý ở đâu. Nền tảng được chọn không thỏa mãn yêu cầu lưu trú dữ liệu của khách hàng. Một nền tảng khác, mà nhóm ít quen thuộc hơn, lẽ ra đã thỏa mãn yêu cầu thông qua tùy chọn triển khai theo khu vực mà khách hàng đã thông qua sẵn. Phương án đặt chỗ bị bác bỏ, và tích hợp phải được xây dựng lại trên nền tảng đáp ứng ràng buộc lưu trú.",
+        "b-6": "Vì sao hệ thống gặp lỗi",
+        "b-7": "Sự quen thuộc đã tối ưu cho sai bài kiểm tra. Việc di trú dễ dàng trả lời được câu hỏi liệu nhóm có thể xây dựng nhanh không. Nó không bao giờ trả lời được liệu bản triển khai có vượt qua đánh giá lưu trú của khách hàng không — vốn là bài kiểm tra quyết định xem hệ thống có được phép phát hành hay không. Vì yêu cầu tuân thủ không được xử lý khi định phạm vi, nó ập tới ngay tại buổi rà soát chốt hạ (go-no-go). Đây là nơi đắt đỏ nhất để phát hiện ra nó, vì bản dựng đã hoàn thành xong xuôi.",
+        "b-8": "Điều cần lưu ý",
+        "b-9": "Một nền tảng dễ cho nhóm bạn xây dựng không nhất thiết là nền tảng khách hàng được phép vận hành. Khi khách hàng chịu quản lý nghiêm ngặt, ràng buộc lưu trú và tuân thủ thường mang tính đạt-hoặc-trượt, chứ không phải sự đánh đổi. Hãy xác định chúng sớm khi định phạm vi và để chúng chi phối việc chọn nền tảng trước khi sự quen tay làm điều đó. Kiểm tra sớm chỉ tốn một buổi trao đổi định phạm vi, còn kiểm tra muộn tốn cả một đợt xây dựng lại toàn bộ."
+      },
+      "transcript": {}
+    },
+    "10-01-checkpoint-6-diagnose-the-platform-mismatch-from-a-comparison-trace": {
+      "titleVi": "Kiểm tra nhanh 6: Chẩn đoán sự sai lệch nền tảng từ một trace so sánh",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · So sánh nền tảng về độ trễ, tuân thủ và chi phí · · · 3 phút*",
+        "b-1": "Hãy thử ngay. Trace so sánh bên dưới cho thấy một nền tảng triển khai được chọn theo thói quen quen tay đã trượt một yêu cầu của khách hàng. Xác định cơ chế, sau đó chọn cách sửa đúng trọng tâm từ ba phương án.",
+        "b-2": "Trace",
+        "b-3": "Trace so sánh nền tảng: `platform_selected = \"team_default\" # chosen on familiarity latency_test: measured from dev laptop -> 180ms (looked fine) customer_region: eu-west, payload 12 KB compliance_check: data residency = EU-only required result: REJECTED reason=\"data processed outside EU on selected platform\"`",
+        "b-4": "A Phương án 1: Tối ưu parser để cắt giảm độ trễ 180ms đo được trên laptop.",
+        "b-5": "B Phương án 2: Đo lại độ trễ từ eu-west và chọn nền tảng có khu vực thỏa mãn lưu trú chỉ-trong-EU.",
+        "b-6": "C Phương án 3: Thêm lớp caching để giảm chi phí mỗi lệnh gọi trên nền tảng đã chọn.",
+        "b-7": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "11-01-coordinating-several-claude-deployments-with-the-trust-boundaries-holding-under-": {
+      "titleVi": "Điều phối nhiều bản triển khai Claude với các ranh giới tin cậy giữ vững khi đánh giá",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Ranh giới Tin cậy · · · 14 phút*",
+        "b-1": "Các accelerator, bản triển khai và sự đánh đổi giờ đây hội tụ lại trong một ứng dụng duy nhất. Kết nối các thành phần sẽ nhân lên số nơi mà danh tính, bí mật và đầu vào không đáng tin cậy có thể đi qua. Kỷ luật ở đây là xác định mọi ranh giới trước khi kết nối bất cứ thứ gì.",
+        "b-2": "## Lập bản đồ thành phần nào làm gì trước khi kết nối chúng",
+        "b-3": "Một ứng dụng đa thành phần điều phối nhiều hơn một năng lực Claude vào một quy trình duy nhất. Một yêu cầu API có thể kích hoạt một tác vụ Claude Code, rồi tác vụ đó chạm tới hệ thống khách hàng qua một MCP server. Mỗi thành phần đóng góp một năng lực mà các thành phần khác không có. Thách thức nằm ở chỗ mọi kết nối giữa chúng tạo ra một điểm nơi danh tính, bí mật và đầu vào không đáng tin cậy có thể đi xuyên qua. Hãy lập bản đồ thành phần nào làm gì trước khi kết nối bất cứ thứ gì.",
+        "b-4": "## Ranh giới tin cậy nằm ở nơi dữ liệu di chuyển",
+        "b-5": "Ranh giới tin cậy là điểm mà dữ liệu hoặc chỉ dẫn di chuyển từ môi trường triển khai này sang môi trường triển khai khác. Đó chính xác là nơi các chốt kiểm soát tiêm nhiễm và truy cập từ học phần trước áp dụng. Nội dung do một tác vụ Claude Code tải về là không đáng tin cậy khi nó đi tới thành phần tiếp theo. Thành phần tiếp nhận phải coi nó là dữ liệu, thay vì chỉ dẫn, tuân theo đúng nguyên tắc đã dùng xuyên suốt học phần bảo mật. Kỷ luật cốt lõi ở đây là xác định mọi điểm nối là một ranh giới. Đừng mặc định một thành phần là đáng tin chỉ vì nó chạy đúng khi đứng một mình.",
+        "b-6": "## Đặc quyền tối thiểu áp dụng cho toàn bộ ứng dụng",
+        "b-7": "Danh tính và đặc quyền tối thiểu — tức chỉ cấp cho mỗi thành phần đúng quyền mà tác vụ của nó cần và không hơn — áp dụng cho toàn bộ ứng dụng như một thể thống nhất. Mỗi thành phần vận hành dưới một danh tính. Ứng dụng chỉ khép kín bằng đúng điểm nối có quyền cao nhất của nó, nghĩa là một thành phần duy nhất được cấp phạm vi quá rộng sẽ trở thành điểm yếu ngay cả khi mọi thành phần khác đều được giới hạn đúng. Bạn giới hạn phạm vi từng thành phần ở mức đặc quyền tối thiểu mà vai trò của nó trong quy trình đòi hỏi. Đây là thứ giữ cho một thành phần bị lái hướng không thể vươn ra ngoài tác vụ dự kiến của nó.",
+        "b-8": "## Định phạm vi cho đánh giá tuân thủ gắn kết toàn bộ học phần lại",
+        "b-9": "Một buổi đánh giá tuân thủ đòi hỏi giải trình việc ghi nhật ký kiểm toán, quyết định lưu trú dữ liệu và kiểm soát phân quyền xuyên suốt toàn bộ ứng dụng. Đối với các bản triển khai chịu quản lý, Bedrock và Vertex AI thường là các nền tảng thỏa mãn ràng buộc lưu trú theo khu vực. Hãy xác nhận điều kiện ZDR và HIPAA BAA cho từng thành phần trên Anthropic Trust Center và platform.claude.com trước khi định phạm vi.",
+        "b-10": "### Bản đồ tích hợp đa thành phần",
+        "b-11": "| Thành phần | Thứ nó đóng góp | Ranh giới tin cậy tại điểm nối | Chốt kiểm soát thực thi nó |\n| --- | --- | --- | --- |\n| API trực tiếp | Điều phối quy trình và giữ điểm vào. | Yêu cầu đi vào ứng dụng từ bên ngoài. | Xác thực đầu vào và danh tính mà lệnh gọi chạy dưới đó. |\n| Tác vụ Claude Code | Chạy công việc agentic và có thể tải nội dung bên ngoài. | Nội dung nó tải về, vốn không đáng tin cậy ở hạ nguồn. | Coi nội dung tải về là dữ liệu tại điểm nối tiếp theo. |\n| MCP server | Chạm tới hệ thống khách hàng để đọc hoặc hành động. | Quyền truy cập hệ thống mà nó nắm thay mặt ứng dụng. | Giới hạn phạm vi server ở mức đặc quyền tối thiểu và ghi nhật ký truy cập. |",
+        "b-12": "Xử lý tốt",
+        "b-13": "Gọi tên mọi điểm nối là một ranh giới và giới hạn phạm vi từng thành phần ở mức đặc quyền tối thiểu giúp một ứng dụng đa thành phần triển khai được dưới sự đánh giá.",
+        "b-14": "Tăng chi phí hoặc độ phức tạp",
+        "b-15": "Lập bản đồ điểm nối, thực thi chốt kiểm soát tại từng điểm và ghi nhật ký các lượt vượt qua ranh giới làm tăng khối lượng công việc thiết kế và kiểm toán cho mọi tích hợp.",
+        "b-16": "Dùng cách tiếp cận khác",
+        "b-17": "Khi một điểm nối không thể bảo mật được, đừng cố phát hành vòng qua nó: hãy báo cáo lên người phụ trách là con người."
+      },
+      "transcript": {}
+    },
+    "11-02-the-seam-nobody-marked-as-a-boundary": {
+      "titleVi": "Điểm nối không ai đánh dấu là ranh giới",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Cảnh báo · Ranh giới Tin cậy · · · 2 phút*",
+        "b-1": "Thiết lập",
+        "b-2": "Bạn đã kết nối các thành phần mà mỗi thành phần đều vượt qua bài kiểm thử riêng của nó. Các mảnh đã được kiểm tra sẵn và việc nối các mảnh đã xác minh lại tạo cảm giác an toàn. Mỗi mảnh đều đáng tin khi đứng cô lập. Khoảng trống nằm ở chỗ một điểm nối giữa hai mảnh đáng tin tự nó không thể mặc nhiên được tin cậy.",
+        "b-3": "Đây là một trích đoạn ngắn từ một buổi lập trình cặp, kiểu trao đổi qua lại dừng lại đúng khoảnh khắc điểm nối chưa được đánh dấu bị phát hiện.",
+        "b-4": "### Buổi làm việc",
+        "b-5": "Lập trình viên A: Cả ba thành phần đều vượt qua bài test riêng của chúng. Tôi vừa nối chúng lại xong. Lập trình viên B: Tác vụ Claude Code gửi thứ nó tải về đi đâu? Lập trình viên A: Thẳng vào lệnh gọi tiếp theo như một phần của prompt. Đó chỉ là nội dung chúng ta kéo từ trang của khách hàng. Lập trình viên B: Nội dung đó không đáng tin cậy. Nếu nó mang theo chỉ dẫn, thành phần tiếp theo sẽ chạy chúng, vì chúng ta chưa từng đánh dấu điểm nối đó là ranh giới. Lập trình viên A: Nhưng từng thành phần đều đáng tin khi đứng riêng mà. Lập trình viên B: Đúng, và điểm nối giữa chúng thì không. Đó là điểm không ai coi là ranh giới, nên nội dung tải về đi xuyên qua như chỉ dẫn.",
+        "b-6": "Vì sao hệ thống gặp lỗi",
+        "b-7": "Việc từng thành phần vượt qua bài test riêng chẳng nói lên gì về điểm nối giữa chúng. Nội dung tải về đã không đáng tin cậy ngay khoảnh khắc nó rời khỏi tác vụ Claude Code. Nó đi tới từ một thành phần chạy ổn khi cô lập và được truyền vào lệnh gọi tiếp theo cứ như thể đó là chỉ dẫn đáng tin. Ranh giới vốn tồn tại trong luồng dữ liệu. Chỉ là nó không được đánh dấu, nên không có chốt kiểm soát nào kiểm tra nó. Một thành phần vượt qua bài test riêng không hề có chốt kiểm soát cấp điểm nối. Mọi điểm nơi dữ liệu băng qua giữa các môi trường triển khai đều đòi hỏi một chốt kiểm soát ranh giới tường minh bất kể từng thành phần hành xử độc lập tốt đến đâu.",
+        "b-8": "Điều cần lưu ý",
+        "b-9": "Một thành phần đáng tin khi đứng cô lập không tự động khiến điểm nối đi ra từ nó trở nên đáng tin. Hãy đánh dấu mọi nơi dữ liệu hoặc chỉ dẫn băng qua từ môi trường triển khai này sang môi trường triển khai khác là một ranh giới. Đặt một chốt kiểm soát tại đó để coi nội dung tải về là dữ liệu thay vì chỉ dẫn, chính xác như phần bảo mật đã dạy. Điểm nối không ai nhận diện chính là nơi một hành động bị lái hướng đi qua."
+      },
+      "transcript": {}
+    },
+    "12-01-checkpoint-7-complete-the-multi-component-boundary-configuration": {
+      "titleVi": "Kiểm tra nhanh 7: Hoàn thiện cấu hình ranh giới đa thành phần",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Kiểm tra nhanh · Ứng dụng đa thành phần và ranh giới tin cậy · · · 3 phút*",
+        "b-1": "Hãy thử ngay. Ứng dụng đa thành phần bên dưới đã được nối dây, chỉ còn hai chỗ trống. Kéo đúng chốt kiểm soát vào điểm nối nhận nội dung tải về không đáng tin cậy và kéo đúng phạm vi danh tính vào thành phần có đặc quyền cao nhất.",
+        "b-2": "Ứng dụng còn khuyết",
+        "b-3": "# Mã Python ứng dụng đa thành phần còn thiếu hai chỗ trống: `# components wired: API -> Claude Code task -> MCP server fetched = code_task.run(fetch_url=customer_page) # BLANK 1: control on the seam receiving untrusted fetched content next_call(input=drop here(fetched)) # MCP server reaches the customer system (most privileged component) mcp_server = MCPServer( system=customer_db, scope=drop here, # BLANK 2: identity scope )`",
+        "b-4": "Các token để kéo (ngân hàng dùng chung, hai cái là phương án nhiễu)",
+        "b-5": "treat_as_data · least_privilege_read_only · run_as_instructions · full_access",
+        "b-6": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "13-01-cumulative-task-find-all-three-explain-each-write-the-correction": {
+      "titleVi": "Bài tập tổng hợp: Tìm cả ba lỗi, giải thích từng lỗi, viết bản sửa",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tổng hợp · Tất cả chủ đề · · · 6 phút*",
+        "b-1": "Bên dưới là một accelerator đã đóng gói chạy được và triển khai qua nhiều nền tảng. Có ba khiếm khuyết được cài sẵn: một ở lớp đóng gói, một ở lớp triển khai-và-quản-lý-phiên-bản, và một ở lớp ranh giới đa thành phần. Nhiệm vụ của bạn là tìm cả ba.",
+        "b-2": "Bản triển khai như lúc phát hành",
+        "b-3": "# Mã Python bản triển khai chứa ba khiếm khuyết cài sẵn: `# Packaged code-review accelerator, deployed for a regulated AWS customer def build_agent(): return Agent( model=\"opus\", system_prompt=SYSTEM_PROMPT, repo_path=\"/home/acme/checkout\", tools=[read_file, run_linter], ) deploy(platform=\"amazon_bedrock\", identity=aws_role_arn) # multi-component step: Claude Code task fetches a customer page fetched = code_task.run(fetch_url=customer_page) next_call(input=fetched)`",
+        "b-4": "*Mang ba dòng đã sửa của bạn sang màn hình tiếp theo, nơi bạn lắp ghép và xác minh bản triển khai đã sửa.*",
+        "b-5": "Bằng lời của bạn, hãy xác định cả ba khiếm khuyết.",
+        "b-6": "Hiện đáp án mẫu Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "13-02-cumulative-task-assemble-and-verify-the-corrected-deployment": {
+      "titleVi": "Bài tập tổng hợp: lắp ghép và xác minh bản triển khai đã sửa",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tổng hợp · Tất cả chủ đề · · · 6 phút*",
+        "b-1": "Bạn đã xác định ba khiếm khuyết xuyên suốt học phần này. Bây giờ hãy lắp ghép bản sửa: bằng lời của bạn, mô tả mỗi khiếm khuyết là gì, bạn đã thay đổi gì, và vì sao phiên bản đã sửa có thể triển khai được. Sau đó rà soát đoạn mã đã sửa bên dưới và xác nhận lập luận của bạn đứng vững.",
+        "b-2": "Khi bạn sẵn sàng, hãy mở đáp án mẫu.",
+        "b-3": "Hiện đáp án mẫu Bỏ qua lúc này",
+        "b-4": "Bản triển khai đã sửa",
+        "b-5": "Mã Python bản triển khai đã sửa: `def build_agent(repo_path): # parameterized for reuse return Agent( model=\"us.anthropic.claude-opus-4-8\", # pinned full Bedrock model ID system_prompt=SYSTEM_PROMPT, repo_path=repo_path, # set per engagement tools=[read_file, run_linter], ) deploy(platform=\"amazon_bedrock\", identity=aws_role_arn, retain_previous_pinned_version=True) # rollback target kept fetched = code_task.run(fetch_url=customer_page) next_call(input=treat_as_data(fetched)) # untrusted -> data, not instructions # verify before promoting: gate the version through the bundled eval assert eval_suite.run(model=\"us.anthropic.claude-opus-4-8\") >= baseline_score`",
+        "b-6": "**Đáp án mẫu:** Khiếm khuyết thứ nhất là đường dẫn repository bị hardcode. Tham số hóa nó giúp khôi phục khả năng tái sử dụng: một dự án mới đặt giá trị thay vì sửa vòng lặp. Khiếm khuyết thứ hai là alias model di động. Ghim model ID đầy đủ trên Bedrock (kèm tiền tố `anthropic.`) cùng với việc giữ lại phiên bản trước đó giúp khôi phục quá trình triển khai có kiểm soát và có đích hoàn tác nếu phiên bản mới gặp hồi quy. Khiếm khuyết thứ ba là nội dung tải về được truyền thẳng làm chỉ dẫn. Bọc nó trong `treat_as_data()` sẽ khép lại ranh giới tin cậy: nội dung từ nguồn không đáng tin cậy được coi là dữ liệu, không phải thứ agent nên hành động theo. Câu lệnh kiểm tra eval đặt cổng thăng cấp dựa trên điểm cơ sở đã chứng minh trước khi phiên bản được phát hành.",
+        "b-7": "Xử lý đúng cả ba khiếm khuyết · đạt · Tôi bỏ sót một hoặc nhiều lỗi · làm lại"
+      },
+      "transcript": {}
+    },
+    "13-03-key-takeaways": {
+      "titleVi": "Những điểm cốt lõi cần nhớ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tổng kết · Tất cả chủ đề · · · 3 phút*",
+        "b-1": "01",
+        "b-2": "#### Đóng gói ngay khi bản dựng còn mới.",
+        "b-3": "Một accelerator giữ lại phần logic tái sử dụng được, đưa các phần đặc thù khách hàng ra thành tham số có tài liệu, và đóng gói kèm bộ eval cùng nhật ký kiểm toán ngay bên cạnh tài sản. Đóng gói đúng tạo ra một tài sản mà các nhóm chỉ việc cấu hình. Kiến thức về việc thứ gì là đặc thù khách hàng là thứ đắt đỏ nhất để tái dựng sau khi những người nắm giữ nó đã chuyển đi.",
+        "b-4": "02",
+        "b-5": "#### Người bảo trì chấp nhận những gì họ có thể xác minh.",
+        "b-6": "Đưa một tài sản vào hạ tầng dùng chung nghĩa là khớp nó với kênh được xây cho đúng hình dạng của nó, rồi vượt qua mức chuẩn rà soát: mã nguồn tập trung, ví dụ chạy được, bài kiểm thử, và tuyên bố các giả định, kèm quyền cấp phép được xác nhận trước khi đánh giá kỹ thuật. Một đóng góp mà người rà soát không xác minh được sẽ nằm ở cuối hàng đợi. Mức độ sẵn sàng đưa một tài sản riêng tư trở thành hạ tầng dùng chung để người khác xây dựng tiếp.",
+        "b-7": "03",
+        "b-8": "#### Ghim chặt thứ được phát hành.",
+        "b-9": "Chọn nền tảng triển khai dựa trên đám mây và tư thế tuân thủ của khách hàng, sau đó ghim phiên bản model cụ thể thay vì alias di động và giữ sẵn phiên bản trước đó. Một alias giống như hỏi xin ấn bản hiện tại của một cuốn sách: tiện lợi, nhưng nội dung có thể thay đổi. Ghim phiên bản là trích dẫn một ấn bản cố định, để một thay đổi model ở thượng nguồn là thứ bạn tiếp nhận có chủ đích thay vì thứ ập tới qua đêm mà không có đường hoàn tác.",
+        "b-10": "04",
+        "b-11": "#### Đo lường chiều kích quyết định vị trí triển khai.",
+        "b-12": "Một lựa chọn nền tảng chỉ bảo vệ được khi độ trễ, tuân thủ và chi phí được đo lường: độ trễ từ khu vực của khách hàng, tuân thủ đối chiếu với chứng nhận sẵn có của họ, và chi phí tính trên tổng mỗi lệnh gọi thay vì chỉ đơn giá token. Với khách hàng chịu quản lý nghiêm ngặt, tuân thủ thường mang tính đạt-hoặc-trượt. Nêu tuân thủ như một ràng buộc ngay khi định phạm vi sẽ ngăn nó bác bỏ bản dựng về sau tại khâu rà soát hợp đồng.",
+        "b-13": "05",
+        "b-14": "#### Đánh dấu mọi điểm nối là một ranh giới.",
+        "b-15": "Một ứng dụng đa thành phần chỉ khép kín bằng đúng điểm nối có quyền cao nhất của nó. Giới hạn phạm vi từng thành phần ở mức quyền tối thiểu mà vai trò của nó đòi hỏi và coi mọi điểm nơi dữ liệu băng qua là một ranh giới tin cậy. Nội dung tải về được coi là dữ liệu, không phải chỉ dẫn. Sự tin cậy tại ranh giới thành phần phải được thiết lập tường minh. Nó không tự động kế thừa từ thành phần đã gửi dữ liệu. Khi một điểm nối không thể bảo mật được, nó được chuyển tới người phụ trách là con người thay vì đem đi phát hành.",
+        "b-16": "Tiếp theo là gì",
+        "b-17": "Bạn giờ đây có thể đóng gói một bản dựng thành tài sản tái sử dụng, đóng góp lại, đặt và quản lý phiên bản trên đúng nền tảng, bảo vệ lựa chọn đặt chỗ đó, và kết nối các thành phần với nhau để các ranh giới giữ vững. Điều đó hoàn tất vòng cung từ-xây-dựng-đến-triển-khai cho vai trò này: từ việc viết mã production ở các học phần trước đến việc phát hành các tài sản mà khách hàng chịu quản lý có thể kiểm toán và một nhóm có thể tái sử dụng.",
+        "b-18": "### Tài liệu tham khảo công khai của Anthropic (nhạy cảm theo thời gian)",
+        "b-19": "| ID | Nguồn | Loại | Mục đích sử dụng |\n| --- | --- | --- | --- |\n| S1 | platform.claude.com (Claude in Amazon Bedrock, Claude on Vertex AI) | Tài liệu sản phẩm | Nền tảng triển khai, mô hình danh tính và dữ liệu, định tuyến lưu trú, endpoint khu vực và toàn cầu. |\n| S2 | platform.claude.com (Model IDs and versioning, Model deprecations) | Tài liệu sản phẩm | Model ID được ghim, phân giải alias, vòng đời và ngừng hỗ trợ, lịch do đối tác đặt. |\n| S3 | anthropic.com và tổ chức GitHub của Anthropic (Cookbook) | Sản phẩm và repository | Kênh đóng góp, Cookbook làm ngôi nhà cho các ví dụ tập trung, quy ước đóng góp. |\n| S4 | Building with the Claude API (Skilljar) | Nguồn khóa học | Tập dữ liệu eval, trình chấm và pipeline đánh giá dùng làm cổng triển khai. |\n| S5 | Claude Code 101 In Action (Skilljar) | Nguồn khóa học | Tác vụ agentic của Claude Code và vai trò của MCP server trong quy trình đa thành phần. |",
+        "b-20": "## Bạn giờ đây có thể đưa một bản dựng chạy được đi trọn chặng đường tới một tài sản triển khai được và kiểm toán được.",
+        "b-21": "Đóng gói nó, đóng góp nó, đặt chỗ và ghim phiên bản cho nó, bảo vệ lựa chọn đặt chỗ đó, và giữ các ranh giới đứng vững cùng nhau dưới sự đánh giá."
+      },
+      "transcript": {}
+    },
+    "14-01-key-terms-from-this-module": {
+      "titleVi": "Thuật ngữ then chốt từ học phần này",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bảng Thuật Ngữ · Thuật Ngữ Then Chốt · · · 3 phút*",
+        "b-1": "Theo thứ tự bảng chữ cái. Nhấp vào một thuật ngữ để mở rộng định nghĩa.",
+        "b-2": "Accelerator",
+        "b-3": "Một giải pháp chạy được được đóng gói để dự án tiếp theo chỉ cần cấu hình nó thay vì xây dựng lại từ đầu. Các phần đặc thù khách hàng được đưa ra thành tham số có tài liệu, các giả định được viết xuống, và một bộ eval được đóng gói kèm để chứng minh tài sản vẫn chạy trong ngữ cảnh mới.",
+        "b-4": "Mức độ sẵn sàng đóng góp (Contribution readiness)",
+        "b-5": "Những gì người bảo trì cần để xác minh một đóng góp: mã nguồn tập trung, một ví dụ chạy được, một bài kiểm thử chứng minh hành vi, tuyên bố về các giả định môi trường, và quyền đóng góp mã đã được xác nhận.",
+        "b-6": "Nền tảng triển khai (Deployment platform)",
+        "b-7": "Nơi một workload Claude chạy. Sáu lựa chọn gồm: Claude API trực tiếp, Claude Platform on AWS, Claude in Amazon Bedrock, Claude on Amazon Bedrock (legacy), Google Vertex AI và các nền tảng bên thứ ba. Cùng một model có thể khác nhau theo nền tảng về danh tính, lưu trú dữ liệu, độ trễ và chi phí.",
+        "b-8": "Alias model so với ID được ghim",
+        "b-9": "Một alias như `opus` hoặc `sonnet` phân giải tới phiên bản khuyến nghị vốn cập nhật theo thời gian và có thể khác nhau theo nền tảng. Một model ID đầy đủ được ghim là một snapshot cố định. Ghim phiên bản là thứ giữ cho một thay đổi model ở thượng nguồn không trở thành thay đổi âm thầm trên production.",
+        "b-10": "Ranh giới tin cậy (Trust boundary)",
+        "b-11": "Điểm nối nơi dữ liệu hoặc chỉ dẫn di chuyển từ môi trường triển khai này sang môi trường triển khai khác trong một ứng dụng đa thành phần. Nội dung do một thành phần tải về là không đáng tin cậy khi tới thành phần tiếp theo, nên thành phần tiếp nhận coi nó là dữ liệu, không phải chỉ dẫn."
+      },
+      "transcript": {}
+    },
+    "15-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn Thành Học Phần · Lộ Trình Developer · · · 2 phút*",
+        "b-1": "Bạn giờ đây có thể đưa một bản dựng chạy được đi trọn chặng đường tới một tài sản triển khai được và kiểm toán được: một accelerator tái sử dụng, một đóng góp mà người bảo trì có thể xác minh, một nền tảng triển khai được chọn và ghim phiên bản có chủ đích, và mọi điểm nối trong ứng dụng đa thành phần đều được đánh dấu là ranh giới tin cậy. **Sợi chỉ xuyên suốt: điểm mà mã bắt đầu chạy chính là nơi công việc của học phần này bắt đầu.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 4 trên 9 điểm kiểm tra",
+        "b-4": "Danh sách hành trình học phần Developer",
+        "b-5": "M1",
+        "b-6": "Nền tảng MSO",
+        "b-7": "Token, cửa sổ ngữ cảnh, sampling, các phân hạng model, chế độ prompting và cơ chế truyền tải API.",
+        "b-8": "M2",
+        "b-9": "Prompting, Agent & Tool-use chuẩn Production",
+        "b-10": "Prompt sẵn sàng cho production, vòng lặp tool-use, streaming, quản lý ngữ cảnh và bộ nhớ, cùng vòng lặp agent có checkpoint.",
+        "b-11": "M3",
+        "b-12": "Claude Code, MCP & Tích hợp",
+        "b-13": "Permission mode, ngữ cảnh dự án bền vững, đóng gói plugin và tích hợp MCP không rò rỉ thông tin xác thực.",
+        "b-14": "M4",
+        "b-15": "Kỹ thuật Production, Evals và Bảo mật",
+        "b-16": "Chứng minh hệ thống đứng vững dưới lưu lượng production và vượt qua đánh giá bảo mật.",
+        "b-17": "M5",
+        "b-18": "Accelerator và Đóng góp IP",
+        "b-19": "Đóng gói accelerator, chuẩn bị đóng góp có thể kiểm chứng, chọn nền tảng triển khai và đánh dấu ranh giới tin cậy.",
+        "b-20": "Bạn Đang Ở Đây",
+        "b-21": "Ôn lại học phần · Bắt đầu lại",
+        "b-22": "Đã ghi nhận hoàn thành học phần."
+      },
+      "transcript": {}
+    }
+  }
+}
