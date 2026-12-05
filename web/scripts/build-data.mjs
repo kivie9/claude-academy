@@ -186,54 +186,7 @@ function splitMarkdownBlocks(mdText) {
   return blocks;
 }
 
-const PLACEHOLDER_RE = /^\*\((?:Nhập bản dịch|Chưa dịch|VI:\s*Chưa dịch)/i;
-
-function extractExistingViFromBilingualMd(biPath) {
-  if (!fs.existsSync(biPath)) return { titleVi: '', bodyVi: [], transcriptVi: [] };
-  const txt = fs.readFileSync(biPath, 'utf8').replace(/\r\n/g, '\n');
-
-  let titleVi = '';
-  const mTitle = txt.match(/^\*\*Tiêu đề \(VI\):\*\*\s*(.+)$/m);
-  if (mTitle && !PLACEHOLDER_RE.test(mTitle[1].trim())) {
-    titleVi = mTitle[1].trim();
-  }
-
-  const bodyVi = [];
-  const bodyMarker = '## Nội dung bài học (Song ngữ EN / VI)';
-  const trMarker = '## Phụ đề / Lời giảng Video';
-  const notesMarker = '## Ghi chú cá nhân';
-
-  const bodyStart = txt.indexOf(bodyMarker);
-  const trStart = txt.indexOf(trMarker);
-  const notesStart = txt.indexOf(notesMarker);
-
-  if (bodyStart !== -1) {
-    const endIdx = trStart !== -1 ? trStart : notesStart !== -1 ? notesStart : txt.length;
-    const chunk = txt.slice(bodyStart + bodyMarker.length, endIdx);
-    const reVi = /^\*\*VI:\*\*\s*(.+)$/gm;
-    let m;
-    while ((m = reVi.exec(chunk)) !== null) {
-      const val = m[1].trim();
-      bodyVi.push(PLACEHOLDER_RE.test(val) ? '' : val);
-    }
-  }
-
-  const transcriptVi = [];
-  if (trStart !== -1) {
-    const endIdx = notesStart !== -1 ? notesStart : txt.length;
-    const chunk = txt.slice(trStart, endIdx);
-    const reTrVi = /^\*\*VI(?:\s*\[[^\]]+\])?:\*\*\s*(.+)$/gm;
-    let m;
-    while ((m = reTrVi.exec(chunk)) !== null) {
-      const val = m[1].trim();
-      transcriptVi.push(PLACEHOLDER_RE.test(val) ? '' : val);
-    }
-  }
-
-  return { titleVi, bodyVi, transcriptVi };
-}
-
-function buildTranscript(les, existingTrVi) {
+function buildTranscript(les) {
   const list = [];
   let idx = 0;
 
@@ -243,7 +196,7 @@ function buildTranscript(les, existingTrVi) {
     const preVi =
       Array.isArray(les.transcript_vi) && typeof les.transcript_vi[idx] === 'string'
         ? les.transcript_vi[idx].trim()
-        : existingTrVi[idx] || '';
+        : '';
     list.push({
       id: `t-${idx}`,
       timestamp: timestamp || undefined,
@@ -293,17 +246,6 @@ function extractHeadings(md) {
   return out;
 }
 
-function writeIfChanged(filePath, content) {
-  const normalized = content.replace(/\r\n/g, '\n');
-  if (fs.existsSync(filePath)) {
-    const prev = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
-    if (prev === normalized) return false;
-  }
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, normalized, 'utf8');
-  return true;
-}
-
 function isStandaloneImageBlock(md) {
   return /^!\[[^\]]*\]\([^\)]+\)$/.test((md || '').trim());
 }
@@ -318,175 +260,6 @@ function isLessonPreTranslated(lesson) {
   const translatedBlocks = translatableBlocks.filter((b) => b.vi && b.vi.trim()).length;
   const translatedTr = lesson.transcript.filter((t) => t.vi && t.vi.trim()).length;
   return (translatedBlocks + translatedTr) / totalItems >= 0.8;
-}
-
-function renderLessonViMarkdown(courseTitleVi, secTitleVi, secIndex, les, normalizedLesson) {
-  const enBase = path.basename(les.en_file || '');
-  const lines = [
-    `# ${secIndex}.${les.index} — ${normalizedLesson.titleVi || normalizedLesson.title}`,
-    '',
-    `- **Khóa học:** ${courseTitleVi} · **Chương ${secIndex}:** ${secTitleVi}`,
-    `- **Link bài học gốc:** ${normalizedLesson.url}`,
-    enBase ? `- **Bản tiếng Anh gốc:** [\`${enBase}\`](./${enBase})` : '',
-    '',
-    '---',
-    '',
-  ].filter((x, i, arr) => !(x === '' && arr[i - 1] === '' && i > 0));
-
-  if (normalizedLesson.academyUpdates.length > 0) {
-    lines.push('> [!IMPORTANT]');
-    lines.push('> **Cập nhật quan trọng từ Claude Academy (`academy.claude.com`):**');
-    normalizedLesson.academyUpdates.forEach((upd, i) => {
-      const viUpd = (normalizedLesson.academyUpdatesVi[i] || upd || '').trim();
-      for (const ln of viUpd.split('\n')) {
-        lines.push(ln.trim() ? `> ${ln}` : '>');
-      }
-    });
-    lines.push('');
-  }
-
-  for (const b of normalizedLesson.blocks) {
-    if (b.type === 'hr') {
-      lines.push('---', '');
-    } else if (b.type === 'code' || isStandaloneImageBlock(b.en)) {
-      lines.push(b.en, '');
-    } else {
-      lines.push((b.vi && b.vi.trim()) ? b.vi : b.en, '');
-    }
-  }
-
-  if (normalizedLesson.transcript.length > 0) {
-    lines.push('---', '', '## Phụ đề / Lời giảng Video', '');
-    for (const t of normalizedLesson.transcript) {
-      const prefix = t.timestamp ? `**[${t.timestamp}]** ` : '';
-      lines.push(`${prefix}${(t.vi && t.vi.trim()) ? t.vi : t.en}`, '');
-    }
-  }
-
-  return lines.join('\n').trimEnd() + '\n';
-}
-
-function renderLessonBilingualMarkdown(courseTitle, secTitle, secIndex, les, normalizedLesson) {
-  const enBase = path.basename(les.en_file || '');
-  const lines = [
-    `# ${secIndex}.${les.index} — ${normalizedLesson.title}`,
-    `**Tiêu đề (VI):** ${normalizedLesson.titleVi || '*(Chưa dịch)*'}`,
-    '',
-    `- **Khóa học:** ${courseTitle} · **Chương ${secIndex}:** ${secTitle}`,
-    `- **Link bài học gốc:** ${normalizedLesson.url}`,
-    enBase ? `- **Bản tiếng Anh nguyên gốc:** [\`${enBase}\`](./${enBase})` : '',
-    '',
-    '---',
-    '',
-  ].filter(Boolean);
-
-  if (normalizedLesson.academyUpdates.length > 0) {
-    lines.push('> [!IMPORTANT]');
-    lines.push('> **Cập nhật quan trọng từ Claude Academy mới (`academy.claude.com`):**');
-    normalizedLesson.academyUpdates.forEach((upd) => {
-      for (const ln of String(upd).split('\n')) {
-        lines.push(ln.trim() ? `> ${ln}` : '>');
-      }
-    });
-    const viUpds = normalizedLesson.academyUpdatesVi
-      .map((u) => (u || '').trim())
-      .filter(Boolean);
-    lines.push('', `**Bản dịch ghi chú cập nhật (VI):** ${viUpds.length ? viUpds.join('\n\n') : '*(Nhập bản dịch tiếng Việt tại đây)*'}`, '');
-  }
-
-  lines.push('## Nội dung bài học (Song ngữ EN / VI)', '');
-
-  for (const b of normalizedLesson.blocks) {
-    if (b.type === 'code' || isStandaloneImageBlock(b.en)) {
-      lines.push(b.en, '');
-    } else if (b.type === 'hr') {
-      lines.push('---', '');
-    } else if (b.type === 'heading') {
-      lines.push(b.en, (b.vi && b.vi.trim()) ? b.vi : '*(VI: Chưa dịch tiêu đề)*', '');
-    } else {
-      const quoted = b.en
-        .split('\n')
-        .map((l) => (l.trim() ? `> ${l}` : '>'))
-        .join('\n');
-      const vi = (b.vi && b.vi.trim()) ? b.vi : '*(Nhập bản dịch tiếng Việt tại đây)*';
-      lines.push('> **EN:**', quoted, '', `**VI:** ${vi}`, '');
-    }
-  }
-
-  if (normalizedLesson.transcript.length > 0) {
-    lines.push('---', '', '## Phụ đề / Lời giảng Video (Transcript Song ngữ EN / VI)', '');
-    for (const t of normalizedLesson.transcript) {
-      const ts = t.timestamp ? ` [${t.timestamp}]` : '';
-      const vi = (t.vi && t.vi.trim()) ? t.vi : '*(Nhập bản dịch tiếng Việt tại đây)*';
-      lines.push(`> **EN${ts}:** ${t.en}`, '', `**VI${ts}:** ${vi}`, '');
-    }
-  }
-
-  return lines.join('\n').trimEnd() + '\n';
-}
-
-function renderCourseOverviewVi(course) {
-  const lines = [
-    `# ${course.titleVi || course.title}`,
-    `**Tên gốc (EN):** ${course.title}`,
-    '',
-    `- **Mã khóa:** ${course.code}`,
-    `- **Link khóa học gốc:** ${course.url}`,
-    `- **Nhóm chủ đề:** ${course.category}`,
-    `- **Nội dung:** **${course.totalSections} chương · ${course.totalLessons} bài học**`,
-    `- **Bản song ngữ:** [\`overview.bilingual.md\`](./overview.bilingual.md)`,
-    '',
-    '---',
-    '',
-  ];
-
-  if (course.taglineVi || course.tagline) {
-    lines.push('## Tóm tắt', '', course.taglineVi || course.tagline, '');
-  }
-
-  const aboutList = course.aboutVi.length ? course.aboutVi : course.about;
-  if (aboutList.length) {
-    lines.push('## Giới thiệu khóa học', '');
-    for (const p of aboutList) lines.push(p, '');
-  }
-
-  const objList = course.learningObjectivesVi.length ? course.learningObjectivesVi : course.learningObjectives;
-  if (objList.length) {
-    lines.push('## Mục tiêu học tập', '');
-    for (const obj of objList) lines.push(`- ${obj}`);
-    lines.push('');
-  }
-
-  const preList = course.prerequisitesVi.length ? course.prerequisitesVi : course.prerequisites;
-  if (preList.length) {
-    lines.push('## Yêu cầu kiến thức', '');
-    for (const pre of preList) lines.push(`- ${pre}`);
-    lines.push('');
-  }
-
-  const audList = course.audienceVi.length ? course.audienceVi : course.audience;
-  if (audList.length) {
-    lines.push('## Đối tượng phù hợp', '');
-    for (const a of audList) lines.push(`- ${a}`);
-    lines.push('');
-  }
-
-  lines.push('## Đề cương chi tiết', '');
-  for (const sec of course.sections) {
-    lines.push(`### Chương ${sec.index}: ${sec.titleVi || sec.title} (${sec.lessonCount} bài)`, '');
-    if (sec.summaryVi || sec.summary) {
-      lines.push(sec.summaryVi || sec.summary, '');
-    }
-    lines.push('| # | Bài học (VI) | Tên gốc (EN) | Tài liệu |');
-    lines.push('|---|---|---|---|');
-    for (const les of sec.lessons) {
-      const viLink = les.viRelPath ? `[\`Đọc tiếng Việt\`](./${les.viRelPath})` : '—';
-      lines.push(`| ${sec.index}.${les.index} | ${les.titleVi || les.title} | ${les.title} | ${viLink} |`);
-    }
-    lines.push('');
-  }
-
-  return lines.join('\n').trimEnd() + '\n';
 }
 
 function main() {
@@ -528,7 +301,7 @@ function main() {
   fs.rmSync(OUT_DATA_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_COURSES_DIR, { recursive: true });
 
-  // Flatten all 29 course directories in catalog order
+  // Flatten all course directories in catalog order
   const flatCourseSpecs = [];
   for (const entry of masterCatalog.entries) {
     if (entry.type === 'course') {
@@ -559,7 +332,6 @@ function main() {
   let totalTranscripts = 0;
   let totalUpdates = 0;
   let totalPreTranslatedLessons = 0;
-  let generatedViFiles = 0;
 
   for (const spec of flatCourseSpecs) {
     const cJsonPath = path.join(spec.courseDir, 'course.json');
@@ -575,7 +347,6 @@ function main() {
 
     const courseTitleVi = (trCourse.titleVi || rawCourse.title_vi || '').trim();
     const normalizedSections = [];
-    const overviewSections = [];
     let courseTranscriptCount = 0;
     let courseUpdatesCount = 0;
     let coursePreTranslatedCount = 0;
@@ -585,7 +356,6 @@ function main() {
       const secTitleVi = (trSec.titleVi || sec.title_vi || '').trim();
       const secSummaryVi = (trSec.summaryVi || sec.summary_vi || '').trim();
       const normalizedLessons = [];
-      const overviewLessons = [];
 
       for (const les of sec.lessons || []) {
         totalLessons++;
@@ -594,30 +364,21 @@ function main() {
         const lessonSlug = `${sPad}-${lPad}-${les.slug || 'lesson'}`;
         const trLes = trLessons[lessonSlug] || null;
 
-        const biFilePath = les.bilingual_file ? path.join(spec.courseDir, les.bilingual_file) : '';
-        const existingVi = extractExistingViFromBilingualMd(biFilePath);
-
         const youtubeId = extractYoutubeId(les.video_url, les.markdown_en);
         const cleanedMd = cleanMarkdownForReader(les.markdown_en || '', Boolean(youtubeId));
         const blocks = splitMarkdownBlocks(cleanedMd);
 
-        // Apply translations from translations.vi.json (primary) or existing .bilingual.md
-        let viNonCodeIdx = 0;
+        // Apply translations from translations.vi.json
         for (const blk of blocks) {
           if (blk.type === 'heading' || blk.type === 'prose') {
             const fromTr = trLes?.blocks?.[blk.id];
             if (typeof fromTr === 'string' && fromTr.trim()) {
               blk.vi = fromTr.trim();
-            } else if (blk.type === 'prose' && existingVi.bodyVi[viNonCodeIdx]) {
-              blk.vi = existingVi.bodyVi[viNonCodeIdx];
             }
-          }
-          if (blk.type === 'prose') {
-            viNonCodeIdx++;
           }
         }
 
-        const transcript = buildTranscript(les, existingVi.transcriptVi);
+        const transcript = buildTranscript(les);
         if (trLes?.transcript) {
           for (const trItem of transcript) {
             const fromTr = trLes.transcript[trItem.id];
@@ -627,7 +388,7 @@ function main() {
           }
         }
 
-        if (transcript.length > 0 || les.srt_file) {
+        if (transcript.length > 0) {
           courseTranscriptCount++;
           totalTranscripts++;
         }
@@ -658,7 +419,7 @@ function main() {
           sectionTitleVi: secTitleVi,
           slug: lessonSlug,
           title: les.title,
-          titleVi: (trLes?.titleVi || les.title_vi || existingVi.titleVi || '').trim(),
+          titleVi: (trLes?.titleVi || les.title_vi || '').trim(),
           url: les.academy_url || les.url || '',
           skilljarUrl: les.url || '',
           isQuiz: Boolean(les.is_quiz),
@@ -676,45 +437,7 @@ function main() {
           totalPreTranslatedLessons++;
         }
 
-        // Write standalone .vi.md and updated .bilingual.md when lesson translation exists
-        let viRelPath = '';
-        if (
-          trLes &&
-          les.en_file &&
-          (normalizedLesson.titleVi ||
-            blocks.some((b) => (b.type === 'prose' || b.type === 'heading') && b.vi) ||
-            transcript.some((t) => t.vi))
-        ) {
-          viRelPath = les.en_file.replace(/\.en\.md$/i, '.vi.md');
-          const viFullPath = path.join(spec.courseDir, viRelPath);
-          const viContent = renderLessonViMarkdown(
-            courseTitleVi || rawCourse.title,
-            secTitleVi || sec.title,
-            sec.index,
-            les,
-            normalizedLesson
-          );
-          if (writeIfChanged(viFullPath, viContent)) generatedViFiles++;
-
-          if (biFilePath) {
-            const biContent = renderLessonBilingualMarkdown(
-              rawCourse.title,
-              sec.title,
-              sec.index,
-              les,
-              normalizedLesson
-            );
-            writeIfChanged(biFilePath, biContent);
-          }
-        }
-
         normalizedLessons.push(normalizedLesson);
-        overviewLessons.push({
-          index: les.index,
-          title: les.title,
-          titleVi: normalizedLesson.titleVi,
-          viRelPath,
-        });
 
         searchIndex.push({
           courseId: spec.courseId,
@@ -750,15 +473,6 @@ function main() {
         summaryVi: secSummaryVi,
         lessonCount: normalizedLessons.length,
         lessons: normalizedLessons,
-      });
-      overviewSections.push({
-        index: sec.index,
-        title: sec.title,
-        titleVi: secTitleVi,
-        summary: sec.summary || '',
-        summaryVi: secSummaryVi,
-        lessonCount: normalizedLessons.length,
-        lessons: overviewLessons,
       });
     }
 
@@ -811,14 +525,6 @@ function main() {
       firstLessonSlug,
       sections: normalizedSections,
     };
-
-    if (courseTitleVi) {
-      const overviewViContent = renderCourseOverviewVi({
-        ...normalizedCourse,
-        sections: overviewSections,
-      });
-      writeIfChanged(path.join(spec.courseDir, 'overview.vi.md'), overviewViContent);
-    }
 
     fs.writeFileSync(
       path.join(OUT_COURSES_DIR, `${spec.courseId}.json`),
@@ -922,7 +628,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DATA_DIR, 'updates-index.json'), JSON.stringify(updatesIndex), 'utf8');
 
   console.log(
-    `[build-data] Compiled ${catalogCourses.length} courses, ${totalLessons} lessons (${totalPreTranslatedLessons} pre-translated VI), ${totalTranscripts} transcript-enabled lessons, ${totalUpdates} SDK/model update callouts; wrote ${generatedViFiles} .vi.md files.`
+    `[build-data] Compiled ${catalogCourses.length} courses, ${totalLessons} lessons (${totalPreTranslatedLessons} pre-translated VI), ${totalTranscripts} transcript-enabled lessons, ${totalUpdates} SDK/model update callouts.`
   );
 }
 

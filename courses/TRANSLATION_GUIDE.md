@@ -4,12 +4,27 @@ Tài liệu này chuẩn hóa quy trình, prompt mẫu, cấu trúc dữ liệu,
 
 ---
 
-## 1. Cấu trúc `courses/<courseId>/translations.vi.json`
+## 1. Cấu trúc thư mục & dữ liệu JSON song song
 
-Mỗi khóa học dùng một file nguồn dịch duy nhất `translations.vi.json` đặt ngay trong thư mục khóa học (`courses/<courseId>/translations.vi.json`). Khi chạy `pnpm --dir web run build`, script `web/scripts/build-data.mjs` sẽ đọc file này để tự động sinh:
-- `overview.vi.md`
-- `sections/<chương>/<bài>.vi.md` và cập nhật `<bài>.bilingual.md`
-- Dữ liệu JSON cho web (`web/public/data/courses/<courseId>.json`)
+Kho `courses/` lưu trữ **thuần JSON song song** (Single Source of Truth) với cấu trúc gọn nhẹ:
+
+```text
+courses/
+├── catalog.json                  # Danh mục tổng 80 khóa học
+├── taxonomy.json                 # Chứng chỉ & Vai trò
+├── README.md / TRANSLATION_GUIDE.md / ...
+└── <courseId>/
+    ├── course.json               # Nguồn gốc tiếng Anh (metadata, markdown_en, transcript_en, academy_updates)
+    ├── translations.vi.json      # Nguồn dịch tiếng Việt song song theo block ID (b-0, b-1, t-0, ...)
+    └── transcripts/*.en.srt      # (Tùy chọn, chỉ có ở các khóa video Skilljar cũ)
+```
+
+> [!NOTE]
+> - Repo **không lưu và không tự sinh** các file Markdown bài học (`*.en.md`, `*.vi.md`, `*.bilingual.md`, `overview.*.md`, `syllabus.md`, `sections/*/README.md`).
+> - Mọi dữ liệu web (`web/public/data/courses/<courseId>.json`, `catalog.json`, `search-index.json`, `updates-index.json`) được `web/scripts/build-data.mjs` biên dịch trực tiếp từ cặp `course.json` + `translations.vi.json` khi chạy `pnpm --dir web run dev` hoặc `build` (thư mục `web/public/data/` nằm trong `.gitignore`, không commit).
+> - Tính năng tải `.bilingual.md` trên web được tạo động ngay trên trình duyệt từ JSON.
+
+### Schema `courses/<courseId>/translations.vi.json`
 
 ```json
 {
@@ -51,7 +66,7 @@ Bạn là biên dịch viên kỹ thuật chuyên dịch tài liệu đào tạo
 === 1. PHẠM VI & NGUYÊN TẮC TIẾT KIỆM QUOTA ===
 - Chỉ dịch các khóa được yêu cầu (ví dụ: P04 -> P06).
 - Làm TUẦN TỰ từng khóa, KHÔNG chạy song song, KHÔNG gọi subagent để tiết kiệm quota.
-- Dùng công cụ sẵn có trong repo (không đọc thẳng file khổng lồ, không sửa tay .vi.md hay .bilingual.md):
+- Dùng công cụ sẵn có trong repo (chỉ làm việc trên JSON qua script, không đọc thẳng file khổng lồ, không tạo hay sửa file `.en.md` / `.vi.md` / `.bilingual.md` vì repo đã dùng thuần JSON song song):
   1. Nếu khóa mới chưa tách dòng danh sách: chạy `node web/scripts/normalize-partner-lists.mjs` và `pnpm --dir web run build` trước (P01–P51 hiện đã chuẩn hóa sẵn).
   2. Tách từng mẻ nhỏ 4–6 bài (~10k–15k ký tự/mẻ) bằng:
      `node web/scripts/translation-helper.mjs extract <courseId> --lessons <slug1,slug2,...> --out <scratch>/extract.json`
@@ -61,7 +76,7 @@ Bạn là biên dịch viên kỹ thuật chuyên dịch tài liệu đào tạo
   5. Sau khi xong toàn bộ bài của một khóa, chạy:
      `node web/scripts/translation-helper.mjs validate <courseId>`
      Bắt buộc đạt **0 errors, 0 warnings** rồi mới chuyển sang khóa tiếp theo.
-  6. Sau khi xong đợt, chạy `pnpm --dir web run build` để tự động sinh `.vi.md`, cập nhật `.bilingual.md`, `overview.vi.md` và dữ liệu web (`tsc` 0 lỗi, số bài `pre-translated VI` tăng đúng bằng số bài mới dịch).
+  6. Sau khi xong đợt, chạy `pnpm --dir web run build` để biên dịch dữ liệu JSON vào `web/public/data/` và build web (`tsc` 0 lỗi, số bài `pre-translated VI` tăng đúng bằng số bài mới dịch, và không phát sinh file `.md` trong `courses/`).
 
 === 2. CẤU TRÚC & QUY TẮC ĐỊNH DẠNG (BẮT BUỘC) ===
 1. Đầu vào/đầu ra dùng đúng schema `translations.vi.json`:
@@ -116,7 +131,7 @@ Bạn là biên dịch viên kỹ thuật chuyên dịch tài liệu đào tạo
 === 4. KIỂM TRA TRƯỚC KHI KẾT THÚC ===
 - `translation-helper.mjs validate <courseId>`: 0 errors, 0 warnings.
 - `pnpm --dir web run build`: exit code 0, kiểm tra lại số `pre-translated VI` tăng đúng số bài vừa dịch.
-- Kiểm tra nhanh 1 file `.bilingual.md` tiêu biểu có danh sách bullet để chắc chắn từng mục đã tách block riêng và không bị lỗi định dạng.
+- Kiểm tra nhanh 1 bài tiêu biểu có danh sách bullet trong `web/public/data/courses/<courseId>.json` (hoặc `translations.vi.json`) để chắc chắn từng mục đã tách block `b-*` riêng và không bị lỗi định dạng (`• 1.`).
 ```
 
 ---
@@ -136,6 +151,6 @@ node web/scripts/translation-helper.mjs merge P04-workflow-integration-solution-
 # 3. Kiểm tra 100% key, heading, URL, inline code
 node web/scripts/translation-helper.mjs validate P04-workflow-integration-solution-design
 
-# 4. Biên dịch ra .vi.md, .bilingual.md và dữ liệu web
+# 4. Biên dịch dữ liệu JSON và build web
 pnpm --dir web run build
 ```

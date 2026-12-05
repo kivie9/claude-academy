@@ -189,7 +189,6 @@ function main() {
   const stats = {
     coursesUpdated: 0,
     lessonsUpdated: 0,
-    enFilesUpdated: 0,
     trFilesUpdated: 0,
     splitLists: 0,
     splitItems: 0,
@@ -283,25 +282,6 @@ function main() {
         }
 
         les.markdown_en = newMd;
-
-        if (les.en_file) {
-          const enPath = path.join(courseDir, les.en_file);
-          if (fs.existsSync(enPath)) {
-            const enRaw = fs.readFileSync(enPath, 'utf8').replace(/\r\n/g, '\n');
-            const sepIdx = enRaw.indexOf('\n---\n');
-            if (sepIdx !== -1) {
-              const header = enRaw.slice(0, sepIdx + 5);
-              const body = enRaw.slice(sepIdx + 5);
-              const dummyStats = { cleanedDigits: 0, splitLists: 0, splitItems: 0 };
-              const newBody = normalizePartnerMarkdown(body, dummyStats);
-              const updatedEn = header + newBody;
-              if (updatedEn !== enRaw) {
-                fs.writeFileSync(enPath, updatedEn, 'utf8');
-                stats.enFilesUpdated++;
-              }
-            }
-          }
-        }
       }
     }
 

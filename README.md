@@ -20,8 +20,8 @@ Nền tảng web tự học song ngữ Anh – Việt tổng hợp trọn bộ *
 
 ```text
 claude-academy/
-├── courses/          # Nội dung gốc 29 khóa học, đề cương, transcript & catalog.json
-│   ├── README.md     # Danh mục chi tiết 29 khóa học & cấu trúc bài giảng
+├── courses/          # Dữ liệu gốc 80 khóa học (course.json, translations.vi.json, catalog.json, taxonomy.json)
+│   ├── README.md     # Danh mục chi tiết 80 khóa học & cấu trúc dữ liệu
 │   └── SYNTHESIS_AND_UPDATES.md
 ├── web/              # Ứng dụng web React + Vite
 │   ├── scripts/      # build-data.mjs sinh JSON vào web/public/data/ trước khi build
