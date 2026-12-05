@@ -1,0 +1,26 @@
+{
+  "course": {
+    "titleVi": "Claude Partner Network Connect: Tập 06",
+    "taglineVi": "Gặp gỡ đội ngũ Partner Success mới của Anthropic và tham quan Cổng thông tin Đối tác (Partner Portal) phiên bản làm mới đã chính thức hoạt động. Cùng các cập nhật về Claude Marketplace, quan hệ đối tác với Salesforce và chương trình đào tạo đối tác.",
+    "aboutVi": [],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-claude-partner-network-connect-episode-06": {
+      "titleVi": "Claude Partner Network Connect: Tập 06",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Gặp gỡ đội ngũ Partner Success mới của Anthropic và tham quan Cổng thông tin Đối tác (Partner Portal) phiên bản làm mới đã chính thức hoạt động. Cùng các cập nhật về Claude Marketplace, quan hệ đối tác với Salesforce và chương trình đào tạo đối tác."
+      },
+      "transcript": {}
+    }
+  }
+}
