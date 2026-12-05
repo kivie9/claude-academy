@@ -1,0 +1,26 @@
+{
+  "course": {
+    "titleVi": "Claude Partner Network Connect: Tập 01",
+    "taglineVi": "Buổi phát sóng đầu tiên. Tin tức sản phẩm tháng 5, cập nhật chứng chỉ và Anthropic Partner Academy mới.",
+    "aboutVi": [],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-claude-partner-network-connect-episode-01": {
+      "titleVi": "Claude Partner Network Connect: Tập 01",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Buổi phát sóng đầu tiên. Tin tức sản phẩm tháng 5, cập nhật chứng chỉ và Anthropic Partner Academy mới."
+      },
+      "transcript": {}
+    }
+  }
+}
