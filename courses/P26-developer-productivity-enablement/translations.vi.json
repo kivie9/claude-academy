@@ -1,0 +1,252 @@
+{
+  "course": {
+    "titleVi": "Nâng cao Năng lực Đội ngũ & Năng suất Vận hành",
+    "taglineVi": "Học cách trao quyền cho một đội ngũ tiếp nhận hệ thống Claude đang chạy thực tế và vận hành nó mà không phải phụ thuộc vào bạn.",
+    "aboutVi": [
+      "Thiết kế, tích hợp và quản trị một triển khai Claude là một việc; giúp cả một đội ngũ tiếp nhận và sử dụng nó hiệu quả lại là việc khác. Học phần này xoay quanh đội ngũ đứng quanh hệ thống đang chạy: giúp mọi người làm chủ Claude và duy trì năng suất khi hệ thống đã vận hành. Học phần giả định hệ thống đã được xây dựng xong và đặt câu hỏi làm thế nào để đội ngũ áp dụng tốt và giữ hệ thống khỏe mạnh mà không phải kéo Kiến trúc sư vào từng sự cố nhỏ.",
+      "Mục tiêu học tập: Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "prerequisitesVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Các học phần khóa học",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Kiến trúc sư",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-orientation-what-you-will-be-able-to-do-by-the-end": {
+      "titleVi": "Định hướng: những gì bạn sẽ làm được sau học phần",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Học phần · Định hướng",
+        "b-1": "Bốn học phần đầu đã biến bạn thành một Kiến trúc sư có thể đưa một triển khai đi từ câu nói đầu tiên của bên liên quan qua thiết kế, tích hợp, quản trị đến bàn giao. Học phần này nói về đội ngũ xung quanh triển khai đó: giúp mọi người làm việc năng suất với Claude và duy trì năng suất đó khi hệ thống đã đi vào vận hành thực tế.",
+        "b-2": "Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-3": "- Cấu hình bộ công cụ và môi trường Claude cho một đội ngũ, bao gồm cấu hình dùng chung, pattern triển khai mở rộng (rollout), chiến lược phân phối Skills và các kiểm soát chi tiêu thuộc về khâu thiết lập đội ngũ.",
+        "b-4": "- Cải thiện quy trình làm việc của lập trình viên với công cụ AI và định nghĩa kỷ luật rà soát giúp giữ cho sản phẩm do AI tạo ra luôn đáng tin cậy trước khi lên production.",
+        "b-5": "- Hỗ trợ gỡ lỗi và xử lý sự cố vận hành bằng cách kết nối các triệu chứng với nguyên nhân kiến trúc và dẫn dắt đội ngũ tiến tới tự chủ vận hành.",
+        "b-6": "Học phần này nói về trao quyền năng lực (enablement)",
+        "b-7": "Mọi học phần trước dạy bạn cách xây dựng và cấu hình Claude. Học phần này giả định hệ thống đã dựng xong và hỏi: làm sao để đội ngũ tiếp nhận tốt, và làm sao hệ thống giữ được sự khỏe mạnh mà không phải kéo bạn vào từng sự cố? **Thiết lập đội ngũ** giúp đội ngũ có đúng môi trường, tài sản tái sử dụng và tư thế chi tiêu trước khi bất kỳ ai đăng nhập. **Quy trình lập trình viên** nâng chuẩn cách đội ngũ làm việc hàng ngày mà không hạ chuẩn chất lượng, và **hỗ trợ vận hành** là những gì bạn làm khi đội ngũ gặp tình huống ngoài dự kiến bên trong hệ thống.",
+        "b-8": "Các chủ đề này xây dựng chồng lên nhau. Những skill bạn phân phối ở khâu thiết lập chính là tài sản mà quy trình lập trình viên dựa vào; kỷ luật rà soát bạn thiết lập cho các quy trình đó là thứ mà một sự cố vận hành sẽ thử lửa dưới áp lực. Ba phần chạy theo đúng trình tự: thiết lập môi trường, nâng cấp quy trình hàng ngày và giữ hệ thống khỏe mạnh.",
+        "b-9": "Tuyên bố miễn trừ / Lưu ý cho Nội dung Giáo dục",
+        "b-10": "Chúng tôi xây dựng khóa học Kiến trúc sư Học phần 5: Nâng cao Năng lực Đội ngũ và Năng suất Vận hành này để giúp bạn giải quyết công việc thực tế với Claude. Hãy xem đây là nội dung mang tính giáo dục. Nội dung không cấu thành tư vấn pháp lý, tài chính hay chuyên môn khác, vì vậy hãy điều chỉnh những gì bạn học cho phù hợp với hoàn cảnh của riêng mình. Sản phẩm và dịch vụ của chúng tôi phát triển nhanh chóng, nên một số nội dung có thể chứa sai sót hoặc đã lỗi thời; hãy nhớ kiểm tra lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản dùng trong khóa học chỉ mang tính minh họa và thường là hư cấu. Nếu tài liệu khóa học nhắc đến một công ty hoặc sản phẩm nào đó, điều đó không có nghĩa Anthropic chứng thực họ, họ chứng thực Anthropic, hay chúng tôi có quan hệ liên kết. Ngoài ra xin lưu ý việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu của chúng tôi; nếu có bất kỳ nội dung nào trong khóa học xung đột với chúng, các văn bản đó sẽ có giá trị áp dụng."
+      },
+      "transcript": {}
+    },
+    "01-02-configuring-claude-tooling-and-environments-for-teams": {
+      "titleVi": "Cấu hình bộ công cụ và môi trường Claude cho đội ngũ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Thiết lập Đội ngũ",
+        "b-1": "Bạn có thể cấu hình Claude cho riêng mình trong vài phút; tuy nhiên, cấu hình cho cả một đội ngũ là chuyện khác hẳn. Khi cấu hình cho đội ngũ, cần có các thiết lập mặc định dùng chung để mọi người xuất phát từ cùng một nền tảng, các tài sản tái sử dụng có thể cập nhật và thu hồi tập trung, cùng mức chi tiêu được kiểm soát trong giới hạn khi mức sử dụng mở rộng ra hàng chục người. Màn hình này bao quát bốn quyết định thiết lập đội ngũ mà Kiến trúc sư làm chủ: môi trường, triển khai mở rộng, phân phối skills và chi tiêu, cùng thất bại xảy ra nếu bỏ sót một trong các bước đó.",
+        "b-2": "Triển khai môi trường dưới dạng cấu hình dùng chung",
+        "b-3": "Môi trường đội ngũ là một cấu hình dùng chung: một đường cơ sở mà mọi lập trình viên cùng xuất phát thay vì một mớ thiết lập cá nhân rời rạc. Với Claude Code, điều đó có nghĩa đội ngũ thống nhất một đường cơ sở cấp dự án: một tệp CLAUDE.md dùng chung, một bộ tool và MCP server đã thống nhất, và một tư thế phân quyền, để mọi người bắt đầu từ cùng một chỗ thay vì tự mày mò cài đặt chắp vá rồi trôi lệch khỏi nhau. Đường cơ sở đó là thứ bạn có thể rà soát, quản lý phiên bản và cải tiến một lần cho tất cả mọi người.",
+        "b-4": "Triển khai qua các hạt nhân tiên phong (champions), rồi nhân rộng theo từng đợt",
+        "b-5": "Việc áp dụng theo đội ngũ hiếm khi thành công nếu bật công tắc đồng loạt cho toàn công ty cùng lúc. Pattern hiệu quả nhất là chọn ra một người tiên phong (champion) ở mỗi phòng ban hoặc nhóm được cấp quyền trước, chứng minh quy trình trong thực tế, rồi nhân rộng từng đợt một. Người tiên phong hấp thụ các va vấp ban đầu, xây dựng ví dụ tại chỗ và trở thành tuyến hỗ trợ đầu tiên để Kiến trúc sư không phải là người duy nhất trả lời câu hỏi cho cả đội ngũ.",
+        "b-6": "Ví dụ minh họa",
+        "b-7": "Một tổ chức kỹ thuật 200 người muốn triển khai Claude Code qua bốn phòng ban. Thay vì bật cả bốn cùng lúc, Kiến trúc sư bật cho một người tiên phong ở mỗi phòng ban, cho họ hai tuần để chuyển đổi một quy trình thực tế (vd. hỗ trợ rà soát mã, bước sinh test), và để mỗi người tiên phong tổ chức một buổi 45 phút cho nhóm đầu tiên gồm năm đồng nghiệp. Đến lúc triển khai diện rộng, mọi phòng ban đều đã có ví dụ chạy thật, một chuyên gia tại chỗ và một tệp CLAUDE.md dùng chung đã được tinh chỉnh. Nếu làm bằng một email gửi hàng loạt, kết quả sẽ là một cơn bão prompt lúng túng ban đầu và thậm chí là âm thầm quay lại thói quen cũ.",
+        "b-8": "Phân phối Skills: phiên bản quy mô đội ngũ của tái sử dụng",
+        "b-9": "Chúng ta đã biết các gói skill là những quy trình lặp lại được xuất hiện dưới dạng đơn vị có quản lý phiên bản và tái sử dụng. Ở quy mô đội ngũ, câu hỏi kiến trúc là: bạn nên phân phối một skill tới toàn bộ đội ngũ bằng cách nào? Hãy cân nhắc cách tạo, quản lý phiên bản và phát hành để đội ngũ truy cập được, cách cấp và thu hồi quyền, và cách rollback nếu một skill hành xử sai. Có bốn cách chính để phân phối skills cho đội ngũ, và cơ chế bạn chọn phụ thuộc vào công cụ đó là gì, ai dùng nó và ai có quyền quản trị nó.",
+        "b-10": "Có bốn cách triển khai một Skill tới đội ngũ, khác nhau ở việc ai truy cập được và bạn giữ lại bao nhiêu quyền kiểm soát. Một Skill do chủ sở hữu cấp phát, tải lên tại Organization settings > Skills, sẽ khả dụng cho mọi người trong tổ chức cùng lúc. Đây là con đường đơn giản nhất khi một năng lực thực sự cần đến tay tất cả thành viên. Khi một Skill chỉ nên đến tay một số thành viên chọn lọc, bạn đóng gói một hoặc nhiều Skill vào một plugin và gán plugin đó cho một nhóm. Chỉ thành viên của nhóm đó mới truy cập được các skill ấy. Plugins cũng là nơi đặt cơ chế phân phối được quản trị: tùy chọn cài đặt như bắt buộc, cài mặc định, khả dụng hoặc không khả dụng, nhắm mục tiêu theo nhóm và cập nhật có kiểm soát phiên bản từ kho lưu trữ kết nối sẵn. Cơ chế thứ ba là Claude Code project Skills: các tạo tác trên hệ thống tệp nằm trong kho lưu trữ dự án (.claude/skills/), nên chúng đi theo phiên bản của kho lưu trữ và giới hạn trong các dự án mang chúng. Cơ chế thứ tư là API Skills, được gọi theo lập trình bởi chính sản phẩm của đối tác. Cấu hình Claude Code quản lý tập trung là một kênh hoàn toàn tách biệt: cài đặt do server quản lý được phân phối từ máy chủ Anthropic khi người dùng xác thực và làm mới theo chu kỳ hỏi thăm mỗi giờ—đó là cơ chế cài đặt, không phải đường dẫn phân phối Skills.",
+        "b-11": "Các cơ chế phân phối Skill",
+        "b-12": "| Cơ chế phân phối | Tốt nhất khi | Quản trị và rollback |\n| --- | --- | --- |\n| Skill cấp phát theo tổ chức (Organization settings › Skills) | Một năng lực cần đến tay tất cả mọi người trong tổ chức. | Chủ sở hữu quản lý tính khả dụng và gỡ bỏ trên toàn tổ chức; người dùng có thể tắt từng skill nhưng không thể xóa chúng. Không có ghim phiên bản hay rollback gốc; cập nhật đòi hỏi tải lên lại thủ công. |\n| Plugin gán cho một nhóm / tổ chức | Một quy trình hoặc bộ tool cần đến tay các đội ngũ cụ thể, hoặc cần triển khai có quản trị. | Nhắm mục tiêu theo nhóm, tùy chọn cài đặt kiểm soát việc plugin là bắt buộc, cài mặc định hay khả dụng cho người dùng (nhãn chính xác theo giao diện quản trị hiện hành, bài hỗ trợ 13837433), và cập nhật có kiểm soát phiên bản từ repo kết nối. Lựa chọn quản trị mạnh nhất cho phân phối theo nhóm. Đây không phải cơ chế duy nhất có đường quay lại phiên bản trước: API Skills hỗ trợ ghim phiên bản tường minh, và Claude Code project Skills rollback cùng kho lưu trữ chứa chúng. |\n| Claude Code project Skill | Một công cụ hoặc quy ước mà một đội ngũ chia sẻ xuyên suốt các dự án của mình. | Tạo tác hệ thống tệp nằm trong kho lưu trữ dự án (.claude/skills/), quản lý phiên bản theo kho lưu trữ và giới hạn trong các dự án mang chúng. |\n| API Skill (Messages API container) | Một năng lực được gọi có lập trình bởi chính sản phẩm của đối tác. | Được quản trị trong hệ thống gọi; hỗ trợ ghim phiên bản tường minh; tái sử dụng là máy-với-máy thay vì hướng tới con người. |",
+        "b-13": "Đóng gói một quy trình đội ngũ thành skill phân phối được là cách biến một thực hành tốt tại chỗ thành tiêu chuẩn chung của đội ngũ. Quy trình di chuyển như một tạo tác được quản trị thống nhất thay vì bí quyết truyền miệng, và các bản cập nhật lan tỏa qua quản lý phiên bản thay vì phải giải thích lại từ đầu.",
+        "b-14": "Thiết lập tư thế chi tiêu trước hóa đơn đầu tiên",
+        "b-15": "Thiết lập đội ngũ cũng bao gồm các rào chắn chi phí. Quản trị viên nên thiết lập chúng có chủ đích thay vì kế thừa mặc định: model mặc định (mỗi phiên bắt đầu bằng model nào), danh sách cho phép và hạn chế model (đội ngũ được phép chuyển sang model nào), hướng dẫn mức độ nỗ lực (model suy luận sâu đến đâu cho một tác vụ), và giới hạn chi tiêu, tốc độ cùng giới hạn theo từng người dùng để giữ mức tiêu thụ trong tầm kiểm soát. Học phần 2 đã chỉ ra rằng bỏ mặc lựa chọn model có thể âm thầm đẩy công việc sang bậc đắt đỏ hơn mức tác vụ đòi hỏi. Ở quy mô đội ngũ, lựa chọn đó nhân lên qua từng thành viên và từng request.",
+        "b-16": "Điều cần cảnh giác",
+        "b-17": "**Skill phát hành nhưng không có đường quay lại.** Một đội ngũ nền tảng đóng gói quy trình viết release-notes thành skill, gom vào plugin và gán cho nhóm bốn mươi kỹ sư. Một tuần sau, một chỉnh sửa có thiện chí làm thay đổi prompt khiến skill xuất ra ghi chú sai định dạng trên mọi đội ngũ sử dụng. Các skill đã bị đẩy ra như một gói phẳng không có cập nhật kiểm soát phiên bản và rollback mà plugin cung cấp, nên việc sửa lỗi đòi hỏi chỉnh sửa lại thủ công trong khi đầu ra lỗi vẫn tiếp tục được tạo ra. Skill là một ý tưởng hay nhưng được phân phối thiếu sự quản trị bắt buộc. Một tài sản dùng chung không có phiên bản và không có đường quay lại sẽ trở thành gánh nặng ngay khoảnh khắc có hơn một người phụ thuộc vào nó. Khi tài sản dùng chung cần quản lý phiên bản, nhắm mục tiêu theo nhóm hoặc rollback, hãy phân phối nó bên trong một plugin do tổ chức quản lý và chỉ định một chủ sở hữu.",
+        "b-18": "**Chi phí · Độ phức tạp · Rủi ro**",
+        "b-19": "**Chi phí** Dựng môi trường đội ngũ tốn thời gian thiết lập ban đầu: cấu hình dùng chung, kế hoạch triển khai và đóng gói skills, nhưng rẻ hơn nhiều so với việc về sau phải đi dung hòa bốn mươi cấu hình đã trôi lệch khỏi nhau.",
+        "b-20": "**Độ phức tạp** Phần khó là quản trị phân phối: ai có thể truy cập, cập nhật và thu hồi từng tài sản dùng chung. Hãy quyết định điều này trên từng tài sản cụ thể.",
+        "b-21": "**Rủi ro** Chế độ lỗi lớn nhất là một tài sản dùng chung (vd. skill, cấu hình) không có quản lý phiên bản hay rollback, khiến một thay đổi lỗi lan ra toàn đội ngũ trước khi bất kỳ ai kịp chặn lại."
+      },
+      "transcript": {}
+    },
+    "01-03-checkpoint-design-the-team-distribution-strategy": {
+      "titleVi": "Điểm kiểm tra: thiết kế chiến lược phân phối cho đội ngũ",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Thiết lập Đội ngũ · Điểm kiểm tra",
+        "b-1": "Thử ngay. Với từng kịch bản dưới đây, hãy chọn cách đội ngũ nên nhận tài sản tái sử dụng và xác định yếu tố khiến cơ chế đó trở thành lựa chọn đúng. Chọn đúng cơ chế nhưng sai lý do vẫn không đạt.",
+        "b-2": "A Một quy trình rà soát tuân thủ mà mọi phòng ban phải chạy giống hệt nhau, bắt buộc phải cập nhật tập trung và rollback được. Chọn cơ chế... Skill cấp phát theo tổ chức (Organization settings › Skills) Claude Code project Skill Plugin phân phối toàn tổ chức (hoặc tới tất cả các nhóm liên quan) API Skill (Messages API container)",
+        "b-3": "B Một năng lực thực sự cần khả dụng cho mọi thành viên, không có nhu cầu quản lý phiên bản hay rollback. Chọn cơ chế... API Skill (Messages API container) Skill cấp phát theo tổ chức (Organization settings › Skills) Plugin phân phối toàn tổ chức Claude Code project Skill",
+        "b-4": "C Một quy ước lập trình và bộ tool mà đội ngũ kỹ thuật nên chia sẻ trên mọi dự án. Chọn cơ chế... Claude Code project Skill API Skill (Messages API container) Skill cấp phát theo tổ chức Plugin phân phối cho nhóm kỹ thuật",
+        "b-5": "D Một năng lực tái sử dụng mà nhiều sản phẩm của chính đối tác phải gọi theo lập trình. Chọn cơ chế... Plugin phân phối toàn tổ chức Claude Code project Skill API Skill (Messages API container) Skill cấp phát theo tổ chức",
+        "b-6": "Kiểm tra lựa chọn Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "01-04-improving-developer-workflows-with-ai-tooling": {
+      "titleVi": "Cải thiện quy trình lập trình viên bằng công cụ AI",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Quy trình Lập trình",
+        "b-1": "Một đội ngũ có thể cấu hình Claude hoàn hảo nhưng vẫn thu về rất ít giá trị từ nó. Điểm khác biệt nằm ở quy trình làm việc của họ: cách sự hỗ trợ của AI được dệt vào cách lập trình viên làm việc, và kỷ luật giữ cho đầu ra của nó đáng tin cậy. Màn hình này nói về việc nâng chuẩn quy trình làm việc mà không hạ chuẩn chất lượng, và thất bại xảy ra khi vế thứ hai bị bỏ qua.",
+        "b-2": "Tích hợp hỗ trợ vào đúng quy trình vốn đã tồn tại",
+        "b-3": "Công cụ AI phát huy giá trị khi nó sống bên trong quy trình hiện có: trình soạn thảo, quy trình rà soát mã và vòng lặp kiểm thử, thay vì nằm trong một cửa sổ chat tách biệt mà lập trình viên thỉnh thoảng mới ghé qua. Công việc của Kiến trúc sư là tìm nơi hỗ trợ AI có cơ hội gỡ bỏ lực cản thực sự và cải thiện toàn bộ quy trình. Claude nên được tích hợp vào quy trình hiện tại của đội ngũ. Tích hợp cũng là cách tri thức và phương thức làm việc của đội ngũ được mã hóa. Các quy ước, chuẩn rà soát và quy trình lặp đi lặp lại vốn nằm trong đầu mọi người sẽ trở thành Skills và cấu hình dự án mà Claude áp dụng nhất quán, giúp thực hành tốt đi theo bộ công cụ thay vì phụ thuộc vào việc ai tình cờ có mặt.",
+        "b-4": "Nơi Claude hỗ trợ ở từng giai đoạn quy trình, và kỷ luật rà soát vẫn bắt buộc phải có",
+        "b-5": "| Giai đoạn quy trình | Nơi Claude có thể hỗ trợ | Kỷ luật rà soát vẫn bắt buộc phải có |\n| --- | --- | --- |\n| Viết mã | Soạn mã nền (boilerplate), bài kiểm thử và bản triển khai lượt đầu từ một đặc tả rõ ràng. | Rà soát tính đúng đắn và bảo mật; tác giả phải hiểu rõ những gì đã được sinh ra. |\n| Rà soát mã | Tóm tắt diff, gắn cờ các vấn đề tiềm ẩn, giải thích đoạn mã lạ. | Phán đoán của con người ở quyết định cuối; các cờ báo của AI là đầu vào tham khảo, không phải phán quyết. |\n| Gỡ lỗi | Đề xuất giả thuyết từ triệu chứng và dấu vết (trace). | Xác minh giả thuyết đối chiếu với bằng chứng trước khi hành động theo nó. |",
+        "b-6": "Hai chế độ lỗi lặp đi lặp lại hết lần này đến lần khác",
+        "b-7": "- **1. Tiếp nhận không đồng đều (Lumpy adoption):** Điều này xảy ra khi một vài lập trình viên dùng công cụ AI rất nhiều còn những người khác hầu như không đụng tới, nên cả đội ngũ không bao giờ nhận được lợi ích thực sự và thực hành không bao giờ chuẩn hóa. Cách triển khai theo người tiên phong và từng đợt ở chủ đề trước là cách tuyệt vời để tránh điều này: nó lan tỏa mức sử dụng có chủ đích thay vì phó mặc hết cho nhóm dùng sớm.",
+        "b-8": "- **2. Dậm chân tại chỗ ở chat cơ bản:** Đội ngũ dùng Claude như một hộp hỏi-đáp và không bao giờ tiến lên các quy trình giá trị cao hơn như tool use, hỗ trợ hiểu kho mã nguồn hay skills đóng gói sẵn vì không ai kích hoạt họ vượt qua bước đầu tiên. Cấp quyền truy cập cho đội ngũ chưa phải là áp dụng thành công; bạn cần cấu hình để trao quyền thực sự ngay trong quy trình hiện tại.",
+        "b-9": "Sự cẩn trọng (Diligence): kỷ luật giữ cho công việc do AI tạo ra luôn đáng tin cậy",
+        "b-10": "Diligence (Cẩn trọng) là một trong bốn năng lực AI Fluency. Anthropic định nghĩa nó là việc chịu trách nhiệm cho những gì chúng ta làm với AI và cách chúng ta làm điều đó. Sự cẩn trọng trong triển khai cụ thể là chịu trách nhiệm xác minh và bảo chứng cho các đầu ra chúng ta sử dụng hoặc chia sẻ. Áp dụng vào quy trình lập trình viên, trách nhiệm đó thể hiện thành một thói quen cụ thể: áp cùng một tiêu chuẩn như mọi mã nguồn khác cho mã do AI sinh ra—tức là tính đúng đắn, bảo mật và khả năng bảo trì—đồng thời cảnh giác trước lỗi tinh vi khi kỹ sư chấp nhận đầu ra mà họ không còn hiểu trọn vẹn chỉ vì trông nó có vẻ đúng và vượt qua một bài kiểm tra.",
+        "b-11": "Sản phẩm bàn giao cụ thể mà sự cẩn trọng tạo ra là một **danh mục kiểm tra xác minh (verification checklist)**: tập hợp tường minh các kiểm tra mà một đầu ra do AI sinh ra phải vượt qua trước khi lên production. Danh mục kiểm tra xác minh này là thứ đội ngũ tự xây dựng nội bộ dựa trên nhu cầu riêng. Danh mục cần có các câu hỏi bao phủ cả bốn chiều xác minh: tính đúng đắn, bảo mật, khả năng bảo trì và sự thấu hiểu của con người.",
+        "b-12": "Bất cứ nơi nào một phép kiểm tra có thể tự động hóa, hãy tự động hóa nó. Bộ kiểm thử hồi quy và bộ eval biến việc xác minh tính đúng đắn và hành vi từ phán đoán cảm tính của người rà soát thành một cổng chạy trên mọi thay đổi. Danh mục kiểm tra định nghĩa điều gì phải đúng. Evals và tests là cách đội ngũ chứng minh điều đó một cách lặp lại được thay vì tự suy luận lại bằng tay mỗi lần. Một đội ngũ có danh mục kiểm tra đó đã biến ý định tốt thành một cổng lặp lại được; đội ngũ không có nó đang tin mặc định vào đầu ra AI và cầu may rằng người rà soát sẽ bắt được những chỗ quan trọng.",
+        "b-13": "Điều cần cảnh giác",
+        "b-14": "**Lần merge không ai giải thích nổi.** Một đội ngũ áp dụng lập trình có AI hỗ trợ và phát hành nhanh hơn thấy rõ. Sang tuần thứ ba, một thay đổi do AI sinh ra vượt qua code review cùng các bài test và đi lên production, nơi nó làm rò rỉ dữ liệu qua một đầu vào chưa từng được kiểm tra hợp lệ. Trong buổi rà soát sau sự cố, tác giả không thể giải thích tại sao đoạn mã lại xử lý đầu vào đó theo cách như vậy; nó trông có vẻ hợp lý, test đều xanh, và không ai hỏi câu mà danh mục kiểm tra lẽ ra đã ép phải hỏi: người bấm merge đoạn mã này có thể giải thích nó làm gì và tại sao không? Tốc độ đã âm thầm thay thế sự thấu hiểu—đó chính xác là sự xói mòn phán đoán mà sự cẩn trọng tồn tại để chặn lại.",
+        "b-15": "**Chi phí · Độ phức tạp · Rủi ro**",
+        "b-16": "**Chi phí** Hỗ trợ AI hạ thấp chi phí tạo mã nguồn, làm tăng khối lượng mã đổ về khâu rà soát; danh mục kiểm tra xác minh là thứ giữ cho khối lượng đó không làm sập thanh chuẩn chất lượng.",
+        "b-17": "**Độ phức tạp** Phần khó mang tính văn hóa chứ không phải kỹ thuật: giữ mã do AI sinh ra ở cùng chuẩn rà soát như mã viết tay, đặc biệt khi nó ra lò nhanh hơn và trông rất xuôi mắt.",
+        "b-18": "**Rủi ro** Chế độ lỗi lớn nhất là xói mòn phán đoán: một đội ngũ phát hành đầu ra mà họ không còn hiểu nữa chỉ vì nó vượt qua các kiểm tra nông, cho đến khi một đầu vào chưa ai từng suy luận tới chạm vào production."
+      },
+      "transcript": {}
+    },
+    "01-05-exercise-define-the-verification-checklist": {
+      "titleVi": "Bài tập: định nghĩa danh mục kiểm tra xác minh",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Quy trình Lập trình · Bài tập",
+        "b-1": "Thử ngay. Viết danh mục kiểm tra xác minh mà mã do AI sinh ra phải vượt qua trước khi lên production. Với mỗi chiều trong bốn chiều dưới đây, viết một kiểm tra cụ thể bằng lời của bạn. Viết xong danh mục của bạn, hãy mở đáp án mẫu bên dưới.",
+        "b-2": "Tính đúng đắn",
+        "b-3": "Bảo mật",
+        "b-4": "Khả năng bảo trì",
+        "b-5": "Sự thấu hiểu của con người",
+        "b-6": "Xem đáp án mẫu",
+        "b-7": "**Tính đúng đắn:** Có bài kiểm thử và chạy đạt, hành vi khớp với yêu cầu đã nêu bao gồm cả các trường hợp biên. **Bảo mật:** Không có bí mật/khóa nhúng trong mã; đầu vào được xác thực hợp lệ; mọi tool hay lệnh gọi ngoài đều dùng quyền tối thiểu. **Khả năng bảo trì:** Mã đọc rõ ràng, tuân theo quy ước đội ngũ và không chứa độ phức tạp khó giải thích. **Sự thấu hiểu của con người:** Lập trình viên gửi thay đổi có thể giải thích đoạn mã làm gì và tại sao, kể cả cách nó xử lý những đầu vào chưa được kiểm thử tường minh.",
+        "b-8": "Đánh dấu hoàn thành danh mục Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "01-06-supporting-debugging-and-operational-issue-resolution": {
+      "titleVi": "Hỗ trợ gỡ lỗi và xử lý sự cố vận hành",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Hỗ trợ Vận hành",
+        "b-1": "Luôn có lúc một triển khai đang chạy làm đội ngũ của nó bất ngờ. Khi điều đó xảy ra, Kiến trúc sư là người kết nối những gì đội ngũ đang nhìn thấy với lý do tại sao nó xảy ra. Kiến trúc sư cũng chịu trách nhiệm nâng cao năng lực cho đội ngũ, để lần sau họ tự tin tự xử lý được sự cố. Màn hình này nói về vai trò hỗ trợ, lập luận từ triệu chứng đến nguyên nhân định hình vai trò đó, và xây dựng đội ngũ hướng tới tự chủ.",
+        "b-2": "Vai trò hỗ trợ là phiên dịch, không phải chữa cháy",
+        "b-3": "Khi một sự cố vận hành ập đến, đội ngũ thường chỉ nhận diện được triệu chứng chứ không phải nguyên nhân. Ví dụ, họ sẽ ghi nhận độ trễ tăng vọt, đầu ra xuống cấp hoặc một tool bắt đầu lỗi. Đội ngũ bèn kéo Kiến trúc sư vào—người mang lại giá trị bằng cách kết nối triệu chứng vận hành với nguyên nhân kiến trúc: chính là kỷ luật chẩn đoán mà Học phần 2 đã xây dựng cho hệ thống production, nay áp dụng để hỗ trợ đội ngũ làm chủ triển khai. Tự mình xử lý một sự cố là chữa cháy; dạy cho đội ngũ con đường từ triệu chứng đến nguyên nhân để họ tự đi lại được trong tương lai mới là sự hỗ trợ bền vững.",
+        "b-4": "Kết nối triệu chứng với nguyên nhân kiến trúc",
+        "b-5": "Nhiều triệu chứng vận hành truy nguyên về một tập nhỏ các nguyên nhân kiến trúc. Xác định rõ chúng giúp đội ngũ suy luận mạch lạc từ thứ họ thấy đến nơi cần tìm.",
+        "b-6": "Triệu chứng → nguyên nhân kiến trúc khả dĩ → hành động đầu tiên",
+        "b-7": "| Triệu chứng | Nguyên nhân kiến trúc khả dĩ | Hành động đầu tiên |\n| --- | --- | --- |\n| Chất lượng đầu ra suy giảm dần nhưng không có thay đổi mã nguồn | Thay đổi model hoặc prompt, hoặc trôi lệch truy xuất khi kho ngữ liệu phình to. | Đối chiếu với bộ eval; kiểm tra xem có gì thay đổi ở model, prompt hoặc kho ngữ liệu. |\n| Độ trễ tăng vọt | Kích thước ngữ cảnh phình to, một tool bị chậm hoặc cache không còn trúng. | Dùng telemetry và trace request để tìm span chậm nhất: kiểm tra số token mỗi request, lệnh gọi tool chậm nhất và xác nhận hành vi cache. |\n| Lỗi tool chập chờn | Phân quyền, giới hạn tốc độ (rate limit) hoặc nhánh lỗi chưa được xử lý. | Kiểm tra xác thực và giới hạn của tool đang lỗi; truy vết một lần gọi lỗi từ đầu đến cuối. |\n| Chi phí tăng mà lưu lượng sử dụng không đổi | Bậc model bị nâng lên âm thầm, hoặc caching bị suy giảm. | Kiểm tra bậc model từng request và tỷ lệ trúng cache đối chiếu với mô hình ngân sách. |",
+        "b-8": "Xây dựng sự tự chủ: runbook và lộ trình leo thang",
+        "b-9": "Sự tự chủ được thiết kế sẵn vào các đội ngũ vận hành tốt. Một **runbook** ghi lại các đường dẫn từ triệu chứng đến nguyên nhân và hành động đã biết để đội ngũ tự xử lý các sự cố lặp lại mà không cần Kiến trúc sư. Bảng trên là nền tảng của một runbook tốt. Một **lộ trình leo thang (escalation path)** xác định ai xử lý việc gì và khi nào một sự cố vượt khỏi phạm vi đội ngũ, để mọi người biết rõ ranh giới giữa những gì họ tự giải quyết được và những gì bắt buộc phải leo thang. Luôn khuyến khích đội ngũ duy trì runbook cho triển khai của họ và định nghĩa lộ trình leo thang rõ ràng. Mục tiêu là một đội ngũ chỉ cần đến bạn khi vấn đề mới phát sinh, chứ không phải cho những vấn đề bạn đã hướng dẫn họ cách đối mặt.",
+        "b-10": "Điều cần cảnh giác",
+        "b-11": "**Sự trôi lệch chờ đến tận kỳ rà soát hàng quý.** Một đội ngũ hỗ trợ nhìn các bảng điều khiển của triển khai giữ màu xanh suốt cả một quý trong khi chất lượng câu trả lời âm thầm trượt dốc. Không ai nối kết sự suy giảm chậm đó với nguyên nhân của nó: kho ngữ liệu truy xuất phình to nhưng chỉ mục không theo kịp. Các triệu chứng hiện hữu suốt thời gian đó, nhưng mục runbook chỉ ra rằng chất lượng giảm dần khi không có thay đổi mã nguồn thường trỏ về model, prompt hoặc trôi lệch truy xuất lại bị thiếu. Nếu đường dẫn đó được viết ra, một kỹ sư tuyến đầu đã có thể xử lý trong một buổi chiều; nhưng thiếu nó, sự cố phải chờ tới buổi rà soát.",
+        "b-12": "**Chi phí · Độ phức tạp · Rủi ro**",
+        "b-13": "**Chi phí** Dạy con đường từ triệu chứng đến nguyên nhân tốn nhiều thời gian ban đầu của Kiến trúc sư hơn là tự nhảy vào sửa trực tiếp, nhưng đó là phiên bản hỗ trợ duy nhất giúp giảm tải tương lai thay vì lặp lại nó.",
+        "b-14": "**Độ phức tạp** Phần khó là cưỡng lại thôi thúc nhảy vào chữa cháy: cách sửa nhanh là tự mình giải quyết, nhưng cách sửa bền vững là giúp đội ngũ tạo mục runbook và xác định lộ trình leo thang để lần sau họ tự giải quyết mà không cần bạn.",
+        "b-15": "**Rủi ro** Chế độ lỗi lớn nhất là sự suy giảm chậm không ai nối được với nguyên nhân, nên nó kéo dài cho đến khi một buổi rà soát định kỳ bắt gặp thay vì đội ngũ phát hiện ngay ngày đầu nó bắt đầu."
+      },
+      "transcript": {}
+    },
+    "01-07-module-quiz": {
+      "titleVi": "Bài kiểm tra cuối học phần",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Học phần · Kiểm tra",
+        "b-1": "Năm câu hỏi tình huống trải dài qua ba chủ đề. Chọn đáp án đúng nhất; phần phản hồi sẽ gọi tên nguyên tắc tương ứng.",
+        "b-2": "Câu hỏi 1 · Thiết lập đội ngũ",
+        "b-3": "Một đội ngũ đang triển khai Claude cho bốn phòng ban cùng lúc và mức độ tiếp nhận rất không đồng đều. Bước đi tiếp theo tốt nhất là gì?",
+        "b-4": "AÁp đặt chỉ tiêu sử dụng hàng ngày cho tất cả mọi người. BKích hoạt một người tiên phong (champion) ở mỗi phòng ban trước, chứng minh quy trình, rồi nhân rộng theo từng đợt. CChờ cho đến khi từng phòng ban tự hỏi xin hỗ trợ. DCấp model mạnh nhất cho tất cả mọi người để khuyến khích sử dụng.",
+        "b-5": "Câu hỏi 2 · Phân phối Skills",
+        "b-6": "Một quy trình phải được chạy giống hệt nhau bởi mọi phòng ban và có thể thu hồi từ một nơi duy nhất. Nó nên được phân phối như thế nào?",
+        "b-7": "ADán vào cửa sổ chat của từng nhóm dưới dạng prompt. BĐóng gói vào một plugin do tổ chức quản lý phân phối tới tất cả phòng ban, với nhắm mục tiêu theo nhóm/tổ chức, cập nhật kiểm soát phiên bản và rollback. CMột cấu hình dự án Claude Code trong repo của một nhóm. DGửi email dưới dạng tài liệu để mọi người làm theo.",
+        "b-8": "Câu hỏi 3 · Quy trình lập trình viên",
+        "b-9": "Một đội ngũ phát hành mã do AI sinh ra nhanh hơn nhưng để lọt một lỗ hổng bảo mật. Điều gì nhiều khả năng đã bị thiếu?",
+        "b-10": "AMột SLA rà soát mã miễn trừ kiểm tra bảo mật cho các thay đổi nhỏ do AI sinh ra. BMột linter cấu hình để gắn cờ các mẫu lỗ hổng đã biết trước khi merge. CMột danh mục kiểm tra xác minh mà mã do AI sinh ra phải vượt qua trước khi lên production, bao gồm cả chiều bảo mật. DCập nhật model thường xuyên hơn để tích hợp các mẫu bảo mật mới.",
+        "b-11": "Câu hỏi 4 · Phán đoán",
+        "b-12": "Khi rà soát mã, một lập trình viên không thể giải thích tại sao thay đổi do AI sinh ra lại xử lý đầu vào theo cách như vậy, nhưng các bài test đều đạt. Chuyện gì nên xảy ra?",
+        "b-13": "AMerge luôn; test đã xanh rồi. BGiữ lại cho đến khi tác giả giải thích được hành vi và lý giải của nó—bước kiểm tra sự thấu hiểu của con người. CXóa các bài test và viết lại bằng tay. DLeo thang lên Kiến trúc sư cho mọi lần merge.",
+        "b-14": "Câu hỏi 5 · Hỗ trợ vận hành",
+        "b-15": "Chất lượng đầu ra trên một triển khai đang chạy bị suy giảm suốt hai tháng mà không có thay đổi mã nguồn nào. Kiến trúc sư tìm ở đâu trước tiên?",
+        "b-16": "ATăng bậc model; một model mạnh hơn sẽ bù đắp cho các khoảng trống truy xuất. BMột thay đổi ở model hoặc prompt, hoặc sự trôi lệch truy xuất khi kho ngữ liệu phình to—kết nối triệu chứng với nguyên nhân kiến trúc. CTắt caching để đảm bảo mọi lệnh gọi đều kéo nội dung mới. DRollback lần triển khai mã gần nhất và chạy lại kiểm thử tích hợp.",
+        "b-17": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "01-08-glossary": {
+      "titleVi": "Thuật ngữ chuyên ngành",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Tổng kết · Tài liệu tham khảo",
+        "b-1": "Các thuật ngữ chính được sử dụng xuyên suốt học phần này, xếp theo thứ tự bảng chữ cái. Nhấp vào một thuật ngữ để mở rộng định nghĩa.",
+        "b-2": "Champion-per-department rollout (Triển khai theo hạt nhân tiên phong từng phòng ban)",
+        "b-3": "Pattern tiếp nhận kích hoạt một người tiên phong ở mỗi nhóm trước để chứng minh quy trình, rồi nhân rộng từng đợt một.",
+        "b-4": "Escalation path (Lộ trình leo thang)",
+        "b-5": "Định nghĩa rõ ràng ai xử lý việc gì và khi nào một sự cố vận hành vượt khỏi phạm vi đội ngũ.",
+        "b-6": "Runbook (Sổ tay xử lý sự cố)",
+        "b-7": "Tập hợp các đường dẫn từ triệu chứng đến nguyên nhân và hành động đã biết giúp đội ngũ tự xử lý các sự cố vận hành lặp lại mà không cần Kiến trúc sư.",
+        "b-8": "Shared configuration (Cấu hình dùng chung)",
+        "b-9": "Một đường cơ sở duy nhất cho cả đội ngũ (ví dụ tệp CLAUDE.md dự án, bộ tool thống nhất và tư thế phân quyền) mà mọi thành viên cùng xuất phát, thay vì các thiết lập cá nhân trôi lệch khỏi nhau.",
+        "b-10": "Skills distribution (Phân phối Skills)",
+        "b-11": "Đưa một Skill tới đúng người qua một trong bốn cơ chế, mỗi cơ chế có hành vi truy cập, quản lý phiên bản và rollback khác nhau: Skills cấp phát theo tổ chức (Organization settings > Skills) cho tính khả dụng toàn tổ chức; plugins gán cho nhóm hoặc tổ chức cho phân phối có phạm vi kèm tùy chọn cài đặt, cập nhật kiểm soát phiên bản và rollback; Claude Code project Skills quản lý phiên bản theo kho lưu trữ và giới hạn trong một nhóm; và API Skills được gọi theo lập trình với ghim phiên bản tường minh.",
+        "b-12": "Spend posture (Tư thế chi tiêu)",
+        "b-13": "Các thiết lập model mặc định, danh sách cho phép và hạn chế model, hướng dẫn mức nỗ lực cùng giới hạn chi tiêu, tốc độ và giới hạn theo người dùng trong cấu hình đội ngũ nhằm giữ mức tiêu thụ trong tầm kiểm soát.",
+        "b-14": "Verification checklist (Danh mục kiểm tra xác minh)",
+        "b-15": "Tập hợp tường minh các kiểm tra về tính đúng đắn, bảo mật, khả năng bảo trì và sự thấu hiểu của con người mà đầu ra do AI sinh ra bắt buộc phải vượt qua trước khi lên production."
+      },
+      "transcript": {}
+    },
+    "01-09-recap-four-things-that-hold-across-everything-here": {
+      "titleVi": "Tổng kết: bốn nguyên tắc xuyên suốt toàn bộ học phần này",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Học phần · Tổng kết",
+        "b-1": "01",
+        "b-2": "#### Thiết lập đội ngũ là cấu hình dùng chung, phân phối và tư thế chi tiêu được chốt từ đầu",
+        "b-3": "Môi trường đội ngũ là một đường cơ sở dùng chung cộng với phương thức phân phối Skills: cấp phát theo tổ chức cho mọi người, plugin cho nhắm mục tiêu theo nhóm và tổ chức với cập nhật phiên bản và rollback, project Skills cho một nhóm, và API Skills cho tái sử dụng theo lập trình—tất cả đều được bao bọc bởi rào chắn model và ngân sách.",
+        "b-4": "02",
+        "b-5": "#### Tiếp nhận được kiến tạo thông qua hạt nhân tiên phong và từng đợt",
+        "b-6": "Một người tiên phong ở mỗi nhóm chứng minh quy trình và gieo mầm tiếp nhận; chỉ cấp quyền truy cập mà không trao quyền năng lực sẽ dậm chân tại chỗ ở chat cơ bản, và tiếp nhận không đồng đều không bao giờ chuẩn hóa được lợi ích.",
+        "b-7": "03",
+        "b-8": "#### Sự cẩn trọng giữ cho công việc có AI hỗ trợ luôn đáng tin cậy",
+        "b-9": "Áp đặt chuẩn mực về tính đúng đắn, bảo mật và khả năng bảo trì lên mã do AI sinh ra, đồng thời yêu cầu tác giả giải thích được những gì đã phát hành—được đóng gói thành danh mục kiểm tra xác minh làm cổng kiểm soát trước khi lên production.",
+        "b-10": "04",
+        "b-11": "#### Hỗ trợ vận hành là phiên dịch cộng với tự chủ",
+        "b-12": "Kết nối triệu chứng với nguyên nhân kiến trúc và để lại runbook cùng lộ trình leo thang để đội ngũ chỉ cần đến bạn cho vấn đề mới, không phải vấn đề quen thuộc.",
+        "b-13": "## Vậy là hoàn thành lộ trình Kiến trúc sư.",
+        "b-14": "Bạn có thể đưa một triển khai từ câu nói đầu tiên của bên liên quan qua thiết kế, tích hợp, quản trị, bàn giao và chuyển giao cho đội ngũ tiếp nhận và vận hành nó.",
+        "b-15": "### Nguồn tham khảo",
+        "b-16": "- Anthropic Skilljar, Building with the Claude API: tool use, cơ chế tích hợp API và các khái niệm Skills nền tảng được đưa vào phân phối cấp đội ngũ.",
+        "b-17": "- [Tài liệu cấu hình Claude Code](https://code.claude.com/docs/en/settings) (code.claude.com): chỉ dẫn CLAUDE.md so với cài đặt cưỡng chế được, phân quyền, hooks, MCP và cài đặt được quản lý.",
+        "b-18": "- [Claude Code Skills](https://code.claude.com/docs/en/skills) và [tài liệu cấp phát Skills cho tổ chức](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization): cấu trúc gói Skill, project Skills, phân phối dựa trên plugin và tính khả dụng toàn tổ chức do chủ sở hữu cấp phát.",
+        "b-19": "- Quản lý plugin tổ chức (support.code.com): Chợ plugin, gán nhóm, tùy chọn cài đặt, cài đặt bắt buộc/mặc định, hành vi ẩn/ngừng hỗ trợ, tải lên thủ công, đồng bộ GitHub, cơ chế cập nhật và gỡ bỏ."
+      },
+      "transcript": {}
+    },
+    "02-01-congratulations-you-have-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành học phần · Kiến trúc sư · 2 phút*",
+        "b-1": "Học phần 5 bao quát cấu hình bộ công cụ đội ngũ, thiết kế quy trình lập trình viên và các thực hành hỗ trợ vận hành giúp duy trì năng suất AI khi triển khai đã chạy thực tế.",
+        "b-2": "**Một triển khai mà đội ngũ không thể tự vận hành, gỡ lỗi và cải tiến sẽ không duy trì được năng suất; giờ đây bạn đã có đủ các pattern để giữ cho nó vận hành liên tục.**",
+        "b-3": "Đã vượt qua 0 trên 0 điểm kiểm tra",
+        "b-4": "M1",
+        "b-5": "Thiết kế Giải pháp & Nền tảng Claude",
+        "b-6": "Lựa chọn model, kiến trúc prompt, thiết kế tool và các đánh đổi ở lớp nền tảng.",
+        "b-7": "M2",
+        "b-8": "Tích hợp Doanh nghiệp & Production",
+        "b-9": "Các pattern triển khai, kiến trúc tích hợp và độ tin cậy trong production.",
+        "b-10": "M3",
+        "b-11": "AI có Trách nhiệm, An toàn & Rủi ro",
+        "b-12": "Các khung an toàn, nhận diện rủi ro và thực hành quản trị.",
+        "b-13": "M4",
+        "b-14": "Gắn kết Các bên liên quan, Vòng đời & Go-to-Market",
+        "b-15": "Giao tiếp với các bên liên quan, quản lý vòng đời và chiến lược đưa sản phẩm ra thị trường.",
+        "b-16": "M5",
+        "b-17": "Nâng cao Năng lực Đội ngũ và Năng suất Vận hành",
+        "b-18": "Cấu hình bộ công cụ cho đội ngũ và các thực hành hỗ trợ vận hành.",
+        "b-19": "Bạn đang ở đây",
+        "b-20": "Xem lại học phần Bắt đầu lại"
+      },
+      "transcript": {}
+    }
+  }
+}
