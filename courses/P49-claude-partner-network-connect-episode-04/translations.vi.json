@@ -1,0 +1,26 @@
+{
+  "course": {
+    "titleVi": "Claude Partner Network Connect: Tập 04",
+    "taglineVi": "Cập nhật đào tạo và chứng chỉ cho đối tác, một phiên kỹ thuật ngắn trình diễn tính năng \"Claude tag\" mới trong Slack, câu chuyện khách hàng của đối tác cùng các cập nhật về chương trình và nguồn tài trợ.",
+    "aboutVi": [],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-claude-partner-network-connect-episode-04": {
+      "titleVi": "Claude Partner Network Connect: Tập 04",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Cập nhật đào tạo và chứng chỉ cho đối tác, một phiên kỹ thuật ngắn trình diễn tính năng \"Claude tag\" mới trong Slack, câu chuyện khách hàng của đối tác cùng các cập nhật về chương trình và nguồn tài trợ."
+      },
+      "transcript": {}
+    }
+  }
+}
