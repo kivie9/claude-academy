@@ -1,0 +1,224 @@
+{
+  "course": {
+    "titleVi": "Nền tảng MSO (Model, Substrate & Options)",
+    "taglineVi": "Nắm vững các nguyên lý cốt lõi về model và nền tảng kỹ thuật làm cơ sở cho toàn bộ khóa học Developer Foundations.",
+    "aboutVi": [
+      "Trước khi viết một dòng code gọi tới Claude, bạn cần nắm đúng hệ thống thuật ngữ và lý do chúng quan trọng trong môi trường production. Học phần này trình bày cách context window (cửa sổ ngữ cảnh) vận hành dưới tải thực tế, vì sao tính phi tất định (non-determinism) làm thay đổi cách bạn kiểm thử, và cách lựa chọn model cùng chế độ suy luận cộng hưởng thành các quyết định chi phí - chất lượng khó đảo ngược về sau. Học phần khép lại với tầng truy cập kỹ thuật: SDK, REST, streaming và các mô hình bất đồng bộ (async).",
+      "Mục tiêu học tập — Sau khi hoàn thành học phần này, bạn sẽ có thể:"
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Định hướng",
+      "summaryVi": ""
+    },
+    "2": {
+      "titleVi": "Cách LLM vận hành",
+      "summaryVi": ""
+    },
+    "3": {
+      "titleVi": "Models & Suy luận",
+      "summaryVi": ""
+    },
+    "4": {
+      "titleVi": "Các chế độ Viết Prompt",
+      "summaryVi": ""
+    },
+    "5": {
+      "titleVi": "Nền tảng Kỹ thuật",
+      "summaryVi": ""
+    },
+    "6": {
+      "titleVi": "Học phần 1",
+      "summaryVi": ""
+    },
+    "7": {
+      "titleVi": "Dự đoán Hành vi",
+      "summaryVi": ""
+    },
+    "8": {
+      "titleVi": "Năm điểm cốt lõi",
+      "summaryVi": ""
+    },
+    "9": {
+      "titleVi": "Lộ trình Developer",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-what-you-will-be-able-to-do-by-the-end": {
+      "titleVi": "Những gì bạn sẽ làm được sau học phần này",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Học phần 1 · Định hướng · · · 2 phút*",
+        "b-1": "Trước khi viết bất kỳ dòng code nào gọi tới Claude, việc hiểu rõ ý nghĩa của các thuật ngữ nền tảng sẽ giúp ích rất nhiều.",
+        "b-2": "Học phần này giới thiệu các nguyên lý cốt lõi về model và nền tảng kỹ thuật mà phần còn lại của khóa Developer mặc định bạn đã nắm vững.",
+        "b-3": "## Sau khi hoàn thành học phần này, bạn sẽ có thể:",
+        "b-4": "- Giải thích token là gì, context window (cửa sổ ngữ cảnh) hoạt động như một ngân sách cố định ra sao, vì sao sampling tạo ra biến thiên đầu ra, và tính phi tất định (non-determinism) có ý nghĩa gì đối với kiểm thử và evals.",
+        "b-5": "- Mô tả dòng model Claude cùng các cấp năng lực của nó, đồng thời phân biệt việc chọn model với việc bật chế độ suy luận như extended thinking.",
+        "b-6": "- Lựa chọn giữa zero-shot, one-shot và multi-shot prompting, cũng như cân nhắc đánh đổi giữa chi phí và chất lượng khi thêm ví dụ mẫu.",
+        "b-7": "- Mô tả cách lập trình viên kết nối tới Claude: SDK so với REST thuần, phản hồi đồng bộ (synchronous) so với streaming, và các mô hình bất đồng bộ (async) cho khối lượng công việc lớn.",
+        "b-8": "Tuyên bố miễn trừ trách nhiệm / Lưu ý về Nội dung Đào tạo",
+        "b-9": "Chúng tôi xây dựng khóa học Developer — Học phần 1: MSO Foundations nhằm giúp bạn giải quyết công việc thực tế với Claude. Vui lòng xem đây là tài liệu mang tính đào tạo. Nội dung không cấu thành tư vấn pháp lý, tài chính hay tư vấn chuyên môn khác, vì vậy hãy điều chỉnh kiến thức cho phù hợp với hoàn cảnh cụ thể của bạn. Sản phẩm và dịch vụ của chúng tôi phát triển rất nhanh nên một số nội dung có thể sai sót hoặc lỗi thời; hãy nhớ kiểm chứng lại trên trang web hoặc tài liệu chính thức của Anthropic. Các ví dụ và kịch bản trong khóa học chỉ mang tính minh họa và thường là hư cấu. Việc nhắc tới một công ty hay sản phẩm nào đó không đồng nghĩa với việc Anthropic bảo chứng cho họ, họ bảo chứng cho Anthropic, hay hai bên có quan hệ liên kết. Ngoài ra, việc bạn sử dụng sản phẩm và dịch vụ của Anthropic chịu sự điều chỉnh của các điều khoản, chính sách và tài liệu chính thức của chúng tôi; nếu có bất kỳ mâu thuẫn nào với nội dung khóa học, các văn bản đó sẽ được ưu tiên áp dụng."
+      },
+      "transcript": {}
+    },
+    "02-01-how-llms-behave-tokens-context-sampling-non-determinism": {
+      "titleVi": "Cách LLM vận hành: token, ngữ cảnh, sampling và tính phi tất định",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Cách LLM vận hành · · · 12 phút*",
+        "b-1": "### Thẻ: Tokens",
+        "b-2": "### Tokens: đơn vị của đầu vào, đầu ra và chi phí",
+        "b-3": "Claude không đọc trực tiếp từng ký tự hay từng từ. Nó đọc các **token**, và số ký tự trung bình trên mỗi token phụ thuộc vào bộ tokenizer của model đang dùng cũng như khác nhau giữa các thế hệ model. Hãy xem mọi quy tắc ước lượng ký tự/token là phụ thuộc model và kiểm tra lại hành vi tokenizer hiện hành tại thời điểm xây dựng. Mọi thứ model xử lý đều được tính bằng token: prompt của bạn, lịch sử hội thoại, định nghĩa tool, kết quả tool trả về và phản hồi do model sinh ra. Token vừa là đơn vị tính phí vừa là đơn vị ngân sách, nên khi ước tính chi phí một tính năng hay kiểm tra dữ liệu đầu vào có vừa hay không, bạn đang đếm token chứ không phải đếm từ. Thói quen hữu ích là luôn tư duy theo token, vì đó là đơn vị API tính tiền và context window đo lường.",
+        "b-4": "### Thẻ: Context Window",
+        "b-5": "### Context window: một ngân sách cố định",
+        "b-6": "**Context window (cửa sổ ngữ cảnh)** là tổng số token tối đa mà model có thể tiếp nhận trong một yêu cầu duy nhất. Nó chứa mọi thứ cùng lúc: system prompt, toàn bộ cuộc hội thoại từ đầu đến hiện tại, mọi tài liệu bạn nạp vào, mọi tool result và phần đầu ra của model. Đây là một ngân sách cố định với hai hành vi biên rõ rệt. Một yêu cầu có đầu vào vượt sẵn giới hạn cửa sổ sẽ bị từ chối bằng lỗi validation trước khi quá trình sinh văn bản bắt đầu. Một yêu cầu lọt qua đầu vào vẫn có thể chạm trần ngay trong lúc đang sinh đầu ra — khi đó các model hiện tại sẽ dừng lại và trả về phần nội dung đã sinh kèm lý do dừng `model_context_window_exceeded` thay vì ném lỗi. Dù theo cách nào, để duy trì một phiên làm việc dài, ứng dụng bắt buộc phải cắt bớt hoặc tóm tắt lịch sử trước mỗi lần gọi. Trong môi trường phát triển (development), cửa sổ hiếm khi đầy vì dữ liệu test ngắn; ngược lại trên production, đầu vào dài hơn và nhiều lượt trao đổi hơn khiến cửa sổ đầy rất nhanh. Đây chính là lỗi mà Học phần 2 sẽ mổ xẻ chi tiết.",
+        "b-7": "### Thẻ: Sampling",
+        "b-8": "### Sampling: vì sao cùng một prompt có thể cho câu trả lời khác nhau",
+        "b-9": "Một mô hình ngôn ngữ không chọn cố định duy nhất một token tiếp theo. Ở mỗi bước, nó tạo ra một phân phối xác suất trên các token kế tiếp khả dĩ rồi thực hiện **lấy mẫu (sample)** từ phân phối đó. Các thiết lập như `temperature` sẽ định hình phân phối này: `temperature` thấp tập trung xác suất vào những token có khả năng cao nhất và làm đầu ra lặp lại ổn định hơn, còn `temperature` cao trải đều xác suất và làm đầu ra đa dạng hơn. Vì lựa chọn là kết quả lấy mẫu chứ không cố định, cùng một prompt chạy hai lần có thể trả về cách hành văn khác nhau dù cả hai câu trả lời đều đúng. Đây là bản chất cách model sinh văn bản. Lưu ý rằng các tham số kiểm soát sampling phụ thuộc vào model: các model Claude mới nhất không chấp nhận tham số sampling khác mặc định — việc truyền `temperature`, `top_p` hoặc `top_k` sẽ trả về lỗi 400, và hành vi trên các model này được điều hướng thông qua prompt. Ngay cả ở những model có hỗ trợ `temperature`, đặt `temperature = 0` giúp đầu ra lặp lại ổn định hơn nhưng không bảo đảm giống hệt 100% qua các lần gọi. Hãy xác nhận hỗ trợ tham số hiện hành trong tài liệu API tại thời điểm xây dựng.",
+        "b-10": "### Thẻ: Non-determinism",
+        "b-11": "### Tính phi tất định (Non-determinism): ý nghĩa đối với kiểm thử và evals",
+        "b-12": "**Tính phi tất định (Non-determinism)** là hệ quả trực tiếp của sampling: đầu vào giống hệt nhau không bảo đảm đầu ra giống hệt nhau. Điều đó làm thay đổi cách bạn kiểm thử một tính năng dùng Claude. Một bài test khẳng định khớp chính xác từng chữ của phản hồi sẽ thất thường, bởi model có thể diễn đạt cùng một đáp án đúng theo nhiều cách. Thay vào đó, hãy kiểm tra tính chất bắt buộc phải đúng: một trường bắt buộc có mặt, một giá trị nằm trong ngưỡng cho phép, cấu trúc JSON parse thành công. Khi cần đánh giá ý nghĩa thay vì cấu trúc, hãy dùng eval với bộ chấm điểm bằng model (model-graded judge). Đó là lý do khóa học xem evals là chuẩn mực để biết một tính năng chạy đúng, và là lý do Học phần 3 xây dựng năng lực này."
+      },
+      "transcript": {}
+    },
+    "03-01-model-options-and-reasoning-modes": {
+      "titleVi": "Các lựa chọn Model và Chế độ Suy luận",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Models & Suy luận · · · 10 phút*",
+        "b-1": "### Thẻ: Dòng Model",
+        "b-2": "### Dòng model Claude",
+        "b-3": "Claude là một gia đình model hiện trải rộng trên bốn cấp: Fable, Opus, Sonnet và Haiku. Mỗi model đại diện cho một điểm đánh đổi khác nhau giữa chi phí, độ trễ (latency) và năng lực. Sonnet là lựa chọn mặc định cân bằng cho phần lớn workload production. Haiku được thiết kế cho tốc độ và tối ưu chi phí ở những tác vụ vừa tầm năng lực của nó. Opus xử lý các công việc nặng vượt quá ngưỡng của Sonnet, còn Fable là cấp mạnh nhất, xây dựng cho các tác vụ suy luận, lập trình và agentic đòi hỏi khắt khe nhất nơi trí tuệ tối đa là ưu tiên hàng đầu. Mặc định thực tế là bắt đầu với Sonnet, chỉ nâng lên một cấp khi eval cho thấy cấp hiện tại chưa đạt ngưỡng chất lượng, và chỉ hạ xuống Haiku khi eval cho thấy mức suy giảm chất lượng vẫn chấp nhận được cho tác vụ. Hãy kiểm tra danh sách model và mã định danh hiện hành tại `platform.claude.com/docs` khi xây dựng vì dòng Claude vẫn liên tục phát triển.",
+        "b-4": "### Thẻ: Chế độ Suy luận",
+        "b-5": "### Chế độ suy luận là một thiết lập tách biệt với lựa chọn model",
+        "b-6": "Chọn model nào để chạy là một quyết định. Việc model có suy luận trước khi trả lời hay không là một quyết định riêng bạn đặt theo từng lần gọi. Trên các model hiện tại, chế độ suy luận là Adaptive Thinking: model tự quyết định khi nào và cần suy luận bao nhiêu, còn bạn điều chỉnh độ sâu bằng thiết lập `effort` thay vì một ngân sách token cố định (tham số `budget_tokens` cũ đã bị loại bỏ và trên các thế hệ model mới nhất sẽ trả về lỗi 400). Nội dung thinking mặc định bị ẩn khỏi phản hồi trên các model mới nhất; hãy yêu cầu hiển thị dạng tóm tắt khi bạn cần trình bày ra giao diện. Suy luận xứng đáng với chi phí của nó ở các bài toán khó nhiều bước, nhưng sẽ lãng phí ở các tác vụ tra cứu và phân loại đơn giản. Điểm mấu chốt của học phần này là hai đòn bẩy này kết hợp độc lập: chọn model là chọn thành viên trong gia đình model, còn chế độ suy luận được cấu hình theo từng request. Mặc định từng model cũng khác nhau (một số model mới nhất suy luận thích ứng theo mặc định hoặc luôn suy luận), nên hãy kiểm tra mặc định thinking hiện tại của model bạn chọn lúc xây dựng.",
+        "b-7": "### Thẻ: Phối hợp cùng nhau",
+        "b-8": "### Hai yếu tố phối hợp với nhau như thế nào",
+        "b-9": "Vì lựa chọn model và chế độ suy luận độc lập nhau, mỗi thứ có thể cấu hình riêng. Một model năng lực cao nhưng tắt suy luận sẽ chạy nhanh và trực diện, trong khi một model nhỏ hơn bật suy luận sẽ tiêu tốn thêm token để suy nghĩ. Những tác vụ đòi hỏi cao nhất kết hợp một model năng lực cao với thiết lập `effort` cao hơn. Học phần 2 sẽ hướng dẫn cơ chế bật suy luận và xử lý các khối thinking trả về. Quyết định chọn model nào — cân đo giữa chi phí, độ trễ và chất lượng — sẽ được đi sâu ở Học phần 4."
+      },
+      "transcript": {}
+    },
+    "04-01-prompting-modes-zero-shot-one-shot-multi-shot": {
+      "titleVi": "Các chế độ Viết Prompt: zero-shot, one-shot, multi-shot",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Các chế độ Viết Prompt · · · 8 phút*",
+        "b-1": "### Thẻ: Ba chế độ",
+        "b-2": "### Ba chế độ",
+        "b-3": "Tách biệt với cách bạn diễn đạt câu chữ trong prompt là việc bạn đưa cho model bao nhiêu ví dụ mẫu (worked examples) bên trong đó. **Zero-shot** chỉ đưa chỉ dẫn mà không kèm ví dụ nào: bạn mô tả tác vụ và yêu cầu kết quả. **One-shot** bổ sung một ví dụ cặp đầu vào - đầu ra mong muốn. **Multi-shot** (còn gọi là few-shot) đưa vào nhiều ví dụ như vậy. Các ví dụ này không phải dữ liệu huấn luyện; chúng nằm ngay trong prompt để chỉ cho model thấy chính xác hình hài đáp án bạn muốn — điều mà chỉ mô tả bằng lời thường khó khóa chặt được.",
+        "b-4": "### Thẻ: Đánh đổi Chi phí & Chất lượng",
+        "b-5": "### Sự đánh đổi giữa chi phí và chất lượng",
+        "b-6": "Mỗi ví dụ bạn thêm vào đều tốn token ở mọi lần gọi và tiêu hao ngân sách ngữ cảnh, vì vậy lựa chọn này là sự đánh đổi giữa chất lượng và chi phí. Hãy dùng zero-shot khi tác vụ đơn giản và hình dạng đầu ra hiển nhiên. Chuyển sang one-shot hoặc multi-shot khi đầu ra có cấu trúc đặc thù, quy tắc viết hoa/thường hoặc trường hợp biên (edge case) mà mô tả bằng lời cứ bị trượt. Thông thường, một hoặc hai ví dụ chuẩn sẽ sửa vấn đề nhanh hơn hẳn việc viết thêm một đoạn chỉ dẫn dài dòng. Kỷ luật chung — sẽ được củng cố ở Học phần 2 — là chỉ thêm lượng prompt nhỏ nhất đủ để tạo ra kết quả ổn định.",
+        "b-7": "### Thẻ: Chế độ & Lựa chọn Model",
+        "b-8": "### Lựa chọn chế độ tương tác với lựa chọn model",
+        "b-9": "Chế độ prompt và lựa chọn model là hai đòn bẩy có liên hệ mật thiết. Một model năng lực cao hơn thường thành công ngay với zero-shot ở tác vụ mà model nhỏ hơn cần vài ví dụ mới khớp đúng cấu trúc, do đó thêm ví dụ có thể giúp một model rẻ hơn làm tròn việc. Hai quyết định này nên cân nhắc cùng nhau: thử model đơn giản nhất và ít ví dụ nhất vẫn đạt ngưỡng eval của bạn, và chỉ nâng cấp model hoặc thêm ví dụ ở chỗ eval báo cần thiết."
+      },
+      "transcript": {}
+    },
+    "05-01-the-technical-substrate-sdks-rest-streaming-async": {
+      "titleVi": "Nền tảng kỹ thuật: SDK, REST, streaming và async",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài giảng · Nền tảng Kỹ thuật · · · 12 phút*",
+        "b-1": "### Thẻ: SDK vs. REST",
+        "b-2": "### Lập trình viên kết nối tới Claude thế nào: SDK so với REST thuần",
+        "b-3": "Ở tầng cốt lõi, Claude được truy cập qua HTTP REST API: mã nguồn của bạn gửi một request tới endpoint kèm API key và phần thân JSON, rồi đọc về phản hồi JSON. Bạn có thể gọi trực tiếp endpoint đó bằng bất kỳ HTTP client nào. Phổ biến hơn, bạn dùng SDK chính thức (có sẵn cho Python, TypeScript và nhiều ngôn ngữ khác) — vốn là một lớp bọc tiện ích mỏng phía trên chính REST API đó. SDK lo sẵn phần xác thực, dựng request, cơ chế thử lại (retry) và phân tích cú pháp phản hồi để bạn viết ít code rườm rà hơn. Cả SDK và REST thuần đều gọi tới cùng một API và cùng một model; SDK chỉ giúp bạn khỏi phải tự lắp ghép request bằng tay. Học phần 2 sẽ xây dựng trực tiếp trên SDK và Messages API nằm trên nền tảng này.",
+        "b-4": "### Thẻ: Sync, Streaming & Real-time",
+        "b-5": "### Phản hồi đồng bộ, streaming và thời gian thực",
+        "b-6": "Một yêu cầu **đồng bộ (synchronous)** là mô hình đơn giản nhất: bạn gửi request, chờ toàn bộ phản hồi hoàn chỉnh trả về trong một cục rồi mới xử lý. Cách này ổn với phản hồi ngắn và tác vụ nền không có người ngồi chờ. Khi phản hồi dài hoặc có người dùng đang theo dõi trực tiếp, **streaming** gửi phản hồi thành từng mảnh ngay khi model đang sinh chữ. Đầu ra hiện lên tức thì thay vì màn hình trắng chờ đợi, và code của bạn ghép các mảnh lại thành thông điệp hoàn chỉnh. Claude cung cấp streaming trên cùng kết nối HTTP thông qua server-sent events (SSE). Học phần 2 sẽ hướng dẫn cách đọc stream an toàn và khôi phục khi bị ngắt quãng.",
+        "b-7": "### Thẻ: Async cho khối lượng lớn",
+        "b-8": "### Các mô hình bất đồng bộ (async) cho khối lượng công việc lớn",
+        "b-9": "Có hai mô hình xử lý khối lượng công việc lớn, và chúng giải quyết hai bài toán khác nhau.",
+        "b-10": "Python SDK cung cấp client bất đồng bộ (`AsyncAnthropic`) sử dụng `async`/`await` không chặn luồng để gọi API mà không làm treo luồng xử lý của ứng dụng. Trong TypeScript SDK, client `Anthropic` tiêu chuẩn vốn đã dựa trên `Promise`, nên bạn `await` trực tiếp các lệnh gọi mà không cần một lớp async client riêng. Dù theo cách nào, request vẫn trả về theo thời gian thực, nhưng ứng dụng của bạn có thể xử lý các việc khác trong lúc chờ. Đây là mô hình đúng khi bạn cần xử lý đồng thời (concurrency) mà không gây nghẽn.",
+        "b-11": "Message Batches API là một mô hình tách biệt dành cho các workload chạy nền khối lượng lớn (bulk offline). Bạn nộp một tập hợp lớn các request trong một lần gọi, nhận về một mã định danh và kiểm tra định kỳ (poll) cho tới khi hoàn tất. Các tác vụ batch có thể mất tới 24 giờ để hoàn thành và chạy với chi phí mỗi token thấp hơn để đổi lấy độ trễ đó. Cách này phù hợp cho pipeline ngoại tuyến, các lượt chạy eval và tác vụ hàng loạt nơi không có người dùng ngồi chờ từng kết quả và chi phí quan trọng hơn thời gian phản hồi tức thì."
+      },
+      "transcript": {}
+    },
+    "06-01-module-quiz": {
+      "titleVi": "Bài kiểm tra học phần",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài kiểm tra · Học phần 1 · · · 5 phút*",
+        "b-1": "Thử sức ngay. Dưới đây là một số câu hỏi trắc nghiệm giúp kiểm tra mức độ nắm bài của bạn từ đầu khóa đến giờ.",
+        "b-2": "Nộp bài kiểm tra Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "07-01-exercise-predict-the-behavior": {
+      "titleVi": "Bài tập: dự đoán hành vi hệ thống",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Bài tập · Dự đoán Hành vi · · · 6 phút*",
+        "b-1": "Thực hành ngay. Mỗi tình huống dưới đây đưa ra một cấu hình lấy từ một trong bốn nền tảng của học phần này: sampling, chế độ prompt, cấu trúc request và ngân sách ngữ cảnh. Với mỗi tình huống, hãy chọn đáp án dự đoán đúng hành vi và chỉ ra đúng lý do. Bạn vẫn nhận điểm thành phần nếu trả lời đúng ba trên bốn câu.",
+        "b-2": "Nộp bài Bỏ qua lúc này"
+      },
+      "transcript": {}
+    },
+    "08-01-recap-five-takeaways": {
+      "titleVi": "Tổng kết: năm điểm cốt lõi",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Tổng kết · Năm điểm cốt lõi · · · 2 phút*",
+        "b-1": "1",
+        "b-2": "#### Token là đơn vị của đầu vào, đầu ra và chi phí.",
+        "b-3": "Hãy tư duy và tính toán ngân sách theo token thay vì theo từ, vì đó là đơn vị API đo đếm và context window giới hạn.",
+        "b-4": "2",
+        "b-5": "#### Context window là ngân sách token cố định chứa toàn bộ request cùng một lúc.",
+        "b-6": "Đầu vào quá cỡ sẽ báo lỗi trước khi sinh chữ, còn chạm trần giữa lúc sinh chữ sẽ trả về đầu ra bị cắt kèm lý do dừng `model_context_window_exceeded` — vì vậy quản lý lịch sử là trách nhiệm của ứng dụng.",
+        "b-7": "3",
+        "b-8": "#### Sampling khiến quá trình sinh văn bản mang tính phi tất định.",
+        "b-9": "Cùng một prompt có thể trả về cách diễn đạt khác nhau ở mỗi lần chạy, nên kiểm thử khớp nguyên văn sẽ thiếu ổn định. Đây chính là lý do evals ra đời.",
+        "b-10": "4",
+        "b-11": "#### Lựa chọn model và chế độ suy luận là hai đòn bẩy tách biệt có thể phối hợp.",
+        "b-12": "Hãy chọn model nhỏ nhất cùng mức suy luận và prompt đơn giản nhất vẫn đạt ngưỡng eval của bạn, và chỉ tăng năng lực ở những chỗ eval báo cần thiết.",
+        "b-13": "5",
+        "b-14": "#### Lập trình viên kết nối Claude qua REST API, thường thông qua SDK.",
+        "b-15": "Hãy chọn giữa đồng bộ, streaming, `async`/`await` hoặc batch dựa trên việc có người dùng đang ngồi chờ hay không và workload là thời gian thực hay chạy nền hàng loạt.",
+        "b-16": "**Tiếp theo là gì:** Học phần 2 đưa các nền tảng này vào thực chiến qua kỹ thuật viết prompt, tool schema, streaming, kỹ nghệ ngữ cảnh (context engineering) và xây dựng agent.",
+        "b-17": "Nguồn tham khảo",
+        "b-18": "Claude 101 (Skilljar), Building with the Claude API (Skilljar), AI Fluency: Framework & Foundations (Skilljar), [platform.claude.com/docs](https://platform.claude.com/docs). Hãy kiểm chứng chi tiết sản phẩm tại thời điểm triển khai.",
+        "b-19": "## Giờ đây bạn đã nói cùng một ngôn ngữ chung của khóa Developer.",
+        "b-20": "Token, ngữ cảnh, sampling, các cấp model, chế độ prompt và cơ chế truyền tải của API nay đều đã có tên gọi rõ ràng để phần còn lại của khóa học xây dựng trực tiếp trên đó."
+      },
+      "transcript": {}
+    },
+    "09-01-congrats-you-ve-successfully-completed-this-module": {
+      "titleVi": "Chúc mừng! Bạn đã hoàn thành xuất sắc học phần này.",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "*Hoàn thành Học phần · Lộ trình Developer · · · 2 phút*",
+        "b-1": "Giờ đây bạn đã có thể giải thích token, context window, sampling và tính phi tất định, phân biệt lựa chọn model với chế độ suy luận, chọn đúng chế độ prompt cho công việc và mô tả cách lập trình viên kết nối tới Claude qua SDK, REST, streaming và mô hình async. **Những nền tảng này là vốn thuật ngữ chung làm bệ phóng cho toàn bộ phần còn lại của khóa Developer.**",
+        "b-2": "huy hiệu đếm điểm kiểm tra",
+        "b-3": "Đã vượt qua 0 trên ? điểm kiểm tra",
+        "b-4": "danh sách hành trình học phần Developer",
+        "b-5": "M1",
+        "b-6": "MSO Foundations",
+        "b-7": "Token, ngữ cảnh, sampling, các cấp model, chế độ prompt và nền tảng kỹ thuật.",
+        "b-8": "Bạn đang ở đây",
+        "b-9": "M2",
+        "b-10": "Production-Grade Prompting, Agents & Tool-use",
+        "b-11": "Kỹ thuật viết prompt, extended thinking, tool schema, streaming, context engineering và xây dựng agent.",
+        "b-12": "Tiếp theo",
+        "b-13": "M3",
+        "b-14": "Claude Code, MCP & Integration",
+        "b-15": "Các chế độ phân quyền, ngữ cảnh dự án bền vững, đóng gói plugin và tích hợp MCP không làm rò rỉ thông tin xác thực.",
+        "b-16": "M4",
+        "b-17": "Production Engineering, Evals, and Security",
+        "b-18": "Evals, tracing, xử lý lỗi, ngân sách chi phí và điều phối, cùng các ranh giới bảo mật đứng vững trên production.",
+        "b-19": "M5",
+        "b-20": "Accelerators and IP Contribution",
+        "b-21": "Đóng gói accelerator, chuẩn bị đóng góp kiểm chứng được, chọn nền tảng triển khai và đánh dấu ranh giới tin cậy.",
+        "b-22": "các nút thao tác",
+        "b-23": "Xem lại học phần Bắt đầu lại Bắt đầu Học phần 2 → Quay về trang chủ khóa học",
+        "b-24": "trình kích hoạt hoàn thành SCORM (ẩn)",
+        "b-25": "## Hoàn thành Học phần 1."
+      },
+      "transcript": {}
+    }
+  }
+}
