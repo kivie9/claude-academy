@@ -1,0 +1,136 @@
+{
+  "course": {
+    "titleVi": "Nâng cấp bản dựng của khách hàng lên các mô hình Claude 5.5",
+    "taglineVi": "Các thử nghiệm của Anthropic ước tính rằng ở thiết lập mặc định, Claude Opus 5.5 tiết kiệm 40% chi phí vận hành so với Claude Opus 5 trên các khối lượng công việc điển hình. Khách hàng hưởng lợi bao nhiêu phụ thuộc vào chính công việc của họ, vì vậy khóa học này chỉ cho bạn cách kiểm thử các mô hình 5.5 trên công việc đó và chuyển bản dựng của khách hàng sang chúng.",
+    "aboutVi": [
+      "Các thử nghiệm của Anthropic ước tính rằng ở thiết lập mặc định, Claude Opus 5.5 tiết kiệm 40% chi phí vận hành so với Claude Opus 5 trên các khối lượng công việc điển hình. Khách hàng hưởng lợi bao nhiêu phụ thuộc vào chính công việc của họ, vì vậy khóa học này chỉ cho bạn cách kiểm thử các mô hình 5.5 trên công việc đó và chuyển bản dựng của khách hàng sang chúng.",
+      "Khóa học theo chân một khách hàng là Tallyweir, công ty bán phần mềm nghiệp vụ cho các hãng kế toán. Larkstone, công ty đối tác nơi bạn làm việc, đã xây dựng trợ lý của Tallyweir trên Claude API, và các kế toán viên tại các công ty khách hàng của Tallyweir đặt câu hỏi cho trợ lý đó. Claude Haiku 4.5 gắn thẻ từng câu hỏi, Claude Sonnet 4.5 trả lời các câu hỏi thường nhật, và Claude Opus 5 xử lý các hồ sơ khó. Cả ba mô hình đều có phiên bản 5.5 có chi phí mỗi token thấp hơn, và Sonnet 4.5 cũng sẽ ngừng hoạt động (retire) trên Claude API vào ngày 30 tháng 11 năm 2026, điều này đặt ra một mốc thời gian cụ thể cho bước câu hỏi thường nhật.",
+      "Mỗi bài học tiếp nối ngay tại điểm bài trước dừng lại với Tallyweir và kết thúc bằng một bài thực hành nơi bạn đưa ra quyết định. Mọi thay đổi đều được kiểm thử trên một bộ eval xây dựng từ chính câu hỏi của Tallyweir trước khi phát hành.",
+      "Bài trắc nghiệm mang đến cho bạn một khách hàng mới, Ormidge, đơn vị chạy rà soát hợp đồng cho luật sư trên Claude Sonnet 4.5 qua Amazon Bedrock, đánh dấu các điều khoản luật sư cần xem xét. Tallyweir, Larkstone và Ormidge đều là tên giả định.",
+      "Khóa học này dành cho ai",
+      "Khóa học dành cho kiến trúc sư, lập trình viên, kỹ sư triển khai thực địa và chuyên gia kỹ thuật tại công ty đối tác đang xây dựng và vận hành Claude cho khách hàng và muốn đưa một bản dựng đang chạy lên các mô hình 5.5. Chuyên gia tư vấn và nhân sự kinh doanh đối tác cần giải thích đợt nâng cấp cho nhà tài trợ sẽ muốn xem bài \"Chọn mô hình Claude 5.5 và mức effort cho từng bước\" và mẫu yêu cầu thay đổi trong bài \"Chuyển đổi production theo từng giai đoạn\".",
+      "Trước khi bắt đầu",
+      "Các công ty khách hàng, con người và con số trong ví dụ đều là giả định. Giá cả, ngày tháng và các thông tin thực tế khác về Claude là của Anthropic.",
+      "Những gì bạn sẽ học. Sau khi hoàn thành khóa học này, bạn sẽ có thể:"
+    ],
+    "prerequisitesVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-pick-a-claude-5-5-model-and-effort-for-each-step": {
+      "titleVi": "Chọn mô hình Claude 5.5 và mức effort cho từng bước",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "15 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Giải thích những gì các mô hình 5.5 mang lại cho khách hàng, và chọn một mô hình cùng mức effort cho từng bước trong trợ lý của khách hàng, hoặc giữ nguyên bước đó.",
+        "b-3": "Các mô hình Claude 5.5 đã ra mắt, và trưởng nhóm kỹ thuật của Tallyweir muốn biết mỗi bước trong trợ lý của họ nên chạy trên mô hình nào. Trợ lý trả lời các kế toán viên tại các công ty khách hàng của Tallyweir, và Larkstone, công ty đối tác nơi bạn làm việc, đã xây dựng nó trên Claude API. Hiện tại Claude Haiku 4.5 gắn thẻ từng câu hỏi, Claude Sonnet 4.5 trả lời các câu hỏi thường nhật, và Claude Opus 5 xử lý các hồ sơ khó. Một hồ sơ khó chứa dữ liệu cả năm của một khách hàng, và Opus 5 đọc nó với chế độ suy luận (thinking) tắt. Tallyweir và Larkstone là tên giả định."
+      },
+      "transcript": {}
+    },
+    "01-02-find-every-program-that-calls-a-retiring-model": {
+      "titleVi": "Tìm mọi chương trình gọi tới một mô hình sắp ngừng hoạt động",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "14 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Tìm mọi chương trình gọi tới mô hình sắp ngừng hoạt động, kể cả những chương trình không do công ty bạn xây dựng, và lên kế hoạch cho từng đợt chuyển đổi trước ngày ngừng hoạt động.",
+        "b-3": "Trong bài *Chọn mô hình Claude 5.5 và mức effort cho từng bước*, Larkstone đã chọn một mô hình 5.5 cho từng bước trong ba bước của Tallyweir. Đối với các câu hỏi thường nhật, việc chuyển đổi còn có một hạn chót, vì Claude Sonnet 4.5 — mô hình đứng sau bước này — sẽ ngừng hoạt động trên Claude API vào ngày 30 tháng 11 năm 2026. Trưởng nhóm kỹ thuật của Tallyweir đã chuyển tiếp thông báo của Anthropic và hỏi Larkstone: \"Chúng ta phải thay đổi những gì trước lúc đó?\" Tallyweir và Larkstone là tên giả định.",
+        "b-4": "## Điều gì sẽ lỗi vào ngày ngừng hoạt động",
+        "b-5": "Mỗi yêu cầu đều nêu rõ mô hình nó gọi, thường bằng [ID mô hình](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) và đôi khi bằng một bí danh (alias). Các câu hỏi thường nhật được gửi đi với `claude-sonnet-4-5-20250929`, ID mà Larkstone đã viết vào bản dựng. Trên Claude API, mô hình đó cũng có một bí danh ngắn hơn là `claude-sonnet-4-5`, tức tên gọi khác của cùng mô hình đó, nên một yêu cầu dùng bí danh cũng đi tới đúng mô hình sắp ngừng hoạt động.",
+        "b-6": "Một mô hình đã lỗi thời (deprecated) là \"vẫn hoạt động nhưng không còn được khuyến nghị\", và đi kèm một mô hình thay thế được khuyến nghị cùng ngày ngừng hoạt động. Một mô hình đã ngừng hoạt động (retired) là \"không còn khả dụng để sử dụng. Các yêu cầu tới mô hình đã ngừng hoạt động sẽ thất bại.\" Sonnet 4.5 đã ở trạng thái lỗi thời từ ngày 30 tháng 9 năm 2026, với Claude Sonnet 5.5 là mô hình thay thế được khuyến nghị, và trên Claude API nơi trợ lý chạy, nó ngừng hoạt động vào ngày 30 tháng 11 năm 2026. Vì vậy nếu ID giữ nguyên như cũ, bước câu hỏi thường nhật sẽ lỗi trên mọi câu hỏi kể từ ngày đó."
+      },
+      "transcript": {}
+    },
+    "01-03-fix-the-request-settings-that-return-errors": {
+      "titleVi": "Sửa các cài đặt yêu cầu trả về lỗi",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "14 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Tìm các cài đặt mà mô hình 5.5 từ chối bằng lỗi, và sửa từng cài đặt trước khi chạy eval.",
+        "b-3": "Lập trình viên của Tallyweir đang chuyển các câu hỏi thường nhật từ Claude Sonnet 4.5 sang Claude Sonnet 5.5, và các hồ sơ khó từ Claude Opus 5 sang Claude Opus 5.5. Larkstone đã xây dựng một bộ eval từ chính câu hỏi của Tallyweir, mỗi câu có một bước kiểm tra đạt hoặc trượt. Trước khi bộ eval chạy, lập trình viên dự định đổi hai ID mô hình và chạy script kiểm thử cũ của bản dựng. Script đó gửi một mẫu câu hỏi và chỉ kiểm tra xem mỗi yêu cầu có trả về mà không báo lỗi hay không. Nó không bao giờ đọc câu trả lời hay [lý do dừng (stop reasons)](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) của chúng. Tallyweir và Larkstone là tên giả định."
+      },
+      "transcript": {}
+    },
+    "01-04-replies-that-change-without-an-error": {
+      "titleVi": "Những phản hồi thay đổi mà không báo lỗi",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "14 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Tìm ra các thay đổi vẫn cho phép yêu cầu thành công nhưng làm hỏng cách mã nguồn đọc phản hồi, và sửa đoạn mã đó trước khi phát hành bất cứ thứ gì.",
+        "b-3": "Sau bài *Sửa các cài đặt yêu cầu trả về lỗi*, script kiểm thử cũ của Tallyweir vượt qua ở cả hai bước. Sau đó Larkstone chạy eval của mình trên các phản hồi mới. Ở bước câu hỏi thường nhật, ứng dụng bị lỗi trên một số câu hỏi, và một câu trả lời bị ngắt giữa chừng câu. Không có yêu cầu nào trả về lỗi, nên script kiểm thử cũ không bao giờ bắt được những vấn đề này. Tallyweir và Larkstone là tên giả định.",
+        "b-4": "## Chế độ suy luận (Thinking) chạy theo mặc định",
+        "b-5": "Trên Claude Sonnet 4.5, một yêu cầu không có trường `thinking` sẽ chạy không có suy luận, và bước Claude Opus 5 của Tallyweir cũng tắt suy luận. Trên Claude Sonnet 5.5 và Claude Opus 5.5, [suy luận thích ứng (adaptive thinking)](https://platform.claude.com/docs/en/build-with-claude/thinking) mặc định bật. Claude tự quyết định khi nào cần suy luận và suy luận trong bao lâu, và trên Opus 5.5 không thể tắt adaptive thinking. Đoạn phim cho thấy điều đó tác động thế nào tới một phản hồi."
+      },
+      "transcript": {}
+    },
+    "01-05-build-an-eval-from-the-clientand-x27-s-questions": {
+      "titleVi": "Xây dựng bộ eval từ chính câu hỏi của khách hàng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "14 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Xây dựng một bộ eval từ chính câu hỏi của khách hàng, kèm đáp án chuẩn và bộ chấm điểm cho từng câu, trước khi chạy bất kỳ cấu hình mới nào.",
+        "b-3": "Trưởng bộ phận tài chính của Tallyweir đã hỏi hai điều về việc chuyển các câu hỏi thường nhật sang Claude Sonnet 5.5: chi phí sẽ là bao nhiêu, và trả thêm tiền có mua được câu trả lời tốt hơn không? Larkstone không thể trả lời cả hai cho tới khi phân biệt được cấu hình tốt hơn với cấu hình kém hơn trên chính công việc của Tallyweir. Một cấu hình ở đây là mô hình mà bước đó chạy và các cài đặt nó gửi đi. Phân biệt các cấu hình cần một bộ eval: tập hợp các câu hỏi thật của Tallyweir, mỗi câu có một phép kiểm tra đạt hoặc trượt. Với bộ eval sẵn sàng, Larkstone có thể thử bất kỳ mô hình mới nào trên cùng bộ kiểm tra đó. Tallyweir và Larkstone là tên giả định, và mọi con số về Tallyweir trong bài học này đều được tạo ra để minh họa phương pháp.",
+        "b-4": "## Viết ra thế nào là một câu trả lời tốt",
+        "b-5": "Một bộ eval bắt đầu từ định nghĩa một câu trả lời tốt trông như thế nào, được viết ra trước khi đưa bất kỳ câu hỏi nào vào và đủ cụ thể để kiểm thử. \"Câu trả lời phải tốt\" không thể kiểm thử được. Mỗi hàng nêu rõ ở cột phải những gì một phép kiểm tra có thể chấm đạt hoặc trượt:",
+        "b-6": "| Mơ hồ | Kiểm thử được tại Tallyweir |\n| --- | --- |\n| Câu trả lời phải chính xác | Ngày nộp hồ sơ trong câu trả lời khớp với ngày trong tài liệu tham khảo của kế toán viên |\n| Giải thích phải hữu ích | Phần giải thích về một khoản khấu trừ gọi tên quy tắc, nêu rõ khách hàng này có đáp ứng không và giải thích tại sao |\n| Câu trả lời phải nhanh | 95% câu trả lời trả về đầy đủ trong vòng 20 giây |",
+        "b-7": "Bao nhiêu câu trả lời đúng là đủ sẽ được xác định ở bài học tiếp theo, từ các lượt chạy của bản dựng hiện tại.",
+        "b-8": "Thời gian tới token đầu tiên (time to first token) là khoảng thời gian cho đến khi token đầu tiên của phản hồi xuất hiện, quan trọng nhất khi câu trả lời stream lên màn hình. Tổng thời gian là khoảng thời gian cho đến khi toàn bộ câu trả lời quay về. Trợ lý của Tallyweir hiển thị trọn vẹn từng câu trả lời cho kế toán viên, nên giới hạn của nó nằm ở tổng thời gian: 19 trên 20 câu trả lời quay về trong vòng 20 giây, và một trên 20 có thể lâu hơn.",
+        "b-9": "## Các trường hợp kiểm thử và phép kiểm tra chấm điểm chúng",
+        "b-10": "Mỗi câu hỏi trở thành một trường hợp kiểm thử: đầu vào gửi cho mô hình, đầu ra trả về, một đáp án chuẩn để so sánh và điểm số. Dưới đây là hai câu của Tallyweir, cùng các phép kiểm tra có thể chấm điểm chúng."
+      },
+      "transcript": {}
+    },
+    "01-06-set-the-bar-a-new-setup-has-to-clear": {
+      "titleVi": "Đặt thanh chuẩn mà cấu hình mới phải vượt qua",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "15 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Chạy bản dựng hiện tại trên bộ eval, đọc các trường hợp thất bại của nó và thống nhất với khách hàng thanh chuẩn mà cấu hình mới phải vượt qua.",
+        "b-3": "Bộ eval của Tallyweir giờ đã có 30 câu hỏi, đáp án chuẩn cho từng câu và bộ chấm điểm cho từng phép kiểm tra. Nó vẫn chưa thể trả lời trưởng bộ phận tài chính xem đợt chuyển đổi tốn bao nhiêu hay trả thêm tiền có mua được câu trả lời tốt hơn không, vì chưa ai nói mức điểm nào là đủ tốt. Đó chính là thanh chuẩn (bar): số câu đạt và thời gian phản hồi mà một cấu hình mới phải đáp ứng. Larkstone lấy thanh chuẩn đó từ các lượt chạy của bản dựng hiện tại, trước khi chạy bất kỳ cấu hình 5.5 nào, vì thiếu nó thì không ai phân biệt được giữa tiết kiệm chi phí và bước lùi chất lượng. Tallyweir và Larkstone là tên giả định, và mọi con số về Tallyweir trong bài học này đều được tạo ra để minh họa phương pháp.",
+        "b-4": "## Chạy bản dựng hiện tại trước",
+        "b-5": "Thanh chuẩn đến từ bản dựng hiện tại, Claude Sonnet 4.5 trên các câu hỏi thường nhật, nên Larkstone chạy eval trên nó trước. Đầu ra của mô hình mang tính phi tất định, nên cùng một cấu hình có thể đạt tỷ lệ qua và chi phí khác nhau giữa các lần chạy, và Larkstone chạy bản dựng hiện tại ba lần. Mỗi lượt chạy ghi lại ba con số: bao nhiêu câu hỏi đạt, câu trả lời quay về nhanh đến đâu và hóa đơn hết bao nhiêu. Đoạn phim cho thấy tại sao một lần chạy không thể đặt thanh chuẩn, và vạch chuẩn nằm ở đâu."
+      },
+      "transcript": {}
+    },
+    "01-07-tune-effort-before-you-change-models": {
+      "titleVi": "Tinh chỉnh effort trước khi đổi mô hình",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "13 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Kiểm thử các mức effort và một mô hình mạnh hơn trên bộ eval của khách hàng, và khuyến nghị cấu hình rẻ nhất đáp ứng tỷ lệ đạt và thời gian phản hồi khách hàng đã thống nhất.",
+        "b-3": "Trưởng bộ phận tài chính của Tallyweir muốn biết việc chuyển các câu hỏi thường nhật từ Claude Sonnet 4.5 sang Claude Sonnet 5.5 sẽ tốn bao nhiêu, và liệu trả thêm tiền có mua được câu trả lời tốt hơn không. Sonnet 5.5 tốn ít hơn một phần ba chi phí mỗi token, và Sonnet 4.5 ngừng hoạt động trên Claude API vào ngày 30 tháng 11 năm 2026, nên việc chuyển đổi cũng có mốc thời gian cụ thể. Larkstone trả lời cả hai bằng bộ eval từ bài *Xây dựng bộ eval từ chính câu hỏi của khách hàng* và thanh chuẩn từ bài *Đặt thanh chuẩn mà cấu hình mới phải vượt qua*. Họ thử nhiều mức [effort](https://platform.claude.com/docs/en/build-with-claude/effort) trên Sonnet 5.5 trước khi thử một mô hình mạnh hơn là Claude Opus 5.5, và khuyến nghị cấu hình rẻ nhất vượt qua thanh chuẩn của Tallyweir."
+      },
+      "transcript": {}
+    },
+    "01-08-switch-production-in-stages": {
+      "titleVi": "Chuyển đổi production theo từng giai đoạn",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "15 phút",
+        "b-1": "Trong bài học này",
+        "b-2": "- Đưa từng thay đổi lên production theo giai đoạn kèm phương án hoàn tác đã kiểm thử về cấu hình hiện tại, và nêu rõ những gì cần có trong yêu cầu thay đổi gửi nhà tài trợ của khách hàng.",
+        "b-3": "Tallyweir đã phê duyệt các khuyến nghị của Larkstone: Claude Sonnet 5.5 ở mức high cho bước thường nhật và Claude Opus 5.5 ở mức medium cho bước hồ sơ khó. Lập trình viên muốn chuyển cả hai bước vào thứ Sáu và ngồi theo dõi dashboard. Làm sao bạn chuyển một trợ lý đang chạy trực tiếp sang các mô hình mới sao cho nếu có vấn đề bộ eval bỏ sót thì chỉ ảnh hưởng vài kế toán viên, và bạn có thể hoàn tác ngay lập tức?"
+      },
+      "transcript": {}
+    },
+    "01-09-quiz-upgrade-a-new-clientand-x27-s-build": {
+      "titleVi": "Trắc nghiệm: Nâng cấp bản dựng của một khách hàng mới",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "## Đang tải..."
+      },
+      "transcript": {}
+    }
+  }
+}
