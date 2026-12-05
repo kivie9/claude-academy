@@ -213,31 +213,31 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-            <div className="card-elevated px-4 py-3">
-              <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 shrink-0">
+            <div className="card-elevated px-3 py-2.5 sm:px-4 sm:py-3">
+              <div className="text-[11px] sm:text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Khóa học
               </div>
-              <div className="font-mono-tabular mt-0.5 text-xl font-semibold">
+              <div className="font-mono-tabular mt-0.5 text-lg sm:text-xl font-semibold">
                 {catalog.totalCourses}
               </div>
             </div>
-            <div className="card-elevated px-4 py-3">
-              <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
+            <div className="card-elevated px-3 py-2.5 sm:px-4 sm:py-3">
+              <div className="text-[11px] sm:text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Đã học xong
               </div>
-              <div className="font-mono-tabular mt-0.5 text-xl font-semibold">
+              <div className="font-mono-tabular mt-0.5 text-lg sm:text-xl font-semibold">
                 {overallStats.completed}
-                <span className="text-xs font-normal" style={{ color: 'var(--ink-muted)' }}>
+                <span className="text-[11px] sm:text-xs font-normal" style={{ color: 'var(--ink-muted)' }}>
                   /{catalog.totalLessons}
                 </span>
               </div>
             </div>
-            <div className="card-elevated px-4 py-3">
-              <div className="text-xs" style={{ color: 'var(--ink-muted)' }}>
+            <div className="card-elevated px-3 py-2.5 sm:px-4 sm:py-3">
+              <div className="text-[11px] sm:text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Bài đã dịch VI
               </div>
-              <div className="font-mono-tabular mt-0.5 text-xl font-semibold">
+              <div className="font-mono-tabular mt-0.5 text-lg sm:text-xl font-semibold">
                 {overallStats.translated}
               </div>
             </div>
@@ -355,18 +355,33 @@ export const HomePage: React.FC = () => {
       <section className="py-5 space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
-            className="inline-flex flex-wrap rounded-lg border p-1 gap-1 self-start"
+            className="flex w-full sm:w-auto sm:flex-wrap overflow-x-auto sm:overflow-visible no-scrollbar rounded-lg border p-1 gap-1 self-start"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-subtle)' }}
             role="tablist"
             aria-label="Nguồn khóa học"
           >
             {(
               [
-                { id: 'all', label: `Tất cả (${sourceCounts.total})` },
-                { id: 'public', label: `Claude Academy · Song ngữ VI (${sourceCounts.publicCount})` },
-                { id: 'partner', label: `Partner Academy · Chứng chỉ (${sourceCounts.partnerCount})` },
-                { id: 'new', label: `Mới trên Academy (${sourceCounts.newCount})` },
-              ] as { id: SourceScope; label: string }[]
+                { id: 'all', short: `Tất cả (${sourceCounts.total})` },
+                {
+                  id: 'public',
+                  short: 'Claude Academy',
+                  extra: ` · Song ngữ VI (${sourceCounts.publicCount})`,
+                  mobileCount: ` (${sourceCounts.publicCount})`,
+                },
+                {
+                  id: 'partner',
+                  short: 'Partner',
+                  extra: ` Academy · Chứng chỉ (${sourceCounts.partnerCount})`,
+                  mobileCount: ` (${sourceCounts.partnerCount})`,
+                },
+                {
+                  id: 'new',
+                  short: 'Mới',
+                  extra: ` trên Academy (${sourceCounts.newCount})`,
+                  mobileCount: ` (${sourceCounts.newCount})`,
+                },
+              ] as { id: SourceScope; short: string; extra?: string; mobileCount?: string }[]
             ).map((tab) => {
               const active = sourceScope === tab.id;
               return (
@@ -376,21 +391,27 @@ export const HomePage: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleScopeChange(tab.id)}
-                  className="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors"
+                  className="shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors"
                   style={{
                     backgroundColor: active ? 'var(--surface)' : 'transparent',
                     color: active ? 'var(--accent)' : 'var(--ink-secondary)',
                     boxShadow: active ? '0 1px 2px rgba(0,0,0,0.06)' : 'none',
                   }}
                 >
-                  {tab.label}
+                  {tab.short}
+                  {tab.extra && (
+                    <>
+                      <span className="hidden sm:inline">{tab.extra}</span>
+                      <span className="sm:hidden">{tab.mobileCount}</span>
+                    </>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <div className="relative">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center text-xs">
+            <div className="relative w-full sm:w-auto">
               <Search
                 className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
                 style={{ color: 'var(--ink-muted)' }}
@@ -401,7 +422,7 @@ export const HomePage: React.FC = () => {
                 onChange={(e) => setQueryText(e.target.value)}
                 placeholder="Lọc nhanh tên / mã khóa..."
                 aria-label="Lọc nhanh khóa học"
-                className="min-h-[34px] w-48 sm:w-52 rounded-md border pl-8 pr-2.5 py-1 text-xs outline-none"
+                className="min-h-[36px] sm:min-h-[34px] w-full sm:w-52 rounded-md border pl-8 pr-2.5 py-1 text-xs outline-none"
                 style={{
                   borderColor: 'var(--border)',
                   backgroundColor: 'var(--surface)',
@@ -410,65 +431,67 @@ export const HomePage: React.FC = () => {
               />
             </div>
 
-            <select
-              aria-label="Lọc theo Chứng chỉ hoặc Vai trò"
-              value={trackFilter}
-              onChange={(e) => setTrackFilter(e.target.value)}
-              className="min-h-[34px] max-w-[210px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
-              style={{
-                borderColor: trackFilter !== FILTER_ALL ? 'var(--accent)' : 'var(--border)',
-                backgroundColor: 'var(--surface)',
-                color: 'var(--ink-secondary)',
-              }}
-            >
-              <option value={FILTER_ALL}>Tất cả Chứng chỉ & Vai trò</option>
-              <optgroup label="Chứng chỉ & Huy hiệu">
-                {certs.map((c) => (
-                  <option key={c.id} value={`cert:${c.id}`}>
-                    {shortCertLabel(c.id)} ({c.courseCount})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="Vai trò (Roles)">
-                {roles.map((r) => (
-                  <option key={r.id} value={`role:${r.id}`}>
-                    Role: {shortRoleLabel(r.id)} ({r.courseCount})
-                  </option>
-                ))}
-              </optgroup>
-            </select>
+            <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+              <select
+                aria-label="Lọc theo Chứng chỉ hoặc Vai trò"
+                value={trackFilter}
+                onChange={(e) => setTrackFilter(e.target.value)}
+                className="min-h-[36px] sm:min-h-[34px] w-full min-w-0 sm:w-auto sm:max-w-[210px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
+                style={{
+                  borderColor: trackFilter !== FILTER_ALL ? 'var(--accent)' : 'var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <option value={FILTER_ALL}>Tất cả Chứng chỉ & Vai trò</option>
+                <optgroup label="Chứng chỉ & Huy hiệu">
+                  {certs.map((c) => (
+                    <option key={c.id} value={`cert:${c.id}`}>
+                      {shortCertLabel(c.id)} ({c.courseCount})
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Vai trò (Roles)">
+                  {roles.map((r) => (
+                    <option key={r.id} value={`role:${r.id}`}>
+                      Role: {shortRoleLabel(r.id)} ({r.courseCount})
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
 
-            <select
-              aria-label="Lọc theo tiến độ học"
-              value={progressFilter}
-              onChange={(e) =>
-                setProgressFilter(e.target.value as 'all' | 'active' | 'review' | 'done')
-              }
-              className="min-h-[34px] rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
-              style={{
-                borderColor: 'var(--border)',
-                backgroundColor: 'var(--surface)',
-                color: 'var(--ink-secondary)',
-              }}
-            >
-              <option value="all">Mọi trạng thái học</option>
-              <option value="active">Đang học dở</option>
-              <option value="review">Có bài cần ôn lại</option>
-              <option value="done">Đã hoàn thành</option>
-            </select>
+              <select
+                aria-label="Lọc theo tiến độ học"
+                value={progressFilter}
+                onChange={(e) =>
+                  setProgressFilter(e.target.value as 'all' | 'active' | 'review' | 'done')
+                }
+                className="min-h-[36px] sm:min-h-[34px] w-full min-w-0 sm:w-auto rounded-md border px-2.5 py-1 text-xs font-medium outline-none"
+                style={{
+                  borderColor: 'var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <option value="all">Mọi trạng thái học</option>
+                <option value="active">Đang học dở</option>
+                <option value="review">Có bài cần ôn lại</option>
+                <option value="done">Đã hoàn thành</option>
+              </select>
+            </div>
           </div>
         </div>
 
         {/* Tier 2: Contextual Category Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 mr-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <span className="inline-flex shrink-0 items-center gap-1 mr-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
             <Filter className="h-3.5 w-3.5" />
             Nhóm:
           </span>
           <button
             type="button"
             onClick={() => setSelectedCategory(FILTER_ALL)}
-            className="min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
+            className="shrink-0 whitespace-nowrap min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
             style={{
               borderColor: selectedCategory === FILTER_ALL ? 'var(--accent)' : 'var(--border)',
               backgroundColor:
@@ -485,7 +508,7 @@ export const HomePage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className="min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
+                className="shrink-0 whitespace-nowrap min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
                 style={{
                   borderColor: active ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: active ? 'var(--accent-soft)' : 'var(--surface)',
@@ -552,7 +575,7 @@ export const HomePage: React.FC = () => {
               <div
                 key={course.id}
                 onMouseEnter={() => prefetchCourse(course.id)}
-                className="card-interactive flex flex-col justify-between p-5"
+                className="card-interactive flex flex-col justify-between p-4 sm:p-5"
                 style={{ color: 'var(--ink)' }}
               >
                 <div>

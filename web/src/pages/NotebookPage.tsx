@@ -495,7 +495,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
       </section>
 
       <div
-        className="flex flex-wrap gap-1.5 border-b pb-3"
+        className="flex gap-1.5 overflow-x-auto no-scrollbar border-b pb-3 sm:flex-wrap"
         style={{ borderColor: 'var(--border)' }}
         role="tablist"
       >
@@ -509,7 +509,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className="min-h-[36px] rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors"
+              className="shrink-0 whitespace-nowrap min-h-[36px] rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors"
               style={{
                 borderColor: active ? 'var(--accent)' : 'var(--border)',
                 backgroundColor: active ? 'var(--accent-soft)' : 'var(--surface)',
@@ -544,7 +544,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
                     <div className="text-xs font-medium" style={{ color: 'var(--accent)' }}>
                       {item.courseTitle}
                     </div>
-                    <div className="font-serif-editorial text-lg font-medium truncate">
+                    <div className="font-serif-editorial text-lg font-medium line-clamp-2 leading-snug">
                       {item.state.titleVi || item.lessonSlug}
                     </div>
                     <div className="mt-2 flex items-center gap-2.5 max-w-sm">

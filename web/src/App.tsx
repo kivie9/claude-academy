@@ -1,44 +1,45 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
-import { PageSkeleton } from './components/PageSkeleton';
 import { ROUTES } from './constants/academy';
 import { AuthSyncProvider } from './lib/AuthSyncProvider';
+import { lazyWithRetry } from './lib/lazyWithRetry';
 import { HomePage } from './pages/HomePage';
 
-const AccountPage = lazy(() =>
+const AccountPage = lazyWithRetry(() =>
   import('./pages/AccountPage').then((m) => ({ default: m.AccountPage }))
 );
-const CertificationDetailPage = lazy(() =>
+const CertificationDetailPage = lazyWithRetry(() =>
   import('./pages/CertificationDetailPage').then((m) => ({ default: m.CertificationDetailPage }))
 );
-const CertificationsPage = lazy(() =>
+const CertificationsPage = lazyWithRetry(() =>
   import('./pages/CertificationsPage').then((m) => ({ default: m.CertificationsPage }))
 );
-const RoleDetailPage = lazy(() =>
+const RoleDetailPage = lazyWithRetry(() =>
   import('./pages/RoleDetailPage').then((m) => ({ default: m.RoleDetailPage }))
 );
-const CoursePage = lazy(() =>
+const CoursePage = lazyWithRetry(() =>
   import('./pages/CoursePage').then((m) => ({ default: m.CoursePage }))
 );
-const LessonPage = lazy(() =>
+const LessonPage = lazyWithRetry(() =>
   import('./pages/LessonPage').then((m) => ({ default: m.LessonPage }))
 );
-const NotebookPage = lazy(() =>
+const NotebookPage = lazyWithRetry(() =>
   import('./pages/NotebookPage').then((m) => ({ default: m.NotebookPage }))
 );
-const RoadmapsPage = lazy(() =>
+const RoadmapsPage = lazyWithRetry(() =>
   import('./pages/RoadmapsPage').then((m) => ({ default: m.RoadmapsPage }))
 );
-const UpdatesPage = lazy(() =>
+const UpdatesPage = lazyWithRetry(() =>
   import('./pages/UpdatesPage').then((m) => ({ default: m.UpdatesPage }))
 );
 
 export const App: React.FC = () => {
   return (
-    <AuthSyncProvider>
-      <BrowserRouter>
-        <Suspense fallback={<PageSkeleton />}>
+    <ErrorBoundary>
+      <AuthSyncProvider>
+        <BrowserRouter>
           <Routes>
             <Route element={<Layout />}>
               <Route path={ROUTES.HOME} element={<HomePage />} />
@@ -55,9 +56,9 @@ export const App: React.FC = () => {
               <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
             </Route>
           </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </AuthSyncProvider>
+        </BrowserRouter>
+      </AuthSyncProvider>
+    </ErrorBoundary>
   );
 };
 

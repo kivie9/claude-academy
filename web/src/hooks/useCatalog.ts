@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchCatalog } from '../lib/data';
+import { fetchCatalog, getCachedCatalog } from '../lib/data';
 import type { CatalogData } from '../types/academy';
 
 export interface UseCatalogResult {
@@ -9,13 +9,20 @@ export interface UseCatalogResult {
 }
 
 export function useCatalog(): UseCatalogResult {
-  const [catalog, setCatalog] = useState<CatalogData | null>(null);
+  const [catalog, setCatalog] = useState<CatalogData | null>(() => getCachedCatalog());
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !getCachedCatalog());
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const cached = getCachedCatalog();
+    if (cached) {
+      setCatalog(cached);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
     fetchCatalog()
       .then((data) => {
         if (!cancelled) {

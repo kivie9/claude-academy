@@ -216,6 +216,9 @@ export async function handleStaticAndSeo(request: Request, env: Env): Promise<Re
   headers.delete('content-length');
   headers.delete('etag');
   headers.set('content-type', 'text/html; charset=utf-8');
+  headers.set('cache-control', 'no-cache, no-store, must-revalidate');
+  headers.set('pragma', 'no-cache');
+  headers.set('expires', '0');
   headers.set('x-content-type-options', 'nosniff');
   headers.set('referrer-policy', 'strict-origin-when-cross-origin');
 

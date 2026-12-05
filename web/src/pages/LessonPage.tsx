@@ -59,7 +59,7 @@ export const LessonPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const { course, error } = useCourse(courseId);
+  const { course, error, loading } = useCourse(courseId);
   const prefs = useStudyPreferences();
   const allStates = useAllLessonStates();
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -252,8 +252,22 @@ export const LessonPage: React.FC = () => {
     );
   }
 
-  if (!course || !lesson) {
+  if (loading && !course) {
     return <PageSkeleton maxWidthClass="max-w-6xl" />;
+  }
+
+  if (!course || !lesson) {
+    return (
+      <ErrorBanner
+        message={
+          !course
+            ? 'Không tìm thấy dữ liệu khóa học.'
+            : `Không tìm thấy bài học "${lessonSlug}" trong khóa học này.`
+        }
+        backTo={course ? ROUTES.coursePath(course.id) : ROUTES.HOME}
+        backLabel={course ? 'Quay lại trang khóa học' : 'Về danh sách khóa học'}
+      />
+    );
   }
 
   const preferVi = prefs.readingMode === 'vi' || prefs.readingMode === 'peek';

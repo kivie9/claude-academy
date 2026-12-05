@@ -34,7 +34,7 @@ import {
 export const CoursePage: React.FC = () => {
   const { courseId = '' } = useParams();
   const { catalog } = useCatalog();
-  const { course, error } = useCourse(courseId);
+  const { course, error, loading } = useCourse(courseId);
   const allStates = useAllLessonStates();
 
   usePageMeta(
@@ -109,8 +109,18 @@ export const CoursePage: React.FC = () => {
     );
   }
 
-  if (!course) {
+  if (loading && !course) {
     return <PageSkeleton />;
+  }
+
+  if (!course) {
+    return (
+      <ErrorBanner
+        message="Không tìm thấy dữ liệu khóa học."
+        backTo={ROUTES.HOME}
+        backLabel="Quay lại danh sách khóa học"
+      />
+    );
   }
 
   const currentTitleVi = course.titleVi;
@@ -228,34 +238,36 @@ export const CoursePage: React.FC = () => {
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          {nextLesson.slug && (
-            <Link
-              to={`${ROUTES.lessonPath(course.id, nextLesson.slug)}${nextLesson.resume ? '?resume=1' : ''}`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white no-underline transition-colors"
-              style={{ backgroundColor: 'var(--accent)' }}
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            {nextLesson.slug && (
+              <Link
+                to={`${ROUTES.lessonPath(course.id, nextLesson.slug)}${nextLesson.resume ? '?resume=1' : ''}`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white no-underline transition-colors"
+                style={{ backgroundColor: 'var(--accent)' }}
+              >
+                <span>{nextLesson.label}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
+            )}
+            <a
+              href={course.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-4 py-2 text-sm no-underline transition-colors"
+              style={{
+                borderColor: 'var(--border)',
+                backgroundColor: 'var(--surface)',
+                color: 'var(--ink-secondary)',
+              }}
             >
-              <span>{nextLesson.label}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
-          <a
-            href={course.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-4 py-2 text-sm no-underline transition-colors"
-            style={{
-              borderColor: 'var(--border)',
-              backgroundColor: 'var(--surface)',
-              color: 'var(--ink-secondary)',
-            }}
-          >
-            <span>Mở trang gốc</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+              <span>Mở trang gốc</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
 
           <div
-            className="ml-auto flex items-center gap-4 text-xs font-mono-tabular"
+            className="sm:ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono-tabular"
             style={{ color: 'var(--ink-secondary)' }}
           >
             <span>
@@ -345,7 +357,7 @@ export const CoursePage: React.FC = () => {
       )}
 
       <section className="pt-7">
-        <div className="flex items-baseline justify-between">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <h2 className="font-serif-editorial text-2xl font-medium">
             Đề cương chi tiết ({course.totalSections} chương · {course.totalLessons} bài)
           </h2>
@@ -355,168 +367,196 @@ export const CoursePage: React.FC = () => {
         </div>
 
         <div className="mt-5 space-y-5">
-          {course.sections.map((sec) => (
-            <div key={sec.index} className="card-elevated overflow-hidden">
-              <div
-                className="border-b px-5 py-3.5"
-                style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif-editorial text-lg font-medium">
-                    Chương {sec.index}: {sec.titleVi || sec.title}
-                    {sec.titleVi && sec.titleVi !== sec.title && (
-                      <span className="ml-2 text-xs font-normal" style={{ color: 'var(--ink-muted)' }}>
-                        ({decodeHtmlAmp(sec.title)})
-                      </span>
-                    )}
-                  </h3>
-                  <span
-                    className="font-mono-tabular shrink-0 text-xs"
-                    style={{ color: 'var(--ink-muted)' }}
-                  >
-                    {sec.lessonCount} bài
-                  </span>
-                </div>
-                {(sec.summaryVi || sec.summary) && (
-                  <p
-                    className="mt-1 text-xs leading-relaxed"
-                    style={{ color: 'var(--ink-secondary)' }}
-                  >
-                    {sec.summaryVi || sec.summary}
-                  </p>
-                )}
-              </div>
+          {course.sections.map((sec) => {
+            const doneInSection = sec.lessons.reduce(
+              (acc, les) =>
+                deriveLessonStatus(allStates[lessonStorageKey(course.id, les.slug)]) === 'completed'
+                  ? acc + 1
+                  : acc,
+              0
+            );
 
-              <ul className="divide-y" style={{ borderColor: 'var(--border)' }}>
-                {sec.lessons.map((les) => {
-                  const st = allStates[lessonStorageKey(course.id, les.slug)];
-                  const status = deriveLessonStatus(st);
-                  const done = status === 'completed';
-                  const inProgress = status === 'in_progress';
-                  const needsReview = Boolean(st?.needsReview);
-                  const scrollPct = st?.scrollPercent || 0;
-                  const trStat = lessonTranslationStats.get(les.slug);
-                  const translatableCount = trStat?.translatableCount ?? 0;
-                  const viCount = trStat?.viCount ?? 0;
-                  const titleVi = les.titleVi;
-
-                  return (
-                    <li
-                      key={les.slug}
-                      className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
-                      style={{ borderColor: 'var(--border)' }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleLessonCompleted(course.id, les.slug)}
-                        aria-label={`Đánh dấu bài ${les.title} ${done ? 'chưa xong' : 'đã xong'}`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md"
-                      >
-                        {done ? (
-                          <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--success)' }} />
-                        ) : inProgress ? (
-                          <Clock className="h-5 w-5" style={{ color: 'var(--accent)' }} />
-                        ) : (
-                          <Circle className="h-5 w-5" style={{ color: 'var(--border-strong)' }} />
-                        )}
-                      </button>
-
-                      <Link
-                        to={`${ROUTES.lessonPath(course.id, les.slug)}${inProgress ? '?resume=1' : ''}`}
-                        className="flex min-w-0 flex-1 items-center justify-between gap-4 no-underline"
-                        style={{ color: 'var(--ink)' }}
-                      >
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-baseline gap-2">
-                            <span
-                              className="font-mono-tabular text-xs"
-                              style={{ color: 'var(--ink-muted)' }}
-                            >
-                              {sec.index}.{les.index}
-                            </span>
-                            <span
-                              className={`text-[15px] font-medium ${done ? 'line-through opacity-70' : ''}`}
-                            >
-                              {titleVi || les.title}
-                            </span>
-                            {titleVi && titleVi !== les.title && (
-                              <span className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-                                · {les.title}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <div
-                          className="flex shrink-0 items-center gap-2 text-xs"
+            return (
+              <div key={sec.index} className="card-elevated overflow-hidden">
+                <div
+                  className="border-b px-3.5 py-3 sm:px-5 sm:py-3.5"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-serif-editorial text-[17px] sm:text-lg font-medium leading-snug">
+                      Chương {sec.index}: {sec.titleVi || sec.title}
+                      {sec.titleVi && sec.titleVi !== sec.title && (
+                        <span
+                          className="block mt-0.5 sm:inline sm:mt-0 sm:ml-2 text-xs font-normal"
                           style={{ color: 'var(--ink-muted)' }}
                         >
-                          {inProgress && scrollPct > 0 && (
-                            <span
-                              className="font-mono-tabular rounded px-1.5 py-0.5 text-[11px] font-medium"
-                              style={{
-                                backgroundColor: 'var(--accent-soft)',
-                                color: 'var(--accent)',
-                              }}
-                            >
-                              {scrollPct}%
-                            </span>
-                          )}
-                          {viCount > 0 && translatableCount > 0 && (
-                            <span
-                              className="font-mono-tabular rounded px-1.5 py-0.5 text-[11px]"
-                              style={{
-                                backgroundColor: 'var(--success-soft)',
-                                color: 'var(--success)',
-                              }}
-                            >
-                              VI {viCount}/{translatableCount}
-                            </span>
-                          )}
-                          {les.academyUpdates.length > 0 && (
-                            <span
-                              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px]"
-                              style={{
-                                backgroundColor: 'var(--callout-bg)',
-                                color: 'var(--callout-ink)',
-                              }}
-                              title="Bài học có cảnh báo cập nhật SDK/Model mới"
-                            >
-                              <AlertTriangle className="h-3 w-3" />
-                              <span className="hidden sm:inline">SDK mới</span>
-                            </span>
-                          )}
-                          {(les.youtubeId || les.videoLabels.length > 0) && (
-                            <Video className="h-3.5 w-3.5" aria-label="Có video" />
-                          )}
-                          {les.transcript.length > 0 && (
-                            <Captions className="h-3.5 w-3.5" aria-label="Có phụ đề" />
-                          )}
-                          {les.isQuiz && (
-                            <FileQuestion className="h-3.5 w-3.5" aria-label="Quiz" />
-                          )}
-                        </div>
-                      </Link>
+                          ({decodeHtmlAmp(sec.title)})
+                        </span>
+                      )}
+                    </h3>
+                    <span
+                      className="font-mono-tabular shrink-0 pt-0.5 text-xs"
+                      style={{ color: doneInSection > 0 ? 'var(--accent)' : 'var(--ink-muted)' }}
+                    >
+                      {doneInSection > 0 ? `${doneInSection}/${sec.lessonCount}` : sec.lessonCount} bài
+                    </span>
+                  </div>
+                  {(sec.summaryVi || sec.summary) && (
+                    <p
+                      className="mt-1 text-xs leading-relaxed"
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      {sec.summaryVi || sec.summary}
+                    </p>
+                  )}
+                </div>
 
-                      <button
-                        type="button"
-                        onClick={() => toggleLessonNeedsReview(course.id, les.slug)}
-                        aria-label={needsReview ? 'Bỏ đánh dấu cần ôn lại' : 'Đánh dấu cần ôn lại'}
-                        title={needsReview ? 'Đang đánh dấu cần ôn lại' : 'Đánh dấu cần ôn lại'}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors"
-                        style={{
-                          color: needsReview ? 'var(--callout-border)' : 'var(--ink-muted)',
-                          backgroundColor: needsReview ? 'var(--callout-bg)' : 'transparent',
-                        }}
+                <ul className="divide-y" style={{ borderColor: 'var(--border)' }}>
+                  {sec.lessons.map((les) => {
+                    const st = allStates[lessonStorageKey(course.id, les.slug)];
+                    const status = deriveLessonStatus(st);
+                    const done = status === 'completed';
+                    const inProgress = status === 'in_progress';
+                    const needsReview = Boolean(st?.needsReview);
+                    const scrollPct = st?.scrollPercent || 0;
+                    const trStat = lessonTranslationStats.get(les.slug);
+                    const translatableCount = trStat?.translatableCount ?? 0;
+                    const viCount = trStat?.viCount ?? 0;
+                    const titleVi = les.titleVi;
+                    const hasVideo = Boolean(les.youtubeId || les.videoLabels.length > 0);
+                    const hasTranscript = les.transcript.length > 0;
+                    const hasUpdates = les.academyUpdates.length > 0;
+                    const hasMeta =
+                      (inProgress && scrollPct > 0) ||
+                      (viCount > 0 && translatableCount > 0) ||
+                      hasUpdates ||
+                      hasVideo ||
+                      hasTranscript ||
+                      les.isQuiz;
+
+                    return (
+                      <li
+                        key={les.slug}
+                        className="flex items-start sm:items-center gap-2 sm:gap-3 px-3 py-3 sm:px-5 sm:py-3.5 transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
+                        style={{ borderColor: 'var(--border)' }}
                       >
-                        <Bookmark className="h-4 w-4" fill={needsReview ? 'currentColor' : 'none'} />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+                        <button
+                          type="button"
+                          onClick={() => toggleLessonCompleted(course.id, les.slug)}
+                          aria-label={`Đánh dấu bài ${les.title} ${done ? 'chưa xong' : 'đã xong'}`}
+                          className="mt-0.5 sm:mt-0 flex h-8 w-8 shrink-0 items-center justify-center rounded-md"
+                        >
+                          {done ? (
+                            <CheckCircle2 className="h-5 w-5" style={{ color: 'var(--success)' }} />
+                          ) : inProgress ? (
+                            <Clock className="h-5 w-5" style={{ color: 'var(--accent)' }} />
+                          ) : (
+                            <Circle className="h-5 w-5" style={{ color: 'var(--border-strong)' }} />
+                          )}
+                        </button>
+
+                        <Link
+                          to={`${ROUTES.lessonPath(course.id, les.slug)}${inProgress ? '?resume=1' : ''}`}
+                          className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 no-underline"
+                          style={{ color: 'var(--ink)' }}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div
+                              className={`text-[14.5px] sm:text-[15px] font-medium leading-snug ${
+                                done ? 'opacity-65' : ''
+                              }`}
+                            >
+                              <span
+                                className="font-mono-tabular mr-1.5 text-xs font-normal"
+                                style={{ color: 'var(--ink-muted)' }}
+                              >
+                                {sec.index}.{les.index}
+                              </span>
+                              <span>{titleVi || les.title}</span>
+                            </div>
+                            {titleVi && titleVi !== les.title && (
+                              <div
+                                className="mt-0.5 text-xs leading-snug line-clamp-1 sm:line-clamp-none"
+                                style={{ color: 'var(--ink-muted)' }}
+                              >
+                                {les.title}
+                              </div>
+                            )}
+                          </div>
+
+                          {hasMeta && (
+                            <div
+                              className="flex flex-wrap items-center gap-1.5 sm:shrink-0 sm:justify-end sm:gap-2 text-[11px]"
+                              style={{ color: 'var(--ink-muted)' }}
+                            >
+                              {inProgress && scrollPct > 0 && (
+                                <span
+                                  className="font-mono-tabular rounded px-1.5 py-0.5 font-medium"
+                                  style={{
+                                    backgroundColor: 'var(--accent-soft)',
+                                    color: 'var(--accent)',
+                                  }}
+                                >
+                                  {scrollPct}%
+                                </span>
+                              )}
+                              {viCount > 0 && translatableCount > 0 && (
+                                <span
+                                  className="font-mono-tabular rounded px-1.5 py-0.5"
+                                  style={{
+                                    backgroundColor: 'var(--success-soft)',
+                                    color: 'var(--success)',
+                                  }}
+                                >
+                                  VI {viCount}/{translatableCount}
+                                </span>
+                              )}
+                              {hasUpdates && (
+                                <span
+                                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5"
+                                  style={{
+                                    backgroundColor: 'var(--callout-bg)',
+                                    color: 'var(--callout-ink)',
+                                  }}
+                                  title="Bài học có cảnh báo cập nhật SDK/Model mới"
+                                >
+                                  <AlertTriangle className="h-3 w-3" />
+                                  <span className="hidden sm:inline">SDK mới</span>
+                                </span>
+                              )}
+                              {hasVideo && (
+                                <Video className="h-3.5 w-3.5" aria-label="Có video" />
+                              )}
+                              {hasTranscript && (
+                                <Captions className="h-3.5 w-3.5" aria-label="Có phụ đề" />
+                              )}
+                              {les.isQuiz && (
+                                <FileQuestion className="h-3.5 w-3.5" aria-label="Quiz" />
+                              )}
+                            </div>
+                          )}
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() => toggleLessonNeedsReview(course.id, les.slug)}
+                          aria-label={needsReview ? 'Bỏ đánh dấu cần ôn lại' : 'Đánh dấu cần ôn lại'}
+                          title={needsReview ? 'Đang đánh dấu cần ôn lại' : 'Đánh dấu cần ôn lại'}
+                          className="mt-0.5 sm:mt-0 flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors"
+                          style={{
+                            color: needsReview ? 'var(--callout-border)' : 'var(--ink-muted)',
+                            backgroundColor: needsReview ? 'var(--callout-bg)' : 'transparent',
+                          }}
+                        >
+                          <Bookmark className="h-4 w-4" fill={needsReview ? 'currentColor' : 'none'} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

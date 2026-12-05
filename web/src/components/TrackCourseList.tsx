@@ -128,7 +128,7 @@ export const TrackCourseList: React.FC<TrackCourseListProps> = ({
               }}
             >
               {/* Course Header Bar */}
-              <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 p-3.5 sm:p-4 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="button"
                   onClick={() => toggleCourse(c.id)}
@@ -174,8 +174,8 @@ export const TrackCourseList: React.FC<TrackCourseListProps> = ({
                   </div>
                 </button>
 
-                <div className="flex items-center justify-between sm:justify-end gap-3 pl-7 sm:pl-0 shrink-0">
-                  <div className="text-right text-xs font-mono-tabular">
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 border-t pt-2.5 sm:border-t-0 sm:pt-0" style={{ borderColor: 'var(--border)' }}>
+                  <div className="text-left sm:text-right text-xs font-mono-tabular">
                     <div style={{ color: 'var(--ink-secondary)' }}>
                       {c.totalSections} chương · {c.totalLessons} bài
                     </div>
@@ -201,7 +201,7 @@ export const TrackCourseList: React.FC<TrackCourseListProps> = ({
               {/* Expanded Chapters & Lessons */}
               {isOpen && (
                 <div
-                  className="border-t px-4 py-4 space-y-3"
+                  className="border-t px-2.5 py-3 sm:px-4 sm:py-4 space-y-3"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg)' }}
                 >
                   {full ? (
@@ -212,10 +212,10 @@ export const TrackCourseList: React.FC<TrackCourseListProps> = ({
                         style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
                       >
                         <div
-                          className="flex items-center justify-between gap-2 border-b px-4 py-2.5 text-xs"
+                          className="flex items-center justify-between gap-2 border-b px-3 py-2 sm:px-4 sm:py-2.5 text-xs"
                           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-tint)' }}
                         >
-                          <span className="font-semibold" style={{ color: 'var(--ink)' }}>
+                          <span className="font-semibold leading-snug" style={{ color: 'var(--ink)' }}>
                             Chương {sec.index}: {sec.titleVi || sec.title}
                           </span>
                           <span className="font-mono-tabular shrink-0" style={{ color: 'var(--ink-muted)' }}>
@@ -231,14 +231,14 @@ export const TrackCourseList: React.FC<TrackCourseListProps> = ({
                             return (
                               <li
                                 key={les.slug}
-                                className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
+                                className="flex items-start sm:items-center gap-2 sm:gap-2.5 px-2.5 py-2.5 sm:px-4 text-sm hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
                                 style={{ borderColor: 'var(--border)' }}
                               >
                                 <button
                                   type="button"
                                   onClick={() => toggleLessonCompleted(c.id, les.slug)}
                                   aria-label={`Đánh dấu bài ${les.title} ${lesDone ? 'chưa xong' : 'đã xong'}`}
-                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded"
+                                  className="mt-0.5 sm:mt-0 flex h-7 w-7 shrink-0 items-center justify-center rounded"
                                 >
                                   {lesDone ? (
                                     <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--success)' }} />
@@ -253,8 +253,12 @@ export const TrackCourseList: React.FC<TrackCourseListProps> = ({
                                   className="flex min-w-0 flex-1 items-center justify-between gap-3 no-underline"
                                   style={{ color: 'var(--ink)' }}
                                 >
-                                  <span className={`truncate text-[13.5px] ${lesDone ? 'line-through opacity-70' : 'font-medium'}`}>
-                                    <span className="font-mono-tabular mr-1.5 text-xs" style={{ color: 'var(--ink-muted)' }}>
+                                  <span
+                                    className={`line-clamp-2 text-[13.5px] leading-snug ${
+                                      lesDone ? 'opacity-65' : 'font-medium'
+                                    }`}
+                                  >
+                                    <span className="font-mono-tabular mr-1.5 text-xs font-normal" style={{ color: 'var(--ink-muted)' }}>
                                       {sec.index}.{les.index}
                                     </span>
                                     {les.titleVi || les.title}

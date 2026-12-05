@@ -85,9 +85,16 @@ export const AuthSyncProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const handleSyncNow = useCallback(() => syncEngine.syncNow(), []);
 
   const handleSignOut = useCallback(async (clearLocal = false): Promise<void> => {
-    await syncEngine.syncNow();
-    await authClient.signOut();
-    syncEngine.onSignedOut(clearLocal);
+    try {
+      await syncEngine.syncNow();
+    } catch {
+      // Ignore sync errors so sign-out still proceeds
+    }
+    try {
+      await authClient.signOut();
+    } finally {
+      syncEngine.onSignedOut(clearLocal);
+    }
   }, []);
 
   const contextValue = useMemo<AuthSyncContextValue>(

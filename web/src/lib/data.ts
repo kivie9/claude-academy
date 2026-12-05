@@ -6,6 +6,8 @@ import type {
 } from '../types/academy';
 
 const DATA_VERSION = typeof __DATA_VERSION__ !== 'undefined' ? __DATA_VERSION__ : 'dev';
+const FETCH_TIMEOUT_MS = 15_000;
+const FETCH_RETRY_DELAY_MS = 350;
 
 const DATA_PATHS = {
   CATALOG: `/data/catalog.json?v=${DATA_VERSION}`,
@@ -16,16 +18,65 @@ const DATA_PATHS = {
 } as const;
 
 let catalogPromise: Promise<CatalogData> | null = null;
+let resolvedCatalog: CatalogData | null = null;
 let searchIndexPromise: Promise<SearchIndexItem[]> | null = null;
 let updatesIndexPromise: Promise<UpdatesIndexItem[]> | null = null;
 const courseCache = new Map<string, Promise<CourseFull>>();
+const resolvedCourses = new Map<string, CourseFull>();
+
+async function fetchJsonOnce<T>(url: string, errorMessage: string): Promise<T> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) {
+      const err = new Error(`${errorMessage} (${res.status})`) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
+    }
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.toLowerCase().includes('text/html')) {
+      throw new Error(`${errorMessage} (dữ liệu trả về không hợp lệ)`);
+    }
+    return (await res.json()) as T;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw new Error(`${errorMessage} (hết thời gian chờ)`);
+    }
+    throw err;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
+function isRetryableFetchError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const status = (err as { status?: number }).status;
+  if (typeof status === 'number') {
+    return status >= 500;
+  }
+  return err instanceof TypeError || (err instanceof Error && err.message.includes('hết thời gian chờ'));
+}
 
 async function fetchJson<T>(url: string, errorMessage: string): Promise<T> {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`${errorMessage} (${res.status})`);
+  try {
+    return await fetchJsonOnce<T>(url, errorMessage);
+  } catch (err) {
+    if (!isRetryableFetchError(err)) {
+      throw err;
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, FETCH_RETRY_DELAY_MS));
+    return fetchJsonOnce<T>(url, errorMessage);
   }
-  return res.json() as Promise<T>;
+}
+
+export function getCachedCatalog(): CatalogData | null {
+  return resolvedCatalog;
+}
+
+export function getCachedCourse(courseId: string): CourseFull | null {
+  return courseId ? resolvedCourses.get(courseId) ?? null : null;
 }
 
 export function fetchCatalog(): Promise<CatalogData> {
@@ -33,10 +84,15 @@ export function fetchCatalog(): Promise<CatalogData> {
     catalogPromise = fetchJson<CatalogData>(
       DATA_PATHS.CATALOG,
       'Không tải được catalog.json'
-    ).catch((err) => {
-      catalogPromise = null;
-      throw err;
-    });
+    )
+      .then((data) => {
+        resolvedCatalog = data;
+        return data;
+      })
+      .catch((err) => {
+        catalogPromise = null;
+        throw err;
+      });
   }
   return catalogPromise;
 }
@@ -48,10 +104,15 @@ export function fetchCourse(courseId: string): Promise<CourseFull> {
   const p = fetchJson<CourseFull>(
     DATA_PATHS.course(courseId),
     `Không tìm thấy khóa học "${courseId}"`
-  ).catch((err) => {
-    courseCache.delete(courseId);
-    throw err;
-  });
+  )
+    .then((data) => {
+      resolvedCourses.set(courseId, data);
+      return data;
+    })
+    .catch((err) => {
+      courseCache.delete(courseId);
+      throw err;
+    });
   courseCache.set(courseId, p);
   return p;
 }

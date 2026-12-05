@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchCourse } from '../lib/data';
+import { fetchCourse, getCachedCourse } from '../lib/data';
 import type { CourseFull } from '../types/academy';
 
 export interface UseCourseResult {
@@ -9,9 +9,9 @@ export interface UseCourseResult {
 }
 
 export function useCourse(courseId: string): UseCourseResult {
-  const [course, setCourse] = useState<CourseFull | null>(null);
+  const [course, setCourse] = useState<CourseFull | null>(() => getCachedCourse(courseId));
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(Boolean(courseId));
+  const [loading, setLoading] = useState(() => Boolean(courseId) && !getCachedCourse(courseId));
 
   useEffect(() => {
     if (!courseId) {
@@ -22,9 +22,10 @@ export function useCourse(courseId: string): UseCourseResult {
     }
 
     let cancelled = false;
-    setCourse(null);
+    const cached = getCachedCourse(courseId);
+    setCourse(cached);
     setError('');
-    setLoading(true);
+    setLoading(!cached);
 
     fetchCourse(courseId)
       .then((data) => {
