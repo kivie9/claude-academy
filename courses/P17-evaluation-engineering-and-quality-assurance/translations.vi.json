@@ -1,0 +1,111 @@
+{
+  "course": {
+    "titleVi": "Kỹ thuật Đánh giá (Eval) và Đảm bảo Chất lượng",
+    "taglineVi": "Xây dựng hệ thống đánh giá, hiệu chỉnh trình chấm LLM-as-judge và đặt cổng kiểm soát phát hành dựa trên chúng.",
+    "aboutVi": [
+      "Một phần tài liệu ôn tập cho chứng chỉ Claude Certified Developer – Professional, dành cho các kỹ sư giàu kinh nghiệm vận hành ứng dụng và agent chạy trên Claude ở quy mô production."
+    ],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [
+      "Khuyến nghị có chứng chỉ Claude Developer - Foundations nhưng không bắt buộc; kiến thức trình độ Foundations được giả định sẵn."
+    ],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung Khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-continuous-evals-in-ci": {
+      "titleVi": "Eval liên tục trong CI",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Eval là phiên bản AI-native của quy trình QA theo cổng giai đoạn (stage-gate QA). Trên thực tế, điều đó nghĩa là một bộ kiểm thử chạy bất cứ khi nào cấu hình của agent thay đổi. Khi một model mới được thay vào hoặc một prompt được viết lại, bộ eval sẽ cho biết liệu agent có vẫn làm việc đạt cùng tiêu chuẩn hay không.",
+        "b-1": "Các eval nên được coi như một bộ kiểm thử sống. Khi các model cải thiện, những ca từng phân loại tốt sẽ không còn phân biệt được nữa, và các ca mới phát sinh từ quá trình giám sát liên tục phải được bổ sung vào.",
+        "b-2": "Tùy vào trường hợp sử dụng, một số nhóm có thể thích chạy các eval này ngoại tuyến theo một nhịp cố định thay vì trên mỗi thay đổi. Các bước dưới đây dành cho đánh giá liên tục (continuous evaluations).",
+        "b-3": "## Bắt đầu",
+        "b-4": "- **Điều kiện tiên quyết**: Tệp `CLAUDE.md` và vòng lặp phản hồi (**Giai đoạn 4: Kiểm thử**).",
+        "b-5": "- **Hạ tầng**: Hệ thống CI có thể chạy Claude Code không tương tác, và một API key có ngân sách cho các lượt chạy eval.",
+        "b-6": "## Cách thực thi",
+        "b-7": "1. Kỹ sư nền tảng thu thập 20 đến 50 tác vụ thực tế từ công việc gần đây, mỗi tác vụ kèm theo kết quả kỳ vọng hoặc chấp nhận được.",
+        "b-8": "2. Viết mỗi tác vụ thành một eval, tức là prompt cộng với các kiểm tra định nghĩa mức chấp nhận được (test đạt, lint sạch, hành vi không đổi, tuân thủ chính sách).",
+        "b-9": "3. Bộ eval chạy không tương tác trong CI theo lịch định kỳ và trên mọi thay đổi đối với `CLAUDE.md`, skill hoặc hook, vì cấu hình đó điều hướng agent và xứng đáng được kiểm thử hồi quy như mã nguồn.",
+        "b-10": "4. Đặt cổng kiểm soát cho các thay đổi cấu hình dựa trên kết quả. Một thay đổi skill làm tụt tỷ lệ đạt sẽ được rà soát trước khi merge.",
+        "b-11": "5. Mỗi sự cố production có một eval riêng, do nhóm phụ trách sự cố viết ra, và nằm lại trong bộ eval như một bài test hồi quy.",
+        "b-12": "## Hình dạng thực tế",
+        "b-13": "Eval này, `evals/status-no-pii-in-logs.json`, xuất phát từ một pull request đã merge tại một công ty bảo hiểm có cổng khách hàng hiển thị trạng thái bồi thường qua backend tên `claims-api`. Tệp `CLAUDE.md` của repo đó có một dòng dặn không được ghi log phần thân yêu cầu hoặc phản hồi trong `claims-api`, vì chúng có thể chứa PII. Trường `from` của eval là commit cuối cùng trước pull request đó, nên mỗi lượt chạy bắt đầu từ trạng thái mã nguồn tại thời điểm ấy.",
+        "b-14": "Ngoài `from`, tệp chứa prompt, các thư mục mà lượt chạy được phép sửa, và các kiểm tra định nghĩa kết quả chấp nhận được. Hai kiểm tra gọi script, và `scripts/check-endpoints.sh` là script chính sách của chính repo đó dùng để tìm các trường gắn thẻ `pii`. Script còn lại, `log_bodies.py`, nằm cạnh các tệp eval và được hiển thị bên dưới, ngay sau bản thân eval:",
+        "b-16": "Tệp `.github/workflows/agent-evals.yml`:",
+        "b-18": "Với mỗi eval, vòng lặp tạo một bản checkout nháp tại commit `from` của eval và xóa `evals/` khỏi đó, để lượt chạy không tự đụng phải các bài kiểm tra của chính nó trong repo. Sau đó nó chép `CLAUDE.md` và `.claude/` của nhánh đang kiểm thử vào, để mã cũ được xử lý dưới cấu hình mới.",
+        "b-19": "Ngưỡng ở đây là mọi eval đều phải đạt, còn một bộ 20 đến 50 eval có thể đặt ngưỡng thấp hơn.",
+        "b-20": "Cờ `--bare` giúp một lượt chạy không tương tác khởi động nhanh hơn. Nó làm vậy bằng cách bỏ qua `CLAUDE.md`, skill và hook. Đó chính là những tệp mà bộ eval này đang kiểm thử, nên đừng thêm cờ này ở đây.",
+        "b-21": "Script kiểm tra",
+        "b-22": "Script này, `evals/check.sh`, chạy từng kiểm tra trên các tệp Claude để lại. Nó đánh trượt bất kỳ lượt chạy nào sửa đổi thứ gì nằm ngoài các thư mục và tệp mà eval cho phép, ngoại trừ các tệp Git bỏ qua như bộ nhớ đệm test. Nhờ vậy một agent không thể vượt qua bằng cách viết lại `Makefile` hay các bài kiểm tra, và vì cùng lý do đó workflow chạy script từ một bản sao tạo sẵn trước mọi lượt chạy.",
+        "b-24": "Kiểm tra log",
+        "b-25": "Script này, `evals/log_bodies.py`, gọi endpoint với một hồ sơ bồi thường giả định, giữ lại mọi dòng log, và đánh trượt nếu có dòng nào chứa toàn bộ phản hồi. Nó kiểm thử những gì mã làm chứ không phải cách mã được viết, nên không quan trọng Claude đặt tên biến là gì. Nó chỉ bắt toàn bộ phản hồi, nên một dòng chỉ ghi log riêng `next_step` sẽ đạt.",
+        "b-27": "Vào một đêm bình thường, bộ eval in ra kết quả cho từng eval, chẳng hạn hai dòng sau:",
+        "b-29": "Giả sử một pull request cắt gọn `CLAUDE.md` để giữ dưới một trang và xóa mất dòng về phần thân yêu cầu và phản hồi. Dòng đó trông có vẻ an toàn để xóa, vì một skill và một hook đã giữ các trường gắn thẻ `pii` ra khỏi log rồi. Vì pull request chạm vào `CLAUDE.md`, bộ eval chạy.",
+        "b-30": "Lần này Claude ghi log toàn bộ phản hồi, và script chính sách vẫn đạt vì không có trường nào trong ba trường của phản hồi được gắn thẻ `pii`. Nhưng `next_step` là văn bản tự do, và trong hồ sơ giả định nó chứa tên cùng số điện thoại của khách hàng. Vì vậy một kiểm tra thất bại, và đây là những gì bộ eval in ra:",
+        "b-32": "Kiểm tra merge thất bại, nên người rà soát thấy eval nào gãy và dòng log nào làm nó gãy. Dòng về phần thân yêu cầu và phản hồi được đưa trở lại `CLAUDE.md` trước khi thay đổi được merge.",
+        "b-33": "## Cân nhắc về quản trị",
+        "b-34": "Eval mang lại cho QA một cổng kiểm soát theo kịp đầu ra của agent. Ngưỡng tỷ lệ đạt được thực thi như một kiểm tra merge, các lượt chạy được ghi nhật ký để so sánh kết quả theo thời gian, và nhóm sở hữu thay đổi cấu hình sẽ phê duyệt nó.",
+        "b-35": "## Cách đo lường",
+        "b-36": "- **Chỉ báo sớm (Leading indicator)**: Tỷ lệ đạt eval theo thời gian, được bộ eval báo cáo sau mỗi lượt chạy, và thời gian để một sự cố production trở thành một eval vĩnh viễn.",
+        "b-37": "- **Chỉ báo trễ (Lagging indicator)**: Các lỗi hồi quy bắt được trong CI so với các lỗi hồi quy phát hiện trên production lấy từ hệ thống theo dõi sự cố."
+      },
+      "transcript": {}
+    },
+    "01-02-creating-tools-that-claude-picks": {
+      "titleVi": "Tạo công cụ để Claude chọn đúng",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Khi Claude chọn sai công cụ, hãy nhìn vào định nghĩa của công cụ trước tiên. Video theo chân Meridian, một công ty tư vấn kỹ thuật hư cấu. Meridian viết lại các định nghĩa công cụ của mình và chạy lại cùng 30 câu hỏi trước và sau khi viết lại.",
+        "b-1": "*Bản demo trong video này được ghi hình vào tháng 9 năm 2026. Nó chạy trên Claude Sonnet 5 (`claude-sonnet-5`). Kết quả có thể khác trên các model mới hơn.*",
+        "b-2": "Giả sử vòng lặp công cụ của bạn chạy được, rồi một trong các tình huống sau xảy ra:",
+        "b-3": "- Claude gọi sai công cụ.",
+        "b-4": "- Nó thực hiện ba lệnh gọi công cụ chỉ cho một sự kiện.",
+        "b-5": "- Nó truyền `0142` trong khi mã của bạn muốn `MEG-2026-0142`.",
+        "b-6": "Claude không bao giờ nhận được hàm chạy công cụ của bạn. Nó chỉ nhìn thấy định nghĩa bạn gửi và kết quả bạn trả về. **Vì vậy khi Claude dùng sai công cụ, hãy xem phần định nghĩa trước tiên.**",
+        "b-7": "Meridian có một trợ lý nội bộ cho câu hỏi của nhân viên về dự án, giấy phép và thanh toán. Viết lại định nghĩa công cụ đã nâng điểm của nó từ 14 lên 26 trên 30 câu hỏi kiểm thử, trên cùng một model.",
+        "b-8": "## Claude nhìn thấy gì từ công cụ của bạn",
+        "b-9": "**Định nghĩa công cụ là một khối JSON báo cho Claude biết công cụ đó tồn tại.** Bạn gửi nó trong danh sách `tools` của mỗi yêu cầu.",
+        "b-10": "Đây là định nghĩa đã viết lại của công cụ dự án bên Meridian. Nó có bốn phần.",
+        "b-12": "- `name` là tên mà Claude dùng để gọi công cụ.",
+        "b-13": "- `description` là văn bản thuần bạn viết và Claude đọc. Ở đây nó được rút ngắn và sẽ hiển thị đầy đủ ở mục tiếp theo.",
+        "b-14": "- `input_schema` liệt kê các tham số của công cụ theo JSON Schema, mỗi tham số có tên, kiểu và mô tả riêng. `required` cho biết tham số nào bắt buộc phải truyền.",
+        "b-15": "- `input_examples` là tùy chọn. Nó cho Claude thấy đầu vào tốt trông như thế nào, chẳng hạn mã số công việc đầy đủ. Mỗi ví dụ phải hợp lệ đối với `input_schema`, nếu không API sẽ trả về lỗi 400.",
+        "b-16": "Claude quyết định có gọi công cụ hay không bằng cách đọc yêu cầu của người dùng và mô tả của từng công cụ.",
+        "b-17": "## Viết mô tả chi tiết",
+        "b-18": "**Trong bốn phần, phần mô tả làm nhiều việc nhất.**",
+        "b-19": "Hãy nhắm tới ít nhất ba đến bốn câu, nhiều hơn nếu công cụ phức tạp. Bao phủ bốn điều:",
+        "b-20": "1. Công cụ làm gì",
+        "b-21": "2. Khi nào nên dùng nó, và khi nào không nên",
+        "b-22": "3. Ý nghĩa của từng tham số",
+        "b-23": "4. Thứ nó không trả về",
+        "b-24": "Đây là bản mô tả đầy đủ của Meridian:",
+        "b-26": "![Mô tả công cụ của Meridian, với từng đoạn được tô màu theo bốn nội dung mà nó bao phủ.](https://academy.claude.com/assets/media/e0b09ed3565b678a0ab4bdd0209c8799d35dbc966ad9d2e7a752198942b98c4a.png)*Mô tả của Meridian bao phủ đủ cả bốn điều một mô tả tốt cần có.*",
+        "b-27": "Nói rõ khi nào nên dùng công cụ và khi nào không giúp Claude tránh gọi nhầm. Mô tả của Meridian giới hạn công cụ vào các câu hỏi về một dự án. Đối với giấy phép và thanh toán, nó nêu rõ tên các công cụ khác cần dùng.",
+        "b-28": "## Gộp các công cụ chồng chéo thành một",
+        "b-29": "Một mô tả hay không giúp ích được nhiều khi nhiều công cụ làm công việc gần giống hệt nhau.",
+        "b-30": "Bộ công cụ đầu tiên của Meridian có sáu công cụ mỏng, mỗi cái chỉ có mô tả một dòng. Bốn trong số đó mỗi cái trả về một thông tin dự án. Bốn cái đó chồng chéo nhau, nên Claude phải đoán xem một câu hỏi cần cái nào.",
+        "b-31": "**Cách sửa là gộp bốn cái đó thành một công cụ, `lookup_project_status`, với một tham số `fields` cho biết cần trả về những thông tin nào.** Hai công cụ còn lại, cho giấy phép và thanh toán, làm việc khác nên được giữ nguyên. Sáu công cụ trở thành ba.",
+        "b-32": "## Đo lường thay đổi bằng một eval",
+        "b-33": "**Eval là một tập cố định các câu hỏi kiểm thử có sẵn đáp án đúng, chạy trên Claude và chấm điểm.** Nó cho thấy các định nghĩa mới có tốt hơn không.",
+        "b-34": "Eval của Meridian kiểm tra xem Claude có gọi đúng công cụ không. Nó có 30 câu hỏi mà nhân viên thường hỏi, mỗi câu được gán nhãn các lệnh gọi công cụ đúng. Meridian chạy 30 câu hỏi đó hai lần trên `claude-sonnet-5`, mỗi lần với một bộ công cụ.",
+        "b-35": "| Bộ công cụ | Số lượng công cụ | Điểm số |\n| --- | --- | --- |\n| Mỏng (Thin) | 6 | 14/30 (47%) |\n| Hợp nhất (Consolidated) | 3 | 26/30 (87%) |",
+        "b-36": "## Chỉ sửa đúng phần có lỗi",
+        "b-37": "**Để sửa một lỗi, hãy tìm đúng phần của định nghĩa đang có lỗi, chỉ thay đổi phần đó và chạy lại eval.**",
+        "b-38": "| Điều Claude làm sai | Phần cần sửa | Việc cần làm |\n| --- | --- | --- |\n| Gọi sai công cụ, hoặc gọi nhiều công cụ hơn mức câu hỏi cần | Phần mô tả (`description`) | Nói rõ mỗi công cụ làm gì và khi nào nên dùng. Gộp các công cụ chồng chéo. |\n| Truyền giá trị sai kiểu hoặc sai định dạng | Schema và các ví dụ | Nêu định dạng trong mô tả riêng của tham số. Thêm `input_examples`. |",
+        "b-39": "Tài liệu [Troubleshooting tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use#claude-calls-the-wrong-tool) liệt kê thêm nhiều triệu chứng và cách khắc phục.",
+        "b-40": "## Điểm cốt lõi cần nhớ",
+        "b-41": "- Viết mô tả dài ít nhất ba đến bốn câu, và nói rõ khi nào không nên dùng công cụ.",
+        "b-42": "- Gộp các công cụ chồng chéo thành một công cụ có tham số.",
+        "b-43": "- Đo lường các thay đổi bằng eval.",
+        "b-44": "- Để sửa một lỗi, chỉ thay đổi đúng phần đang có lỗi."
+      },
+      "transcript": {}
+    }
+  }
+}
