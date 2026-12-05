@@ -1,0 +1,26 @@
+{
+  "course": {
+    "titleVi": "Có gì mới với Opus 4.8",
+    "taglineVi": "Tìm hiểu những điểm mới trên Opus 4.8",
+    "aboutVi": [],
+    "learningObjectivesVi": [],
+    "prerequisitesVi": [],
+    "audienceVi": []
+  },
+  "sections": {
+    "1": {
+      "titleVi": "Nội dung khóa học",
+      "summaryVi": ""
+    }
+  },
+  "lessons": {
+    "01-01-what-s-new-with-opus-4-8": {
+      "titleVi": "Có gì mới với Opus 4.8",
+      "academyUpdatesVi": [],
+      "blocks": {
+        "b-0": "Tìm hiểu những điểm mới trên Opus 4.8"
+      },
+      "transcript": {}
+    }
+  }
+}
