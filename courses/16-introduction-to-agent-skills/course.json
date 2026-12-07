@@ -212,5 +212,10 @@
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-its00vqj.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-i48xo8f1.png"
+  }
 }

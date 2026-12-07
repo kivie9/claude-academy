@@ -1,0 +1,201 @@
+{
+  "courseSlug": "ai-fluency-for-pk-12-train-the-trainer",
+  "academyCourseUrl": "https://anthropic.skilljar.com/path/ai-fluency-for-pk-12-educators/ai-fluency-for-pk-12-train-the-trainer",
+  "lessons": {},
+  "courseQuiz": {
+    "quizId": "ai-fluency-for-pk-12-train-the-trainer-review-quiz",
+    "source": "generated_review",
+    "title": "Course Review Quiz: AI Fluency for pK-12 Train the Trainer",
+    "titleVi": "Bài ôn tập cuối khóa: Đào tạo Giảng viên AI Fluency cho pK-12",
+    "passingPercentage": 80,
+    "durationMinutes": 6,
+    "questions": [
+      {
+        "id": "21-02-review-q1",
+        "text": "What is the prerequisite and core purpose of the AI Fluency for pK-12 Train the Trainer course?",
+        "textVi": "Điều kiện tiên quyết và mục đích cốt lõi của khóa Đào tạo Giảng viên AI Fluency cho pK-12 là gì?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "21-02-review-q1-a",
+            "text": "It assumes you have completed AI Fluency for pK-12 Educators and equips you with a deck, facilitator guide, and workbook to lead colleagues through the 4D Framework in your own voice",
+            "textVi": "Khóa học giả định bạn đã hoàn thành AI Fluency for pK-12 Educators và trang bị cho bạn bộ slide, tài liệu hướng dẫn và sổ tay học viên để dẫn dắt đồng nghiệp qua Khung 4D theo giọng nói của chính bạn"
+          },
+          {
+            "id": "21-02-review-q1-b",
+            "text": "It teaches advanced Python programming so educators can build custom school chatbots from scratch",
+            "textVi": "Khóa học dạy lập trình Python nâng cao để giáo viên tự xây dựng chatbot trường học từ đầu"
+          },
+          {
+            "id": "21-02-review-q1-c",
+            "text": "It replaces the role of teachers in classrooms with automated grading and relational AI agents",
+            "textVi": "Khóa học thay thế vai trò của giáo viên trong lớp học bằng hệ thống chấm điểm tự động và các tác tử AI"
+          },
+          {
+            "id": "21-02-review-q1-d",
+            "text": "It is designed only for district IT administrators configuring SSO and RBAC policies",
+            "textVi": "Khóa học chỉ dành riêng cho quản trị viên CNTT của học khu để cấu hình chính sách SSO và RBAC"
+          }
+        ],
+        "correctOptionId": "21-02-review-q1-a",
+        "explanationEn": "Section 1 Lesson 1 states that the kit assumes you have already built your own fluency in AI Fluency for pK-12 Educators and provides a ready-to-run deck, facilitator guide, and exercises so educators remain at the center of AI decisions.",
+        "explanationVi": "Chương 1 Bài 1 nêu rõ bộ tài liệu giả định bạn đã hoàn thành khóa AI Fluency for pK-12 Educators và cung cấp bộ slide, hướng dẫn điều phối cùng bài tập sẵn sàng sử dụng để giữ tiếng nói của nhà giáo dục ở trung tâm các quyết định về AI."
+      },
+      {
+        "id": "21-02-review-q2",
+        "text": "What are the three ready-to-use pieces in the pK-12 Train the Trainer Kit, and how can facilitators access the facilitator guide?",
+        "textVi": "Ba thành phần sẵn sàng sử dụng trong Bộ công cụ Train the Trainer pK-12 là gì, và người điều phối truy cập tài liệu hướng dẫn (facilitator guide) bằng cách nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "21-02-review-q2-a",
+            "text": "A code repository, a CLI tool, and an API key; the guide is accessed via Terminal",
+            "textVi": "Một kho mã nguồn, một công cụ CLI và một khóa API; tài liệu hướng dẫn được mở qua Terminal"
+          },
+          {
+            "id": "21-02-review-q2-b",
+            "text": "The workshop deck, the facilitator guide (built into the deck as toggleable speaker notes), and the learner workbook; all can be downloaded as PDF or HTML",
+            "textVi": "Bộ slide hội thảo, tài liệu hướng dẫn điều phối (tích hợp sẵn trong slide dưới dạng ghi chú diễn giả có thể bật/tắt), và sổ tay học viên; tất cả đều có thể tải xuống dưới dạng PDF hoặc HTML"
+          },
+          {
+            "id": "21-02-review-q2-c",
+            "text": "A video series, an automated quiz engine, and a grading rubric; the guide is mailed in print only",
+            "textVi": "Một chuỗi video, một hệ thống trắc nghiệm tự động và một bảng tiêu chí chấm điểm; tài liệu hướng dẫn chỉ gửi bản in qua bưu điện"
+          },
+          {
+            "id": "21-02-review-q2-d",
+            "text": "A project template, an MCP server, and a sample dataset; the guide is stored in `.claude/skills`",
+            "textVi": "Một mẫu Project, một MCP server và một bộ dữ liệu mẫu; tài liệu hướng dẫn được lưu trong `.claude/skills`"
+          }
+        ],
+        "correctOptionId": "21-02-review-q2-b",
+        "explanationEn": "Section 2 Lesson 1 explains that the kit includes the deck, the facilitator guide (toggled on as speaker notes right below each slide), and the learner workbook, with PDF and HTML downloads for offline presenting or printing.",
+        "explanationVi": "Chương 2 Bài 1 giải thích bộ công cụ gồm bộ slide, tài liệu hướng dẫn điều phối (bật/tắt dưới dạng ghi chú diễn giả ngay dưới mỗi slide) và sổ tay học viên, có thể tải PDF hoặc HTML để trình chiếu ngoại tuyến hoặc in ấn."
+      },
+      {
+        "id": "21-02-review-q3",
+        "text": "Which three guardrails does the Learner Workbook establish before participants begin practicing with AI?",
+        "textVi": "Sổ tay học viên (Learner Workbook) đặt ra ba nguyên tắc an toàn (guardrails) nào trước khi người tham gia bắt đầu thực hành với AI?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "21-02-review-q3-a",
+            "text": "No prior tech knowledge is needed, use your district's approved tool, and never enter anything that identifies a student (no names, IDs, or personal details)",
+            "textVi": "Không cần kiến thức công nghệ trước đó, chỉ sử dụng công cụ được học khu phê duyệt, và tuyệt đối không nhập bất kỳ thông tin nào nhận diện học sinh (không tên, mã số hay thông tin cá nhân)"
+          },
+          {
+            "id": "21-02-review-q3-b",
+            "text": "Always use personal free AI accounts, paste full student gradebooks for context, and avoid reviewing AI outputs",
+            "textVi": "Luôn dùng tài khoản AI miễn phí cá nhân, dán toàn bộ sổ điểm học sinh để làm ngữ cảnh, và không cần kiểm tra lại đầu ra AI"
+          },
+          {
+            "id": "21-02-review-q3-c",
+            "text": "Require prior coding experience, disable browser storage, and share all learner workbook answers publicly",
+            "textVi": "Yêu cầu kinh nghiệm lập trình trước đó, tắt bộ nhớ trình duyệt, và chia sẻ công khai mọi câu trả lời trong sổ tay học viên"
+          },
+          {
+            "id": "21-02-review-q3-d",
+            "text": "Use Incognito mode on unapproved tools, enter anonymized student IDs, and skip district guidelines",
+            "textVi": "Dùng Incognito mode trên các công cụ chưa được phê duyệt, nhập mã học sinh ẩn danh, và bỏ qua quy định của học khu"
+          }
+        ],
+        "correctOptionId": "21-02-review-q3-a",
+        "explanationEn": "Section 2 Lesson 3 lists the three guardrails at the top of the Learner Workbook: no prior knowledge needed, use your district's approved tool, and never enter anything that identifies a student.",
+        "explanationVi": "Chương 2 Bài 3 liệt kê ba nguyên tắc an toàn ở đầu Sổ tay học viên: không cần kiến thức trước đó, dùng công cụ được học khu phê duyệt, và tuyệt đối không nhập thông tin nhận diện học sinh."
+      },
+      {
+        "id": "21-02-review-q4",
+        "text": "In the 4D Framework taught in the Learner Workbook, how do the inner loop and outer loop differ?",
+        "textVi": "Trong Khung 4D được giảng dạy ở Sổ tay học viên, vòng lặp trong (inner loop) và vòng lặp ngoài (outer loop) khác nhau như thế nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "21-02-review-q4-a",
+            "text": "The inner loop (Description and Discernment) is how you work with AI; the outer loop (Delegation and Diligence) is whether and how much you should use AI, and how you own the result",
+            "textVi": "Vòng lặp trong (Description và Discernment) là cách bạn làm việc với AI; vòng lặp ngoài (Delegation và Diligence) là việc có nên dùng AI hay không, dùng ở mức nào, và cách bạn chịu trách nhiệm về kết quả"
+          },
+          {
+            "id": "21-02-review-q4-b",
+            "text": "The inner loop is for administrators only, while the outer loop is for students only",
+            "textVi": "Vòng lặp trong chỉ dành cho quản trị viên, còn vòng lặp ngoài chỉ dành cho học sinh"
+          },
+          {
+            "id": "21-02-review-q4-c",
+            "text": "The inner loop covers Delegation and Diligence, while the outer loop covers writing prompts",
+            "textVi": "Vòng lặp trong bao gồm Delegation và Diligence, còn vòng lặp ngoài bao gồm việc viết prompt"
+          },
+          {
+            "id": "21-02-review-q4-d",
+            "text": "Both loops are identical and only differ by whether the workbook is exported as HTML or PDF",
+            "textVi": "Cả hai vòng lặp giống hệt nhau và chỉ khác ở việc sổ tay được xuất dưới dạng HTML hay PDF"
+          }
+        ],
+        "correctOptionId": "21-02-review-q4-a",
+        "explanationEn": "Section 2 Lesson 3 defines the inner loop (Description + Discernment) as how you work with AI, and the outer loop (Delegation + Diligence) as deciding whether and how much to delegate and owning/verifying/disclosing the output.",
+        "explanationVi": "Chương 2 Bài 3 định nghĩa vòng lặp trong (Description + Discernment) là cách bạn tương tác làm việc với AI, còn vòng lặp ngoài (Delegation + Diligence) là quyết định có nên ủy quyền hay không, ở mức nào, và chịu trách nhiệm xác minh, công bố kết quả."
+      },
+      {
+        "id": "21-02-review-q5",
+        "text": "In Activity 1 (Inner loop), what are the five parts of a strong prompt in Description, and what does the CHECK acronym stand for in Discernment?",
+        "textVi": "Trong Hoạt động 1 (Vòng lặp trong), năm thành phần của một prompt tốt ở bước Description là gì, và từ viết tắt CHECK ở bước Discernment đại diện cho điều gì?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "21-02-review-q5-a",
+            "text": "Prompt parts: Role, Task, Context, Format, Constraint; CHECK: Correct, Human, Equitable, Curriculum-aligned, Kid-safe",
+            "textVi": "Các phần của prompt: Role, Task, Context, Format, Constraint; CHECK: Correct (Chính xác), Human (Nhân văn), Equitable (Công bằng), Curriculum-aligned (Phù hợp chương trình học), Kid-safe (An toàn cho trẻ)"
+          },
+          {
+            "id": "21-02-review-q5-b",
+            "text": "Prompt parts: Goal, Data, Model, Temperature, Tokens; CHECK: Clear, Helpful, Efficient, Concise, Known",
+            "textVi": "Các phần của prompt: Goal, Data, Model, Temperature, Tokens; CHECK: Clear, Helpful, Efficient, Concise, Known"
+          },
+          {
+            "id": "21-02-review-q5-c",
+            "text": "Prompt parts: Who, What, When, Where, Why; CHECK: Complete, Honest, Ethical, Creative, Kind",
+            "textVi": "Các phần của prompt: Who, What, When, Where, Why; CHECK: Complete, Honest, Ethical, Creative, Kind"
+          },
+          {
+            "id": "21-02-review-q5-d",
+            "text": "Prompt parts: System, User, Assistant, Tool, Output; CHECK: Checked, Hosted, Encrypted, Certified, Keyed",
+            "textVi": "Các phần của prompt: System, User, Assistant, Tool, Output; CHECK: Checked, Hosted, Encrypted, Certified, Keyed"
+          }
+        ],
+        "correctOptionId": "21-02-review-q5-a",
+        "explanationEn": "Section 2 Lesson 3 teaches that a strong prompt has Role, Task, Context, Format, and Constraint, and educators evaluate AI output using CHECK: Correct, Human, Equitable, Curriculum-aligned, Kid-safe.",
+        "explanationVi": "Chương 2 Bài 3 hướng dẫn một prompt mạnh gồm 5 phần: Role, Task, Context, Format, Constraint, và giáo viên đánh giá đầu ra AI bằng CHECK: Correct, Human, Equitable, Curriculum-aligned, Kid-safe."
+      },
+      {
+        "id": "21-02-review-q6",
+        "text": "In Activity 2 (The delegation matrix), what two dimensions are used to sort classroom tasks into Delegate fully, Delegate with review, Delegate occasionally, and Keep human?",
+        "textVi": "Trong Hoạt động 2 (Ma trận ủy quyền), hai tiêu chí nào được dùng để phân loại các nhiệm vụ lớp học vào bốn nhóm: Delegate fully, Delegate with review, Delegate occasionally và Keep human?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "21-02-review-q6-a",
+            "text": "Impact and AI risk",
+            "textVi": "Mức độ tác động (impact) và rủi ro AI (AI risk)"
+          },
+          {
+            "id": "21-02-review-q6-b",
+            "text": "Token cost and response latency",
+            "textVi": "Chi phí token và độ trễ phản hồi (latency)"
+          },
+          {
+            "id": "21-02-review-q6-c",
+            "text": "Grade level and subject area",
+            "textVi": "Cấp lớp và môn học"
+          },
+          {
+            "id": "21-02-review-q6-d",
+            "text": "Number of students and software license tier",
+            "textVi": "Số lượng học sinh và gói bản quyền phần mềm"
+          }
+        ],
+        "correctOptionId": "21-02-review-q6-a",
+        "explanationEn": "Section 2 Lesson 3's delegation matrix sorts tasks by impact and AI risk across four quadrants: Delegate fully (high impact, low AI risk), Delegate with review (high impact, high AI risk), Delegate occasionally (low impact, low AI risk), and Keep human (low impact, high AI risk).",
+        "explanationVi": "Ma trận ủy quyền ở Chương 2 Bài 3 phân loại công việc theo mức độ tác động (impact) và rủi ro AI (AI risk) vào bốn ô: Delegate fully, Delegate with review, Delegate occasionally và Keep human."
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Khóa học đi sâu vào kiến trúc đa agent: thiết kế subagent, managed agent, quản lý ngữ cảnh (compaction) và chia sẻ skill qua plugin.",
+  "highlights": [
+    "Subagents",
+    "Managed Agents",
+    "Context Compaction",
+    "Skills & Plugins"
+  ],
+  "groups": [
+    {
+      "titleVi": "Subagent & Managed Agent",
+      "titleEn": "Subagents & Managed Agents",
+      "items": [
+        {
+          "term": "Subagents",
+          "termVi": "",
+          "summaryVi": "Trợ lý chuyên biệt chạy trong cửa sổ ngữ cảnh riêng để xử lý tác vụ tách biệt (nghiên cứu, review code) và trả tóm tắt về luồng chính.",
+          "lessonSlug": "01-01-what-are-subagents"
+        },
+        {
+          "term": "Built-in Subagents (Explore, Plan)",
+          "termVi": "Subagent tích hợp sẵn",
+          "summaryVi": "Các subagent mặc định như Explore, Plan hay general-purpose giúp tách các bước đọc file, tìm kiếm trung gian khỏi hội thoại chính.",
+          "lessonSlug": "01-01-what-are-subagents"
+        },
+        {
+          "term": "Subagent Design & Tool Limits",
+          "termVi": "Thiết kế subagent & giới hạn công cụ",
+          "summaryVi": "Viết mô tả rõ ràng, định nghĩa định dạng đầu ra có cấu trúc, báo cáo trở ngại và giới hạn quyền công cụ để subagent không đi lạc hướng.",
+          "lessonSlug": "01-02-designing-effective-subagents"
+        },
+        {
+          "term": "Managed Agents",
+          "termVi": "",
+          "summaryVi": "Mô hình agent được quản lý vận hành sẵn hạ tầng vòng lặp và trạng thái, giúp triển khai nhanh các tác vụ tự chủ.",
+          "lessonSlug": "01-05-what-are-managed-agents"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ngữ cảnh & Bộ nhớ",
+      "titleEn": "Context & Memory",
+      "items": [
+        {
+          "term": "Parametric Memory",
+          "termVi": "Bộ nhớ tham số",
+          "summaryVi": "Kiến thức nằm sẵn trong trọng số mô hình; khi bộ nhớ này thiếu hoặc lỗi thời, cần bổ sung ngữ cảnh đúng vào cửa sổ ngữ cảnh.",
+          "lessonSlug": "01-08-how-context-affects-claudeand-x27-s-performance-and-cost"
+        },
+        {
+          "term": "Compaction",
+          "termVi": "Nén ngữ cảnh",
+          "summaryVi": "Khi cửa sổ ngữ cảnh gần đầy, ứng dụng nhận biết và Claude tóm tắt lại hội thoại để tiếp tục làm việc mà không bị nhồi nhét quá tải.",
+          "lessonSlug": "01-08-how-context-affects-claudeand-x27-s-performance-and-cost"
+        },
+        {
+          "term": "Written & Agentic Context",
+          "termVi": "Bộ nhớ ghi ra & ngữ cảnh agentic",
+          "summaryVi": "Lưu giữ tri thức dài hạn qua bộ nhớ ghi ra file và nạp ngữ cảnh chủ động theo tác vụ thay vì nhồi toàn bộ lịch sử vào prompt.",
+          "lessonSlug": "01-08-how-context-affects-claudeand-x27-s-performance-and-cost"
+        }
+      ]
+    },
+    {
+      "titleVi": "Skill & Plugin",
+      "titleEn": "Skills & Plugins",
+      "items": [
+        {
+          "term": "Skills as Institutional Knowledge",
+          "termVi": "Skill là tri thức tổ chức",
+          "summaryVi": "Đóng gói quy chuẩn cần áp dụng nhất quán (như secure-api-review) thành skill có kiểm soát phiên bản, tách biệt với CLAUDE.md.",
+          "lessonSlug": "01-11-skills-as-institutional-knowledge"
+        },
+        {
+          "term": "Skill Evaluation (skill-creator)",
+          "termVi": "Đánh giá skill bằng eval",
+          "summaryVi": "Chạy eval nhẹ qua skill-creator để kiểm chứng hành vi của skill trước khi đóng gói vào plugin hoặc chia sẻ cho đồng nghiệp.",
+          "lessonSlug": "01-10-validating-skills-for-plugins"
+        },
+        {
+          "term": "Plugins",
+          "termVi": "",
+          "summaryVi": "Cách Claude Code đóng gói thư mục .claude (gồm skills, subagents, hooks) kèm manifest để phân phối và đồng bộ qua marketplace.",
+          "lessonSlug": "01-12-plugins"
+        }
+      ]
+    }
+  ]
+}

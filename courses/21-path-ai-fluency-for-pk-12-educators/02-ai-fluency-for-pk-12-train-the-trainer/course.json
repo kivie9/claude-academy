@@ -129,5 +129,26 @@
         }
       ]
     }
+  ],
+  "academy_url": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-mb3gyqvs.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-kx19ab7a.png"
+  },
+  "inside_course": [
+    {
+      "title": "Welcome",
+      "section_index": null,
+      "lesson_count_label": "1 lesson",
+      "description": "From learner to trainer: what it means to facilitate AI fluency for your colleagues, and how this course prepares you to lead the workshop with confidence.",
+      "images": []
+    },
+    {
+      "title": "pK-12 Train the Trainer Kit",
+      "section_index": 2,
+      "lesson_count_label": "3 lessons",
+      "description": "Everything you need to run the workshop: how to use the kit, the slide deck with its facilitator guide, and the learner workbook with grade-band exercises built around the 4D Framework.",
+      "images": []
+    }
   ]
 }

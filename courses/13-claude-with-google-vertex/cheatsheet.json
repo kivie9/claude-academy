@@ -1,0 +1,120 @@
+{
+  "summaryVi": "Khóa học hướng dẫn làm việc với các mô hình Claude trên Google Cloud Vertex AI bằng Anthropic Python SDK, bao phủ API, đánh giá prompt, tool use, RAG, MCP và kiến trúc agent.",
+  "highlights": [
+    "Vertex AI & gcloud",
+    "Anthropic Python SDK",
+    "Web Search & Text Edit",
+    "Multi-index RAG",
+    "Workflows vs Agents"
+  ],
+  "groups": [
+    {
+      "titleVi": "Thiết lập Vertex AI & API cơ bản",
+      "titleEn": "Vertex AI Setup & Core API",
+      "items": [
+        {
+          "term": "Vertex AI Setup",
+          "termVi": "Thiết lập Model Garden & gcloud",
+          "summaryVi": "Bật mô hình Anthropic trong Vertex AI Model Garden, cài đặt gcloud CLI để xác thực và cài gói Anthropic Python SDK với phần mở rộng [vertex].",
+          "lessonSlug": "03-02-vertex-ai-setup"
+        },
+        {
+          "term": "Stateless Multi-Turn",
+          "termVi": "Hội thoại nhiều lượt không trạng thái",
+          "summaryVi": "Claude không tự lưu lịch sử hội thoại; ứng dụng cần duy trì danh sách messages gồm cả câu hỏi người dùng và phản hồi trước đó của trợ lý.",
+          "lessonSlug": "03-04-multi-turn-conversations"
+        },
+        {
+          "term": "Response Streaming",
+          "termVi": "Streaming phản hồi",
+          "summaryVi": "Truyền tải từng phần văn bản ngay khi mô hình đang tạo để giảm cảm giác chờ đợi 10–30 giây trong các ứng dụng chat.",
+          "lessonSlug": "03-10-response-streaming"
+        },
+        {
+          "term": "Prefilling & Stop Sequences",
+          "termVi": "Điền trước tin nhắn & Chuỗi dừng",
+          "summaryVi": "Kiểm soát định dạng đầu ra chính xác (như JSON thuần) bằng cách điền sẵn phần mở đầu câu trả lời Assistant và đặt chuỗi dừng.",
+          "lessonSlug": "03-12-structured-data"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đánh giá & Kỹ thuật Prompt",
+      "titleEn": "Prompt Evaluation & Engineering",
+      "items": [
+        {
+          "term": "Eval Pipeline & Graders",
+          "termVi": "Quy trình Eval và bộ chấm điểm",
+          "summaryVi": "Xây dựng tập dữ liệu kiểm thử, chạy qua run_eval và kết hợp Code Grader (kiểm tra cú pháp) với Model Grader để đo lường chất lượng prompt.",
+          "lessonSlug": "04-06-code-based-grading"
+        },
+        {
+          "term": "XML Tags & Examples",
+          "termVi": "Thẻ XML & Ví dụ mẫu",
+          "summaryVi": "Viết chỉ dẫn rõ ràng trực tiếp, phân tách dữ liệu bằng thẻ XML và cung cấp ví dụ one-shot/multi-shot để xử lý các trường hợp ngoại lệ.",
+          "lessonSlug": "05-04-structure-with-xml-tags"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tool Use & Tính năng nâng cao",
+      "titleEn": "Tool Use & Claude Features",
+      "items": [
+        {
+          "term": "Multi-Turn Tool Loop",
+          "termVi": "Vòng lặp gọi tool nhiều lượt",
+          "summaryVi": "Kiểm tra stop_reason == \"tool_use\" để thực thi hàm Python, đóng gói kết quả vào Tool Result Block và gửi lại Claude cho đến khi có câu trả lời cuối.",
+          "lessonSlug": "06-08-implementing-multiple-turns"
+        },
+        {
+          "term": "Web Search & Text Edit Tools",
+          "termVi": "Công cụ Web Search và Text Edit",
+          "summaryVi": "Hai công cụ tích hợp sẵn: Web Search cho phép tìm kiếm internet (giới hạn domain, max_uses) và Text Edit hỗ trợ đọc/sửa tệp trực tiếp.",
+          "lessonSlug": "06-13-the-web-search-tool"
+        },
+        {
+          "term": "Cache Breakpoints",
+          "termVi": "Điểm ngắt bộ nhớ đệm",
+          "summaryVi": "Đánh dấu điểm cache trên tool schema, system prompt hoặc lịch sử tin nhắn (tồn tại 5 phút) để tái sử dụng tính toán và giảm chi phí API.",
+          "lessonSlug": "08-06-rules-of-prompt-caching"
+        },
+        {
+          "term": "Extended Thinking & Citations",
+          "termVi": "Suy luận mở rộng & Trích dẫn",
+          "summaryVi": "Extended Thinking hiển thị quá trình suy luận kèm signature; Citations trích xuất nguồn chính xác từ tài liệu PDF hoặc văn bản thuần.",
+          "lessonSlug": "08-01-extended-thinking"
+        }
+      ]
+    },
+    {
+      "titleVi": "RAG, MCP & Kiến trúc Agent",
+      "titleEn": "RAG, MCP & Agent Architectures",
+      "items": [
+        {
+          "term": "Multi-index RAG & Reranking",
+          "termVi": "RAG đa chỉ mục & Xếp hạng lại",
+          "summaryVi": "Kết hợp Vertex AI embeddings (cosine similarity) với tìm kiếm từ khóa BM25 qua Reciprocal Rank Fusion, sau đó dùng LLM rerank và Contextual Retrieval.",
+          "lessonSlug": "07-07-a-multi-index-rag-pipeline"
+        },
+        {
+          "term": "MCP Client & Server",
+          "termVi": "Kiến trúc MCP Client & Server",
+          "summaryVi": "Dùng MCP Python SDK định nghĩa Tools, Resources và Prompts, kiểm thử với Server Inspector và kết nối qua MCP Client bất kể transport.",
+          "lessonSlug": "09-11-mcp-review"
+        },
+        {
+          "term": "Workflows (Parallel, Chain, Route)",
+          "termVi": "Các mẫu Workflow định sẵn",
+          "summaryVi": "Dùng workflow khi đã biết rõ các bước: chạy song song (Parallelization), nối tiếp (Chaining) hoặc phân loại điều hướng (Routing).",
+          "lessonSlug": "11-01-agents-and-workflows"
+        },
+        {
+          "term": "Agents & Environment Inspection",
+          "termVi": "Agent và kiểm tra môi trường",
+          "summaryVi": "Khi chưa rõ lộ trình, giao mục tiêu cùng các công cụ trừu tượng để agent tự quyết định và luôn quan sát môi trường sau mỗi hành động.",
+          "lessonSlug": "11-06-environment-inspection"
+        }
+      ]
+    }
+  ]
+}

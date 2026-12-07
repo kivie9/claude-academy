@@ -1,0 +1,205 @@
+{
+  "courseSlug": "ai-fluency-for-educators",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-educators",
+  "fetchedAt": "2026-12-07T01:23:58.503Z",
+  "lessons": {
+    "03-01-certificate-of-completion": {
+      "quizId": "1s2o2148p8f6n",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-educators/certificate-of-completion",
+      "passingPercentage": 80,
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "bnc41cj0uqyf",
+          "text": "According to the AI Fluency Framework, what does AI Fluency mean?",
+          "textVi": "Theo Khung AI Fluency, AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2w7gim6gn2b8q",
+              "text": "Using AI to automate all possible tasks",
+              "textVi": "Sử dụng AI để tự động hóa mọi tác vụ có thể"
+            },
+            {
+              "id": "37fmlemvl9fq9",
+              "text": "Becoming a technical expert in AI development",
+              "textVi": "Trở thành chuyên gia kỹ thuật trong lĩnh vực phát triển AI"
+            },
+            {
+              "id": "j0aig9h2s811",
+              "text": "Memorizing the best prompts for different AI tools",
+              "textVi": "Ghi nhớ các prompt tốt nhất cho các công cụ AI khác nhau"
+            },
+            {
+              "id": "whucifwe0rfe",
+              "text": "The ability to work with AI effectively, efficiently, ethically, and safely",
+              "textVi": "Khả năng làm việc với AI một cách hiệu quả, năng suất, có đạo đức và an toàn"
+            }
+          ],
+          "correctOptionId": "whucifwe0rfe",
+          "explanationEn": "The AI Fluency Framework defines AI Fluency as the ability to collaborate with AI effectively, efficiently, ethically, and safely.",
+          "explanationVi": "Khung AI Fluency định nghĩa AI Fluency là khả năng cộng tác với AI một cách hiệu quả, năng suất, có đạo đức và an toàn."
+        },
+        {
+          "id": "19lql9sp3vhyz",
+          "text": "Which of the following is NOT one of the 4Ds in the AI Fluency Framework?",
+          "textVi": "Phương án nào sau đây KHÔNG phải là một trong 4D của Khung AI Fluency?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1iltv0s6v49rc",
+              "text": "Documentation",
+              "textVi": "Documentation"
+            },
+            {
+              "id": "2qfv1szqcesre",
+              "text": "Discernment",
+              "textVi": "Discernment"
+            },
+            {
+              "id": "36jdrdoc7e5yg",
+              "text": "Delegation",
+              "textVi": "Delegation"
+            },
+            {
+              "id": "28balei3c4il7",
+              "text": "Description",
+              "textVi": "Description"
+            }
+          ],
+          "correctOptionId": "1iltv0s6v49rc",
+          "explanationEn": "The 4Ds are Delegation, Description, Discernment, and Diligence—Documentation is not one of the four competencies.",
+          "explanationVi": "4D gồm Delegation, Description, Discernment và Diligence; Documentation không nằm trong bốn năng lực này."
+        },
+        {
+          "id": "3fohkn9d8x3a3",
+          "text": "When using AI to develop learning objectives, what approach does this course recommend?",
+          "textVi": "Khi sử dụng AI để xây dựng mục tiêu học tập, khóa học này khuyến nghị cách tiếp cận nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "qqhsl02zy7bz",
+              "text": "Avoid AI for learning objectives since they require human insight",
+              "textVi": "Tránh dùng AI cho mục tiêu học tập vì chúng đòi hỏi góc nhìn chuyên sâu của con người"
+            },
+            {
+              "id": "z8o8tdnxk8na",
+              "text": "Only use AI to check grammar in objectives you've written",
+              "textVi": "Chỉ dùng AI để kiểm tra ngữ pháp trong các mục tiêu bạn đã viết"
+            },
+            {
+              "id": "26k8jocvbbksr",
+              "text": "Provide AI with your expertise, context, and standards, then collaborate to refine objectives",
+              "textVi": "Cung cấp cho AI chuyên môn, ngữ cảnh và tiêu chuẩn của bạn, sau đó cộng tác để tinh chỉnh mục tiêu"
+            },
+            {
+              "id": "1z61gm2859xim",
+              "text": "Ask AI to generate all objectives independently based on the subject",
+              "textVi": "Yêu cầu AI tự tạo toàn bộ mục tiêu một cách độc lập dựa trên môn học"
+            }
+          ],
+          "correctOptionId": "26k8jocvbbksr",
+          "explanationEn": "The course recommends inviting AI into your specific problem space with rich pedagogical context, expertise, and standards, then collaborating to refine objectives.",
+          "explanationVi": "Khóa học khuyến nghị cung cấp cho AI ngữ cảnh sư phạm, chuyên môn và tiêu chuẩn của bạn rồi cùng cộng tác để tinh chỉnh mục tiêu học tập."
+        },
+        {
+          "id": "2o6qud7x0lzb4",
+          "text": "When applying Description to AI-assisted assessment design, what should educators consider?",
+          "textVi": "Khi áp dụng Description vào việc thiết kế đánh giá có sự hỗ trợ của AI, nhà giáo dục nên cân nhắc điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3i8s4n25yleux",
+              "text": "Documentation of your AI use",
+              "textVi": "Việc ghi chép tài liệu về quá trình sử dụng AI của bạn"
+            },
+            {
+              "id": "2u4j467pj61dd",
+              "text": "How to write a single prompt that works for every assessment",
+              "textVi": "Cách viết một prompt duy nhất dùng được cho mọi bài đánh giá"
+            },
+            {
+              "id": "27f005xdwzoon",
+              "text": "Clearly articulating output constraints for your specific assessment, such as format and style",
+              "textVi": "Nêu rõ các ràng buộc đầu ra cho bài đánh giá cụ thể của bạn, chẳng hạn như định dạng và văn phong"
+            },
+            {
+              "id": "y0crjnw3a0re",
+              "text": "The ethical considerations of student use of AI",
+              "textVi": "Các cân nhắc đạo đức khi sinh viên sử dụng AI"
+            }
+          ],
+          "correctOptionId": "27f005xdwzoon",
+          "explanationEn": "Description leverages established context while articulating specific output requirements and constraints—such as format, style, and assessment level—for each material.",
+          "explanationVi": "Description tận dụng ngữ cảnh đã thiết lập đồng thời nêu rõ các yêu cầu và ràng buộc đầu ra cụ thể như định dạng và văn phong cho từng bài đánh giá."
+        },
+        {
+          "id": "1snz26uwkvj4a",
+          "text": "Which of the following is an effective example of using Discernment when using AI-generated assessment materials?",
+          "textVi": "Phương án nào sau đây là ví dụ hiệu quả về việc sử dụng Discernment khi làm việc với tài liệu đánh giá do AI tạo ra?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "hu3z20lvsa6n",
+              "text": "Using an AI tool specially created for question generation",
+              "textVi": "Sử dụng một công cụ AI được tạo riêng cho việc sinh câu hỏi"
+            },
+            {
+              "id": "2cpiakt8qez74",
+              "text": "Trusting all AI outputs",
+              "textVi": "Tin tưởng mọi đầu ra của AI"
+            },
+            {
+              "id": "2hyt1grtwy6vf",
+              "text": "Rejecting all AI outputs",
+              "textVi": "Từ chối mọi đầu ra của AI"
+            },
+            {
+              "id": "v493f55wzptw",
+              "text": "Critically evaluating AI suggestions against your learning objectives and student needs, adjusting as necessary",
+              "textVi": "Đánh giá phản biện các gợi ý của AI dựa trên mục tiêu học tập và nhu cầu người học, rồi điều chỉnh khi cần thiết"
+            }
+          ],
+          "correctOptionId": "v493f55wzptw",
+          "explanationEn": "Discernment means critically evaluating AI suggestions against your learning objectives and students' needs, explaining what works or doesn't and refining accordingly.",
+          "explanationVi": "Discernment là việc đánh giá phản biện các gợi ý của AI dựa trên mục tiêu học tập và nhu cầu của người học, từ đó điều chỉnh phù hợp."
+        },
+        {
+          "id": "u8qmub2nmr8f",
+          "text": "What are the benefits of transparency and Diligence in AI assisted course development?",
+          "textVi": "Những lợi ích của tính minh bạch và Diligence trong phát triển khóa học có sự hỗ trợ của AI là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3f2bgep8l019",
+              "text": "All of these",
+              "textVi": "Tất cả các phương án trên"
+            },
+            {
+              "id": "1ekiy98o07u1y",
+              "text": "Modeling responsible human-AI collaboration",
+              "textVi": "Làm gương cho sự cộng tác có trách nhiệm giữa con người và AI"
+            },
+            {
+              "id": "33vtx9rb1x21d",
+              "text": "Showing students how thoughtful professionals approach AI",
+              "textVi": "Cho người học thấy cách những người làm chuyên môn có suy xét tiếp cận AI"
+            },
+            {
+              "id": "3qg6hsruyw7sv",
+              "text": "Taking responsibility for what ends up in front of your students",
+              "textVi": "Chịu trách nhiệm về những gì được đưa đến trước người học"
+            }
+          ],
+          "correctOptionId": "3f2bgep8l019",
+          "explanationEn": "Diligence and transparency in course development model responsible human-AI collaboration, demonstrate thoughtful AI practices to students, and ensure educator accountability.",
+          "explanationVi": "Diligence và tính minh bạch giúp làm gương về cộng tác AI có trách nhiệm, cho người học thấy cách tiếp cận AI chín chắn và đảm bảo trách nhiệm của nhà giáo dục."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

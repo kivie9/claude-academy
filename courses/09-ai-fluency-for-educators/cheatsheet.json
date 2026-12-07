@@ -1,0 +1,72 @@
+{
+  "summaryVi": "Khóa học giúp giảng viên và chuyên viên thiết kế giảng dạy áp dụng bộ khung 4D vào thiết kế khóa học, chuẩn đầu ra, học liệu và đánh giá.",
+  "highlights": [
+    "4D Framework",
+    "Teaching Context",
+    "Course Design",
+    "Learning Materials",
+    "Discernment"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khung 4D cho Nhà giáo dục",
+      "titleEn": "4D Framework for Educators",
+      "items": [
+        {
+          "term": "Augmentation vs Automation",
+          "termVi": "Tăng cường so với Tự động hóa",
+          "summaryVi": "AI Fluency trong giáo dục tập trung dùng AI như cộng sự tư duy bổ trợ cho giảng viên thay vì làm thay hoàn toàn.",
+          "lessonSlug": "01-02-ai-fluency-framework-review"
+        },
+        {
+          "term": "4D Framework",
+          "termVi": "Bộ khung 4D",
+          "summaryVi": "Bốn năng lực Delegation, Description, Discernment và Diligence làm nền tảng cho mọi hoạt động giảng dạy với AI.",
+          "lessonSlug": "01-02-ai-fluency-framework-review"
+        },
+        {
+          "term": "Teaching Context Document",
+          "termVi": "Tài liệu bối cảnh giảng dạy",
+          "summaryVi": "Tài liệu tái sử dụng ghi rõ triết lý sư phạm và ràng buộc môn học để tạo hiểu biết chung với AI.",
+          "lessonSlug": "01-01-introduction-to-ai-fluency-for-educators"
+        },
+        {
+          "term": "Pedagogical Integrity",
+          "termVi": "Tính toàn vẹn sư phạm",
+          "summaryVi": "Duy trì giá trị sư phạm, giải thích lập luận ngược lại cho AI và làm gương cộng tác AI có trách nhiệm cho sinh viên.",
+          "lessonSlug": "02-01-applying-ai-fluency-to-course-design-and-learning-outcomes"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ứng dụng Thiết kế Giảng dạy",
+      "titleEn": "Instructional Design Applications",
+      "items": [
+        {
+          "term": "4-Stage Course Design Workflow",
+          "termVi": "Quy trình thiết kế khóa học 4 giai đoạn",
+          "summaryVi": "Lập kế hoạch, khởi tạo cộng tác, xây dựng hội thoại Description & Discernment, cuối cùng là ghi chép và phản tư.",
+          "lessonSlug": "02-01-applying-ai-fluency-to-course-design-and-learning-outcomes"
+        },
+        {
+          "term": "Learning Journey Mapping",
+          "termVi": "Lập bản đồ hành trình học tập",
+          "summaryVi": "Đi từ hoạch định tổng thể đến xác định nội dung trọng tâm và chuẩn đầu ra (Learning Objectives) mạch lạc.",
+          "lessonSlug": "02-01-applying-ai-fluency-to-course-design-and-learning-outcomes"
+        },
+        {
+          "term": "Coherent Learning Materials",
+          "termVi": "Học liệu đồng bộ",
+          "summaryVi": "Dùng bối cảnh đã thiết lập để cùng AI tạo slide bài giảng, tài liệu ôn tập, bài tập tương tác và quiz gắn kết.",
+          "lessonSlug": "02-02-applying-ai-fluency-to-learning-materials-and-assignments"
+        },
+        {
+          "term": "Discernment Quality Control",
+          "termVi": "Kiểm soát chất lượng bằng Thẩm định",
+          "summaryVi": "Rà soát và tinh chỉnh học liệu do AI đề xuất có hệ thống nhằm đảm bảo độ chính xác và phù hợp mục tiêu môn học.",
+          "lessonSlug": "02-02-applying-ai-fluency-to-learning-materials-and-assignments"
+        }
+      ]
+    }
+  ]
+}

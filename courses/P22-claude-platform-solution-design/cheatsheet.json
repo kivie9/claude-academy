@@ -1,0 +1,114 @@
+{
+  "summaryVi": "Hướng dẫn kiến trúc sư ra quyết định thiết kế giải pháp Claude: phân rã công việc (Claude, hệ thống, con người), chọn mẫu kiến trúc, thiết kế RAG/prompt, tối ưu model và điểm truy cập.",
+  "highlights": [
+    "Decomposition",
+    "Workflow vs Agent",
+    "RAG & Context Strategy",
+    "Prompt Caching & Skills",
+    "Entry Points & Governance"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng & Phân rã bài toán",
+      "titleEn": "Foundations & Decomposition",
+      "items": [
+        {
+          "term": "Four Model Properties",
+          "termVi": "Bốn tính chất của model",
+          "summaryVi": "Thiết kế xoay quanh tính bất định, giới hạn bộ nhớ làm việc, ranh giới tri thức và khả năng điều hướng của Claude.",
+          "lessonSlug": "02-01-the-four-properties-architects-design-around"
+        },
+        {
+          "term": "Three Architectural Layers",
+          "termVi": "Ba lớp kiến trúc",
+          "summaryVi": "Phân tách rõ điểm truy cập (Entry Points), giao diện xây dựng (Build-time Interfaces) và tuyến truyền tải (Delivery Routes).",
+          "lessonSlug": "02-02-entry-points-build-time-interfaces-delivery-routes"
+        },
+        {
+          "term": "Claude / Systems / Humans",
+          "termVi": "Phân chia Claude / Hệ thống / Con người",
+          "summaryVi": "Phân rã công việc dựa trên tính tất định, rủi ro và trách nhiệm giải trình trước khi chọn mẫu kiến trúc.",
+          "lessonSlug": "05-01-where-claude-fits-claude-systems-humans"
+        }
+      ]
+    },
+    {
+      "titleVi": "Mẫu kiến trúc & Nguyên thủy",
+      "titleEn": "Patterns & Primitives",
+      "items": [
+        {
+          "term": "Seven Platform Primitives",
+          "termVi": "Bảy nguyên thủy nền tảng",
+          "summaryVi": "Lắp ghép giải pháp từ Tools, MCP, Subagents, Hooks, Skills, Agent Teams và Dynamic Workflows.",
+          "lessonSlug": "04-01-the-parts-an-architect-assembles-solutions-from"
+        },
+        {
+          "term": "Augmented LLM / Workflow / Agent",
+          "termVi": "",
+          "summaryVi": "Chọn giữa Augmented LLM, Workflow hay Agent dựa trên độ dự đoán được của luồng công việc và mức tự chủ của model.",
+          "lessonSlug": "06-01-composing-primitives-into-augmented-call-workflow-agent"
+        },
+        {
+          "term": "Multi-Agent Orchestration",
+          "termVi": "Điều phối đa Agent",
+          "summaryVi": "Dùng orchestrator phân rã tác vụ cho subagent theo mẫu fan-out, kèm kiểm tra độ phủ, khôi phục lỗi và điểm chốt duyệt của con người.",
+          "lessonSlug": "05-02-multi-agent-systems-and-orchestration"
+        }
+      ]
+    },
+    {
+      "titleVi": "RAG & Kiến trúc Prompt",
+      "titleEn": "RAG & Prompt Architecture",
+      "items": [
+        {
+          "term": "Reference Architectures & Live State",
+          "termVi": "Kiến trúc tham chiếu & Trạng thái thực",
+          "summaryVi": "Áp dụng kiến trúc tham chiếu đã kiểm chứng và tránh dùng RAG cho dữ liệu trạng thái thay đổi liên tục vốn cần tool call.",
+          "lessonSlug": "08-01-the-shapes-the-industry-has-already-paid-to-learn"
+        },
+        {
+          "term": "Chunking & Indexing",
+          "termVi": "Chia đoạn & Lập chỉ mục",
+          "summaryVi": "Chọn chiến lược chia nhỏ tài liệu và lập chỉ mục phù hợp với cấu trúc kho dữ liệu và cách người dùng đặt truy vấn.",
+          "lessonSlug": "10-01-chunking-and-indexing"
+        },
+        {
+          "term": "System Prompts & Guardrails",
+          "termVi": "System Prompt & Rào chắn",
+          "summaryVi": "Thiết kế system prompt, template và rào chắn ở quy mô doanh nghiệp nhằm đảm bảo tính nhất quán và an toàn đầu ra.",
+          "lessonSlug": "10-02-designing-system-prompts-templates-and-guardrails"
+        },
+        {
+          "term": "Prompt Caching & Skills",
+          "termVi": "",
+          "summaryVi": "Tối ưu chi phí bằng vị trí điểm ngắt cache (cache-breakpoint) và đóng gói prompt tái sử dụng thành thư viện mô-đun hoặc Skills.",
+          "lessonSlug": "11-02-caching-mechanics-modular-prompts-and-skills"
+        }
+      ]
+    },
+    {
+      "titleVi": "Model, Ngữ cảnh & Điểm truy cập",
+      "titleEn": "Model, Context & Entry Points",
+      "items": [
+        {
+          "term": "Model Tier Selection",
+          "termVi": "Lựa chọn cấp độ Model",
+          "summaryVi": "Bắt đầu với Sonnet, tránh mặc định dùng Opus ở mọi nơi gây đội chi phí và luôn kiểm chứng thay đổi model bằng eval.",
+          "lessonSlug": "06-02-model-context-window-and-context-strategy"
+        },
+        {
+          "term": "Progressive vs. Monolithic Context",
+          "termVi": "Ngữ cảnh lũy tiến vs. Nguyên khối",
+          "summaryVi": "Cân bằng giữa nạp toàn bộ ngữ cảnh hay nạp dần (progressive) kết hợp extended/adaptive thinking để giữ chi phí và độ trễ trong ngân sách.",
+          "lessonSlug": "06-02-model-context-window-and-context-strategy"
+        },
+        {
+          "term": "Entry Points & Delivery Routes",
+          "termVi": "Điểm truy cập & Tuyến truyền tải",
+          "summaryVi": "Chọn claude.ai, Claude Code hay Direct API/SDK và tuyến hạ tầng (Bedrock, Vertex, Foundry) theo đúng nhu cầu công việc và quản trị.",
+          "lessonSlug": "13-01-entry-point-route-and-governance-selection"
+        }
+      ]
+    }
+  ]
+}

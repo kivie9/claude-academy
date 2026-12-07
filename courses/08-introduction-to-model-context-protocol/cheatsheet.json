@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Khóa học thực hành xây dựng ứng dụng AI mô-đun hóa với Model Context Protocol (MCP), gồm cả MCP server và MCP client bằng Python SDK.",
+  "highlights": [
+    "MCP Architecture",
+    "Tools / Resources / Prompts",
+    "Python MCP SDK",
+    "MCP Inspector"
+  ],
+  "groups": [
+    {
+      "titleVi": "Kiến trúc & Giao tiếp MCP",
+      "titleEn": "MCP Architecture & Clients",
+      "items": [
+        {
+          "term": "Model Context Protocol (MCP)",
+          "termVi": "",
+          "summaryVi": "Lớp giao tiếp chuẩn hóa giúp kết nối Claude với công cụ và nguồn dữ liệu ngoài mà không phải tự viết mã tích hợp.",
+          "lessonSlug": "01-02-introducing-mcp"
+        },
+        {
+          "term": "Transport-Agnostic Client",
+          "termVi": "Client không phụ thuộc tầng truyền tải",
+          "summaryVi": "MCP client và server giao tiếp linh hoạt qua nhiều giao thức bằng các thông điệp như ListTools và CallTool.",
+          "lessonSlug": "01-03-mcp-clients"
+        },
+        {
+          "term": "MCP Client & Client Session",
+          "termVi": "Lớp MCP Client & Phiên làm việc",
+          "summaryVi": "Lớp bao bọc Client Session trong ứng dụng để liệt kê công cụ, gọi công cụ, đọc resource và lấy prompt.",
+          "lessonSlug": "03-01-implementing-a-client"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ba thành phần Server",
+      "titleEn": "Three Server Primitives",
+      "items": [
+        {
+          "term": "Tools (Model-Controlled)",
+          "termVi": "Công cụ (Model kiểm soát)",
+          "summaryVi": "Hàm được Claude chủ động gọi khi cần thực hiện hành động như đọc hoặc chỉnh sửa tài liệu.",
+          "lessonSlug": "04-02-mcp-review"
+        },
+        {
+          "term": "Resources (App-Controlled)",
+          "termVi": "Tài nguyên (Ứng dụng kiểm soát)",
+          "summaryVi": "Dữ liệu chỉ đọc giống GET handler do ứng dụng chủ động lấy qua ReadResourceRequest để nạp vào ngữ cảnh.",
+          "lessonSlug": "03-03-accessing-resources"
+        },
+        {
+          "term": "Direct & Templated Resources",
+          "termVi": "Resource trực tiếp & theo mẫu",
+          "summaryVi": "Cung cấp danh sách tài nguyên cố định hoặc truy xuất động theo tham số như tính năng @document_name.",
+          "lessonSlug": "03-02-defining-resources"
+        },
+        {
+          "term": "Prompts (User-Controlled)",
+          "termVi": "Mẫu Prompt (Người dùng kiểm soát)",
+          "summaryVi": "Các mẫu chỉ dẫn dựng sẵn, có tham số hóa trên server để người dùng kích hoạt các quy trình chuẩn.",
+          "lessonSlug": "03-04-defining-prompts"
+        }
+      ]
+    },
+    {
+      "titleVi": "Phát triển & Kiểm thử",
+      "titleEn": "Development & Testing",
+      "items": [
+        {
+          "term": "Python MCP SDK",
+          "termVi": "",
+          "summaryVi": "SDK chính thức dùng decorator và type hints để tự động sinh JSON schema cho tool mà không cần viết tay.",
+          "lessonSlug": "02-02-defining-tools-with-mcp"
+        },
+        {
+          "term": "MCP Server Inspector",
+          "termVi": "Trình kiểm tra MCP Server",
+          "summaryVi": "Công cụ chạy trên trình duyệt tích hợp sẵn giúp kết nối và kiểm thử Tools, Resources, Prompts theo thời gian thực.",
+          "lessonSlug": "02-03-the-server-inspector"
+        },
+        {
+          "term": "list_prompts & get_prompt",
+          "termVi": "",
+          "summaryVi": "Hai phương thức phía client để lấy danh sách prompt từ server và điền giá trị biến vào prompt cụ thể.",
+          "lessonSlug": "03-05-prompts-in-the-client"
+        }
+      ]
+    }
+  ]
+}

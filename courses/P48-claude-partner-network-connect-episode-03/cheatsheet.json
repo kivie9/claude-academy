@@ -1,0 +1,41 @@
+{
+  "summaryVi": "Tập 03 giới thiệu tài nguyên đào tạo độc quyền cho đối tác, cập nhật chương trình chứng chỉ, tìm hiểu sâu hơn về Anthropic Partner Academy và tin tức sản phẩm mới nhất.",
+  "highlights": [
+    "Partner-exclusive training",
+    "Certification updates",
+    "Partner Academy",
+    "Product news"
+  ],
+  "groups": [
+    {
+      "titleVi": "Đào tạo, Chứng chỉ & Tin sản phẩm",
+      "titleEn": "Training, Certifications & Product News",
+      "items": [
+        {
+          "term": "Partner-exclusive training resources",
+          "termVi": "Tài nguyên đào tạo độc quyền",
+          "summaryVi": "Các học liệu và tài nguyên đào tạo dành riêng cho đối tác trong mạng lưới Claude Partner Network.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-03"
+        },
+        {
+          "term": "Certification program updates",
+          "termVi": "Cập nhật chương trình chứng chỉ",
+          "summaryVi": "Các thông tin cập nhật mới nhất về lộ trình và chương trình chứng chỉ dành cho đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-03"
+        },
+        {
+          "term": "Anthropic Partner Academy",
+          "termVi": "",
+          "summaryVi": "Phân tích chuyên sâu hơn về cấu trúc và nội dung của Anthropic Partner Academy trong Tập 03.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-03"
+        },
+        {
+          "term": "Latest Anthropic product news",
+          "termVi": "Tin tức sản phẩm mới nhất",
+          "summaryVi": "Điểm tin các cập nhật sản phẩm mới nhất từ Anthropic dành cho đội ngũ đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-03"
+        }
+      ]
+    }
+  ]
+}

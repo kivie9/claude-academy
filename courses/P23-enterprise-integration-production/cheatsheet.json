@@ -1,0 +1,108 @@
+{
+  "summaryVi": "Hướng dẫn đưa giải pháp Claude từ POC lên production doanh nghiệp thông qua evals làm tiêu chí nghiệm thu, mô hình hóa chi phí/độ tin cậy, định cỡ khả thi, tích hợp bảo mật và kiểm thử A/B.",
+  "highlights": [
+    "Evals & Grading Ladder",
+    "Cost & Reliability",
+    "Use-Case Sizing",
+    "Enterprise Integration",
+    "A/B & Shadow Testing"
+  ],
+  "groups": [
+    {
+      "titleVi": "Đánh giá chất lượng với Evals",
+      "titleEn": "Evals & Quality Gates",
+      "items": [
+        {
+          "term": "Evals as Acceptance Criteria",
+          "termVi": "Evals như tiêu chí nghiệm thu",
+          "summaryVi": "Viết bộ eval trước khi viết code production và dùng eval làm cổng kiểm duyệt bắt buộc cho mọi thay đổi model hoặc prompt.",
+          "lessonSlug": "02-01-evals-as-acceptance-criteria-building-quality-into-the-build-process"
+        },
+        {
+          "term": "The Grading Ladder",
+          "termVi": "Thang chấm điểm Eval",
+          "summaryVi": "Ưu tiên code-based eval cho kiểm tra tất định, dùng LLM-as-judge khi cần diễn giải ngữ nghĩa và chỉ dùng human review khi bất khả kháng.",
+          "lessonSlug": "02-01-evals-as-acceptance-criteria-building-quality-into-the-build-process"
+        },
+        {
+          "term": "Golden Dataset & Adversarial Inputs",
+          "termVi": "Bộ dữ liệu chuẩn & Đầu vào đối kháng",
+          "summaryVi": "Duy trì bộ dữ liệu chuẩn cập nhật theo thay đổi hệ thống và bổ sung các ca đối kháng thay cho việc kiểm tra thủ công rời rạc.",
+          "lessonSlug": "02-01-evals-as-acceptance-criteria-building-quality-into-the-build-process"
+        }
+      ]
+    },
+    {
+      "titleVi": "Từ POC đến Production & Định cỡ",
+      "titleEn": "POC to Production & Sizing",
+      "items": [
+        {
+          "term": "Cost & Latency Modeling",
+          "termVi": "Mô hình hóa Chi phí & Độ trễ",
+          "summaryVi": "Ước tính chi phí hàng tháng và độ trễ p95 ở sản lượng thực tế bằng cách tinh chỉnh model tier, prompt caching và giới hạn max_tokens.",
+          "lessonSlug": "03-01-from-poc-to-production-cost-latency-and-reliability"
+        },
+        {
+          "term": "Reliability Controls",
+          "termVi": "Kiểm soát độ tin cậy",
+          "summaryVi": "Tích hợp retry với exponential backoff cho lỗi tạm thời (5xx/529), chuỗi fallback và circuit breaker vào mọi lệnh gọi model.",
+          "lessonSlug": "03-01-from-poc-to-production-cost-latency-and-reliability"
+        },
+        {
+          "term": "Use-Case Sizing & Feasibility",
+          "termVi": "Định cỡ & Khả thi ca sử dụng",
+          "summaryVi": "Ước lượng lưu lượng, ngân sách token, phân tích độ nhạy và kiểm tra ràng buộc SLA trước khi cam kết phán quyết khả thi.",
+          "lessonSlug": "04-01-use-case-sizing-and-feasibility"
+        },
+        {
+          "term": "Business Value & ROI Mapping",
+          "termVi": "Ánh xạ giá trị & ROI",
+          "summaryVi": "Xác định đường cơ sở nghiệp vụ, trừ chi phí vận hành từ mô hình định cỡ và nêu rõ thời gian hoàn vốn cùng độ nhạy.",
+          "lessonSlug": "04-01-use-case-sizing-and-feasibility"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tích hợp Doanh nghiệp",
+      "titleEn": "Enterprise Integration",
+      "items": [
+        {
+          "term": "Identity & Authorization",
+          "termVi": "Định danh & Phân quyền",
+          "summaryVi": "Xác thực danh tính phía server và tách biệt API key/quyền truy cập theo từng tenant thay vì tin tưởng ngữ cảnh trong prompt.",
+          "lessonSlug": "05-01-enterprise-integration-patterns-identity-auth-data-and-observability"
+        },
+        {
+          "term": "Least-Privilege Tools & PII Handling",
+          "termVi": "Công cụ tối thiểu quyền & Xử lý PII",
+          "summaryVi": "Áp dụng nguyên tắc tối thiểu quyền cho tool và loại bỏ/ẩn dữ liệu nhạy cảm (PII) trước khi đưa vào context window hoặc log.",
+          "lessonSlug": "05-01-enterprise-integration-patterns-identity-auth-data-and-observability"
+        },
+        {
+          "term": "Observability Instrumentation",
+          "termVi": "Thiết kế khả năng quan sát",
+          "summaryVi": "Ghi nhận request-level tracing, tổng hợp chỉ số, phát hiện bất thường và quy kết thay đổi để kết nối dữ liệu vận hành với giá trị kinh doanh.",
+          "lessonSlug": "05-01-enterprise-integration-patterns-identity-auth-data-and-observability"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thử nghiệm & Giám sát quy mô lớn",
+      "titleEn": "Experimentation & Observability at Scale",
+      "items": [
+        {
+          "term": "Structured A/B & Shadow Testing",
+          "termVi": "Kiểm thử A/B & Shadow",
+          "summaryVi": "Tính cỡ mẫu đủ lớn, xác định trước chỉ số chính và dùng shadow testing để kiểm chứng thay đổi trước khi người dùng nhìn thấy.",
+          "lessonSlug": "06-01-a-b-testing-and-observability-at-scale"
+        },
+        {
+          "term": "Failure Taxonomy",
+          "termVi": "Phân loại lỗi hệ thống",
+          "summaryVi": "Phân biệt rõ lỗi do prompt, ảo giác (hallucination), lệch model (model mismatch) và lỗi điều phối orchestrator-workers để xử lý đúng gốc rễ.",
+          "lessonSlug": "06-01-a-b-testing-and-observability-at-scale"
+        }
+      ]
+    }
+  ]
+}

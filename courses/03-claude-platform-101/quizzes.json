@@ -1,0 +1,174 @@
+{
+  "courseSlug": "claude-platform-101",
+  "academyCourseUrl": "https://academy.claude.com/courses/claude-platform-101",
+  "fetchedAt": "2026-12-07T01:23:58.956Z",
+  "lessons": {
+    "06-01-claude-platform-101-quiz": {
+      "quizId": "1lm29mtpheg3b",
+      "source": "academy",
+      "title": "Claude Platform 101 quiz",
+      "titleVi": "Bài kiểm tra Claude Platform 101",
+      "academyUrl": "https://academy.claude.com/courses/claude-platform-101/claude-platform-101-quiz",
+      "passingPercentage": 75,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "mr8z4ugnw47q",
+          "text": "Which three parameters does the messages.create call itself require?",
+          "textVi": "Bản thân lệnh gọi messages.create yêu cầu ba tham số nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3vxresqy96n60",
+              "text": "A system prompt, a temperature, and a list of messages",
+              "textVi": "Một system prompt, tham số temperature và danh sách messages"
+            },
+            {
+              "id": "kckvuj1ep9n2",
+              "text": "A model, a system prompt, and an API key",
+              "textVi": "Một model, một system prompt và một API key"
+            },
+            {
+              "id": "3i0v79tzlmpcg",
+              "text": "A model, a max tokens limit, and a list of messages",
+              "textVi": "Một model, giới hạn max tokens và danh sách messages"
+            },
+            {
+              "id": "349wqzbwtyyc2",
+              "text": "An API key, a workspace, and a max tokens limit",
+              "textVi": "Một API key, một workspace và giới hạn max tokens"
+            }
+          ],
+          "correctOptionId": "3i0v79tzlmpcg",
+          "explanationEn": "Lesson 1.2 states that every messages.create call requires three parameters: a model, a max tokens limit, and a list of messages.",
+          "explanationVi": "Bài 1.2 nêu rõ mọi lệnh gọi messages.create đều yêu cầu ba tham số: model, giới hạn max tokens và danh sách messages."
+        },
+        {
+          "id": "2sslkbqarq26k",
+          "text": "When Claude decides to use a tool, who actually executes it?",
+          "textVi": "Khi Claude quyết định sử dụng một công cụ (tool), ai là bên thực sự thực thi nó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1fq585ukl1sk5",
+              "text": "Anthropic runs it on their servers automatically",
+              "textVi": "Anthropic tự động chạy trên máy chủ của họ"
+            },
+            {
+              "id": "3n3s6pslkwmnr",
+              "text": "Your code runs it and sends the result back",
+              "textVi": "Mã nguồn của bạn thực thi nó và gửi kết quả trả lại"
+            },
+            {
+              "id": "1d9c0yoecfqjr",
+              "text": "Claude runs it inside the model during the response",
+              "textVi": "Claude tự chạy bên trong mô hình trong lúc phản hồi"
+            },
+            {
+              "id": "2zm65ees4hq16",
+              "text": "The SDK blocks the request until a human approves it",
+              "textVi": "SDK chặn yêu cầu cho đến khi có người phê duyệt"
+            }
+          ],
+          "correctOptionId": "3n3s6pslkwmnr",
+          "explanationEn": "Lesson 2.2 explains that Claude only requests a client tool call—your code executes the function and sends the result back to Claude.",
+          "explanationVi": "Bài 2.2 giải thích rằng Claude chỉ yêu cầu Tool call—mã nguồn của bạn sẽ thực thi hàm đó và gửi kết quả trả lại cho Claude."
+        },
+        {
+          "id": "dyhq2rph2dxq",
+          "text": "Why does context management matter for long-running agents?",
+          "textVi": "Tại sao quản lý ngữ cảnh lại quan trọng đối với các tác tử chạy dài hạn (long-running agents)?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2inds1kl32j2o",
+              "text": "The window is finite and you pay for what's in it — so the goal is fitting the right things in",
+              "textVi": "Cửa sổ ngữ cảnh là hữu hạn và bạn trả phí cho những gì nằm trong đó — vì vậy mục tiêu là đưa đúng thông tin cần thiết vào"
+            },
+            {
+              "id": "345h7e2y6siew",
+              "text": "Old messages are deleted automatically after ten turns",
+              "textVi": "Các tin nhắn cũ tự động bị xóa sau mười lượt"
+            },
+            {
+              "id": "3odqonzww4swc",
+              "text": "Bigger contexts always improve quality, so you want them full",
+              "textVi": "Ngữ cảnh lớn hơn luôn cải thiện chất lượng, nên bạn muốn lấp đầy nó"
+            },
+            {
+              "id": "kv24etjqz07q",
+              "text": "Claude refuses requests that use more than half the window",
+              "textVi": "Claude từ chối các yêu cầu sử dụng quá một nửa cửa sổ ngữ cảnh"
+            }
+          ],
+          "correctOptionId": "2inds1kl32j2o",
+          "explanationEn": "Lesson 3.4 highlights that the context window is finite and billed by what is inside it, so effective context management means fitting only the right information in.",
+          "explanationVi": "Bài 3.4 nhấn mạnh rằng context window là hữu hạn và bạn trả phí cho lượng token trong đó, nên quản lý ngữ cảnh hiệu quả là chỉ đưa đúng thông tin cần thiết vào."
+        },
+        {
+          "id": "14k1wjje8cplf",
+          "text": "Which jobs are the best fit for a managed agent?",
+          "textVi": "Những công việc nào phù hợp nhất với một managed agent?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2koy6zixmdq5x",
+              "text": "Long-running, sandboxed, or background work",
+              "textVi": "Các tác vụ chạy dài hạn, trong sandbox hoặc chạy nền"
+            },
+            {
+              "id": "281qlx5y0hsxl",
+              "text": "High-volume classification at the lowest cost",
+              "textVi": "Phân loại khối lượng lớn với chi phí thấp nhất"
+            },
+            {
+              "id": "1knj22wi7hhs4",
+              "text": "Single questions that need one fast answer",
+              "textVi": "Các câu hỏi đơn lẻ cần một câu trả lời nhanh"
+            },
+            {
+              "id": "3qgdrihwjvd9i",
+              "text": "Anything where you need to inspect every tool call yourself",
+              "textVi": "Bất kỳ tác vụ nào bạn cần tự mình kiểm tra từng Tool call"
+            }
+          ],
+          "correctOptionId": "2koy6zixmdq5x",
+          "explanationEn": "Lessons 4.1 and 4.2 show that Claude Managed Agents excel at long-running, sandboxed, file-touching, or background tasks hosted on Anthropic's infrastructure.",
+          "explanationVi": "Bài 4.1 và 4.2 cho thấy Claude Managed Agents phù hợp nhất cho các tác vụ chạy dài hạn, trong sandbox, thao tác tệp hoặc chạy nền trên hạ tầng của Anthropic."
+        },
+        {
+          "id": "1eos4nt48zmbi",
+          "text": "In Claude Code, which slash command invokes the built-in skill for working with the Claude API?",
+          "textVi": "Trong Claude Code, lệnh gạch chéo (slash command) nào kích hoạt Skill tích hợp sẵn để làm việc với Claude API?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1gmn7ntg86zhj",
+              "text": "/api-tools",
+              "textVi": "/api-tools"
+            },
+            {
+              "id": "1s1jx7q5hcje3",
+              "text": "/anthropic-api",
+              "textVi": "/anthropic-api"
+            },
+            {
+              "id": "wzzmlehs8izt",
+              "text": "/claude-sdk",
+              "textVi": "/claude-sdk"
+            },
+            {
+              "id": "qhs32n1wdvxa",
+              "text": "/claude-api",
+              "textVi": "/claude-api"
+            }
+          ],
+          "correctOptionId": "qhs32n1wdvxa",
+          "explanationEn": "Lesson 5.1 notes that Claude Code includes a built-in Claude API skill, which you can invoke directly with the `/claude-api` slash command.",
+          "explanationVi": "Bài 5.1 nêu rõ Claude Code có sẵn Skill Claude API, bạn có thể kích hoạt trực tiếp bằng lệnh `/claude-api`."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

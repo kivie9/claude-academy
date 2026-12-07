@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Khóa học giúp người làm sáng tạo đưa ra quyết định có chủ đích và dựa trên phân tích về việc ứng dụng AI qua Lăng kính Giá trị, Lăng kính Sản xuất và Khung 4D.",
+  "highlights": [
+    "Lăng kính Giá trị Sáng tạo",
+    "Lăng kính Sản xuất",
+    "Khung 4D lồng nhau",
+    "Chính sách AI cá nhân"
+  ],
+  "groups": [
+    {
+      "titleVi": "Hai Lăng kính Phân tích",
+      "titleEn": "The Two Analytical Lenses",
+      "items": [
+        {
+          "term": "Creative Value Lens",
+          "termVi": "Lăng kính Giá trị Sáng tạo",
+          "summaryVi": "Công cụ phân tích giá trị cốt lõi và tính nguyên bản của tác phẩm để trả lời câu hỏi tác phẩm có còn là của mình khi dùng AI.",
+          "lessonSlug": "02-01-the-creative-value-lens"
+        },
+        {
+          "term": "Production Lens",
+          "termVi": "Lăng kính Sản xuất",
+          "summaryVi": "Công cụ kiểm toán tác động của AI lên quy trình làm việc: công cụ giảm bớt, làm tăng hay dịch chuyển ràng buộc nào.",
+          "lessonSlug": "02-02-the-production-lens"
+        },
+        {
+          "term": "Time, Effort, Resources",
+          "termVi": "Thời gian, Công sức, Nguồn lực",
+          "summaryVi": "Ba ràng buộc sản xuất chính dùng để đo lường chi phí thực tế khi áp dụng một công cụ AI vào dự án sáng tạo.",
+          "lessonSlug": "02-02-the-production-lens"
+        },
+        {
+          "term": "Technological Complexity",
+          "termVi": "Độ phức tạp công nghệ",
+          "summaryVi": "Hiện tượng công nghệ không đơn thuần xóa bỏ ràng buộc mà tái sắp xếp và tạo ra những chi phí hoặc yêu cầu mới.",
+          "lessonSlug": "02-02-the-production-lens"
+        }
+      ]
+    },
+    {
+      "titleVi": "Hai Vòng lặp Lồng nhau",
+      "titleEn": "The Two Nested Loops",
+      "items": [
+        {
+          "term": "Inner Loop (Description & Discernment)",
+          "termVi": "Vòng lặp trong: Mô tả & Đánh giá",
+          "summaryVi": "Diễn đạt rõ cái gì, cách làm và phong cách thực hành sáng tạo thành tiêu chuẩn cụ thể để đánh giá sản phẩm.",
+          "lessonSlug": "04-01-description-and-discernment"
+        },
+        {
+          "term": "Outer Loop (Delegation & Diligence)",
+          "termVi": "Vòng lặp ngoài: Ủy thác & Thẩm định",
+          "summaryVi": "Quyết định có nên giao việc cho AI dựa trên nhận thức vấn đề, nền tảng và kiểm tra các khía cạnh thẩm định.",
+          "lessonSlug": "05-01-delegation-and-diligence"
+        },
+        {
+          "term": "Diligence checks",
+          "termVi": "Ba bước kiểm tra Thẩm định",
+          "summaryVi": "Kiểm tra về Nguồn tạo (Creation), Tính minh bạch (Transparency) và Triển khai (Deployment) trước khi dùng AI.",
+          "lessonSlug": "05-01-delegation-and-diligence"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kết quả Ủy quyền & Chính sách",
+      "titleEn": "Delegation Outcomes & Policy",
+      "items": [
+        {
+          "term": "The dividing line",
+          "termVi": "Ranh giới sản phẩm cuối",
+          "summaryVi": "Đường phân chia rõ ràng giữa 5 vai trò AI dựa trên việc vật liệu do AI tạo ra có xuất hiện trong tác phẩm cuối hay không.",
+          "lessonSlug": "06-01-ai-roles-as-delegation-outcomes"
+        },
+        {
+          "term": "Decision Memo",
+          "termVi": "Bản ghi nhớ quyết định",
+          "summaryVi": "Tài liệu phân tích một dự án thực tế qua Ủy thác và Thẩm định để kết luận nên giao phần nào cho AI và phần nào không.",
+          "lessonSlug": "05-01-delegation-and-diligence"
+        },
+        {
+          "term": "Personal AI Use Policy",
+          "termVi": "Chính sách sử dụng AI cá nhân",
+          "summaryVi": "Bản quy tắc cá nhân tổng hợp từ thực hành, lăng kính và quyết định ủy quyền để ứng dụng nhất quán trước mọi tình huống.",
+          "lessonSlug": "06-02-putting-it-all-together"
+        }
+      ]
+    }
+  ]
+}

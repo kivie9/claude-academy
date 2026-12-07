@@ -1,0 +1,96 @@
+{
+  "summaryVi": "Khóa học nền tảng về AI Fluency giúp người học cộng tác với AI hiệu quả, tối ưu, có đạo đức và an toàn thông qua bộ khung 4D.",
+  "highlights": [
+    "4D Framework",
+    "Delegation & Description",
+    "Discernment & Diligence",
+    "Generative AI",
+    "Personal AI Policy"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khung AI Fluency & Nền tảng GenAI",
+      "titleEn": "AI Fluency & GenAI Foundations",
+      "items": [
+        {
+          "term": "Automation / Augmentation / Agency",
+          "termVi": "Tự động hóa / Tăng cường / Tác nhân",
+          "summaryVi": "Ba hình thức cộng tác với AI: giao việc tự động, nâng cao năng lực bản thân và trao quyền chủ động.",
+          "lessonSlug": "02-01-why-do-we-need-ai-fluency"
+        },
+        {
+          "term": "4D Framework",
+          "termVi": "Bộ khung 4D",
+          "summaryVi": "Bốn năng lực cốt lõi để làm việc thành thạo với AI: Delegation, Description, Discernment và Diligence.",
+          "lessonSlug": "02-02-the-4d-framework"
+        },
+        {
+          "term": "Generative AI & LLMs",
+          "termVi": "AI tạo sinh & Mô hình ngôn ngữ lớn",
+          "summaryVi": "Công nghệ tạo nội dung mới thay vì chỉ phân tích dữ liệu sẵn có, làm nền tảng cho các hệ thống như Claude.",
+          "lessonSlug": "03-01-generative-ai-fundamentals"
+        },
+        {
+          "term": "Capabilities & Limitations",
+          "termVi": "Khả năng & Hạn chế",
+          "summaryVi": "Hiểu rõ sự linh hoạt của AI tạo sinh trong xử lý ngôn ngữ lẫn các giới hạn hiện tại để dùng đúng chỗ.",
+          "lessonSlug": "03-02-capabilities-and-limitations"
+        }
+      ]
+    },
+    {
+      "titleVi": "Bộ tứ năng lực 4D",
+      "titleEn": "The 4D Competencies",
+      "items": [
+        {
+          "term": "Delegation",
+          "termVi": "Ủy thác",
+          "summaryVi": "Quyết định phần việc nào nên giao cho AI và phần nào tự làm, dựa trên Problem, Platform và Task Awareness.",
+          "lessonSlug": "04-01-a-closer-look-at-delegation"
+        },
+        {
+          "term": "Description",
+          "termVi": "Mô tả",
+          "summaryVi": "Truyền đạt mục tiêu rõ ràng cho AI theo ba khía cạnh: Product (sản phẩm), Process (quy trình) và Performance.",
+          "lessonSlug": "05-01-a-closer-look-at-description"
+        },
+        {
+          "term": "Effective Prompting Techniques",
+          "termVi": "Kỹ thuật viết prompt hiệu quả",
+          "summaryVi": "Áp dụng sáu kỹ thuật viết prompt nền tảng và tinh chỉnh khi phản hồi của AI chưa đạt yêu cầu.",
+          "lessonSlug": "06-01-effective-prompting-techniques"
+        },
+        {
+          "term": "Discernment",
+          "termVi": "Thẩm định",
+          "summaryVi": "Đánh giá có tư duy phản biện đối với sản phẩm, quy trình và hành vi của AI dựa trên chuyên môn của bạn.",
+          "lessonSlug": "07-01-a-closer-look-at-discernment"
+        },
+        {
+          "term": "Description-Discernment Loop",
+          "termVi": "Vòng lặp Mô tả - Thẩm định",
+          "summaryVi": "Chu trình lặp Describe → Discern → Refine → Integrate để tạo kết quả vượt trội nhờ cộng tác người - AI.",
+          "lessonSlug": "08-01-the-description-discernment-loop"
+        },
+        {
+          "term": "Diligence",
+          "termVi": "Cẩn trọng & Đạo đức",
+          "summaryVi": "Đảm bảo tính minh bạch, trách nhiệm cá nhân và cân nhắc đạo đức trong mọi tương tác và đầu ra từ AI.",
+          "lessonSlug": "09-01-a-closer-look-at-diligence"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thực hành & Cam kết cá nhân",
+      "titleEn": "Practice & Personal Policy",
+      "items": [
+        {
+          "term": "Diligence Statement & Personal AI Policy",
+          "termVi": "Tuyên bố cẩn trọng & Chính sách AI cá nhân",
+          "summaryVi": "Xây dựng bộ nguyên tắc minh bạch và kế hoạch phát triển năng lực AI Fluency dài hạn cho bản thân.",
+          "lessonSlug": "10-01-conclusion"
+        }
+      ]
+    }
+  ]
+}

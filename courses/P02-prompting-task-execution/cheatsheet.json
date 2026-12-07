@@ -1,0 +1,95 @@
+{
+  "summaryVi": "Học viết prompt như một kỹ năng giao tiếp có cấu trúc lặp lại được: nắm 5 thành phần cốt lõi, phân rã tác vụ phức tạp, lặp tinh chỉnh theo lỗi và điều chỉnh chiến lược theo loại tác vụ.",
+  "highlights": [
+    "5-Component Stack",
+    "Task Decomposition",
+    "Prompt Iteration",
+    "Strategy by Task Type"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cấu trúc Prompt 5 thành phần",
+      "titleEn": "The 5-Component Prompt Stack",
+      "items": [
+        {
+          "term": "Role",
+          "termVi": "Vai trò",
+          "summaryVi": "Xác định Claude đóng vai ai cho tác vụ (nhà phân tích tài chính, biên tập viên, người rà soát chính sách) để định hình góc nhìn.",
+          "lessonSlug": "02-01-anatomy-of-an-effective-prompt"
+        },
+        {
+          "term": "Context",
+          "termVi": "Ngữ cảnh",
+          "summaryVi": "Bối cảnh và thông tin nền Claude không thể tự suy ra; thiếu ngữ cảnh là nguyên nhân phổ biến nhất khiến đầu ra chung chung.",
+          "lessonSlug": "02-01-anatomy-of-an-effective-prompt"
+        },
+        {
+          "term": "Task",
+          "termVi": "Nhiệm vụ",
+          "summaryVi": "Yêu cầu cụ thể bạn muốn Claude thực hiện, nêu rõ hành động và phạm vi thay vì chỉ đưa chủ đề mơ hồ.",
+          "lessonSlug": "02-01-anatomy-of-an-effective-prompt"
+        },
+        {
+          "term": "Constraints",
+          "termVi": "Ràng buộc",
+          "summaryVi": "Các giới hạn về độ dài, tiêu chí đánh giá, đối tượng đọc hoặc điều cần tránh để thu hẹp không gian trả lời.",
+          "lessonSlug": "02-01-anatomy-of-an-effective-prompt"
+        },
+        {
+          "term": "Output format",
+          "termVi": "Định dạng đầu ra",
+          "summaryVi": "Quy định hình thức trình bày (bản tóm tắt 1 trang, bảng, danh sách) giúp sản phẩm gần như dùng được ngay.",
+          "lessonSlug": "02-01-anatomy-of-an-effective-prompt"
+        }
+      ]
+    },
+    {
+      "titleVi": "Phân rã & Tinh chỉnh Prompt",
+      "titleEn": "Decomposition & Prompt Iteration",
+      "items": [
+        {
+          "term": "Task Decomposition",
+          "termVi": "Phân rã tác vụ",
+          "summaryVi": "Chia yêu cầu nhiều phần thành các bước tách biệt theo trình tự (ví dụ trích xuất chung trước khi tạo nhiều tài liệu) để tránh kết quả hời hợt.",
+          "lessonSlug": "03-01-task-decomposition-for-complex-requests"
+        },
+        {
+          "term": "Output Diagnostics",
+          "termVi": "Chẩn đoán đầu ra",
+          "summaryVi": "Đọc lỗi của đầu ra để truy ngược lại thành phần prompt bị thiếu (ví dụ đầu ra chung chung thường do thiếu Context).",
+          "lessonSlug": "04-01-iterating-prompts-to-improve-output"
+        },
+        {
+          "term": "Targeted Revision",
+          "termVi": "Sửa đúng điểm yếu",
+          "summaryVi": "Thay vì viết lại toàn bộ prompt khi kết quả chưa đạt, chỉ chỉnh sửa đúng một thành phần gây lỗi trong vòng lặp tinh chỉnh.",
+          "lessonSlug": "04-01-iterating-prompts-to-improve-output"
+        }
+      ]
+    },
+    {
+      "titleVi": "Chiến lược theo Loại Tác vụ",
+      "titleEn": "Strategy by Task Type",
+      "items": [
+        {
+          "term": "Analysis & Research",
+          "termVi": "Phân tích & Nghiên cứu",
+          "summaryVi": "Đòi hỏi ràng buộc chặt, tiêu chí đo lường rõ ràng, nêu chuẩn đối chiếu và cách xử lý thông tin mơ hồ.",
+          "lessonSlug": "05-01-adapting-strategy-by-task-type"
+        },
+        {
+          "term": "Drafting & Brainstorming",
+          "termVi": "Soạn thảo & Động não",
+          "summaryVi": "Cân bằng giữa định hướng ngữ cảnh/giọng văn cho soạn thảo và độ mở sáng tạo cao cho động não.",
+          "lessonSlug": "05-01-adapting-strategy-by-task-type"
+        },
+        {
+          "term": "Description",
+          "termVi": "Năng lực Mô tả (AI Fluency)",
+          "summaryVi": "Năng lực nền tảng trong khung AI Fluency Framework: giao tiếp có cấu trúc rõ ràng để dẫn dắt chất lượng đầu ra của Claude.",
+          "lessonSlug": "01-01-prompting-and-task-execution"
+        }
+      ]
+    }
+  ]
+}

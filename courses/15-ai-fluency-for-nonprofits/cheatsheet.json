@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học giúp nhân sự các tổ chức phi lợi nhuận xây dựng kỹ năng hợp tác với AI qua Bộ khung 4D để tăng tác động xã hội mà vẫn đảm bảo quyền riêng tư và giá trị sứ mệnh.",
+  "highlights": [
+    "4D Framework",
+    "Data Hygiene",
+    "Research & Grant Writing",
+    "Workflow Augmentation",
+    "Organizational AI Policy"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng Bộ khung 4D",
+      "titleEn": "The 4D Framework Foundations",
+      "items": [
+        {
+          "term": "4D Framework",
+          "termVi": "Bộ khung 4D",
+          "summaryVi": "Bốn năng lực cốt lõi của AI Fluency: Delegation (Ủy quyền), Description (Mô tả), Discernment (Thẩm định) và Diligence (Cẩn trọng/Trách nhiệm).",
+          "lessonSlug": "01-02-the-4d-framework"
+        },
+        {
+          "term": "Values & Constraints Mapping",
+          "termVi": "Xác định giá trị và ràng buộc tổ chức",
+          "summaryVi": "Làm rõ sứ mệnh, giá trị cốt lõi và mục tiêu trước khi tích hợp AI để đảm bảo công nghệ phục vụ đúng định hướng của tổ chức phi lợi nhuận.",
+          "lessonSlug": "01-01-welcome-to-ai-fluency-for-nonprofits"
+        }
+      ]
+    },
+    {
+      "titleVi": "Vòng lặp Mô tả - Thẩm định",
+      "titleEn": "Description-Discernment Loop",
+      "items": [
+        {
+          "term": "Researching with AI",
+          "termVi": "Nghiên cứu chính sách & nhà tài trợ",
+          "summaryVi": "Dùng kỹ năng Description giàu ngữ cảnh để AI tổng hợp chính sách hoặc tìm kiếm nhà tài trợ, kết hợp Discernment kiểm chứng độ chính xác và phù hợp.",
+          "lessonSlug": "02-01-researching-with-ai"
+        },
+        {
+          "term": "Writing with AI",
+          "termVi": "Soạn thảo đề xuất tài trợ & truyền thông",
+          "summaryVi": "Tải lên các tài liệu mẫu thành công trước đây, cung cấp chi tiết AI không biết và dùng chuyên môn của bạn để dẫn dắt từng lần chỉnh sửa bài viết.",
+          "lessonSlug": "02-02-writing-with-ai"
+        }
+      ]
+    },
+    {
+      "titleVi": "Quyền riêng tư, Dữ liệu & Vận hành",
+      "titleEn": "Privacy, Data & Integration",
+      "items": [
+        {
+          "term": "Data Hygiene",
+          "termVi": "Làm sạch và bảo vệ dữ liệu nhạy cảm",
+          "summaryVi": "Đánh giá chính sách xử lý dữ liệu của công cụ AI và loại bỏ thông tin định danh cá nhân (sanitizing) trước khi đưa tài liệu nhạy cảm vào AI.",
+          "lessonSlug": "03-01-understanding-privacy-and-data"
+        },
+        {
+          "term": "Validated Data Analysis",
+          "termVi": "Phân tích dữ liệu có kiểm chứng",
+          "summaryVi": "Kiểm thử năng lực phân tích của AI trên tập dữ liệu bạn đã hiểu rõ trước, dùng Discernment phát hiện lỗ hổng lập luận thay vì tin tưởng mù quáng.",
+          "lessonSlug": "03-02-data-analysis-with-ai"
+        },
+        {
+          "term": "Workflow Categorization",
+          "termVi": "Phân loại tác vụ tự động hóa",
+          "summaryVi": "Rà soát công việc lặp lại theo 3 mức: AI tự xử lý, AI hỗ trợ còn người quyết định, và việc con người phải tự làm; mô tả rõ Product, Process, Performance.",
+          "lessonSlug": "04-01-workflow-augmentation"
+        },
+        {
+          "term": "Human in the Loop & AI Policy",
+          "termVi": "Con người làm chủ & Chính sách AI",
+          "summaryVi": "Soạn thảo chính sách AI cho tổ chức gồm nhận thức nền tảng, phân công tác vụ, giám sát chất lượng và minh bạch để tránh lệ thuộc và giữ kết nối con người.",
+          "lessonSlug": "04-02-integration"
+        }
+      ]
+    }
+  ]
+}

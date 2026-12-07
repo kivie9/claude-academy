@@ -1,0 +1,1863 @@
+{
+  "courseSlug": "claude-with-amazon-bedrock",
+  "academyCourseUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock",
+  "fetchedAt": "2026-12-07T01:23:59.018Z",
+  "lessons": {
+    "02-12-quiz-on-working-with-the-api": {
+      "quizId": "3np9r4mvppx6e",
+      "source": "academy",
+      "title": "Quiz on working with the API",
+      "titleVi": "Bài kiểm tra về làm việc với API",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-working-with-the-api",
+      "passingPercentage": 70,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "13vud96joatbg",
+          "text": "You're building a chat app and users complain that responses take too long to appear. What feature should you implement?",
+          "textVi": "Bạn đang xây dựng một ứng dụng chat và người dùng phàn nàn rằng phản hồi hiển thị quá lâu. Bạn nên triển khai tính năng nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "o5w02ybzn59z",
+              "text": "Make the messages shorter",
+              "textVi": "Làm cho tin nhắn ngắn hơn"
+            },
+            {
+              "id": "1jd9oqaojczw8",
+              "text": "Add a loading spinner",
+              "textVi": "Thêm biểu tượng xoay đang tải (loading spinner)"
+            },
+            {
+              "id": "307r317ehc2ja",
+              "text": "Send requests faster",
+              "textVi": "Gửi yêu cầu nhanh hơn"
+            },
+            {
+              "id": "2pl7xbfv5v6uq",
+              "text": "Use streaming to show text as it's generated",
+              "textVi": "Sử dụng streaming để hiển thị văn bản ngay khi đang được tạo"
+            }
+          ],
+          "correctOptionId": "2pl7xbfv5v6uq",
+          "explanationEn": "Streaming delivers tokens incrementally as Claude generates them rather than waiting for the full response, dramatically improving perceived responsiveness in chat apps.",
+          "explanationVi": "Streaming truyền từng token ngay khi Claude đang tạo thay vì chờ toàn bộ phản hồi hoàn tất, giúp cải thiện rõ rệt cảm nhận về tốc độ trong ứng dụng chat."
+        },
+        {
+          "id": "2ag12yadk90xe",
+          "text": "You're using Claude to extract data from documents and need the same consistent format every time. What temperature setting should you use?",
+          "textVi": "Bạn đang dùng Claude để trích xuất dữ liệu từ tài liệu và cần định dạng nhất quán giống nhau mỗi lần. Bạn nên đặt mức temperature nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1pjqssgfcjnso",
+              "text": "Temperature 0.5 for balanced responses",
+              "textVi": "Temperature 0.5 để phản hồi cân bằng"
+            },
+            {
+              "id": "1o7326nuubeq",
+              "text": "Temperature 1.0 for maximum creativity",
+              "textVi": "Temperature 1.0 để sáng tạo tối đa"
+            },
+            {
+              "id": "2tj72ug37myfj",
+              "text": "Temperature close to 0 for consistent, predictable outputs",
+              "textVi": "Temperature gần bằng 0 để đầu ra nhất quán và có thể dự đoán được"
+            },
+            {
+              "id": "23pjnhpkpobk7",
+              "text": "Temperature doesn't matter for data extraction",
+              "textVi": "Temperature không quan trọng đối với việc trích xuất dữ liệu"
+            }
+          ],
+          "correctOptionId": "2tj72ug37myfj",
+          "explanationEn": "Low temperature values (close to 0) minimize randomness so Claude produces deterministic, consistent formatting for tasks like data extraction.",
+          "explanationVi": "Giá trị temperature thấp (gần 0) giảm thiểu tính ngẫu nhiên, giúp Claude tạo đầu ra ổn định và nhất quán cho các tác vụ như trích xuất dữ liệu."
+        },
+        {
+          "id": "u4rbakcja1kf",
+          "text": "You want to build a customer service bot that only talks about your company's products and stays professional. What's the best approach?",
+          "textVi": "Bạn muốn xây dựng một bot chăm sóc khách hàng chỉ nói về sản phẩm của công ty bạn và luôn giữ thái độ chuyên nghiệp. Cách tiếp cận tốt nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2yj64o4j1ipta",
+              "text": "Add \"be professional\" to every user message",
+              "textVi": "Thêm \"hãy chuyên nghiệp\" vào mọi tin nhắn của người dùng"
+            },
+            {
+              "id": "2wn4fagliyfg2",
+              "text": "Set the temperature to maximum creativity",
+              "textVi": "Đặt temperature ở mức sáng tạo tối đa"
+            },
+            {
+              "id": "1xk779r1rglbs",
+              "text": "Tell users to only ask product questions",
+              "textVi": "Yêu cầu người dùng chỉ hỏi các câu hỏi về sản phẩm"
+            },
+            {
+              "id": "3nqn8ys0gzevs",
+              "text": "Use a system prompt that makes Claude act like a customer service representative",
+              "textVi": "Sử dụng system prompt để định hướng Claude đóng vai nhân viên chăm sóc khách hàng"
+            }
+          ],
+          "correctOptionId": "3nqn8ys0gzevs",
+          "explanationEn": "System prompts define Claude's persona, tone, and boundaries across the entire conversation without needing to repeat instructions in every user message.",
+          "explanationVi": "System prompt xác định vai trò, giọng điệu và phạm vi hoạt động của Claude xuyên suốt cuộc hội thoại mà không cần lặp lại chỉ dẫn trong từng tin nhắn người dùng."
+        },
+        {
+          "id": "2wev2cl3y8gov",
+          "text": "You're building a chatbot where users ask follow-up questions. A user asks \"What's 2+2?\" and then asks \"Add 5 to that.\" What do you need to do for the second question to make sense?",
+          "textVi": "Bạn đang xây dựng một chatbot nơi người dùng đặt câu hỏi nối tiếp. Người dùng hỏi \"2+2 bằng mấy?\" rồi hỏi tiếp \"Cộng thêm 5 vào kết quả đó.\" Bạn cần làm gì để câu hỏi thứ hai có ý nghĩa?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "31ijntibbpz5p",
+              "text": "Send both the first question and Claude's previous answer along with the second question",
+              "textVi": "Gửi cả câu hỏi đầu tiên và câu trả lời trước đó của Claude cùng với câu hỏi thứ hai"
+            },
+            {
+              "id": "22l4wuerxkiml",
+              "text": "Send only the second question to Claude",
+              "textVi": "Chỉ gửi câu hỏi thứ hai cho Claude"
+            },
+            {
+              "id": "3nz0g44su26au",
+              "text": "Wait 30 seconds before sending the second question",
+              "textVi": "Chờ 30 giây trước khi gửi câu hỏi thứ hai"
+            },
+            {
+              "id": "2yrl2lccm3ulc",
+              "text": "Restart the conversation from the beginning",
+              "textVi": "Bắt đầu lại cuộc hội thoại từ đầu"
+            }
+          ],
+          "correctOptionId": "31ijntibbpz5p",
+          "explanationEn": "The Bedrock Converse API is stateless and does not store conversation history automatically, so you must send the full message history with each turn.",
+          "explanationVi": "Bedrock Converse API không lưu trạng thái (stateless) và không tự động ghi nhớ lịch sử hội thoại, nên bạn phải gửi kèm toàn bộ lịch sử tin nhắn ở mỗi lượt."
+        }
+      ]
+    },
+    "03-08-quiz-on-prompt-evaluations": {
+      "quizId": "1pfe0a2io1lmt",
+      "source": "academy",
+      "title": "Quiz on prompt evaluations",
+      "titleVi": "Bài kiểm tra về đánh giá Prompt",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-prompt-evaluations",
+      "passingPercentage": 70,
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "rnksu53kpc43",
+          "text": "You need test data for evaluating your prompt. You want to create realistic examples quickly without writing them all by hand. What's the best approach?",
+          "textVi": "Bạn cần dữ liệu kiểm thử để đánh giá prompt của mình. Bạn muốn tạo các ví dụ thực tế nhanh chóng mà không phải tự viết thủ công toàn bộ. Cách tiếp cận tốt nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "124oq1ibpi634",
+              "text": "Ask your friends to write them",
+              "textVi": "Nhờ bạn bè viết hộ"
+            },
+            {
+              "id": "br6lkamti3go",
+              "text": "Use Claude to automatically generate test cases",
+              "textVi": "Dùng Claude để tự động tạo các test case"
+            },
+            {
+              "id": "1z5rmq79bbyqk",
+              "text": "Copy examples from the internet",
+              "textVi": "Sao chép các ví dụ từ internet"
+            },
+            {
+              "id": "37xlqt7kxk75r",
+              "text": "Use the same example over and over",
+              "textVi": "Dùng đi dùng lại cùng một ví dụ"
+            }
+          ],
+          "correctOptionId": "br6lkamti3go",
+          "explanationEn": "In a typical eval workflow, you can use Claude to automatically generate diverse, realistic test datasets quickly instead of authoring every example manually.",
+          "explanationVi": "Trong quy trình eval chuẩn, bạn có thể dùng Claude để tự động tạo nhanh các bộ dữ liệu kiểm thử đa dạng và sát thực tế thay vì viết thủ công từng ví dụ."
+        },
+        {
+          "id": "16u6tvoeu3g4e",
+          "text": "You've written a prompt for Claude and want to know if it works well. What's the difference between prompt engineering and prompt evaluation?",
+          "textVi": "Bạn đã viết một prompt cho Claude và muốn biết nó hoạt động có tốt không. Sự khác biệt giữa kỹ thuật prompt (prompt engineering) và đánh giá prompt (prompt evaluation) là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "26gqjixio2tsg",
+              "text": "They're the same thing with different names",
+              "textVi": "Chúng là cùng một thứ nhưng khác tên gọi"
+            },
+            {
+              "id": "11kqcwj0kfx8o",
+              "text": "Prompt engineering tests the prompt, prompt evaluation writes it",
+              "textVi": "Prompt engineering kiểm thử prompt, còn prompt evaluation viết prompt"
+            },
+            {
+              "id": "1eokpop5nyuek",
+              "text": "Prompt engineering writes better prompts, prompt evaluation measures how well they work",
+              "textVi": "Prompt engineering viết ra các prompt tốt hơn, còn prompt evaluation đo lường mức độ hiệu quả của chúng"
+            },
+            {
+              "id": "1q3jp9zmedgj3",
+              "text": "Prompt engineering is for beginners, prompt evaluation is for experts",
+              "textVi": "Prompt engineering dành cho người mới, còn prompt evaluation dành cho chuyên gia"
+            }
+          ],
+          "correctOptionId": "1eokpop5nyuek",
+          "explanationEn": "Prompt engineering focuses on crafting and refining prompts, while prompt evaluation systematically measures how well those prompts perform across test cases.",
+          "explanationVi": "Prompt engineering tập trung vào việc viết và tinh chỉnh prompt, còn prompt evaluation đo lường có hệ thống mức độ hiệu quả của prompt trên các test case."
+        },
+        {
+          "id": "143hrc8g8gis1",
+          "text": "In prompt evaluation, what is a \"grader\" used for?",
+          "textVi": "Trong đánh giá prompt (prompt evaluation), \"grader\" được dùng để làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1cdr083troiol",
+              "text": "To save your prompts to a file",
+              "textVi": "Để lưu các prompt của bạn vào tệp"
+            },
+            {
+              "id": "37pk3en1oruem",
+              "text": "To give objective scores measuring output quality",
+              "textVi": "Để chấm điểm khách quan nhằm đo lường chất lượng đầu ra"
+            },
+            {
+              "id": "33w8ynek4f0k3",
+              "text": "To make Claude respond faster",
+              "textVi": "Để giúp Claude phản hồi nhanh hơn"
+            },
+            {
+              "id": "3jlj6gha2zu2s",
+              "text": "To write better prompts automatically",
+              "textVi": "Để tự động viết prompt tốt hơn"
+            }
+          ],
+          "correctOptionId": "37pk3en1oruem",
+          "explanationEn": "Graders (model-based, code-based, or human) evaluate Claude's responses against your criteria and assign objective scores to measure output quality.",
+          "explanationVi": "Grader (dựa trên model, dựa trên code hoặc con người) đánh giá phản hồi của Claude theo tiêu chí đặt ra và chấm điểm khách quan chất lượng đầu ra."
+        },
+        {
+          "id": "3hpnxpb82m4d1",
+          "text": "You just wrote a prompt for your app. You test it once and it works great, so you decide to use it. What's the main risk with this approach?",
+          "textVi": "Bạn vừa viết một prompt cho ứng dụng của mình. Bạn thử nghiệm một lần và thấy nó hoạt động rất tốt nên quyết định đưa vào sử dụng. Rủi ro chính của cách làm này là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1l6qs65p6125c",
+              "text": "The prompt will stop working after a few days",
+              "textVi": "Prompt sẽ ngừng hoạt động sau vài ngày"
+            },
+            {
+              "id": "2dnx1ps2ks1dd",
+              "text": "Other developers won't understand your code",
+              "textVi": "Các lập trình viên khác sẽ không hiểu code của bạn"
+            },
+            {
+              "id": "1pu47ils8h88b",
+              "text": "Users will provide unexpected inputs that break it",
+              "textVi": "Người dùng sẽ đưa vào các đầu vào bất ngờ làm prompt bị lỗi"
+            },
+            {
+              "id": "3ekqk54v540p1",
+              "text": "It will be too expensive to run",
+              "textVi": "Chi phí vận hành sẽ quá đắt đỏ"
+            }
+          ],
+          "correctOptionId": "1pu47ils8h88b",
+          "explanationEn": "Testing a prompt on a single example misses edge cases; in production, users will supply unexpected inputs that can break an unverified prompt.",
+          "explanationVi": "Chỉ thử prompt trên một ví dụ sẽ bỏ sót các trường hợp biên; trong thực tế, người dùng sẽ nhập những dữ liệu bất ngờ có thể làm hỏng prompt."
+        },
+        {
+          "id": "1iyvvk2406upm",
+          "text": "You're running a prompt evaluation. After creating your dataset and feeding questions through Claude, what's the next step?",
+          "textVi": "Bạn đang chạy đánh giá prompt. Sau khi tạo bộ dữ liệu và đưa các câu hỏi qua Claude, bước tiếp theo là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1k4ztcaemmmh2",
+              "text": "Ask users what they think",
+              "textVi": "Hỏi ý kiến người dùng xem họ nghĩ gì"
+            },
+            {
+              "id": "25zkajc9yo4mn",
+              "text": "Write a completely new prompt",
+              "textVi": "Viết một prompt hoàn toàn mới"
+            },
+            {
+              "id": "1reuv1ml76tmy",
+              "text": "Publish your prompt immediately",
+              "textVi": "Xuất bản prompt của bạn ngay lập tức"
+            },
+            {
+              "id": "34sfansgf8w70",
+              "text": "Feed the responses through a grader to get scores",
+              "textVi": "Đưa các phản hồi qua một grader để lấy điểm số"
+            }
+          ],
+          "correctOptionId": "34sfansgf8w70",
+          "explanationEn": "In the eval pipeline, after running your test dataset through Claude to collect outputs, the next step is passing those responses to a grader to obtain scores.",
+          "explanationVi": "Trong quy trình eval, sau khi chạy bộ dữ liệu kiểm thử qua Claude để thu kết quả, bước tiếp theo là đưa các phản hồi đó qua grader để chấm điểm."
+        },
+        {
+          "id": "3dccsfh8ug2m",
+          "text": "You're using another AI model to evaluate Claude's responses. To get better scores than just random numbers around 6, what should you ask the grader to provide?",
+          "textVi": "Bạn đang dùng một AI model khác để đánh giá phản hồi của Claude. Để nhận được điểm số chính xác hơn thay vì các con số ngẫu nhiên quanh mức 6, bạn nên yêu cầu grader cung cấp những gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2c65k47sf1q9k",
+              "text": "Just \"good\" or \"bad\"",
+              "textVi": "Chỉ \"tốt\" hoặc \"xấu\""
+            },
+            {
+              "id": "3crhxw22w2ajv",
+              "text": "Strengths, weaknesses, reasoning, and a score",
+              "textVi": "Điểm mạnh, điểm yếu, lập luận (reasoning) và điểm số"
+            },
+            {
+              "id": "zde3q4ckwygc",
+              "text": "Only a number from 1-10",
+              "textVi": "Chỉ một con số từ 1–10"
+            },
+            {
+              "id": "18438fiawwp5c",
+              "text": "A rewritten version of the response",
+              "textVi": "Một phiên bản viết lại của phản hồi"
+            }
+          ],
+          "correctOptionId": "3crhxw22w2ajv",
+          "explanationEn": "Asking a model-based grader to output strengths, weaknesses, and reasoning before assigning a score produces far more calibrated and reliable evaluations.",
+          "explanationVi": "Yêu cầu model-based grader phân tích điểm mạnh, điểm yếu và lập luận trước khi chấm điểm giúp kết quả đánh giá chính xác và đáng tin cậy hơn nhiều."
+        },
+        {
+          "id": "21edc0ignymsc",
+          "text": "You want to check if Claude's output contains certain keywords and has the right length. Which type of grader should you use?",
+          "textVi": "Bạn muốn kiểm tra xem đầu ra của Claude có chứa một số từ khóa nhất định và có độ dài phù hợp hay không. Bạn nên dùng loại grader nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3i8n2q0rl0e00",
+              "text": "Model grader",
+              "textVi": "Model grader"
+            },
+            {
+              "id": "2tigwh4udgcg",
+              "text": "Manual grader",
+              "textVi": "Manual grader"
+            },
+            {
+              "id": "34fjrh3xiu683",
+              "text": "Human grader",
+              "textVi": "Human grader"
+            },
+            {
+              "id": "24pl1pjgikcub",
+              "text": "Code grader",
+              "textVi": "Code grader"
+            }
+          ],
+          "correctOptionId": "24pl1pjgikcub",
+          "explanationEn": "Code-based graders are ideal for deterministic checks like keyword presence, string length, regex matching, or valid JSON syntax.",
+          "explanationVi": "Code grader rất phù hợp cho các kiểm tra mang tính xác định như kiểm tra từ khóa, độ dài chuỗi, biểu thức chính quy hoặc cú pháp JSON hợp lệ."
+        }
+      ]
+    },
+    "04-07-quiz-on-prompt-engineering": {
+      "quizId": "2jemgdedkxoxm",
+      "source": "academy",
+      "title": "Quiz on prompt engineering",
+      "titleVi": "Bài kiểm tra về kỹ thuật Prompt",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-prompt-engineering",
+      "passingPercentage": 70,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "1bu1nh0n3sasy",
+          "text": "You want an AI to write movie reviews in a specific style. What's the best way to show the AI exactly what you want?",
+          "textVi": "Bạn muốn AI viết các bài đánh giá phim theo một phong cách cụ thể. Cách tốt nhất để cho AI thấy chính xác điều bạn muốn là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2cfitt5dfbyhw",
+              "text": "Tell it to copy famous movie critics",
+              "textVi": "Bảo nó bắt chước các nhà phê bình phim nổi tiếng"
+            },
+            {
+              "id": "sqxix81ekbdh",
+              "text": "Give it a sample movie review as an example",
+              "textVi": "Cung cấp cho nó một bài đánh giá phim mẫu làm ví dụ"
+            },
+            {
+              "id": "r9c29ipyl6hs",
+              "text": "Describe the style in great detail",
+              "textVi": "Mô tả phong cách thật chi tiết"
+            },
+            {
+              "id": "kdys9mm41i3q",
+              "text": "Use very strict formatting rules",
+              "textVi": "Sử dụng các quy tắc định dạng thật nghiêm ngặt"
+            }
+          ],
+          "correctOptionId": "sqxix81ekbdh",
+          "explanationEn": "Providing concrete examples (few-shot/one-shot prompting) is the clearest way to demonstrate an exact tone, style, or output format to Claude.",
+          "explanationVi": "Cung cấp ví dụ mẫu cụ thể (few-shot/one-shot prompting) là cách rõ ràng nhất để minh họa chính xác giọng văn, phong cách hoặc định dạng mong muốn cho Claude."
+        },
+        {
+          "id": "1rigtxymuqkeb",
+          "text": "You're improving a prompt that generates workout plans. What should you do after writing your first version?",
+          "textVi": "Bạn đang cải thiện một prompt dùng để tạo kế hoạch tập luyện. Bạn nên làm gì sau khi viết phiên bản đầu tiên?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "a3pkn4e1wfkd",
+              "text": "Test it, see how well it works, then improve it",
+              "textVi": "Kiểm thử nó, xem mức độ hiệu quả ra sao rồi cải tiến tiếp"
+            },
+            {
+              "id": "2hy6k46lrlz97",
+              "text": "Write five different versions at once",
+              "textVi": "Viết năm phiên bản khác nhau cùng một lúc"
+            },
+            {
+              "id": "1v61qhnjvwdvg",
+              "text": "Use it immediately for all workouts",
+              "textVi": "Dùng ngay lập tức cho tất cả các bài tập"
+            },
+            {
+              "id": "3rbol3gnh5gqo",
+              "text": "Ask other people to guess what it does",
+              "textVi": "Nhờ người khác đoán xem nó làm gì"
+            }
+          ],
+          "correctOptionId": "a3pkn4e1wfkd",
+          "explanationEn": "Prompt engineering is an iterative cycle: write a draft, evaluate its performance against test cases, and refine based on the results.",
+          "explanationVi": "Kỹ thuật prompt là một chu trình lặp: viết bản nháp, đánh giá hiệu quả qua các test case rồi cải tiến dần dựa trên kết quả đo được."
+        },
+        {
+          "id": "3bwax7rn0fhxh",
+          "text": "You're asking an AI to analyze a long customer review mixed in with your instructions. What helps the AI understand which part is the review?",
+          "textVi": "Bạn đang yêu cầu AI phân tích một đánh giá khách hàng dài nằm lẫn với các chỉ dẫn của bạn. Điều gì giúp AI phân biệt được phần nào là bài đánh giá?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "gvq0d59tgfk5",
+              "text": "Put the review at the very end",
+              "textVi": "Đặt bài đánh giá ở cuối cùng"
+            },
+            {
+              "id": "me6ednbci4hm",
+              "text": "Write the review in a different font",
+              "textVi": "Viết bài đánh giá bằng phông chữ khác"
+            },
+            {
+              "id": "tdtfavykj8zz",
+              "text": "Put the review between XML tags like <review></review>",
+              "textVi": "Đặt bài đánh giá vào giữa các thẻ XML như <review></review>"
+            },
+            {
+              "id": "jrsc319hwwu8",
+              "text": "Make the review all uppercase",
+              "textVi": "Viết hoa toàn bộ bài đánh giá"
+            }
+          ],
+          "correctOptionId": "tdtfavykj8zz",
+          "explanationEn": "Wrapping data in XML tags like <review></review> creates unambiguous boundaries between your instructions and the input text being analyzed.",
+          "explanationVi": "Bọc dữ liệu trong các thẻ XML như <review></review> tạo ra ranh giới rõ ràng giữa phần chỉ dẫn của bạn và văn bản đầu vào cần phân tích."
+        },
+        {
+          "id": "1vbnmnxr5sv9",
+          "text": "You want an AI to write a book summary. Which opening instruction works best?",
+          "textVi": "Bạn muốn AI viết tóm tắt một cuốn sách. Chỉ dẫn mở đầu nào hiệu quả nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2m3sw2v5g94eq",
+              "text": "I was wondering if you could maybe help with something about books?",
+              "textVi": "Tôi tự hỏi liệu bạn có thể giúp một việc về sách được không?"
+            },
+            {
+              "id": "22x8cvfdzykcg",
+              "text": "Write a three-paragraph summary of this book",
+              "textVi": "Hãy viết bản tóm tắt gồm ba đoạn văn cho cuốn sách này"
+            },
+            {
+              "id": "aaraaplpxmza",
+              "text": "What do you think about summarizing things?",
+              "textVi": "Bạn nghĩ sao về việc tóm tắt nội dung?"
+            },
+            {
+              "id": "2gmuqljmgeqfa",
+              "text": "Books are interesting, aren't they?",
+              "textVi": "Sách rất thú vị phải không?"
+            }
+          ],
+          "correctOptionId": "22x8cvfdzykcg",
+          "explanationEn": "Being clear, direct, and specific—such as explicitly requesting a three-paragraph summary—gives Claude actionable instructions right from the start.",
+          "explanationVi": "Rõ ràng, trực tiếp và cụ thể — chẳng hạn yêu cầu rõ bản tóm tắt ba đoạn văn — giúp Claude nhận được chỉ dẫn hành động ngay từ đầu."
+        }
+      ]
+    },
+    "05-13-quiz-on-tool-use": {
+      "quizId": "1piec2kk9pg8c",
+      "source": "academy",
+      "title": "Quiz on tool use",
+      "titleVi": "Bài kiểm tra về sử dụng Tool",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-tool-use",
+      "passingPercentage": 70,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "93hcj4s20q0t",
+          "text": "When using tools, what happens right after Claude asks for specific external data?",
+          "textVi": "Khi sử dụng tool, điều gì xảy ra ngay sau khi Claude yêu cầu một dữ liệu bên ngoài cụ thể?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "u75zg82oqa1e",
+              "text": "Claude provides the final answer immediately",
+              "textVi": "Claude đưa ra câu trả lời cuối cùng ngay lập tức"
+            },
+            {
+              "id": "34tvh65llffil",
+              "text": "Claude analyzes the original question again",
+              "textVi": "Claude phân tích lại câu hỏi ban đầu"
+            },
+            {
+              "id": "ubqj30f8rlm9",
+              "text": "The user needs to approve the data request",
+              "textVi": "Người dùng cần phê duyệt yêu cầu dữ liệu"
+            },
+            {
+              "id": "1u4v76t3il6ak",
+              "text": "Your server runs code to fetch the requested information",
+              "textVi": "Server của bạn chạy code để lấy thông tin được yêu cầu"
+            }
+          ],
+          "correctOptionId": "1u4v76t3il6ak",
+          "explanationEn": "Claude does not execute tools itself; when it returns a tool use request, your application server runs the corresponding function and sends the result back.",
+          "explanationVi": "Claude không tự thực thi tool; khi Claude trả về yêu cầu gọi tool, server ứng dụng của bạn sẽ chạy hàm tương ứng để lấy dữ liệu rồi gửi kết quả lại cho Claude."
+        },
+        {
+          "id": "z8xstjznbw3i",
+          "text": "You want to force Claude to use a specific tool for data extraction. Which toolChoice setting should you use?",
+          "textVi": "Bạn muốn ép buộc Claude sử dụng một tool cụ thể để trích xuất dữ liệu. Bạn nên dùng cấu hình toolChoice nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3q22rqny84n0r",
+              "text": "{\"toolChoice\": {\"any\": {}}}",
+              "textVi": "{\"toolChoice\": {\"any\": {}}}"
+            },
+            {
+              "id": "2u60ux3uakp0m",
+              "text": "{\"toolChoice\": {\"auto\": {}}}",
+              "textVi": "{\"toolChoice\": {\"auto\": {}}}"
+            },
+            {
+              "id": "c90z0pvmst6u",
+              "text": "{\"toolChoice\": {\"required\": true}}",
+              "textVi": "{\"toolChoice\": {\"required\": true}}"
+            },
+            {
+              "id": "3ecain1snotq8",
+              "text": "{\"toolChoice\": {\"tool\": {\"name\": \"tool-name\"}}}",
+              "textVi": "{\"toolChoice\": {\"tool\": {\"name\": \"tool-name\"}}}"
+            }
+          ],
+          "correctOptionId": "3ecain1snotq8",
+          "explanationEn": "In the Amazon Bedrock Converse API, {\"toolChoice\": {\"tool\": {\"name\": \"tool-name\"}}} forces Claude to call the exact named tool.",
+          "explanationVi": "Trong Amazon Bedrock Converse API, {\"toolChoice\": {\"tool\": {\"name\": \"tool-name\"}}} bắt buộc Claude phải gọi đúng tool có tên được chỉ định."
+        },
+        {
+          "id": "1z57edqgg68lh",
+          "text": "You ask Claude \"What's the weather today?\" but it says it doesn't have current weather information. What would tools help Claude do?",
+          "textVi": "Bạn hỏi Claude \"Hôm nay thời tiết thế nào?\" nhưng nó trả lời rằng không có thông tin thời tiết hiện tại. Tool sẽ giúp Claude làm được gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2rqdyj4uy5t9y",
+              "text": "Remember previous weather conversations",
+              "textVi": "Ghi nhớ các cuộc trò chuyện về thời tiết trước đây"
+            },
+            {
+              "id": "3b9youot7u8w9",
+              "text": "Access live weather data from external sources",
+              "textVi": "Truy cập dữ liệu thời tiết trực tiếp từ các nguồn bên ngoài"
+            },
+            {
+              "id": "2vgg75igwf13y",
+              "text": "Guess the weather based on the date",
+              "textVi": "Đoán thời tiết dựa trên ngày tháng"
+            },
+            {
+              "id": "2gxw8unciswxi",
+              "text": "Ask you to check the weather yourself",
+              "textVi": "Yêu cầu bạn tự kiểm tra thời tiết"
+            }
+          ],
+          "correctOptionId": "3b9youot7u8w9",
+          "explanationEn": "Tool use extends Claude beyond its static training data by letting it request live information from external APIs and data sources.",
+          "explanationVi": "Tool use mở rộng khả năng của Claude vượt ra ngoài dữ liệu huấn luyện tĩnh bằng cách cho phép lấy thông tin trực tiếp từ các API và nguồn dữ liệu bên ngoài."
+        },
+        {
+          "id": "2o5imshn5m8y5",
+          "text": "You're writing a tool function for Claude. What's the most important thing to include when creating the JSON schema?",
+          "textVi": "Bạn đang viết một hàm tool cho Claude. Điều quan trọng nhất cần đưa vào khi tạo JSON schema là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3uayhgotc6r50",
+              "text": "The programming language being used",
+              "textVi": "Ngôn ngữ lập trình đang được sử dụng"
+            },
+            {
+              "id": "3gzvs7os9jxbl",
+              "text": "Your contact information",
+              "textVi": "Thông tin liên hệ của bạn"
+            },
+            {
+              "id": "22vi7tob5ld49",
+              "text": "Detailed descriptions of what the tool does and its parameters",
+              "textVi": "Mô tả chi tiết về chức năng của tool và các tham số của nó"
+            },
+            {
+              "id": "1utpkuhvb475t",
+              "text": "The function's source code",
+              "textVi": "Mã nguồn của hàm"
+            }
+          ],
+          "correctOptionId": "22vi7tob5ld49",
+          "explanationEn": "Claude relies on clear, detailed descriptions of the tool and each parameter in the JSON schema to understand when to call the tool and what arguments to pass.",
+          "explanationVi": "Claude dựa vào phần mô tả chi tiết về công dụng của tool và từng tham số trong JSON schema để biết khi nào nên gọi tool và cần truyền đối số nào."
+        }
+      ]
+    },
+    "06-10-quiz-on-retrieval-augmented-generation": {
+      "quizId": "1cxmndltw0o4j",
+      "source": "academy",
+      "title": "Quiz on Retrieval Augmented Generation",
+      "titleVi": "Bài kiểm tra về Retrieval Augmented Generation (RAG)",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-retrieval-augmented-generation",
+      "passingPercentage": 70,
+      "durationMinutes": 4,
+      "questions": [
+        {
+          "id": "1q8025lbugod",
+          "text": "What is contextual retrieval?",
+          "textVi": "Contextual retrieval là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "7jir8swkxkbo",
+              "text": "A way to reduce the size of document chunks",
+              "textVi": "Một cách để giảm kích thước của các đoạn tài liệu (chunk)"
+            },
+            {
+              "id": "4dbc1yvvkfjq",
+              "text": "A system for automatically generating new content from existing documents",
+              "textVi": "Một hệ thống tự động tạo nội dung mới từ tài liệu có sẵn"
+            },
+            {
+              "id": "2smkuao216if1",
+              "text": "A technique that adds context to document chunks before storing them to improve search accuracy",
+              "textVi": "Một kỹ thuật bổ sung ngữ cảnh vào các đoạn tài liệu trước khi lưu trữ để tăng độ chính xác khi tìm kiếm"
+            },
+            {
+              "id": "10ut1puaa4vdd",
+              "text": "A method for searching through documents faster",
+              "textVi": "Một phương pháp tìm kiếm tài liệu nhanh hơn"
+            }
+          ],
+          "correctOptionId": "2smkuao216if1",
+          "explanationEn": "Contextual retrieval prepends brief, document-level context to each chunk before embedding and indexing it, preventing loss of meaning when chunks are isolated.",
+          "explanationVi": "Contextual retrieval thêm phần ngữ cảnh ngắn từ tài liệu gốc vào mỗi chunk trước khi tạo embedding và lập chỉ mục, giúp chunk không bị mất nghĩa khi tách lẻ và tăng độ chính xác tìm kiếm."
+        },
+        {
+          "id": "1trggeh24je1m",
+          "text": "What is a vector database in the context of RAG systems?",
+          "textVi": "Vector database trong ngữ cảnh các hệ thống RAG là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "wodlqgk0sw8o",
+              "text": "A regular database that stores text documents as files",
+              "textVi": "Một cơ sở dữ liệu thông thường lưu tài liệu văn bản dưới dạng tệp"
+            },
+            {
+              "id": "kk0v15aplg42",
+              "text": "A specialized database optimized for storing, comparing, and searching through numerical embeddings",
+              "textVi": "Một cơ sở dữ liệu chuyên dụng được tối ưu để lưu trữ, so sánh và tìm kiếm trên các embedding dạng số"
+            },
+            {
+              "id": "4drp4ird4tvg",
+              "text": "A system for backing up document files",
+              "textVi": "Một hệ thống sao lưu các tệp tài liệu"
+            },
+            {
+              "id": "1hwljyagdutim",
+              "text": "A database that only stores mathematical equations",
+              "textVi": "Một cơ sở dữ liệu chỉ lưu trữ các phương trình toán học"
+            }
+          ],
+          "correctOptionId": "kk0v15aplg42",
+          "explanationEn": "A vector database stores numerical embeddings of text chunks and performs fast similarity searches to retrieve semantically relevant passages.",
+          "explanationVi": "Vector database lưu trữ các embedding dạng số của những đoạn văn bản và thực hiện tìm kiếm độ tương đồng nhanh để truy xuất các đoạn có ngữ nghĩa liên quan."
+        },
+        {
+          "id": "1g1uad9ypm41s",
+          "text": "You're searching for a specific incident ID \"INC-2023-Q4-011\" in your documents. Semantic search isn't finding it well. What search method would work better?",
+          "textVi": "Bạn đang tìm một mã sự cố cụ thể \"INC-2023-Q4-011\" trong tài liệu. Tìm kiếm ngữ nghĩa (semantic search) không tìm ra hiệu quả. Phương pháp tìm kiếm nào sẽ hoạt động tốt hơn?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1m9bt17hkfwjs",
+              "text": "Using longer text embeddings",
+              "textVi": "Dùng text embedding dài hơn"
+            },
+            {
+              "id": "32tvrdcbp5s9d",
+              "text": "Converting everything to lowercase first",
+              "textVi": "Chuyển toàn bộ sang chữ thường trước"
+            },
+            {
+              "id": "729rdudiga9z",
+              "text": "BM25 lexical search for exact keyword matching",
+              "textVi": "Tìm kiếm từ vựng BM25 (lexical search) để khớp chính xác từ khóa"
+            },
+            {
+              "id": "204n8zso986o1",
+              "text": "Searching only document titles",
+              "textVi": "Chỉ tìm kiếm tiêu đề tài liệu"
+            }
+          ],
+          "correctOptionId": "729rdudiga9z",
+          "explanationEn": "BM25 lexical search excels at exact keyword, ID, and code matching where semantic embeddings may miss exact identifiers like \"INC-2023-Q4-011\".",
+          "explanationVi": "Tìm kiếm từ vựng BM25 rất mạnh trong việc khớp chính xác từ khóa, mã định danh hoặc ký hiệu cụ thể như \"INC-2023-Q4-011\" mà semantic search dễ bỏ sót."
+        },
+        {
+          "id": "33ibeks5svcua",
+          "text": "You send the text \"The cat sat on the mat\" to an embedding model. What do you get back?",
+          "textVi": "Bạn gửi đoạn văn bản \"The cat sat on the mat\" tới một embedding model. Bạn nhận lại được gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3vcox654jm29m",
+              "text": "A shorter version of the same text",
+              "textVi": "Một phiên bản ngắn hơn của cùng văn bản đó"
+            },
+            {
+              "id": "183fy63bfd6sd",
+              "text": "Keywords extracted from the text",
+              "textVi": "Các từ khóa được trích xuất từ văn bản"
+            },
+            {
+              "id": "31aqsz047ft2r",
+              "text": "A list of about 1024 numbers representing the meaning",
+              "textVi": "Một danh sách gồm khoảng 1024 con số biểu diễn ý nghĩa của văn bản"
+            },
+            {
+              "id": "yp3o3sj7mwtz",
+              "text": "A translation in another language",
+              "textVi": "Bản dịch sang một ngôn ngữ khác"
+            }
+          ],
+          "correctOptionId": "31aqsz047ft2r",
+          "explanationEn": "An embedding model converts text into a high-dimensional numerical vector (typically around 1024 numbers) where each dimension captures aspects of semantic meaning.",
+          "explanationVi": "Embedding model chuyển đổi văn bản thành một vector số nhiều chiều (thường khoảng 1024 con số), trong đó các giá trị biểu diễn ý nghĩa ngữ nghĩa của văn bản."
+        },
+        {
+          "id": "4o8k6lynb6y2",
+          "text": "You have an 800-page financial report and want to ask an AI specific questions about it. What does RAG help you do?",
+          "textVi": "Bạn có một báo cáo tài chính dài 800 trang và muốn hỏi AI các câu hỏi cụ thể về nó. RAG giúp bạn làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "163ulpxgq84gi",
+              "text": "Translate the document into simpler language",
+              "textVi": "Dịch tài liệu sang ngôn ngữ đơn giản hơn"
+            },
+            {
+              "id": "167cmi0t0fjtg",
+              "text": "Send only the relevant sections to the AI for each question",
+              "textVi": "Chỉ gửi những phần liên quan đến từng câu hỏi cho AI"
+            },
+            {
+              "id": "l4zo9h98l43n",
+              "text": "Create a summary of the entire document",
+              "textVi": "Tạo bản tóm tắt toàn bộ tài liệu"
+            },
+            {
+              "id": "s13oopdnig3z",
+              "text": "Make the document shorter by deleting pages",
+              "textVi": "Làm tài liệu ngắn lại bằng cách xóa bớt trang"
+            }
+          ],
+          "correctOptionId": "167cmi0t0fjtg",
+          "explanationEn": "RAG retrieves only the most relevant chunks from large document collections and passes them to Claude as context, keeping prompts focused and within token limits.",
+          "explanationVi": "RAG chỉ truy xuất những đoạn nội dung liên quan nhất từ kho tài liệu lớn để gửi cho Claude làm ngữ cảnh, giúp prompt tập trung và tiết kiệm token."
+        }
+      ]
+    },
+    "07-08-quiz-on-features-of-claude": {
+      "quizId": "2xryui9d0fnsz",
+      "source": "academy",
+      "title": "Quiz on features of Claude",
+      "titleVi": "Bài kiểm tra về các tính năng của Claude",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-features-of-claude",
+      "passingPercentage": 70,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "z9q04ixotcjz",
+          "text": "You send Claude the same long document twice in a row. What does prompt caching help with?",
+          "textVi": "Bạn gửi cho Claude cùng một tài liệu dài hai lần liên tiếp. Prompt Caching giúp ích gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1t8e1gm9iywb3",
+              "text": "It saves the computational work from processing the text in the document",
+              "textVi": "Nó lưu lại công sức tính toán từ việc xử lý văn bản trong tài liệu"
+            },
+            {
+              "id": "2fcjqmuqtzkyf",
+              "text": "It reduces the document's file size",
+              "textVi": "Nó làm giảm dung lượng tệp của tài liệu"
+            },
+            {
+              "id": "1xh5nb8vmd1tn",
+              "text": "It stores your conversation history permanently",
+              "textVi": "Nó lưu trữ lịch sử hội thoại của bạn vĩnh viễn"
+            },
+            {
+              "id": "3sqibx5idgl1v",
+              "text": "It automatically summarizes repeated content",
+              "textVi": "Nó tự động tóm tắt nội dung lặp lại"
+            }
+          ],
+          "correctOptionId": "1t8e1gm9iywb3",
+          "explanationEn": "Prompt Caching stores the computational work done up to a cache point so follow-up requests with identical prefixes run faster and cost less.",
+          "explanationVi": "Prompt Caching lưu lại kết quả tính toán đã xử lý trước điểm cache (cache point), giúp các yêu cầu tiếp theo có phần tiền tố giống hệt chạy nhanh hơn và tiết kiệm chi phí hơn."
+        },
+        {
+          "id": "1jalmsxux6win",
+          "text": "You've optimized your prompt but Claude still isn't accurate enough on a complex task. What should you consider next?",
+          "textVi": "Bạn đã tối ưu prompt nhưng Claude vẫn chưa đủ chính xác ở một tác vụ phức tạp. Bạn nên cân nhắc điều gì tiếp theo?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2b4dz7t1iqchg",
+              "text": "Rewrite the prompt completely from scratch",
+              "textVi": "Viết lại toàn bộ prompt từ đầu"
+            },
+            {
+              "id": "2a8h4xyipwu9v",
+              "text": "Switch to a different AI model",
+              "textVi": "Chuyển sang một AI model khác"
+            },
+            {
+              "id": "1xv3ihzy8qhhs",
+              "text": "Use extended thinking to improve accuracy",
+              "textVi": "Sử dụng Extended Thinking để cải thiện độ chính xác"
+            },
+            {
+              "id": "wgktm2lonfob",
+              "text": "Break the task into smaller pieces",
+              "textVi": "Chia tác vụ thành các phần nhỏ hơn"
+            }
+          ],
+          "correctOptionId": "1xv3ihzy8qhhs",
+          "explanationEn": "When prompts are already optimized and evaluated on complex reasoning tasks, enabling Extended Thinking gives Claude a thinking budget to reason before answering.",
+          "explanationVi": "Khi đã tối ưu prompt nhưng tác vụ phức tạp vẫn cần độ chính xác cao hơn, bật Extended Thinking cho phép Claude có ngân sách token để suy luận sâu trước khi trả lời."
+        },
+        {
+          "id": "1zpfmgdottwe9",
+          "text": "You want to cache a short message that's 500 tokens long. What will happen?",
+          "textVi": "Bạn muốn cache một tin nhắn ngắn dài 500 token. Điều gì sẽ xảy ra?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "19f8ft0pr4lwk",
+              "text": "It will be automatically expanded to meet requirements",
+              "textVi": "Nó sẽ tự động được mở rộng để đáp ứng yêu cầu"
+            },
+            {
+              "id": "zykbay8y65nx",
+              "text": "It won't be cached because it's too short",
+              "textVi": "Nó sẽ không được cache vì quá ngắn"
+            },
+            {
+              "id": "29dwcee4wmpno",
+              "text": "It will be cached at half price",
+              "textVi": "Nó sẽ được cache với giá một nửa"
+            },
+            {
+              "id": "2d3fw1j3n3tqc",
+              "text": "It will be cached normally",
+              "textVi": "Nó sẽ được cache bình thường"
+            }
+          ],
+          "correctOptionId": "zykbay8y65nx",
+          "explanationEn": "Prompt Caching requires a minimum of 1024 tokens before a cache point, so a 500-token message is too short to be cached.",
+          "explanationVi": "Prompt Caching yêu cầu tối thiểu 1024 token trước điểm cache, vì vậy một tin nhắn dài 500 token quá ngắn để được lưu vào cache."
+        },
+        {
+          "id": "3kq682nw9jvp9",
+          "text": "What is an effective technique for increasing Claude's effectiveness with images?",
+          "textVi": "Kỹ thuật nào hiệu quả để tăng khả năng xử lý hình ảnh của Claude?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3czknsbl22y0f",
+              "text": "Uploading more images",
+              "textVi": "Tải lên nhiều hình ảnh hơn"
+            },
+            {
+              "id": "3kk7aoe84ht16",
+              "text": "Using prompt engineering techniques",
+              "textVi": "Sử dụng các kỹ thuật prompt engineering"
+            },
+            {
+              "id": "nuzgb7hh8q2b",
+              "text": "Providing zoomed-in images",
+              "textVi": "Cung cấp hình ảnh đã phóng to"
+            },
+            {
+              "id": "uuka3hkwll9x",
+              "text": "Using JPEG instead of PNG images",
+              "textVi": "Dùng định dạng JPEG thay vì PNG"
+            }
+          ],
+          "correctOptionId": "3kk7aoe84ht16",
+          "explanationEn": "Applying prompt engineering techniques—such as detailed structured instructions and one-shot example images—significantly improves Claude's visual analysis accuracy.",
+          "explanationVi": "Áp dụng các kỹ thuật prompt engineering — như hướng dẫn có cấu trúc chi tiết và ảnh ví dụ one-shot — giúp cải thiện đáng kể độ chính xác khi Claude phân tích hình ảnh."
+        }
+      ]
+    },
+    "08-12-quiz-on-model-context-protocol": {
+      "quizId": "1ixoj5l0mi1jx",
+      "source": "academy",
+      "title": "Quiz on Model Context Protocol",
+      "titleVi": "Bài kiểm tra về Model Context Protocol (MCP)",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/quiz-on-model-context-protocol",
+      "passingPercentage": 70,
+      "durationMinutes": 6,
+      "questions": [
+        {
+          "id": "rjxv754p7u0c",
+          "text": "You're building a chat app where users ask Claude about their GitHub data. Without MCP, what's the main problem you'd face?",
+          "textVi": "Bạn đang xây dựng một ứng dụng chat nơi người dùng hỏi Claude về dữ liệu GitHub của họ. Nếu không có MCP, vấn đề chính bạn sẽ gặp phải là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "26hafyekbx69a",
+              "text": "GitHub doesn't allow API access",
+              "textVi": "GitHub không cho phép truy cập API"
+            },
+            {
+              "id": "3ku8e0g2wryus",
+              "text": "Claude can't connect to the internet",
+              "textVi": "Claude không thể kết nối internet"
+            },
+            {
+              "id": "149vd74t05nve",
+              "text": "You'd have to write and maintain all the GitHub tool functions yourself",
+              "textVi": "Bạn sẽ phải tự viết và bảo trì toàn bộ các hàm tool của GitHub"
+            },
+            {
+              "id": "bo7vyzwod17v",
+              "text": "Users can't type GitHub questions",
+              "textVi": "Người dùng không thể gõ các câu hỏi về GitHub"
+            }
+          ],
+          "correctOptionId": "149vd74t05nve",
+          "explanationEn": "Without MCP, you must manually implement, wrap, and maintain every external integration's tool definitions and execution logic yourself.",
+          "explanationVi": "Nếu không có MCP, bạn phải tự viết, bọc và bảo trì toàn bộ định nghĩa tool cũng như logic gọi API cho từng dịch vụ bên ngoài."
+        },
+        {
+          "id": "2a1io4vh2l3uj",
+          "text": "You're creating an MCP server tool using the Python SDK. What's the easiest way to define a new tool?",
+          "textVi": "Bạn đang tạo một tool cho MCP server bằng Python SDK. Cách dễ nhất để định nghĩa một tool mới là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1ld0liolkd1rv",
+              "text": "Use the @mcp.tool decorator on a function",
+              "textVi": "Dùng decorator @mcp.tool trên một hàm"
+            },
+            {
+              "id": "263mqezzg6l97",
+              "text": "Send HTTP requests to register tools",
+              "textVi": "Gửi các yêu cầu HTTP để đăng ký tool"
+            },
+            {
+              "id": "mcp8c5i76s9i",
+              "text": "Write complex JSON schemas manually",
+              "textVi": "Viết thủ công các JSON schema phức tạp"
+            },
+            {
+              "id": "16xjv8jds2bbt",
+              "text": "Create a separate configuration file",
+              "textVi": "Tạo một tệp cấu hình riêng biệt"
+            }
+          ],
+          "correctOptionId": "1ld0liolkd1rv",
+          "explanationEn": "The Python MCP SDK's @mcp.tool decorator automatically generates the JSON tool schema from your function signature, type hints, and Field descriptions.",
+          "explanationVi": "Decorator @mcp.tool trong Python MCP SDK tự động tạo JSON schema cho tool dựa trên chữ ký hàm, type hints và mô tả Field."
+        },
+        {
+          "id": "35d52s2aoy0id",
+          "text": "Claude automatically decides to use a calculator tool when you ask \"What's 15 × 23?\" Who is controlling this tool usage?",
+          "textVi": "Claude tự động quyết định dùng tool máy tính khi bạn hỏi \"15 × 23 bằng bao nhiêu?\" Ai đang kiểm soát việc sử dụng tool này?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "5lp31iraiua9",
+              "text": "The MCP server providing the tool",
+              "textVi": "MCP server cung cấp tool đó"
+            },
+            {
+              "id": "2ha5ojma5k355",
+              "text": "The user who asked the question",
+              "textVi": "Người dùng đã đặt câu hỏi"
+            },
+            {
+              "id": "1e1ggt55v1hlc",
+              "text": "The application showing the chat",
+              "textVi": "Ứng dụng hiển thị khung chat"
+            },
+            {
+              "id": "3uzfas3vay373",
+              "text": "Claude (the AI model) itself",
+              "textVi": "Chính Claude (AI model)"
+            }
+          ],
+          "correctOptionId": "3uzfas3vay373",
+          "explanationEn": "In MCP, tools are model-controlled: Claude decides on its own when a task requires calling an available tool.",
+          "explanationVi": "Trong MCP, tools do model kiểm soát (model-controlled): chính Claude tự quyết định khi nào cần gọi một tool sẵn có để giải quyết yêu cầu."
+        },
+        {
+          "id": "1ed9z71th5jka",
+          "text": "You just wrote an MCP server and want to test if your tools work correctly. What's the best first step?",
+          "textVi": "Bạn vừa viết xong một MCP server và muốn kiểm tra xem các tool có hoạt động đúng không. Bước đầu tiên tốt nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3quhuzhttz1fc",
+              "text": "Use the MCP Inspector in your browser",
+              "textVi": "Sử dụng MCP Inspector trên trình duyệt của bạn"
+            },
+            {
+              "id": "e5pdv6njnps1",
+              "text": "Ask other developers to try it",
+              "textVi": "Nhờ các lập trình viên khác dùng thử"
+            },
+            {
+              "id": "2x4gkllndkiyx",
+              "text": "Write unit tests for each function",
+              "textVi": "Viết unit test cho từng hàm"
+            },
+            {
+              "id": "3g9syw2y2zdd3",
+              "text": "Connect it to Claude immediately",
+              "textVi": "Kết nối thẳng với Claude ngay lập tức"
+            }
+          ],
+          "correctOptionId": "3quhuzhttz1fc",
+          "explanationEn": "The MCP Inspector provides an interactive browser UI to test tools, resources, and prompts on your MCP server before integrating with a full client.",
+          "explanationVi": "MCP Inspector cung cấp giao diện trình duyệt trực quan để bạn kiểm thử ngay các tool, resource và prompt trên MCP server trước khi tích hợp vào client hoàn chỉnh."
+        },
+        {
+          "id": "2ucm11eh47paw",
+          "text": "You want to let users type \"@document_name\" to automatically include document content in their message. Should you use a tool or a resource?",
+          "textVi": "Bạn muốn cho phép người dùng gõ \"@tên_tài_liệu\" để tự động đính kèm nội dung tài liệu vào tin nhắn của họ. Bạn nên dùng tool hay resource?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1zj3eq3u5tvbc",
+              "text": "Tool - because Claude needs the information",
+              "textVi": "Tool - vì Claude cần thông tin đó"
+            },
+            {
+              "id": "2kxltym1w2hu7",
+              "text": "Tool - because it involves documents",
+              "textVi": "Tool - vì nó liên quan đến tài liệu"
+            },
+            {
+              "id": "och95m26zka5",
+              "text": "Resource - because the app fetches data for the UI",
+              "textVi": "Resource - vì ứng dụng lấy dữ liệu phục vụ cho giao diện (UI)"
+            },
+            {
+              "id": "nlchno1q5fs7",
+              "text": "Resource - because documents are files",
+              "textVi": "Resource - vì tài liệu là các tệp"
+            }
+          ],
+          "correctOptionId": "och95m26zka5",
+          "explanationEn": "Resources are app-controlled primitives used by your application to fetch data for UI features like @-mention autocomplete and inject context into messages.",
+          "explanationVi": "Resource là thành phần do ứng dụng kiểm soát (app-controlled), dùng để ứng dụng lấy dữ liệu cho giao diện như gợi ý @-mention và chèn ngữ cảnh vào tin nhắn."
+        },
+        {
+          "id": "324tywuz58apb",
+          "text": "You're running an MCP client and server on the same computer. How do they most commonly communicate with each other?",
+          "textVi": "Bạn đang chạy MCP client và MCP server trên cùng một máy tính. Chúng thường giao tiếp với nhau bằng cách nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3a6m4ffsxyi9h",
+              "text": "Using Bluetooth connection",
+              "textVi": "Sử dụng kết nối Bluetooth"
+            },
+            {
+              "id": "1amquhn5egkw5",
+              "text": "Through standard input/output",
+              "textVi": "Thông qua luồng nhập/xuất chuẩn (standard input/output)"
+            },
+            {
+              "id": "3hyp8t8xx8ws1",
+              "text": "By writing files to disk",
+              "textVi": "Bằng cách ghi các tệp ra ổ đĩa"
+            },
+            {
+              "id": "41dt9zoiih4w",
+              "text": "Through email messages",
+              "textVi": "Thông qua tin nhắn email"
+            }
+          ],
+          "correctOptionId": "1amquhn5egkw5",
+          "explanationEn": "When an MCP client and server run locally on the same machine, they most commonly communicate via standard input/output (stdio) transport.",
+          "explanationVi": "Khi MCP client và server chạy cục bộ trên cùng một máy tính, chúng thường giao tiếp với nhau qua luồng nhập/xuất chuẩn (standard input/output - stdio)."
+        },
+        {
+          "id": "74q4tgyz9cpv",
+          "text": "Your MCP client needs to find out what capabilities an MCP server offers. What message type should it send?",
+          "textVi": "MCP client của bạn cần tìm hiểu xem MCP server cung cấp những khả năng nào. Nó nên gửi loại thông điệp nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "395dfitjhjakn",
+              "text": "GetServerInfo",
+              "textVi": "GetServerInfo"
+            },
+            {
+              "id": "2oojue1h6jm2u",
+              "text": "ListToolsRequest",
+              "textVi": "ListToolsRequest"
+            },
+            {
+              "id": "1ihbw169cb815",
+              "text": "CallToolRequest",
+              "textVi": "CallToolRequest"
+            },
+            {
+              "id": "2kl1mek375p9f",
+              "text": "CheckCapabilities",
+              "textVi": "CheckCapabilities"
+            }
+          ],
+          "correctOptionId": "2oojue1h6jm2u",
+          "explanationEn": "In the MCP specification, the client sends a ListToolsRequest to discover the available tools on the server (receiving a ListToolsResult in response).",
+          "explanationVi": "Theo đặc tả MCP, client gửi ListToolsRequest để hỏi server danh sách các tool đang cung cấp (và nhận về ListToolsResult)."
+        },
+        {
+          "id": "3e46vhi15gvi5",
+          "text": "Your MCP server has tools, resources, and prompts. A user clicks a \"Format Document\" button in your app. Which primitive is being used?",
+          "textVi": "MCP server của bạn có tools, resources và prompts. Người dùng nhấn nút \"Format Document\" trong ứng dụng của bạn. Thành phần nguyên thủy (primitive) nào đang được sử dụng?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3pgorph3azppd",
+              "text": "Prompts - because the user directly triggered it",
+              "textVi": "Prompts - vì người dùng đã kích hoạt trực tiếp"
+            },
+            {
+              "id": "2dl9huuul6zle",
+              "text": "All three at the same time",
+              "textVi": "Cả ba cùng một lúc"
+            },
+            {
+              "id": "2i7w00j54ojx2",
+              "text": "Resources - because it accesses documents",
+              "textVi": "Resources - vì nó truy cập tài liệu"
+            },
+            {
+              "id": "3uz5kq7g4dgcs",
+              "text": "Tools - because it formats something",
+              "textVi": "Tools - vì nó định dạng thứ gì đó"
+            }
+          ],
+          "correctOptionId": "3pgorph3azppd",
+          "explanationEn": "MCP Prompts are user-controlled workflows triggered directly by user actions such as clicking a UI button or running a slash command.",
+          "explanationVi": "Prompts trong MCP do người dùng kiểm soát (user-controlled), được kích hoạt trực tiếp qua thao tác của người dùng như nhấn nút trên giao diện hoặc gõ lệnh gạch chéo."
+        }
+      ]
+    },
+    "10-01-final-assessment-quiz": {
+      "quizId": "100lpfhgf2fl",
+      "source": "academy",
+      "title": "Final assessment quiz",
+      "titleVi": "Bài kiểm tra đánh giá cuối khóa",
+      "academyUrl": "https://academy.claude.com/courses/claude-with-amazon-bedrock/final-assessment-quiz",
+      "passingPercentage": 70,
+      "durationMinutes": 16,
+      "questions": [
+        {
+          "id": "1t8n6zv53es8",
+          "text": "What are tokens in the context of language models?",
+          "textVi": "Token trong ngữ cảnh các mô hình ngôn ngữ là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2y3pwxtzohjjj",
+              "text": "The smallest units a language model can understand",
+              "textVi": "Những đơn vị nhỏ nhất mà một mô hình ngôn ngữ có thể hiểu"
+            },
+            {
+              "id": "3i1ck77uvp54",
+              "text": "Error messages from the system",
+              "textVi": "Các thông báo lỗi từ hệ thống"
+            },
+            {
+              "id": "iywq3cmykkga",
+              "text": "User identification numbers",
+              "textVi": "Số định danh người dùng"
+            },
+            {
+              "id": "2mtam47bim50c",
+              "text": "Special passwords for accessing models",
+              "textVi": "Mật khẩu đặc biệt để truy cập các mô hình"
+            }
+          ],
+          "correctOptionId": "2y3pwxtzohjjj",
+          "explanationEn": "Tokens are the smallest text units (words, subwords, or characters) that a language model processes and generates.",
+          "explanationVi": "Token là các đơn vị văn bản nhỏ nhất (từ, phần từ hoặc ký tự) mà một mô hình ngôn ngữ xử lý và tạo ra."
+        },
+        {
+          "id": "ehjtkmozc3gy",
+          "text": "What does the MMLU benchmark test?",
+          "textVi": "Bộ benchmark MMLU kiểm tra điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3nz0koto48kt2",
+              "text": "Visual understanding only",
+              "textVi": "Chỉ khả năng hiểu hình ảnh"
+            },
+            {
+              "id": "2keht3jrcae6a",
+              "text": "Programming ability only",
+              "textVi": "Chỉ khả năng lập trình"
+            },
+            {
+              "id": "25j3gliwos83s",
+              "text": "Knowledge across 57 different subjects",
+              "textVi": "Kiến thức trên 57 lĩnh vực khác nhau"
+            },
+            {
+              "id": "1lqfkqbnapm6t",
+              "text": "Mathematical reasoning only",
+              "textVi": "Chỉ khả năng suy luận toán học"
+            }
+          ],
+          "correctOptionId": "25j3gliwos83s",
+          "explanationEn": "MMLU (Massive Multitask Language Understanding) evaluates a model's breadth of knowledge across 57 diverse academic and professional subjects.",
+          "explanationVi": "MMLU (Massive Multitask Language Understanding) đánh giá kiến thức của mô hình trên 57 lĩnh vực học thuật và chuyên môn khác nhau."
+        },
+        {
+          "id": "14wvt0elox7ci",
+          "text": "What are the three main criteria for selecting an AI model?",
+          "textVi": "Ba tiêu chí chính để lựa chọn một mô hình AI là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "278ntehdol7d6",
+              "text": "Capabilities, speed, and cost",
+              "textVi": "Năng lực (Capabilities), tốc độ (speed) và chi phí (cost)"
+            },
+            {
+              "id": "1n8wybmmcx9ru",
+              "text": "Age, popularity, and features",
+              "textVi": "Tuổi đời, mức độ phổ biến và tính năng"
+            },
+            {
+              "id": "6y7r0er9n4sb",
+              "text": "Speed, color, and size",
+              "textVi": "Tốc độ, màu sắc và kích thước"
+            },
+            {
+              "id": "2j7g4l5mzatv9",
+              "text": "Training data, accuracy, and memory",
+              "textVi": "Dữ liệu huấn luyện, độ chính xác và bộ nhớ"
+            }
+          ],
+          "correctOptionId": "278ntehdol7d6",
+          "explanationEn": "Choosing between Claude models (Haiku, Sonnet, Opus, Fable) comes down to balancing capabilities (intelligence), speed (latency), and cost.",
+          "explanationVi": "Việc lựa chọn giữa các dòng model Claude (Haiku, Sonnet, Opus, Fable) dựa trên sự cân bằng giữa năng lực (capabilities), tốc độ (speed) và chi phí (cost)."
+        },
+        {
+          "id": "ajco79bk5294",
+          "text": "What happens when you increase the temperature setting?",
+          "textVi": "Điều gì xảy ra khi bạn tăng thiết lập temperature?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "15tag8q0pt7bj",
+              "text": "Claude becomes more creative and varied in responses",
+              "textVi": "Claude trở nên sáng tạo và đa dạng hơn trong các phản hồi"
+            },
+            {
+              "id": "3naqz72xcgaqj",
+              "text": "Claude uses less memory",
+              "textVi": "Claude sử dụng ít bộ nhớ hơn"
+            },
+            {
+              "id": "1pfo3a8dpaiuf",
+              "text": "Claude becomes more factual",
+              "textVi": "Claude trở nên bám sát sự thật hơn"
+            },
+            {
+              "id": "38p38o1mfpfsr",
+              "text": "Claude responds faster",
+              "textVi": "Claude phản hồi nhanh hơn"
+            }
+          ],
+          "correctOptionId": "15tag8q0pt7bj",
+          "explanationEn": "Higher temperature increases randomness in token selection, making Claude's responses more varied and creative.",
+          "explanationVi": "Temperature cao hơn làm tăng tính ngẫu nhiên khi chọn token, khiến phản hồi của Claude trở nên đa dạng và sáng tạo hơn."
+        },
+        {
+          "id": "2mzmodmmb4xo1",
+          "text": "What is the main benefit of using streaming responses?",
+          "textVi": "Lợi ích chính của việc sử dụng phản hồi dạng streaming là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "mx28hjftq7qv",
+              "text": "Responses are more accurate",
+              "textVi": "Phản hồi chính xác hơn"
+            },
+            {
+              "id": "2d72uf97yy9jv",
+              "text": "Users see text appear immediately instead of waiting",
+              "textVi": "Người dùng thấy văn bản xuất hiện ngay lập tức thay vì phải chờ đợi"
+            },
+            {
+              "id": "2s5hnhzqtrr4x",
+              "text": "It costs less money",
+              "textVi": "Chi phí ít tiền hơn"
+            },
+            {
+              "id": "8857b6mtfpon",
+              "text": "It works with longer prompts",
+              "textVi": "Hoạt động được với các prompt dài hơn"
+            }
+          ],
+          "correctOptionId": "2d72uf97yy9jv",
+          "explanationEn": "Streaming displays generated text incrementally to users in real time instead of forcing them to wait until the entire response finishes.",
+          "explanationVi": "Streaming hiển thị văn bản được tạo theo thời gian thực để người dùng đọc ngay lập tức thay vì phải chờ toàn bộ phản hồi hoàn tất."
+        },
+        {
+          "id": "2kvdyy5j2kfli",
+          "text": "What is the main purpose of system prompts?",
+          "textVi": "Mục đích chính của system prompt là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "sqdg89be1krt",
+              "text": "To increase processing speed",
+              "textVi": "Để tăng tốc độ xử lý"
+            },
+            {
+              "id": "26j6wiqtluuvo",
+              "text": "To make responses longer",
+              "textVi": "Để làm cho phản hồi dài hơn"
+            },
+            {
+              "id": "3axf7exmjn057",
+              "text": "To reduce API costs",
+              "textVi": "Để giảm chi phí API"
+            },
+            {
+              "id": "2xunwufqt549u",
+              "text": "To give Claude a specific role or behavior to follow",
+              "textVi": "Để giao cho Claude một vai trò hoặc hành vi cụ thể cần tuân theo"
+            }
+          ],
+          "correctOptionId": "2xunwufqt549u",
+          "explanationEn": "System prompts set Claude's overarching role, tone, and behavioral rules for the entire conversation.",
+          "explanationVi": "System prompt thiết lập vai trò, giọng điệu và các quy tắc hành vi xuyên suốt cho Claude trong cả cuộc hội thoại."
+        },
+        {
+          "id": "2203mlopfjnd7",
+          "text": "What does assistant message prefilling do?",
+          "textVi": "Kỹ thuật prefill tin nhắn assistant (assistant message prefilling) làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "zuhms651nwew",
+              "text": "Provides the beginning of Claude's response to guide its direction",
+              "textVi": "Cung cấp phần mở đầu cho phản hồi của Claude để định hướng câu trả lời"
+            },
+            {
+              "id": "1rrf3y5rw3bmx",
+              "text": "Makes responses longer",
+              "textVi": "Làm cho phản hồi dài hơn"
+            },
+            {
+              "id": "thoj46wzo17x",
+              "text": "Reduces token usage",
+              "textVi": "Giảm lượng token sử dụng"
+            },
+            {
+              "id": "9klm0avepusv",
+              "text": "Speeds up processing",
+              "textVi": "Tăng tốc độ xử lý"
+            }
+          ],
+          "correctOptionId": "zuhms651nwew",
+          "explanationEn": "Assistant message prefilling supplies the beginning of Claude's response, strongly steering its format and direction (such as starting directly with JSON).",
+          "explanationVi": "Assistant message prefilling cung cấp sẵn phần mở đầu cho phản hồi của Claude, giúp định hướng mạnh mẽ định dạng và nội dung tiếp theo (ví dụ bắt đầu ngay bằng JSON)."
+        },
+        {
+          "id": "9oxzl6mf1l9r",
+          "text": "How does Constitutional AI differ from traditional AI training?",
+          "textVi": "Constitutional AI khác với phương pháp huấn luyện AI truyền thống như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2haa8ru67hmas",
+              "text": "It embeds ethical principles directly into training from the start",
+              "textVi": "Nó tích hợp các nguyên tắc đạo đức trực tiếp vào quá trình huấn luyện ngay từ đầu"
+            },
+            {
+              "id": "629ixx0s6pcq",
+              "text": "It only works with small models",
+              "textVi": "Nó chỉ hoạt động với các mô hình nhỏ"
+            },
+            {
+              "id": "30078ahymw23",
+              "text": "It requires human supervision at all times",
+              "textVi": "Nó luôn đòi hỏi sự giám sát của con người mọi lúc"
+            },
+            {
+              "id": "1vrnthbdh4xcl",
+              "text": "It uses faster computers",
+              "textVi": "Nó sử dụng các máy tính nhanh hơn"
+            }
+          ],
+          "correctOptionId": "2haa8ru67hmas",
+          "explanationEn": "Constitutional AI embeds a set of explicit ethical principles directly into the model's training process so it learns to self-critique and align with those values.",
+          "explanationVi": "Constitutional AI nhúng trực tiếp các nguyên tắc đạo đức rõ ràng vào quá trình huấn luyện ngay từ đầu để mô hình tự đánh giá và tuân thủ các giá trị đó."
+        },
+        {
+          "id": "334czw70k0wf3",
+          "text": "Which Claude model is best for tasks requiring maximum speed?",
+          "textVi": "Mô hình Claude nào phù hợp nhất cho các tác vụ đòi hỏi tốc độ tối đa?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1xo12p7igpv2b",
+              "text": "Claude Opus 5",
+              "textVi": "Claude Opus 5"
+            },
+            {
+              "id": "31pxdpc1fhttn",
+              "text": "Claude Sonnet 5",
+              "textVi": "Claude Sonnet 5"
+            },
+            {
+              "id": "2v8n9o3hidrzi",
+              "text": "All models have the same speed",
+              "textVi": "Tất cả các mô hình đều có tốc độ như nhau"
+            },
+            {
+              "id": "2w16ru48m00ak",
+              "text": "Claude Haiku 4.5",
+              "textVi": "Claude Haiku 4.5"
+            }
+          ],
+          "correctOptionId": "2w16ru48m00ak",
+          "explanationEn": "Claude Haiku is Anthropic's fastest and most cost-efficient model family, purpose-built for low-latency, real-time interactions.",
+          "explanationVi": "Claude Haiku là dòng model nhanh nhất và tiết kiệm chi phí nhất của Anthropic, được tối ưu cho các tương tác thời gian thực có độ trễ thấp."
+        },
+        {
+          "id": "v932suhwaa5g",
+          "text": "What is the main difference between pre-training and fine-tuning?",
+          "textVi": "Sự khác biệt chính giữa pre-training và fine-tuning là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "29t7a3c0acykl",
+              "text": "Pre-training requires human feedback, fine-tuning doesn't",
+              "textVi": "Pre-training cần phản hồi từ con người, còn fine-tuning thì không"
+            },
+            {
+              "id": "35e9s428940pt",
+              "text": "Fine-tuning only works on small models",
+              "textVi": "Fine-tuning chỉ hoạt động trên các mô hình nhỏ"
+            },
+            {
+              "id": "2dc1d8zxqb5ct",
+              "text": "Pre-training is faster than fine-tuning",
+              "textVi": "Pre-training nhanh hơn fine-tuning"
+            },
+            {
+              "id": "3t2cn28fkydd0",
+              "text": "Pre-training creates basic language understanding, fine-tuning teaches assistant behavior",
+              "textVi": "Pre-training tạo ra khả năng hiểu ngôn ngữ nền tảng, còn fine-tuning dạy hành vi của một trợ lý"
+            }
+          ],
+          "correctOptionId": "3t2cn28fkydd0",
+          "explanationEn": "Pre-training builds broad language and world knowledge from massive text corpora, while fine-tuning shapes the model into a helpful, safe assistant.",
+          "explanationVi": "Pre-training giúp mô hình nắm vững ngôn ngữ và kiến thức nền tảng từ lượng dữ liệu lớn, còn fine-tuning rèn luyện hành vi trở thành trợ lý hữu ích và an toàn."
+        },
+        {
+          "id": "39k52t4xq6oti",
+          "text": "When does Claude stop generating text with stop sequences?",
+          "textVi": "Khi nào Claude ngừng tạo văn bản với stop sequences?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1omsdvlljejdn",
+              "text": "When it runs out of ideas",
+              "textVi": "Khi nó hết ý tưởng"
+            },
+            {
+              "id": "sv7ji5jsf3m1",
+              "text": "After a time limit",
+              "textVi": "Sau một giới hạn thời gian"
+            },
+            {
+              "id": "139idjfoargzg",
+              "text": "After a certain number of words",
+              "textVi": "Sau một số lượng từ nhất định"
+            },
+            {
+              "id": "1ys42ssb48zt",
+              "text": "Immediately when it generates any of the specified stop strings",
+              "textVi": "Ngay lập tức khi nó tạo ra bất kỳ chuỗi dừng nào được chỉ định"
+            }
+          ],
+          "correctOptionId": "1ys42ssb48zt",
+          "explanationEn": "Stop sequences cause Claude to halt generation the moment it outputs any of the specified stop strings.",
+          "explanationVi": "Stop sequences khiến Claude dừng tạo văn bản ngay lập tức khi nó sinh ra bất kỳ chuỗi ký tự dừng nào đã được chỉ định."
+        },
+        {
+          "id": "24gvpddt7bumk",
+          "text": "What is the main purpose of prompt evaluation?",
+          "textVi": "Mục đích chính của đánh giá prompt (prompt evaluation) là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3rx7te1yimw32",
+              "text": "To make prompts easier to read",
+              "textVi": "Để làm cho prompt dễ đọc hơn"
+            },
+            {
+              "id": "2w6zwzjrv5z7e",
+              "text": "To make prompts longer",
+              "textVi": "Để làm cho prompt dài hơn"
+            },
+            {
+              "id": "2zh5lqs0g3xub",
+              "text": "To objectively measure and improve prompt effectiveness",
+              "textVi": "Để đo lường khách quan và cải thiện hiệu quả của prompt"
+            },
+            {
+              "id": "2ejdzikn0rcab",
+              "text": "To reduce the cost of API calls",
+              "textVi": "Để giảm chi phí các lần gọi API"
+            }
+          ],
+          "correctOptionId": "2zh5lqs0g3xub",
+          "explanationEn": "Prompt evaluation provides objective, repeatable measurements of prompt performance across test datasets so you can systematically improve it.",
+          "explanationVi": "Prompt evaluation cung cấp phép đo khách quan và lặp lại được về hiệu quả của prompt trên bộ dữ liệu kiểm thử để bạn cải tiến có hệ thống."
+        },
+        {
+          "id": "17djpt9dkyzr1",
+          "text": "Why don't multi-turn conversations work automatically with Claude?",
+          "textVi": "Tại sao các cuộc hội thoại nhiều lượt (multi-turn) không tự động hoạt động với Claude?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "36immr5nq89jz",
+              "text": "The API doesn't store any previous messages",
+              "textVi": "API không lưu trữ bất kỳ tin nhắn trước đó nào"
+            },
+            {
+              "id": "2p646fys603x4",
+              "text": "You need special permissions",
+              "textVi": "Bạn cần có các quyền đặc biệt"
+            },
+            {
+              "id": "giipmf3maht5",
+              "text": "Claude can't understand follow-up questions",
+              "textVi": "Claude không thể hiểu các câu hỏi nối tiếp"
+            },
+            {
+              "id": "1b052q62891sa",
+              "text": "Multi-turn conversations cost extra money",
+              "textVi": "Hội thoại nhiều lượt tốn thêm tiền"
+            }
+          ],
+          "correctOptionId": "36immr5nq89jz",
+          "explanationEn": "Because the API is stateless and stores no prior messages, your application must maintain and resend the conversation history on every turn.",
+          "explanationVi": "Vì API không lưu trạng thái (stateless) và không ghi nhớ các tin nhắn trước, ứng dụng của bạn phải tự lưu và gửi lại toàn bộ lịch sử hội thoại ở mỗi lượt."
+        },
+        {
+          "id": "3b0im4czk7hi6",
+          "text": "What does latency measure in AI systems?",
+          "textVi": "Độ trễ (latency) đo lường điều gì trong các hệ thống AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "193g9d33c9qj1",
+              "text": "How accurate the model's answers are",
+              "textVi": "Mức độ chính xác trong câu trả lời của mô hình"
+            },
+            {
+              "id": "3ovxdz156jxwc",
+              "text": "The number of tokens processed",
+              "textVi": "Số lượng token được xử lý"
+            },
+            {
+              "id": "141rtp1j3vgh9",
+              "text": "How much memory the model uses",
+              "textVi": "Lượng bộ nhớ mà mô hình sử dụng"
+            },
+            {
+              "id": "15z6x5lw9b7as",
+              "text": "The time delay between request and response",
+              "textVi": "Khoảng thời gian trễ giữa yêu cầu và phản hồi"
+            }
+          ],
+          "correctOptionId": "15z6x5lw9b7as",
+          "explanationEn": "Latency measures the time delay between sending a request to the model and receiving its response.",
+          "explanationVi": "Độ trễ (latency) đo khoảng thời gian chờ giữa lúc gửi yêu cầu tới mô hình và lúc nhận được phản hồi."
+        },
+        {
+          "id": "3s23v5ylxw89t",
+          "text": "Why are XML tags useful in AI prompts?",
+          "textVi": "Tại sao thẻ XML lại hữu ích trong các prompt AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "zm10jb9yoh7a",
+              "text": "They make the AI process information faster",
+              "textVi": "Chúng giúp AI xử lý thông tin nhanh hơn"
+            },
+            {
+              "id": "lxzr3bxxzuf5",
+              "text": "They are required by all AI models to function properly",
+              "textVi": "Chúng bắt buộc phải có đối với mọi mô hình AI để hoạt động đúng"
+            },
+            {
+              "id": "2z5bvafk5s96z",
+              "text": "They provide structure and clear boundaries between different sections of content in prompts",
+              "textVi": "Chúng tạo cấu trúc và ranh giới rõ ràng giữa các phần nội dung khác nhau trong prompt"
+            },
+            {
+              "id": "3ent6qcxslf2t",
+              "text": "They reduce the cost of API calls",
+              "textVi": "Chúng làm giảm chi phí gọi API"
+            }
+          ],
+          "correctOptionId": "2z5bvafk5s96z",
+          "explanationEn": "XML tags clearly separate instructions, examples, and input data inside a prompt so Claude does not confuse them.",
+          "explanationVi": "Thẻ XML giúp phân tách rõ ràng phần chỉ dẫn, ví dụ và dữ liệu đầu vào trong prompt để Claude không bị nhầm lẫn giữa các phần."
+        },
+        {
+          "id": "253exkhfj5xwi",
+          "text": "What is interpretability in the context of AI research?",
+          "textVi": "Khả năng diễn giải (interpretability) trong ngữ cảnh nghiên cứu AI là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2s1glcs31e8uy",
+              "text": "The ability to translate AI responses into different languages",
+              "textVi": "Khả năng dịch phản hồi AI sang các ngôn ngữ khác nhau"
+            },
+            {
+              "id": "2bmj4x7ujqrps",
+              "text": "The accuracy of AI model predictions",
+              "textVi": "Độ chính xác trong các dự đoán của mô hình AI"
+            },
+            {
+              "id": "8n3026mb90m8",
+              "text": "The speed at which AI models process information",
+              "textVi": "Tốc độ xử lý thông tin của các mô hình AI"
+            },
+            {
+              "id": "2lyr924vrqoxx",
+              "text": "A field of research aimed at making it possible for humans to understand how AI models make decisions",
+              "textVi": "Một lĩnh vực nghiên cứu nhằm giúp con người hiểu được cách các mô hình AI đưa ra quyết định"
+            }
+          ],
+          "correctOptionId": "2lyr924vrqoxx",
+          "explanationEn": "AI interpretability research investigates the internal mechanisms of neural networks so humans can understand how models arrive at their decisions.",
+          "explanationVi": "Nghiên cứu về khả năng diễn giải (interpretability) tìm hiểu cơ chế bên trong của mạng nơ-ron để con người hiểu được cách mô hình AI đưa ra quyết định."
+        },
+        {
+          "id": "1g9k66gcaxg1t",
+          "text": "You're building a chatbot that needs to look up current weather data. What feature would help Claude access this real-time information?",
+          "textVi": "Bạn đang xây dựng một chatbot cần tra cứu dữ liệu thời tiết hiện tại. Tính năng nào sẽ giúp Claude truy cập thông tin thời gian thực này?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "27hra19fu5ij6",
+              "text": "Longer system prompts",
+              "textVi": "System prompt dài hơn"
+            },
+            {
+              "id": "3farac8innhit",
+              "text": "Tool use to call weather APIs",
+              "textVi": "Tool use để gọi các API thời tiết"
+            },
+            {
+              "id": "3dilfkic5obv",
+              "text": "Streaming responses",
+              "textVi": "Phản hồi dạng streaming"
+            },
+            {
+              "id": "2g2cdhxnvisl1",
+              "text": "Higher temperature settings",
+              "textVi": "Thiết lập temperature cao hơn"
+            }
+          ],
+          "correctOptionId": "3farac8innhit",
+          "explanationEn": "Tool use enables Claude to invoke external weather APIs via your server to fetch real-time conditions.",
+          "explanationVi": "Tool use cho phép Claude gọi các API thời tiết bên ngoài thông qua server của bạn để lấy dữ liệu thời gian thực."
+        },
+        {
+          "id": "2cjjp0e695v77",
+          "text": "You have an 800-page financial report and want to ask an AI specific questions about it. What does RAG help you do?",
+          "textVi": "Bạn có một báo cáo tài chính dài 800 trang và muốn hỏi AI các câu hỏi cụ thể về nó. RAG giúp bạn làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "24ixm7uvhrct6",
+              "text": "Make the document shorter by deleting pages",
+              "textVi": "Làm tài liệu ngắn lại bằng cách xóa bớt trang"
+            },
+            {
+              "id": "1zvnfoccwrg2k",
+              "text": "Send only the relevant sections to the AI for each question",
+              "textVi": "Chỉ gửi những phần liên quan đến từng câu hỏi cho AI"
+            },
+            {
+              "id": "3jnjdzhnpkw1o",
+              "text": "Translate the document into simpler language",
+              "textVi": "Dịch tài liệu sang ngôn ngữ đơn giản hơn"
+            },
+            {
+              "id": "2rhgqhrp6jpf6",
+              "text": "Create a summary of the entire document",
+              "textVi": "Tạo bản tóm tắt toàn bộ tài liệu"
+            }
+          ],
+          "correctOptionId": "1zvnfoccwrg2k",
+          "explanationEn": "RAG searches the indexed document chunks and sends only the passages relevant to each question to Claude.",
+          "explanationVi": "RAG tìm kiếm trong các đoạn tài liệu đã lập chỉ mục và chỉ gửi những đoạn liên quan đến từng câu hỏi cho Claude."
+        },
+        {
+          "id": "2z3l0bal4rvae",
+          "text": "Which workaround from this course encourages Claude to run several tools in one response?",
+          "textVi": "Giải pháp thay thế (workaround) nào trong khóa học này khuyến khích Claude chạy nhiều tool trong một lần phản hồi?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "xevcn8ie4hux",
+              "text": "Batch tool use",
+              "textVi": "Batch tool use"
+            },
+            {
+              "id": "1pm1uy5h8c3mv",
+              "text": "Temperature control",
+              "textVi": "Kiểm soát temperature"
+            },
+            {
+              "id": "2zxn8v9gn9mj1",
+              "text": "System prompts",
+              "textVi": "System prompt"
+            },
+            {
+              "id": "chu6vnx7z62i",
+              "text": "Streaming responses",
+              "textVi": "Phản hồi dạng streaming"
+            }
+          ],
+          "correctOptionId": "xevcn8ie4hux",
+          "explanationEn": "The course demonstrates a batch tool use workaround—defining a batch tool that wraps multiple tool invocations—to encourage Claude to run several tools in one turn.",
+          "explanationVi": "Khóa học giới thiệu giải pháp Batch tool use — định nghĩa một batch tool gộp nhiều lượt gọi tool — để khuyến khích Claude thực thi nhiều tool trong một phản hồi."
+        },
+        {
+          "id": "2a2aac2yuql4q",
+          "text": "In MCP architecture, what are the three main components?",
+          "textVi": "Trong kiến trúc MCP, ba thành phần chính là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "bev9uddgsb9k",
+              "text": "Host, Client, and Server",
+              "textVi": "Host, Client và Server"
+            },
+            {
+              "id": "17n1td12bwni5",
+              "text": "Client, Server, and Database",
+              "textVi": "Client, Server và Database"
+            },
+            {
+              "id": "1khi45l37k4ci",
+              "text": "Input, Process, and Output",
+              "textVi": "Input, Process và Output"
+            },
+            {
+              "id": "7649uonzwyzq",
+              "text": "Request, Response, and Cache",
+              "textVi": "Request, Response và Cache"
+            }
+          ],
+          "correctOptionId": "bev9uddgsb9k",
+          "explanationEn": "MCP architecture consists of three core components: the Host (AI application), the Client (protocol connector inside the host), and the Server (exposing tools, resources, and prompts).",
+          "explanationVi": "Kiến trúc MCP gồm ba thành phần cốt lõi: Host (ứng dụng AI), Client (trình kết nối giao thức trong Host) và Server (cung cấp tools, resources và prompts)."
+        },
+        {
+          "id": "y75ft4550765",
+          "text": "What is Model Context Protocol (MCP)?",
+          "textVi": "Model Context Protocol (MCP) là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "12nkawbhhm5br",
+              "text": "A standardized protocol that enables secure connections between AI applications and external data sources",
+              "textVi": "Một giao thức chuẩn hóa cho phép kết nối an toàn giữa các ứng dụng AI và nguồn dữ liệu bên ngoài"
+            },
+            {
+              "id": "1yvam4tinz7mk",
+              "text": "A way to make AI models run faster",
+              "textVi": "Một cách để làm các mô hình AI chạy nhanh hơn"
+            },
+            {
+              "id": "1n01c00wwey15",
+              "text": "A security system for protecting AI models",
+              "textVi": "Một hệ thống bảo mật để bảo vệ các mô hình AI"
+            },
+            {
+              "id": "1jrdod6wt4eth",
+              "text": "A method for training AI models",
+              "textVi": "Một phương pháp để huấn luyện các mô hình AI"
+            }
+          ],
+          "correctOptionId": "12nkawbhhm5br",
+          "explanationEn": "MCP is an open, standardized protocol that connects AI applications (hosts/clients) securely to external data sources, tools, and workflows.",
+          "explanationVi": "MCP là một giao thức chuẩn hóa mở giúp kết nối an toàn giữa các ứng dụng AI (host/client) với các nguồn dữ liệu, tool và quy trình bên ngoài."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

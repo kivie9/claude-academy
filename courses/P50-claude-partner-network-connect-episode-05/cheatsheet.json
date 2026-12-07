@@ -1,0 +1,34 @@
+{
+  "summaryVi": "Tập 05 mang đến cái nhìn cận cảnh về những gì đối tác có thể xây dựng trên Claude hiện nay, cùng các cập nhật chương trình và ưu đãi trước mốc thăng hạng ngày 1 tháng 10.",
+  "highlights": [
+    "Build on Claude",
+    "Program & incentives",
+    "October 1 tier advancement"
+  ],
+  "groups": [
+    {
+      "titleVi": "Năng lực xây dựng & Mốc thăng hạng",
+      "titleEn": "Building on Claude & Tier Advancement",
+      "items": [
+        {
+          "term": "Building on Claude today",
+          "termVi": "Xây dựng trên Claude hiện nay",
+          "summaryVi": "Cái nhìn cận cảnh về các giải pháp và ứng dụng mà đối tác có thể xây dựng ngay trên nền tảng Claude.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-05"
+        },
+        {
+          "term": "Program & incentive updates",
+          "termVi": "Cập nhật chương trình & ưu đãi",
+          "summaryVi": "Thông tin mới nhất về các chính sách chương trình và gói ưu đãi dành cho đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-05"
+        },
+        {
+          "term": "October 1 tier advancement",
+          "termVi": "Mốc thăng hạng ngày 1/10",
+          "summaryVi": "Thời điểm thăng hạng đối tác ngày 1 tháng 10 mà các đối tác cần chuẩn bị thông qua các cập nhật ưu đãi.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-05"
+        }
+      ]
+    }
+  ]
+}

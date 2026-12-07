@@ -1,5 +1,6 @@
 import type {
   CatalogData,
+  CheatSheetIndexEntry,
   CourseFull,
   SearchIndexItem,
   UpdatesIndexItem,
@@ -13,6 +14,7 @@ const DATA_PATHS = {
   CATALOG: `/data/catalog.json?v=${DATA_VERSION}`,
   SEARCH_INDEX: `/data/search-index.json?v=${DATA_VERSION}`,
   UPDATES_INDEX: `/data/updates-index.json?v=${DATA_VERSION}`,
+  CHEATSHEETS_INDEX: `/data/cheatsheets-index.json?v=${DATA_VERSION}`,
   course: (courseId: string): string =>
     `/data/courses/${encodeURIComponent(courseId)}.json?v=${DATA_VERSION}`,
 } as const;
@@ -21,6 +23,7 @@ let catalogPromise: Promise<CatalogData> | null = null;
 let resolvedCatalog: CatalogData | null = null;
 let searchIndexPromise: Promise<SearchIndexItem[]> | null = null;
 let updatesIndexPromise: Promise<UpdatesIndexItem[]> | null = null;
+let cheatSheetsIndexPromise: Promise<CheatSheetIndexEntry[]> | null = null;
 const courseCache = new Map<string, Promise<CourseFull>>();
 const resolvedCourses = new Map<string, CourseFull>();
 
@@ -149,4 +152,17 @@ export function fetchUpdatesIndex(): Promise<UpdatesIndexItem[]> {
     });
   }
   return updatesIndexPromise;
+}
+
+export function fetchCheatSheetsIndex(): Promise<CheatSheetIndexEntry[]> {
+  if (!cheatSheetsIndexPromise) {
+    cheatSheetsIndexPromise = fetchJson<CheatSheetIndexEntry[]>(
+      DATA_PATHS.CHEATSHEETS_INDEX,
+      'Không tải được cheatsheets-index.json'
+    ).catch((err) => {
+      cheatSheetsIndexPromise = null;
+      throw err;
+    });
+  }
+  return cheatSheetsIndexPromise;
 }

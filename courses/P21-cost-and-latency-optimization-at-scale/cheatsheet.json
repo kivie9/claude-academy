@@ -1,0 +1,84 @@
+{
+  "summaryVi": "Khóa học hướng dẫn tối ưu chi phí và độ trễ ở quy mô lớn qua chọn model, điều chỉnh mức nỗ lực (effort), gọi công cụ theo chương trình, song song và streaming.",
+  "highlights": [
+    "Model & Effort Level",
+    "Programmatic Tool Calling",
+    "Prompt Caching",
+    "Parallel Tool Calling",
+    "Streaming Tool Calls"
+  ],
+  "groups": [
+    {
+      "titleVi": "Model, Mức độ Nỗ lực & Thinking",
+      "titleEn": "Model, Effort & Thinking",
+      "items": [
+        {
+          "term": "Choosing the Right Model",
+          "termVi": "Chọn đúng tầng model",
+          "summaryVi": "Cân bằng giữa năng lực mô hình và ngân sách thay vì mặc định luôn dùng model đắt nhất cho mọi tác vụ.",
+          "lessonSlug": "01-01-choosing-the-right-model"
+        },
+        {
+          "term": "Effort Level (--effort, /effort)",
+          "termVi": "Mức độ nỗ lực",
+          "summaryVi": "Điều chỉnh lượng suy luận phù hợp độ phức tạp tác vụ qua cờ `--effort`, lệnh `/effort` hoặc frontmatter của skill/subagent; khi đổi model hãy về mặc định.",
+          "lessonSlug": "01-02-choosing-the-right-effort-level-in-claude-code"
+        },
+        {
+          "term": "Thinking",
+          "termVi": "",
+          "summaryVi": "Cơ chế suy luận mở rộng của Claude giúp giải quyết bài toán phức tạp nhưng cần cân nhắc tác động lên token và độ trễ.",
+          "lessonSlug": "01-03-what-is-thinking"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tối ưu Chi phí Quy trình Công cụ",
+      "titleEn": "Cost Optimization in Tool Workflows",
+      "items": [
+        {
+          "term": "Programmatic Tool Calling",
+          "termVi": "Gọi công cụ theo chương trình",
+          "summaryVi": "Thêm công cụ thực thi code (code execution) để script xử lý trung gian và chỉ in kết quả cần thiết cho Claude, tránh gửi lặp toàn bộ dữ liệu.",
+          "lessonSlug": "01-04-cut-the-cost-of-tool-heavy-workflows"
+        },
+        {
+          "term": "Cache Tool Definitions",
+          "termVi": "Lưu đệm định nghĩa công cụ",
+          "summaryVi": "Dùng prompt caching cho phần định nghĩa công cụ lặp lại trên mỗi yêu cầu để giảm đáng kể chi phí input token trong các agent dùng nhiều tool.",
+          "lessonSlug": "01-04-cut-the-cost-of-tool-heavy-workflows"
+        },
+        {
+          "term": "Measure Input Tokens",
+          "termVi": "Đo lường input token",
+          "summaryVi": "Đo lượng input token trong từng yêu cầu vì mỗi vòng lặp công cụ đều gửi lại lịch sử, system prompt và định nghĩa công cụ.",
+          "lessonSlug": "01-04-cut-the-cost-of-tool-heavy-workflows"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tối ưu Độ trễ & Streaming",
+      "titleEn": "Latency & Streaming Optimization",
+      "items": [
+        {
+          "term": "Parallel Tool Calling",
+          "termVi": "Gọi công cụ song song",
+          "summaryVi": "Thu thập toàn bộ khối `tool_use` trong một phản hồi của Claude và thực thi đồng thời để cắt giảm mạnh thời gian chờ của người dùng.",
+          "lessonSlug": "01-05-parallel-tool-calling-cut-the-latency"
+        },
+        {
+          "term": "Batch Tool Results & Error Handling",
+          "termVi": "Gom kết quả & trả lỗi công cụ",
+          "summaryVi": "Gửi toàn bộ kết quả thực thi về trong một tin nhắn duy nhất, bao gồm cả kết quả báo lỗi rõ ràng nếu một lời gọi công cụ thất bại.",
+          "lessonSlug": "01-05-parallel-tool-calling-cut-the-latency"
+        },
+        {
+          "term": "Streaming Tool Calls",
+          "termVi": "Phát luồng lời gọi công cụ",
+          "summaryVi": "Hiển thị tên công cụ ngay khi khối dữ liệu mở ra và nhận dần phần tham số đầu vào để giao diện phản hồi tức thì, không bị đơ vòng xoay.",
+          "lessonSlug": "01-06-streaming-tool-calls-no-more-frozen-spinners"
+        }
+      ]
+    }
+  ]
+}

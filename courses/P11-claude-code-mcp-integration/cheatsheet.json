@@ -1,0 +1,119 @@
+{
+  "summaryVi": "Vận hành Claude Code an toàn và tích hợp hệ thống doanh nghiệp qua MCP: cấu hình chế độ phân quyền, ngữ cảnh bền vững với CLAUDE.md, hooks và subagents, đóng gói plugin/skills và bảo mật xác thực.",
+  "highlights": [
+    "Permission Modes",
+    "CLAUDE.md & Hooks",
+    "Plugins & Skills",
+    "MCP & Enterprise Auth"
+  ],
+  "groups": [
+    {
+      "titleVi": "Phân quyền & Cổng kiểm soát",
+      "titleEn": "Permission Modes & Human Gates",
+      "items": [
+        {
+          "term": "Permission Modes",
+          "termVi": "Các chế độ phân quyền",
+          "summaryVi": "Sáu chế độ (default, acceptEdits, plan, auto, dontAsk, bypassPermissions) kiểm soát mức tự động phê duyệt theo hồ sơ rủi ro công việc.",
+          "lessonSlug": "02-01-claude-code-agent-loop-permission-modes-settings-and-where-a-human-gate-goes"
+        },
+        {
+          "term": "settings.json & settings.local.json",
+          "termVi": "",
+          "summaryVi": "Tệp cấu hình phân cấp ở mức người dùng (~/.claude/settings.json) và mức dự án cục bộ (.claude/settings.local.json).",
+          "lessonSlug": "02-01-claude-code-agent-loop-permission-modes-settings-and-where-a-human-gate-goes"
+        },
+        {
+          "term": "Deny Rules",
+          "termVi": "Quy tắc chặn truy cập",
+          "summaryVi": "Khai báo danh sách deny trong settings.json (ví dụ Read(.env.production)) để chặn tuyệt đối agent đọc tệp nhạy cảm.",
+          "lessonSlug": "02-03-checkpoint-1-assemble-the-settings-file-and-place-the-human-gate"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ngữ cảnh Bền vững trong Dự án",
+      "titleEn": "Durable Project Context",
+      "items": [
+        {
+          "term": "CLAUDE.md",
+          "termVi": "",
+          "summaryVi": "Tệp Markdown ở gốc dự án tự động nạp vào mỗi phiên; cần giữ gọn gàng vì tệp phình to hàng trăm dòng sẽ làm các quy tắc mất hiệu lực.",
+          "lessonSlug": "03-01-durable-project-context-with-claude-md-rules-files-hooks-and-subagents"
+        },
+        {
+          "term": "Rules Files",
+          "termVi": "Tệp quy tắc theo phạm vi",
+          "summaryVi": "Tách hướng dẫn chi tiết theo đúng phạm vi áp dụng thay vì nhồi nhét toàn bộ vào CLAUDE.md.",
+          "lessonSlug": "03-01-durable-project-context-with-claude-md-rules-files-hooks-and-subagents"
+        },
+        {
+          "term": "Hooks (PreToolUse, PostToolUse, ...)",
+          "termVi": "Hook theo vòng đời sự kiện",
+          "summaryVi": "Chạy script tất định tại các điểm cố định (PreToolUse, PostToolUse, UserPromptSubmit, Stop, SessionStart...) để ép buộc rào chắn kỹ thuật.",
+          "lessonSlug": "03-01-durable-project-context-with-claude-md-rules-files-hooks-and-subagents"
+        },
+        {
+          "term": "Subagents",
+          "termVi": "Tác vụ phụ tách biệt ngữ cảnh",
+          "summaryVi": "Ủy quyền các tác vụ con sang ngữ cảnh độc lập để không làm nhiễu hoặc đầy cửa sổ ngữ cảnh của phiên chính.",
+          "lessonSlug": "03-01-durable-project-context-with-claude-md-rules-files-hooks-and-subagents"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đóng gói Quy trình & Plugin",
+      "titleEn": "Packaging Workflows & Plugins",
+      "items": [
+        {
+          "term": "SKILL.md",
+          "termVi": "",
+          "summaryVi": "Định nghĩa quy trình tái sử dụng nạp theo nhu cầu (đặt trong .claude/skills), hoạt động trên Claude Code, Messages API, Agent SDK và Managed Agents.",
+          "lessonSlug": "04-02-checkpoint-3-place-the-skill-in-the-right-runtime"
+        },
+        {
+          "term": "Three Portability Rules",
+          "termVi": "Ba quy tắc tính di động",
+          "summaryVi": "Tránh hardcode đường dẫn tuyệt đối của máy cá nhân để plugin cài đặt và chạy được trên máy của mọi thành viên khác.",
+          "lessonSlug": "04-01-packaging-a-workflow-as-a-plugin-skills-custom-commands-and-marketplace-install"
+        },
+        {
+          "term": "Plugins & Marketplace Install",
+          "termVi": "Đóng gói Plugin & cài đặt",
+          "summaryVi": "Gom skills, hooks, subagents và MCP servers thành một gói plugin có lệnh tùy chỉnh để đồng đội cài đặt chỉ trong một bước.",
+          "lessonSlug": "04-01-packaging-a-workflow-as-a-plugin-skills-custom-commands-and-marketplace-install"
+        }
+      ]
+    },
+    {
+      "titleVi": "MCP Servers & Xác thực Doanh nghiệp",
+      "titleEn": "MCP Servers & Enterprise Integration",
+      "items": [
+        {
+          "term": "MCP Transport (stdio, HTTP, SSE)",
+          "termVi": "Giao thức truyền tải MCP",
+          "summaryVi": "Cách Claude Code giao tiếp với MCP server: stdio cho công cụ cục bộ, HTTP hoặc SSE cho dịch vụ từ xa.",
+          "lessonSlug": "05-01-building-and-configuring-an-mcp-server-transport-scope-and-the-github-server"
+        },
+        {
+          "term": "Configuration Scope (Local, User, Project, Enterprise)",
+          "termVi": "Phạm vi cấu hình MCP",
+          "summaryVi": "Xác định ai được nạp MCP server (cục bộ, người dùng, dự án qua .mcp.json hay quản trị doanh nghiệp) kèm quyền chi tiết theo từng tool.",
+          "lessonSlug": "05-01-building-and-configuring-an-mcp-server-transport-scope-and-the-github-server"
+        },
+        {
+          "term": "Authentication Patterns",
+          "termVi": "Mô thức xác thực theo dịch vụ",
+          "summaryVi": "Phân biệt xác thực theo danh tính người dùng (OAuth), danh tính dịch vụ từ xa và dịch vụ cục bộ truy cập hệ thống tệp.",
+          "lessonSlug": "06-01-connecting-claude-to-enterprise-systems-and-authenticating-it-securely"
+        },
+        {
+          "term": "Secret Separation & Rotation",
+          "termVi": "Tách biệt & xoay vòng bí mật",
+          "summaryVi": "Không bao giờ commit API key vào tệp cấu hình trong repository; tách bí mật khỏi config và thiết lập cơ chế xoay vòng định kỳ.",
+          "lessonSlug": "06-01-connecting-claude-to-enterprise-systems-and-authenticating-it-securely"
+        }
+      ]
+    }
+  ]
+}

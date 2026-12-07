@@ -1,0 +1,65 @@
+{
+  "summaryVi": "Khóa học hướng dẫn thiết lập khả năng quan sát (Compliance API, OpenTelemetry), khép vòng lặp bảo trì tự động và quản trị chi tiêu.",
+  "highlights": [
+    "Compliance API",
+    "OpenTelemetry",
+    "Stage 6: Maintain",
+    "Spend Governance"
+  ],
+  "groups": [
+    {
+      "titleVi": "Quan sát & Vòng lặp Tự động",
+      "titleEn": "Observability & Autonomous Loop",
+      "items": [
+        {
+          "term": "Compliance API",
+          "termVi": "",
+          "summaryVi": "Ghi lại nội dung hội thoại phục vụ kiểm toán tuân thủ, khác với audit logs vốn chỉ lưu siêu dữ liệu (metadata-only).",
+          "lessonSlug": "01-01-visibility-what-you-can-measure"
+        },
+        {
+          "term": "OpenTelemetry",
+          "termVi": "",
+          "summaryVi": "Xuất dữ liệu vận hành của các bề mặt Claude sang hệ thống observability hiện có để theo dõi hiệu năng và sự cố theo thời gian thực.",
+          "lessonSlug": "01-01-visibility-what-you-can-measure"
+        },
+        {
+          "term": "Retention & Inference Hooks",
+          "termVi": "Thời hạn lưu trữ & hook suy luận",
+          "summaryVi": "Chọn cửa sổ lưu trữ khớp chính sách dữ liệu và dùng inference hooks để chặn nội dung nhạy cảm trước khi chạm tới Claude.",
+          "lessonSlug": "01-01-visibility-what-you-can-measure"
+        },
+        {
+          "term": "Stage 6: Maintain",
+          "termVi": "Giai đoạn 6: Duy trì tự động",
+          "summaryVi": "Vận hành Claude tự chủ (headless) từ sự cố thành intent.md qua các pha plan, build, test với cổng kiểm tra độc lập giữa mỗi bước.",
+          "lessonSlug": "01-02-closing-the-loop-on-metrics"
+        }
+      ]
+    },
+    {
+      "titleVi": "Quản trị Chi tiêu",
+      "titleEn": "Spend Governance",
+      "items": [
+        {
+          "term": "Three Cap Levels",
+          "termVi": "Ba tầng giới hạn chi tiêu",
+          "summaryVi": "Thiết lập các mức trần chi phí trên Claude Enterprise và rà soát định kỳ theo cả hai chiều tăng/giảm trước khi nới hạn mức.",
+          "lessonSlug": "01-03-managing-spend"
+        },
+        {
+          "term": "Model Default & Effort Level",
+          "termVi": "Model mặc định & mức độ nỗ lực",
+          "summaryVi": "Hai đòn bẩy cấu hình giúp điều chỉnh chi tiêu mà chưa cần thay đổi hạn mức trần, kết hợp với việc tái sử dụng các tùy biến.",
+          "lessonSlug": "01-03-managing-spend"
+        },
+        {
+          "term": "Spend Review Cadence",
+          "termVi": "Chu kỳ rà soát chi tiêu",
+          "summaryVi": "Quy định tần suất đánh giá chi phí, quy tắc phê duyệt mọi yêu cầu tăng hạn mức và chế độ rà soát riêng cho nhóm chịu quản lý chặt.",
+          "lessonSlug": "01-03-managing-spend"
+        }
+      ]
+    }
+  ]
+}

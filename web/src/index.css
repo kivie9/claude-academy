@@ -57,6 +57,41 @@
   --code-bg: #181817;
   --code-ink: #ECEBE4;
   --code-border: #2C2B28;
+  --tone-terracotta-bg: #EED3C3;
+  --tone-terracotta-icon: #B85838;
+  --tone-sage-bg: #C9DAD2;
+  --tone-sage-icon: #2E5D47;
+  --tone-lavender-bg: #D4D2E2;
+  --tone-lavender-icon: #504B7A;
+  --tone-ochre-bg: #EBE0C6;
+  --tone-ochre-icon: #85631E;
+  --tone-slate-bg: #D2DCE4;
+  --tone-slate-icon: #3B556B;
+  --tone-medallion-bg: rgba(255, 255, 255, 0.72);
+  --hero-terracotta-bg: #EBC9B7;
+  --hero-terracotta-seal: #F9EBE5;
+  --hero-sage-bg: #C4D6CE;
+  --hero-sage-seal: #EBF2EF;
+  --hero-lavender-bg: #CECDDE;
+  --hero-lavender-seal: #EFEFF6;
+  --hero-ochre-bg: #E7DBBE;
+  --hero-ochre-seal: #F6F1E5;
+  --hero-slate-bg: #CBD6E0;
+  --hero-slate-seal: #EDF2F7;
+  --hero-ink: #0B0B0B;
+  --hero-ink-secondary: #433E3B;
+  --hero-ink-muted: #67605B;
+  --hero-chip-bg: rgba(255, 255, 255, 0.22);
+  --hero-chip-border: rgba(255, 255, 255, 0.45);
+  --hero-cta-bg: #141413;
+  --hero-cta-hover: #2C2C2A;
+  --hero-cta-ink: #FFFFFF;
+  --hero-ghost-bg: rgba(11, 11, 11, 0.06);
+  --hero-ghost-hover: rgba(11, 11, 11, 0.12);
+  --hero-track: rgba(11, 11, 11, 0.13);
+  --hero-progress: #2F7CF6;
+  --hero-dot: rgba(0, 0, 0, 0.13);
+  --hero-edge-shadow: inset 0 -12px 24px -12px rgba(11, 11, 11, 0.07);
 
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
@@ -98,6 +133,41 @@
   --code-bg: #0D0D0C;
   --code-ink: #ECEBE4;
   --code-border: #272623;
+  --tone-terracotta-bg: #2D1E18;
+  --tone-terracotta-icon: #E0815E;
+  --tone-sage-bg: #182721;
+  --tone-sage-icon: #6FB892;
+  --tone-lavender-bg: #201E2C;
+  --tone-lavender-icon: #A8A3DA;
+  --tone-ochre-bg: #2A2418;
+  --tone-ochre-icon: #DFBA68;
+  --tone-slate-bg: #1B232B;
+  --tone-slate-icon: #89AECA;
+  --tone-medallion-bg: rgba(255, 255, 255, 0.08);
+  --hero-terracotta-bg: #4B2E24;
+  --hero-terracotta-seal: #5F3C30;
+  --hero-sage-bg: #1D3A30;
+  --hero-sage-seal: #2A4F42;
+  --hero-lavender-bg: #312E47;
+  --hero-lavender-seal: #413D5D;
+  --hero-ochre-bg: #3B311E;
+  --hero-ochre-seal: #4F4229;
+  --hero-slate-bg: #202E3C;
+  --hero-slate-seal: #2D4053;
+  --hero-ink: #F5F4F0;
+  --hero-ink-secondary: #D4CFCB;
+  --hero-ink-muted: #ABA5A0;
+  --hero-chip-bg: rgba(255, 255, 255, 0.08);
+  --hero-chip-border: rgba(255, 255, 255, 0.16);
+  --hero-cta-bg: #F5F4F0;
+  --hero-cta-hover: #FFFFFF;
+  --hero-cta-ink: #141413;
+  --hero-ghost-bg: rgba(255, 255, 255, 0.09);
+  --hero-ghost-hover: rgba(255, 255, 255, 0.16);
+  --hero-track: rgba(255, 255, 255, 0.16);
+  --hero-progress: #60A5FA;
+  --hero-dot: rgba(255, 255, 255, 0.14);
+  --hero-edge-shadow: inset 0 -12px 24px -12px rgba(0, 0, 0, 0.28);
 }
 
 *,
@@ -148,6 +218,14 @@ body {
   display: none;
 }
 
+.header-hover:hover {
+  background-color: rgba(20, 20, 19, 0.05);
+}
+
+:root[data-theme="dark"] .header-hover:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
 .card-elevated {
   background-color: var(--surface);
   border-radius: 16px;
@@ -163,6 +241,46 @@ body {
 
 .card-interactive:hover {
   box-shadow: var(--shadow-card-hover);
+}
+
+.card-ring {
+  background-color: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.hero-dot-halo {
+  background-image: radial-gradient(var(--hero-dot) 1.15px, transparent 1.15px);
+  background-size: 14px 14px;
+  background-position: 7px 7px;
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 22%, transparent 72%);
+  mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 22%, transparent 72%);
+}
+
+.hero-cta {
+  background-color: var(--hero-cta-bg);
+  color: var(--hero-cta-ink);
+}
+
+.hero-cta:hover {
+  background-color: var(--hero-cta-hover);
+}
+
+.hero-ghost-btn {
+  background-color: var(--hero-ghost-bg);
+  color: var(--hero-ink);
+}
+
+.hero-ghost-btn:hover {
+  background-color: var(--hero-ghost-hover);
+}
+
+.outline-row:hover {
+  background-color: rgba(11, 11, 11, 0.055);
+}
+
+:root[data-theme="dark"] .outline-row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 [data-section-anchor] {

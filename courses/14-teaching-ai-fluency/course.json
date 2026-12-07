@@ -42,7 +42,7 @@
       "folder": "sections/01-introduction-and-approaches-to-teaching-ai-fluency",
       "title": "Introduction and approaches to teaching AI Fluency",
       "title_vi": "",
-      "summary": "",
+      "summary": "Scaffolding student AI Fluency through the 4D Framework.",
       "summary_vi": "",
       "lesson_count": 3,
       "lessons": [
@@ -203,7 +203,7 @@
       "folder": "sections/02-assessing-ai-fluency",
       "title": "Assessing AI Fluency",
       "title_vi": "",
-      "summary": "",
+      "summary": "Designing assessments and assignments that develop and measure student AI Fluency alongside disciplinary expertise.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -313,7 +313,7 @@
       "folder": "sections/03-ai-s-impact-on-disciplinary-content",
       "title": "AI's Impact on disciplinary content",
       "title_vi": "",
-      "summary": "",
+      "summary": "Building institutional capacity for responsible and meaningful AI integration in pedagogy, assessment, and curricula across disciplines.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -429,7 +429,7 @@
           "title": "Certificate of completion",
           "title_vi": "",
           "url": "https://anthropic.skilljar.com/teaching-ai-fluency/327285",
-          "is_quiz": false,
+          "is_quiz": true,
           "en_file": "sections/04-conclusion-and-certificate/01-certificate-of-completion.en.md",
           "bilingual_file": "sections/04-conclusion-and-certificate/01-certificate-of-completion.bilingual.md",
           "srt_file": null,
@@ -438,7 +438,93 @@
           "markdown_en": "Teaching AI Fluency: Certificate of completion\n\n            Question 1 of 15\n\n            In the linear approach to teaching AI Fluency, students move through the 4Ds in which order?\n\n Description, Delegation, Diligence, Discernment\n\n Discernment, Description, Delegation, Diligence\n\n Diligence, Delegation, Description, Discernment\n\n Delegation, Description, Discernment, Diligence\n\n                Next Question",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/teaching-ai-fluency/certificate-of-completion"
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/teaching-ai-fluency",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-nc8419pr.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-lp5lxb5m.png"
+  },
+  "inside_course": [
+    {
+      "title": "Introduction and approaches to teaching AI Fluency",
+      "section_index": 1,
+      "lesson_count_label": "3 lessons",
+      "description": "Scaffolding student AI Fluency through the 4D Framework.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/0daa56890def1a10406fc948b02b7ce1f02d4b2b0725ba157cca32a120cb364c.webp",
+          "alt": "Four approaches to the AI Fluency Framework, step-by-step, start anywhere, just one D and two loops, with a person on video.",
+          "width": 1926,
+          "height": 1078
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/31d27924a286f20ba9d503b6590586f14d48a22bd4b1774517cde9b38cd52c25.webp",
+          "alt": "Approach 4, two loops, each running both ways, Delegation-Diligence outside and Description-Discernment inside.",
+          "width": 1944,
+          "height": 1090
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/5906cf60bbbf81e05dc62cffb8f8578c729d5dd6c95a4a72cd5b2d5346f6b497.webp",
+          "alt": "Delegation to Diligence loop between AI doing initial research synthesis and questions on privacy, integrity and accuracy.",
+          "width": 1910,
+          "height": 1094
+        }
+      ]
+    },
+    {
+      "title": "Assessing AI Fluency",
+      "section_index": 2,
+      "lesson_count_label": "2 lessons",
+      "description": "Designing assessments and assignments that develop and measure student AI Fluency alongside disciplinary expertise.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/ed786b8bd7d501d3407a113cdbc3b23cbab0fd88c6cbb7eb99a6bfaf1ba96bda.webp",
+          "alt": "Process assessment questions on building shared context with AI, refining prompting, and pivoting or process correction.",
+          "width": 1936,
+          "height": 1104
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/d34e389ea4154dc68503a1a916069e40f44b96993e8b394aead214679502b10c.webp",
+          "alt": "Guided inquiry highlighted in reflection-based assignments for meta-cognition around AI use, with a person speaking on video.",
+          "width": 1942,
+          "height": 1096
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/bd39c9a58cc8cf1f0f6d8997c27e25b16526a837e5bbbeda5b6b51b90875a3e2.webp",
+          "alt": "Managing assessment volume with detailed rubrics, self and peer review, lightning round conferences and selective sampling.",
+          "width": 1942,
+          "height": 1098
+        }
+      ]
+    },
+    {
+      "title": "AI's Impact on disciplinary content",
+      "section_index": 3,
+      "lesson_count_label": "2 lessons",
+      "description": "Building institutional capacity for responsible and meaningful AI integration in pedagogy, assessment, and curricula across disciplines.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/c3ce46721fbcfdfa3495f9aaff658aeb000f90d86ace70b66a259bf02e3b463e.webp",
+          "alt": "Facing AI's impact on your discipline, with disciplinary, pedagogical and assessment expertise, beside a person on video.",
+          "width": 1922,
+          "height": 1104
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/f75087cc0aaad32e03a784470d636c57bd54b44aeafc3d1e027b253653f40d3f.webp",
+          "alt": "For Description, map key products, reveal how experts think and name behavioral norms, beside a person speaking on video.",
+          "width": 1944,
+          "height": 1108
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/a65e720b5e3b683ba7a92a97ff91f632c87490b49dbc3eda8fc433577d542fb2.webp",
+          "alt": "Three student abilities, such as articulate quality, each paired with a capability such as evaluate human and AI outputs.",
+          "width": 1944,
+          "height": 1100
         }
       ]
     }

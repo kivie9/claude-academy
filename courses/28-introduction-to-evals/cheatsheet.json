@@ -1,0 +1,71 @@
+{
+  "summaryVi": "Khóa học hướng dẫn xây dựng eval tối thiểu trên dữ liệu thực tế để chọn đúng model Claude, tinh chỉnh prompt dựa trên bằng chứng và duy trì chất lượng trên production.",
+  "highlights": [
+    "Minimum Viable Eval",
+    "Code vs LLM Judge",
+    "Prompt Iteration",
+    "CI, Batch & Drift"
+  ],
+  "groups": [
+    {
+      "titleVi": "Thiết kế Eval & Chọn Model",
+      "titleEn": "Model Selection & Minimum Viable Eval",
+      "items": [
+        {
+          "term": "Minimum viable eval",
+          "termVi": "Eval khả dụng tối thiểu",
+          "summaryVi": "Bộ kiểm thử gồm tập tình huống thực tế (có phân tầng edge case), đáp án kỳ vọng và bộ chấm điểm tự động để đánh giá model.",
+          "lessonSlug": "01-02-build-a-minimum-viable-eval"
+        },
+        {
+          "term": "Cost per completed task",
+          "termVi": "Chi phí mỗi tác vụ hoàn thành",
+          "summaryVi": "Chỉ số tổng hợp độ chính xác và đơn giá mỗi lần gọi để chọn model rẻ nhất vẫn đạt ngưỡng chính xác yêu cầu.",
+          "lessonSlug": "01-01-when-to-use-what-model"
+        },
+        {
+          "term": "Code-based grading",
+          "termVi": "Chấm điểm bằng mã nguồn",
+          "summaryVi": "Phương pháp chấm tự động nhanh và xác định cho các trường có cấu trúc rõ ràng như định dạng, từ khóa hay giá trị số.",
+          "lessonSlug": "01-02-build-a-minimum-viable-eval"
+        },
+        {
+          "term": "LLM judge",
+          "termVi": "Mô hình AI chấm điểm",
+          "summaryVi": "Dùng một model khác (không phải model sinh đáp án) để đánh giá rủi ro hoặc tiêu chí ngữ nghĩa, cần chấm mẫu thủ công trước khi tin cậy.",
+          "lessonSlug": "01-02-build-a-minimum-viable-eval"
+        },
+        {
+          "term": "Human grading",
+          "termVi": "Chấm điểm thủ công",
+          "summaryVi": "Con người trực tiếp chấm một mẫu kết quả để hiệu chỉnh và kiểm chứng độ tin cậy của LLM judge trước khi tự động hóa hoàn toàn.",
+          "lessonSlug": "01-02-build-a-minimum-viable-eval"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tinh chỉnh Prompt & Vận hành Production",
+      "titleEn": "Prompt Iteration & Production Evals",
+      "items": [
+        {
+          "term": "Iterate the prompt before upgrading",
+          "termVi": "Tinh chỉnh prompt trước khi nâng model",
+          "summaryVi": "Phân tích lỗi chung của các ca thất bại để bổ sung hướng dẫn (cho phép nói không biết, trích dẫn nguồn, XML tags) trước khi đổi model đắt hơn.",
+          "lessonSlug": "01-03-iterate-the-prompt-before-you-upgrade-the-model"
+        },
+        {
+          "term": "Eval in CI",
+          "termVi": "Chạy eval trong CI",
+          "summaryVi": "Chạy một tập ca kiểm thử nhỏ trên mỗi pull request và chặn merge nếu sửa prompt làm hỏng các trường hợp từng đạt chuẩn.",
+          "lessonSlug": "02-01-evals-in-production-ci-batch-and-drift"
+        },
+        {
+          "term": "Batch & Drift monitoring",
+          "termVi": "Chạy batch & Giám sát trôi chất lượng",
+          "summaryVi": "Chạy toàn bộ bộ eval theo lô (gắn custom_id) và chấm mẫu traffic thực tế hằng đêm để phát hiện sụt giảm chất lượng và bổ sung ca lỗi mới.",
+          "lessonSlug": "02-01-evals-in-production-ci-batch-and-drift"
+        }
+      ]
+    }
+  ]
+}

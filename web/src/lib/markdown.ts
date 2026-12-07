@@ -51,6 +51,22 @@ export function buildBilingualMarkdownExport(
     }
   }
 
+  if (lesson.quiz && lesson.quiz.questions.length > 0) {
+    lines.push(
+      `## Bộ câu hỏi ôn tập (${lesson.quiz.questions.length} câu · Đạt từ ${lesson.quiz.passingPercentage}%)`,
+      ''
+    );
+    lesson.quiz.questions.forEach((q, idx) => {
+      lines.push(`### Câu ${idx + 1}: ${q.textVi}`, `> **EN:** ${q.text}`, '');
+      q.options.forEach((opt, oIdx) => {
+        const letter = String.fromCharCode(65 + oIdx);
+        const mark = opt.id === q.correctOptionId ? '[x]' : '[ ]';
+        lines.push(`- ${mark} **${letter}.** ${opt.textVi} *(EN: ${opt.text})*`);
+      });
+      lines.push('', `**Giải thích (VI):** ${q.explanationVi}`, `**Explanation (EN):** ${q.explanationEn}`, '');
+    });
+  }
+
   if (lesson.transcript.length > 0) {
     lines.push('---', '', '## Phụ đề / Lời giảng Video (Transcript Song ngữ EN / VI)', '');
     for (const t of lesson.transcript) {

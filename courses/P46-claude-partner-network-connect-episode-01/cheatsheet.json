@@ -1,0 +1,35 @@
+{
+  "summaryVi": "Số phát sóng đầu tiên của chuỗi Claude Partner Network Connect, cập nhật tin tức sản phẩm tháng 5, thông tin chứng chỉ và ra mắt Anthropic Partner Academy mới.",
+  "highlights": [
+    "CPN Connect Ep 01",
+    "May product news",
+    "Certifications",
+    "Partner Academy"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nội dung chính Tập 01",
+      "titleEn": "Episode 01 Highlights",
+      "items": [
+        {
+          "term": "May product news",
+          "termVi": "Tin tức sản phẩm tháng 5",
+          "summaryVi": "Tổng hợp các cập nhật sản phẩm mới nhất từ Anthropic được chia sẻ trong buổi phát sóng đầu tiên dành cho đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-01"
+        },
+        {
+          "term": "Certification updates",
+          "termVi": "Cập nhật chương trình chứng chỉ",
+          "summaryVi": "Thông tin mới về hệ thống chứng chỉ dành cho đội ngũ đối tác trong mạng lưới Claude Partner Network.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-01"
+        },
+        {
+          "term": "Anthropic Partner Academy",
+          "termVi": "",
+          "summaryVi": "Giới thiệu nền tảng đào tạo Anthropic Partner Academy mới dành cho các đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-01"
+        }
+      ]
+    }
+  ]
+}

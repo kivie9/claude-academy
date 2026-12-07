@@ -1,0 +1,126 @@
+{
+  "summaryVi": "Khóa học toàn diện về lập trình và xây dựng hệ thống AI với các mô hình Claude trên Amazon Bedrock, từ gọi API bằng boto3, đánh giá prompt, tool use, RAG đến MCP và agents.",
+  "highlights": [
+    "AWS Bedrock & boto3",
+    "Prompt Evals",
+    "Tool Use & Batch",
+    "Hybrid RAG & BM25",
+    "MCP & Agents"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng API & Kiểm soát đầu ra",
+      "titleEn": "Bedrock API & Output Control",
+      "items": [
+        {
+          "term": "Bedrock Runtime Client",
+          "termVi": "Client kết nối Bedrock qua boto3",
+          "summaryVi": "Khởi tạo bằng boto3 cùng Model ID hoặc Inference Profile theo vùng AWS để gửi thông điệp và quản lý hội thoại nhiều lượt do API không tự lưu trạng thái.",
+          "lessonSlug": "02-02-making-a-request"
+        },
+        {
+          "term": "System Prompts & Temperature",
+          "termVi": "System prompt và tham số Temperature",
+          "summaryVi": "System prompt định hướng vai trò của Claude, còn Temperature (0.0–1.0) điều chỉnh độ sáng tạo hay tính nhất quán của văn bản được sinh ra.",
+          "lessonSlug": "02-07-temperature"
+        },
+        {
+          "term": "converse_stream",
+          "termVi": "Hàm streaming phản hồi",
+          "summaryVi": "Trả về các luồng sự kiện văn bản ngay khi mô hình đang tạo, giúp giao diện chat hiển thị tức thì thay vì chờ toàn bộ câu trả lời.",
+          "lessonSlug": "02-08-streaming"
+        },
+        {
+          "term": "Prefilling & Stop Sequences",
+          "termVi": "Điền trước phản hồi & Chuỗi dừng",
+          "summaryVi": "Kết hợp điền sẵn phần đầu tin nhắn Assistant với chuỗi dừng để ép Claude xuất dữ liệu có cấu trúc (như JSON) mà không kèm lời giải thích thừa.",
+          "lessonSlug": "02-10-structured-data"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đánh giá & Kỹ thuật Prompt",
+      "titleEn": "Prompt Evaluation & Engineering",
+      "items": [
+        {
+          "term": "Prompt Evaluation Pipeline",
+          "termVi": "Quy trình đánh giá prompt",
+          "summaryVi": "Quy trình 5 bước đo lường khách quan chất lượng prompt: viết prompt, tạo tập test, chạy qua Claude, chấm điểm bằng grader và lặp lại cải tiến.",
+          "lessonSlug": "03-02-a-typical-eval-workflow"
+        },
+        {
+          "term": "Code & Model Graders",
+          "termVi": "Bộ chấm điểm bằng code và mô hình",
+          "summaryVi": "Kết hợp code grader (kiểm tra cú pháp Python, JSON, regex) và model grader (dùng AI chấm điểm 1–10 theo tiêu chí) để đánh giá tự động.",
+          "lessonSlug": "03-06-code-based-grading"
+        },
+        {
+          "term": "XML Tags & Multi-shot",
+          "termVi": "Thẻ XML & Ví dụ mẫu",
+          "summaryVi": "Dùng thẻ XML để phân tách rõ dữ liệu với chỉ dẫn, kết hợp cung cấp cặp ví dụ input/output (one-shot/multi-shot) để xử lý các trường hợp biên.",
+          "lessonSlug": "04-04-structure-with-xml-tags"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tool Use & Tính năng Claude",
+      "titleEn": "Tool Use & Claude Features",
+      "items": [
+        {
+          "term": "Tool Use & JSON Schema",
+          "termVi": "Sử dụng công cụ & Lược đồ JSON",
+          "summaryVi": "Định nghĩa hàm công cụ và JSON Schema, kiểm tra stop_reason để chạy vòng lặp nhiều lượt, hoặc dùng toolChoice và tool to_json để trích xuất dữ liệu chuẩn.",
+          "lessonSlug": "05-04-handling-tool-use-responses"
+        },
+        {
+          "term": "Text Editor Tool",
+          "termVi": "Công cụ chỉnh sửa văn bản tích hợp",
+          "summaryVi": "Công cụ dựng sẵn của Claude cho phép đọc, phân tích và chỉnh sửa tệp trực tiếp mà bạn không cần tự viết JSON Schema.",
+          "lessonSlug": "05-12-the-text-editor-tool"
+        },
+        {
+          "term": "Extended Thinking",
+          "termVi": "Suy luận mở rộng",
+          "summaryVi": "Cho phép Claude suy luận từng bước trước khi trả lời chính thức, trả về thêm phần Reasoning Content kèm cơ chế signature.",
+          "lessonSlug": "07-01-extended-thinking"
+        },
+        {
+          "term": "Prompt Caching & Citations",
+          "termVi": "Bộ nhớ đệm prompt & Trích dẫn",
+          "summaryVi": "Cache Points lưu kết quả xử lý trong 5 phút để giảm chi phí/độ trễ; Citations giúp trích dẫn chính xác vị trí nguồn từ tài liệu PDF.",
+          "lessonSlug": "07-06-rules-of-prompt-caching"
+        }
+      ]
+    },
+    {
+      "titleVi": "RAG, MCP & Agents",
+      "titleEn": "RAG, MCP & Agents",
+      "items": [
+        {
+          "term": "Hybrid Search & RRF",
+          "termVi": "Tìm kiếm lai & Reciprocal Rank Fusion",
+          "summaryVi": "Kết hợp tìm kiếm ngữ nghĩa (embeddings + cosine similarity) với tìm kiếm từ khóa BM25 qua Reciprocal Rank Fusion, sau đó rerank và thêm ngữ cảnh (Contextual Retrieval).",
+          "lessonSlug": "06-07-a-multi-search-rag-pipeline"
+        },
+        {
+          "term": "MCP Server Primitives",
+          "termVi": "Ba thành phần cốt lõi của MCP",
+          "summaryVi": "Phân biệt Tools (do mô hình điều khiển), Resources (do ứng dụng điều khiển qua URI) và Prompts (mẫu lệnh do người dùng chọn), kiểm thử với Server Inspector.",
+          "lessonSlug": "08-11-mcp-review"
+        },
+        {
+          "term": "Claude Code & Git Worktrees",
+          "termVi": "Claude Code và chạy song song",
+          "summaryVi": "Trợ lý lập trình dòng lệnh dùng /init tạo CLAUDE.md, kết nối MCP server và tận dụng Git worktrees để chạy nhiều phiên song song không xung đột tệp.",
+          "lessonSlug": "09-05-parallelizing-claude-code"
+        },
+        {
+          "term": "Computer Use",
+          "termVi": "Điều khiển máy tính tự động",
+          "summaryVi": "Mở rộng cơ chế tool use để Claude chụp màn hình, nhấp chuột, gõ phím và kiểm thử giao diện desktop như người dùng thật.",
+          "lessonSlug": "09-07-computer-use"
+        }
+      ]
+    }
+  ]
+}

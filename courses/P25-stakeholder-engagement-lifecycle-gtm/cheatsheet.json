@@ -1,0 +1,102 @@
+{
+  "summaryVi": "Hướng dẫn kiến trúc sư dẫn dắt các cuộc trao đổi với bên liên quan và quản trị vòng đời triển khai: khai thác yêu cầu có cấu trúc, trình bày đánh đổi kèm chi phí đảo ngược, vận hành vòng lặp phản hồi/SLA, lập tài liệu bàn giao và chứng minh kết quả kinh doanh.",
+  "highlights": [
+    "Structured Discovery",
+    "Tradeoffs & Reversal Cost",
+    "Feedback Loops & SLA",
+    "Decision Log & Handoff",
+    "Outcome Document"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khám phá Yêu cầu & Trình bày Đánh đổi",
+      "titleEn": "Discovery & Tradeoffs GTM",
+      "items": [
+        {
+          "term": "Structured Discovery",
+          "termVi": "Khai thác yêu cầu có cấu trúc",
+          "summaryVi": "Tổ chức buổi discovery theo 4 nhóm câu hỏi: hệ thống phải làm gì, không được làm gì, chi phí tối đa bao nhiêu và phải chứng minh điều gì.",
+          "lessonSlug": "01-02-a-discovery-call-is-a-structured-elicitation-not-a-conversation"
+        },
+        {
+          "term": "Undocumented Assumptions",
+          "termVi": "Giả định chưa được ghi nhận",
+          "summaryVi": "Gắn nhãn rõ từng giả định và chuyển mọi sở thích thành ràng buộc cụ thể để thiết kế truy vết được về bài toán kinh doanh.",
+          "lessonSlug": "01-03-checkpoint-find-the-undocumented-assumption"
+        },
+        {
+          "term": "Three-Element Tradeoff Framing",
+          "termVi": "Khung trình bày đánh đổi 3 yếu tố",
+          "summaryVi": "Trình bày mọi sự đánh đổi rõ ràng để bên liên quan ra quyết định có cơ sở: được gì, đánh đổi gì và chi phí đảo ngược (reversal cost) ra sao.",
+          "lessonSlug": "01-04-present-a-tradeoff-so-the-stakeholder-can-act-on-it-and-design-a-demo-that-advan"
+        },
+        {
+          "term": "Scenario-Driven GTM Demo",
+          "termVi": "Demo GTM theo kịch bản thực",
+          "summaryVi": "Thiết kế demo dựa trên kịch bản thực tế của người mua kèm giới hạn minh bạch để thúc đẩy thương vụ.",
+          "lessonSlug": "01-14-recap-five-things-that-hold-across-everything-here"
+        }
+      ]
+    },
+    {
+      "titleVi": "Vòng lặp Phản hồi & Quản trị SLA",
+      "titleEn": "Feedback Loops & SLA",
+      "items": [
+        {
+          "term": "Signals → Triage → Decide → Act → Review",
+          "termVi": "Vòng lặp phản hồi vận hành",
+          "summaryVi": "Lọc tín hiệu từ observability, quyết định ngưỡng leo thang tới bên liên quan và xác định nghĩa vụ SLA khi hệ thống suy giảm.",
+          "lessonSlug": "01-06-the-feedback-loop-decides-which-signals-reach-a-stakeholder-and-the-sla-names-wh"
+        },
+        {
+          "term": "Signal Triage",
+          "termVi": "Phân loại tín hiệu production",
+          "summaryVi": "Phân tách tín hiệu vận hành vào đúng luồng xử lý: giám sát nội bộ, rà soát Kiến trúc sư, rà soát bên liên quan hoặc nhiễu (Noise).",
+          "lessonSlug": "01-07-checkpoint-triage-the-production-signals"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tài liệu Bàn giao & Kiểm toán",
+      "titleEn": "Documentation for Handoff & Audit",
+      "items": [
+        {
+          "term": "Decision Log (with Rationale)",
+          "termVi": "Nhật ký quyết định kèm lý giải",
+          "summaryVi": "Ghi lại từng lựa chọn kiến trúc, phương án bị loại bỏ và lý do đánh đổi để lý giải thiết kế không biến mất khi Kiến trúc sư rời dự án.",
+          "lessonSlug": "01-13-glossary"
+        },
+        {
+          "term": "Control Register",
+          "termVi": "Sổ đăng ký kiểm soát",
+          "summaryVi": "Bảng sống ánh xạ từng nghĩa vụ tuân thủ với kiểm soát kỹ thuật, người chịu trách nhiệm và bằng chứng cho kiểm toán viên.",
+          "lessonSlug": "01-13-glossary"
+        },
+        {
+          "term": "Handoff vs. Compliance Artifacts",
+          "termVi": "Tạo tác bàn giao vs. tuân thủ",
+          "summaryVi": "Phân bổ tài liệu phục vụ đúng đối tượng và mục đích: sơ đồ kiến trúc, runbook, nhật ký giả định, kết quả kiểm thử và bằng chứng kiểm soát.",
+          "lessonSlug": "01-09-checkpoint-place-the-documentation-artifacts"
+        }
+      ]
+    },
+    {
+      "titleVi": "Điểm truy cập & Tài liệu Kết quả",
+      "titleEn": "Entry Point & Outcome Document",
+      "items": [
+        {
+          "term": "Multi-Platform Route Selection",
+          "termVi": "Lựa chọn tuyến đa nền tảng",
+          "summaryVi": "Chọn nền tảng chính và phụ (Direct API, AWS Bedrock, GCP Vertex AI, Microsoft Foundry) khi triển khai thực tế trải rộng nhiều đám mây.",
+          "lessonSlug": "01-10-entry-point-selection-returns-with-the-full-production-picture-and-the-outcome-d"
+        },
+        {
+          "term": "Partner Outcome Document",
+          "termVi": "Tài liệu kết quả đối tác",
+          "summaryVi": "Biến kết quả triển khai thành IP tái sử dụng và bằng chứng giá trị kinh doanh thuyết phục được CFO thay vì chỉ nêu chỉ số kỹ thuật.",
+          "lessonSlug": "01-10-entry-point-selection-returns-with-the-full-production-picture-and-the-outcome-d"
+        }
+      ]
+    }
+  ]
+}

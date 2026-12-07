@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
+import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { Check, Copy, X } from 'lucide-react';
 import { UI_TIMING } from '../constants/academy';
@@ -100,6 +101,23 @@ const STATIC_MARKDOWN_COMPONENTS: Components = {
     );
   },
   a({ href, children, ...props }) {
+    if (!href) {
+      return <a {...props}>{children}</a>;
+    }
+    if (href.startsWith('/') && !href.startsWith('//')) {
+      return (
+        <Link to={href} {...(props as Omit<React.ComponentProps<typeof Link>, 'to'>)}>
+          {children}
+        </Link>
+      );
+    }
+    if (href.startsWith('#')) {
+      return (
+        <a href={href} {...props}>
+          {children}
+        </a>
+      );
+    }
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
         {children}

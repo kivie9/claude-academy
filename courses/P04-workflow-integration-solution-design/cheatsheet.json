@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Học cách tích hợp Claude vào quy trình làm việc của đội ngũ bằng phương pháp Delegation Mapping, phân tích yêu cầu, lập kế hoạch dựa trên số liệu tính toán và truyền đạt rõ giới hạn tới các bên liên quan.",
+  "highlights": [
+    "Delegation Mapping",
+    "Requirements Analysis",
+    "Iteration Loop",
+    "Stakeholder Alignment"
+  ],
+  "groups": [
+    {
+      "titleVi": "Phân tích Yêu cầu & Thiết kế",
+      "titleEn": "Requirements & Solution Design",
+      "items": [
+        {
+          "term": "Requirements Extraction",
+          "termVi": "Trích xuất yêu cầu",
+          "summaryVi": "Dùng Claude chuyển đầu vào lộn xộn (tài liệu dài, email, yêu cầu miệng) thành danh sách yêu cầu có cấu trúc và kiểm chứng được.",
+          "lessonSlug": "02-01-analyzing-requirements-and-use-cases-with-claude"
+        },
+        {
+          "term": "Synthesis + Code Execution",
+          "termVi": "Tổng hợp kết hợp thực thi mã",
+          "summaryVi": "Kết hợp khả năng tổng hợp phương án của Claude với thực thi mã để các con số trong kế hoạch được tính toán chứ không phải tự sinh.",
+          "lessonSlug": "03-01-research-planning-and-process-optimization"
+        },
+        {
+          "term": "The Iteration Loop",
+          "termVi": "Vòng lặp thiết kế giải pháp",
+          "summaryVi": "Phối hợp với Claude theo chu trình: lên ý tưởng, dựng mẫu thử (prototype), thu thập phản hồi và tinh chỉnh khi giữ ổn định ngữ cảnh.",
+          "lessonSlug": "04-01-solution-design-development-and-iteration"
+        }
+      ]
+    },
+    {
+      "titleVi": "Bản đồ Ủy quyền (Delegation Mapping)",
+      "titleEn": "Delegation Mapping",
+      "items": [
+        {
+          "term": "Delegation",
+          "termVi": "Năng lực Ủy quyền",
+          "summaryVi": "Năng lực cốt lõi trong AI Fluency Framework: quyết định có chủ đích bước nào giao cho AI, bước nào giữ cho con người.",
+          "lessonSlug": "05-01-delegation-mapping-redesigning-workflows-with-claude-inside"
+        },
+        {
+          "term": "AI-appropriate / Automate",
+          "termVi": "Bước phù hợp cho AI",
+          "summaryVi": "Các bước trong quy trình có thể giao hẳn cho Claude thực hiện lặp lại một cách an toàn và nhất quán.",
+          "lessonSlug": "05-01-delegation-mapping-redesigning-workflows-with-claude-inside"
+        },
+        {
+          "term": "Human-retained",
+          "termVi": "Bước con người giữ lại",
+          "summaryVi": "Các bước đòi hỏi trách nhiệm giải trình, phán đoán rủi ro cao hoặc không thể đảo ngược nên phải do con người thực hiện.",
+          "lessonSlug": "05-01-delegation-mapping-redesigning-workflows-with-claude-inside"
+        },
+        {
+          "term": "Collaborative",
+          "termVi": "Bước phối hợp Người–AI",
+          "summaryVi": "Các bước Claude tạo bản nháp hoặc tổng hợp dữ liệu, còn con người rà soát, chỉnh sửa và chốt quyết định.",
+          "lessonSlug": "05-01-delegation-mapping-redesigning-workflows-with-claude-inside"
+        },
+        {
+          "term": "Three Mapping Criteria",
+          "termVi": "Ba tiêu chí đánh giá bước",
+          "summaryVi": "Mỗi bước trong quy trình được chấm theo 3 tiêu chí: khả năng đảo ngược (Reversibility), mức độ hệ trọng (Stakes) và trách nhiệm (Accountability).",
+          "lessonSlug": "05-01-delegation-mapping-redesigning-workflows-with-claude-inside"
+        }
+      ]
+    },
+    {
+      "titleVi": "Truyền đạt tới Các bên liên quan",
+      "titleEn": "Stakeholder Communication",
+      "items": [
+        {
+          "term": "Halo Delegation",
+          "termVi": "Lỗi ủy quyền theo hiệu ứng hào quang",
+          "summaryVi": "Lỗi phổ biến khi thấy Claude làm tốt một phần rồi gộp nhầm bước phối hợp thành tự động hóa hoàn toàn, hoặc thiết kế quanh công cụ thay vì công việc.",
+          "lessonSlug": "05-01-delegation-mapping-redesigning-workflows-with-claude-inside"
+        },
+        {
+          "term": "Capability & Limits Messaging",
+          "termVi": "Truyền đạt năng lực & giới hạn",
+          "summaryVi": "Nêu trung thực điều Claude làm tốt và giới hạn hiện tại, đồng thời ghi rõ điểm giám sát của con người theo từng đối tượng (Pháp chế, Lãnh đạo, Rủi ro).",
+          "lessonSlug": "06-01-communicating-value-and-limitations-to-stakeholders"
+        }
+      ]
+    }
+  ]
+}

@@ -2,10 +2,18 @@
   "course": {
     "titleVi": "Claude 101",
     "taglineVi": "Học cách sử dụng Claude cho các tác vụ công việc hằng ngày, hiểu rõ các tính năng cốt lõi và khám phá tài nguyên để học chuyên sâu hơn về các chủ đề khác.",
-    "aboutVi": [],
+    "aboutVi": [
+      "Claude 101 là điểm khởi đầu dành cho bất kỳ ai muốn đưa Claude vào công việc hằng ngày. Bạn sẽ đi từ cuộc trò chuyện đầu tiên và các nguyên tắc viết prompt hiệu quả, đến Projects, Artifacts và Skills, rồi tiếp tục với Connectors, Enterprise Search và Research để làm việc cùng các công cụ, tri thức nội bộ của công ty và dữ liệu trên web. Xuyên suốt khóa học, bạn sẽ thấy Chat, Cowork và Code trong ứng dụng máy tính phù hợp với từng loại tác vụ như thế nào, và kết thúc với các tình huống ứng dụng theo vai trò cùng cái nhìn tổng quan về Claude Code, Claude Tag, Claude Design, Claude for Microsoft 365 và Claude in Chrome."
+    ],
     "learningObjectivesVi": [],
-    "prerequisitesVi": [],
-    "audienceVi": []
+    "prerequisitesVi": [
+      "Tài khoản Claude ở bất kỳ gói nào (Free, Pro, Max, Ultra, Team hoặc Enterprise)",
+      "Không cần kinh nghiệm trước đó với Claude hay các trợ lý AI khác",
+      "Một vài tính năng được đề cập trong khóa học yêu cầu gói trả phí để thực hành trực tiếp: Cowork và Research (gói Pro, Max, Ultra, Team và Enterprise) và Enterprise Search (gói Team và Enterprise). Trên gói Team và Enterprise, quản trị viên sẽ quyết định quyền sử dụng tính năng thiết kế, slide và tài liệu. Mỗi bài học sẽ ghi chú rõ nơi áp dụng."
+    ],
+    "audienceVi": [
+      "Bất kỳ ai mới bắt đầu sử dụng Claude trong công việc. Người dùng mới muốn có lộ trình bài bản từ tin nhắn đầu tiên đến sử dụng tự tin hằng ngày, và người dùng hiện tại muốn khám phá có hệ thống về Projects, Artifacts, Skills, Connectors, Enterprise Search và Research."
+    ]
   },
   "sections": {
     "1": {

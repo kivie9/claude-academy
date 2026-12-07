@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Khóa học giúp xây dựng mô hình tư duy về cách AI tạo sinh hoạt động qua hai giai đoạn huấn luyện và bốn đặc tính cốt lõi, từ đó hiệu chỉnh niềm tin và chẩn đoán lỗi AI hiệu quả.",
+  "highlights": [
+    "Pretraining & Fine-tuning",
+    "Next Token Prediction",
+    "Knowledge Cutoff",
+    "Working Memory",
+    "Steerability"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng & Quá trình huấn luyện",
+      "titleEn": "Mental Model & Training",
+      "items": [
+        {
+          "term": "Calibrated Trust",
+          "termVi": "Niềm tin được hiệu chỉnh",
+          "summaryVi": "Hiểu rằng mọi đặc tính của AI tạo sinh đều nằm trên một phổ liên tục giữa năng lực và giới hạn, giúp biết khi nào nên tin cậy và khi nào cần kiểm chứng.",
+          "lessonSlug": "01-02-what-we-mean-by-ai"
+        },
+        {
+          "term": "Pretraining & Fine-tuning",
+          "termVi": "Tiền huấn luyện & Tinh chỉnh",
+          "summaryVi": "Hai giai đoạn tạo nên AI: pretraining học từ dữ liệu khổng lồ và fine-tuning dựa trên đánh giá con người, để lại dấu ấn như xu hướng nịnh (sycophancy) hay dài dòng.",
+          "lessonSlug": "01-03-how-ai-gets-its-character"
+        }
+      ]
+    },
+    {
+      "titleVi": "Bốn đặc tính cốt lõi của AI tạo sinh",
+      "titleEn": "Four Core Machine Properties",
+      "items": [
+        {
+          "term": "Next Token Prediction",
+          "termVi": "Dự đoán token tiếp theo",
+          "summaryVi": "Cơ chế cốt lõi tạo ra cả sự trôi chảy lẫn ảo giác (hallucination); hiện tượng bịa đặt thường tập trung vào các chi tiết cụ thể như tên, ngày, trích dẫn, số liệu.",
+          "lessonSlug": "02-01-next-token-prediction"
+        },
+        {
+          "term": "Knowledge & Cutoff",
+          "termVi": "Kiến thức và mốc cắt dữ liệu",
+          "summaryVi": "Kiến thức được hình thành khi huấn luyện với mốc thời gian cố định, dẫn đến lỗi dữ liệu cũ (staleness) hoặc thiên kiến; khắc phục bằng web search, RAG/MCP và tool use.",
+          "lessonSlug": "03-01-knowledge"
+        },
+        {
+          "term": "Embeddings & Cosine Similarity",
+          "termVi": "Biểu diễn vector & Độ tương đồng",
+          "summaryVi": "Mã hóa văn bản thành tọa độ trong không gian nhiều chiều để tìm kiếm theo ý nghĩa ngữ nghĩa (similarity search) thay vì chỉ khớp chuỗi ký tự.",
+          "lessonSlug": "03-02-try-it-out"
+        },
+        {
+          "term": "Working Memory (Context Window)",
+          "termVi": "Bộ nhớ làm việc (Cửa sổ ngữ cảnh)",
+          "summaryVi": "Vùng chứa dung lượng cố định có ngưỡng rơi đột ngột (cliff) và không tự học qua các phiên; nội dung ở giữa dễ bị quên hơn đầu và cuối (U-shaped curve / lost in the middle).",
+          "lessonSlug": "04-01-working-memory"
+        },
+        {
+          "term": "Steerability",
+          "termVi": "Khả năng điều hướng",
+          "summaryVi": "AI làm theo chỉ dẫn qua đối khớp mẫu chứ không phải thấu hiểu thật sự; kiểm soát chặt nhất với yêu cầu ngắn gọn, dễ lỏng lẻo ở chuỗi suy luận dài hay toán học.",
+          "lessonSlug": "05-01-steerability"
+        },
+        {
+          "term": "Letter vs. Spirit",
+          "termVi": "Làm đúng câu chữ so với đúng ý định",
+          "summaryVi": "Khoảng cách giữa từ ngữ bạn viết và ý định thực sự khiến AI có thể tuân thủ máy móc câu chữ mà bỏ lỡ mục tiêu cốt lõi.",
+          "lessonSlug": "05-02-try-it-out"
+        }
+      ]
+    },
+    {
+      "titleVi": "Chẩn đoán lỗi & Kết nối Bộ khung 4D",
+      "titleEn": "Failure Diagnosis & 4D Connection",
+      "items": [
+        {
+          "term": "When Properties Collide",
+          "termVi": "Khi các đặc tính tương tác gây lỗi",
+          "summaryVi": "Phần lớn lỗi AI (bịa trích dẫn, trôi ngữ cảnh, tính toán sai tự tin, đồng tình với tiền đề sai) xuất phát từ sự va chạm giữa hai hay nhiều đặc tính.",
+          "lessonSlug": "06-01-when-properties-collide"
+        },
+        {
+          "term": "4D Connection",
+          "termVi": "Kết nối với Bộ khung 4D",
+          "summaryVi": "Năng lực & Giới hạn của máy là nửa còn lại bổ sung cho Bộ khung 4D của con người (Delegation, Description, Discernment, Diligence) để hợp tác hiệu quả.",
+          "lessonSlug": "06-02-next-steps"
+        }
+      ]
+    }
+  ]
+}

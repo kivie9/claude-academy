@@ -2,19 +2,20 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark, CheckCircle2, Circle, Clock } from 'lucide-react';
 import { ROUTES } from '../../constants/academy';
+import { useAllLessonStates } from '../../hooks/useStudyStore';
 import { deriveLessonStatus, lessonStorageKey } from '../../lib/storage';
-import type { CourseFull, FlatLessonRef, LessonUserState } from '../../types/academy';
+import type { CourseFull, FlatLessonRef } from '../../types/academy';
 
 interface LessonSidebarProps {
   course: CourseFull;
   flatLessons: FlatLessonRef[];
   currentLessonSlug: string;
   preferVi: boolean;
-  allStates: Record<string, LessonUserState>;
 }
 
 export const LessonSidebar: React.FC<LessonSidebarProps> = React.memo(
-  ({ course, flatLessons, currentLessonSlug, preferVi, allStates }) => {
+  ({ course, flatLessons, currentLessonSlug, preferVi }) => {
+    const allStates = useAllLessonStates();
     const completedInCourse = useMemo(() => {
       let count = 0;
       for (const ref of flatLessons) {
@@ -124,6 +125,19 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = React.memo(
                           </span>
                           {displayTitle}
                         </span>
+                        {(l.quiz || l.isQuiz) && (
+                          <span
+                            className="mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-mono-tabular font-semibold"
+                            style={{
+                              backgroundColor: st?.quizResult?.passed
+                                ? 'var(--success-soft)'
+                                : 'var(--accent-soft)',
+                              color: st?.quizResult?.passed ? 'var(--success)' : 'var(--accent)',
+                            }}
+                          >
+                            {st?.quizResult?.passed ? `${st.quizResult.bestPct}%` : 'Quiz'}
+                          </span>
+                        )}
                         {needsReview && (
                           <Bookmark
                             className="mt-0.5 h-3 w-3 shrink-0"

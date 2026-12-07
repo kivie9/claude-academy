@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học trình bày phương pháp luận bàn giao toàn diện cho dự án Claude Code: thẩm định use case tạo ROI cấu trúc, thiết kế thí điểm, đo lường baseline, quản lý thay đổi, trao quyền champion và khung kích hoạt 30 ngày.",
+  "highlights": [
+    "Structural ROI",
+    "Pilot Design",
+    "Baseline Capture",
+    "Champion Enablement",
+    "30-Day Activation"
+  ],
+  "groups": [
+    {
+      "titleVi": "Thẩm định & Thiết kế Thí điểm",
+      "titleEn": "Qualification & Pilot Design",
+      "items": [
+        {
+          "term": "Structural vs. Marginal Gain",
+          "termVi": "Lợi ích cấu trúc vs. Lợi ích cận biên",
+          "summaryVi": "Phân biệt cải tiến mang tính cấu trúc đủ sức thuyết phục CIO tại ngày 30 với các cải tiến nhỏ lẻ không tạo khác biệt rõ rệt.",
+          "lessonSlug": "01-01-use-case-identification-and-qualification"
+        },
+        {
+          "term": "Qualification Criteria",
+          "termVi": "Tiêu chí thẩm định Use Case",
+          "summaryVi": "Đánh giá use case dựa trên 4 tiêu chí: Volume (khối lượng), Complexity (độ phức tạp), Measurability (khả năng đo lường) và Developer readiness.",
+          "lessonSlug": "01-01-use-case-identification-and-qualification"
+        },
+        {
+          "term": "Pilot Cohort & Scope Protection",
+          "termVi": "Nhóm thí điểm & Bảo vệ phạm vi",
+          "summaryVi": "Lựa chọn nhóm lập trình viên phù hợp, khóa phạm vi, thời lượng và tiêu chí thành công trước khi bắt đầu thí điểm.",
+          "lessonSlug": "01-02-pilot-design"
+        },
+        {
+          "term": "Baseline Capture",
+          "termVi": "Ghi nhận đường cơ sở",
+          "summaryVi": "Thu thập số liệu hiện trạng trước Ngày 1 khi dữ liệu chưa bị nhiễu để làm cơ sở chứng minh ROI ở Ngày 30.",
+          "lessonSlug": "01-03-roi-measurement"
+        }
+      ]
+    },
+    {
+      "titleVi": "Áp dụng & Vận hành Bền vững",
+      "titleEn": "Adoption & Champion Enablement",
+      "items": [
+        {
+          "term": "Supervised to Agentic Curve",
+          "termVi": "Đường cong áp dụng 3 giai đoạn",
+          "summaryVi": "Theo dõi lộ trình chuyển từ giám sát sang tự chủ (agentic), phân biệt vấn đề do công cụ hay thiết kế quy trình để can thiệp đúng tuần.",
+          "lessonSlug": "01-04-phased-rollout-and-change-management"
+        },
+        {
+          "term": "Champion Role & CLAUDE.md",
+          "termVi": "Vai trò Champion & Bộ nhớ tổ chức",
+          "summaryVi": "Chỉ định champion có mô tả công việc rõ ràng và bàn giao tệp CLAUDE.md chất lượng như bộ nhớ thể chế mà Claude đọc mỗi phiên.",
+          "lessonSlug": "01-05-champion-enablement-and-internal-documentation"
+        },
+        {
+          "term": "Delivery Plan Pack",
+          "termVi": "Bộ hồ sơ kế hoạch bàn giao",
+          "summaryVi": "Tài liệu xuyên suốt gồm phần thẩm định, thiết kế pilot, bảng điểm ROI, kế hoạch champion và danh mục lệnh tùy chỉnh.",
+          "lessonSlug": "01-06-preempting-common-failure-modes"
+        },
+        {
+          "term": "Preempting Failure Modes",
+          "termVi": "Phòng ngừa 6 lỗi phổ biến",
+          "summaryVi": "Nhận diện sớm và xử lý 6 nguyên nhân thất bại quy trình như thiếu baseline, thiếu champion hoặc thiếu lệnh tùy chỉnh trước ngày bàn giao.",
+          "lessonSlug": "01-06-preempting-common-failure-modes"
+        },
+        {
+          "term": "30-Day Activation & Readout",
+          "termVi": "Kích hoạt 30 ngày & Báo cáo tổng kết",
+          "summaryVi": "Vận hành 5 giai đoạn với lịch CoE (30 phút) và Office Hours (60 phút) định kỳ, kết thúc bằng buổi readout 30 phút gồm demo, chỉ số và gia hạn.",
+          "lessonSlug": "01-07-30-day-claude-code-activation"
+        }
+      ]
+    }
+  ]
+}

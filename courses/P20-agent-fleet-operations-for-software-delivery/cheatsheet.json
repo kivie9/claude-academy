@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Khóa học hướng dẫn vận hành đội ngũ coding agent ở quy mô lớn: phiên song song với worktree, vòng lặp phản hồi, tự động hóa PR/CI và quản trị tùy biến.",
+  "highlights": [
+    "Git Worktrees",
+    "Feedback Loops",
+    "GitHub Actions & Code Review",
+    "Headless & Agent SDK",
+    "Governing Customizations"
+  ],
+  "groups": [
+    {
+      "titleVi": "Thực thi Song song & Vòng lặp Phản hồi",
+      "titleEn": "Parallel Execution & Feedback Loops",
+      "items": [
+        {
+          "term": "Parallel Sessions (Git Worktrees)",
+          "termVi": "Phiên song song trên Git worktree",
+          "summaryVi": "Một kỹ sư điều phối nhiều phiên Claude Code độc lập trên các Git worktree riêng biệt, tách biệt với subagent chạy bên trong một phiên.",
+          "lessonSlug": "01-01-parallel-sessions-and-subagents"
+        },
+        {
+          "term": "Feedback Loop vs. Verifier Subagent",
+          "termVi": "Vòng lặp phản hồi vs. subagent xác minh",
+          "summaryVi": "Vòng lặp phản hồi (test, build, screenshot diff) chạy xuyên suốt tác vụ để tự sửa lỗi; verifier subagent chạy ở cửa sổ ngữ cảnh mới để kiểm cuối.",
+          "lessonSlug": "01-02-give-claude-a-feedback-loop"
+        },
+        {
+          "term": "Plan Mode, Compact & Rewind",
+          "termVi": "Lập kế hoạch, nén & tua lại",
+          "summaryVi": "Điều hướng phiên làm việc dài bằng cách khoanh vùng trước với plan mode, dùng compact nén ngữ cảnh và rewind để khôi phục code/hội thoại.",
+          "lessonSlug": "01-06-steering-long-sessions"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đánh giá PR & Tự động hóa CI",
+      "titleEn": "PR Review & CI Automation",
+      "items": [
+        {
+          "term": "AI in the PR Review Loop",
+          "termVi": "AI trong vòng lặp review PR",
+          "summaryVi": "Claude đánh giá PR theo quy chuẩn tổ chức và tự xử lý góp ý trên PR của mình, giới hạn lỗi vặt (cap the nits) để kỹ sư tập trung vào rủi ro.",
+          "lessonSlug": "01-03-ai-in-the-pr-review-loop"
+        },
+        {
+          "term": "Managed Code Review vs. GitHub Action",
+          "termVi": "Code Review quản lý vs. GitHub Action",
+          "summaryVi": "Chọn dịch vụ Code Review bật dùng ngay hoặc tự cấu hình GitHub Action phản hồi `@claude`, chạy định kỳ và tinh chỉnh bằng `claude_args`.",
+          "lessonSlug": "01-04-github-actions-and-code-review"
+        },
+        {
+          "term": "Headless Mode (-p, --bare)",
+          "termVi": "Chế độ headless",
+          "summaryVi": "Chạy Claude Code từ script hoặc CI trong môi trường riêng với cờ `-p`, `--bare`, trả đầu ra có cấu trúc và nối phiên tự động hóa nhiều bước.",
+          "lessonSlug": "01-05-scheduled-tasks-and-headless"
+        },
+        {
+          "term": "The Agent SDK",
+          "termVi": "",
+          "summaryVi": "Nhúng trực tiếp năng lực của Claude Code vào bên trong ứng dụng của riêng bạn khi cần tích hợp sâu hơn kịch bản CLI.",
+          "lessonSlug": "01-05-scheduled-tasks-and-headless"
+        }
+      ]
+    },
+    {
+      "titleVi": "Lập lịch & Quản trị Tùy biến",
+      "titleEn": "Scheduling & Governance",
+      "items": [
+        {
+          "term": "Cloud Scheduled Tasks",
+          "termVi": "Tác vụ định kỳ trên đám mây",
+          "summaryVi": "Prompt lưu sẵn chạy tự động trên cloud với tần suất tối đa mỗi giờ một lần, không cần tự dựng hạ tầng vận hành.",
+          "lessonSlug": "01-05-scheduled-tasks-and-headless"
+        },
+        {
+          "term": "Channel Routines",
+          "termVi": "Tác vụ định kỳ trong kênh",
+          "summaryVi": "Thiết lập báo cáo ngày/tuần hoặc giám sát liên tục chỉ bằng một tin nhắn kèm ngày, giờ, định dạng và quản lý qua lệnh list, pause, stop.",
+          "lessonSlug": "01-08-put-recurring-work-on-a-schedule"
+        },
+        {
+          "term": "Governing Customizations",
+          "termVi": "Quản trị tùy biến",
+          "summaryVi": "Kiểm soát skills, plugins, projects và hướng dẫn tổ chức bằng cơ chế cấp quyền sở hữu, chia sẻ nhóm và duyệt xuất bản (Off / Requires review / Open).",
+          "lessonSlug": "01-07-governing-customizations"
+        }
+      ]
+    }
+  ]
+}

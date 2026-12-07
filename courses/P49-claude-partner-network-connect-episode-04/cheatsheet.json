@@ -1,0 +1,41 @@
+{
+  "summaryVi": "Tập 04 cập nhật đào tạo và chứng chỉ, phiên kỹ thuật ngắn trình diễn tính năng \"Claude tag\" trong Slack, câu chuyện khách hàng cùng thông tin chương trình và tài trợ.",
+  "highlights": [
+    "Claude tag in Slack",
+    "Partner training",
+    "Customer story",
+    "Program & funding"
+  ],
+  "groups": [
+    {
+      "titleVi": "Kỹ thuật, Đào tạo & Chương trình Đối tác",
+      "titleEn": "Tech Demo, Training & Partner Updates",
+      "items": [
+        {
+          "term": "\"Claude tag\" in Slack",
+          "termVi": "Tính năng gắn thẻ Claude trong Slack",
+          "summaryVi": "Phiên kỹ thuật ngắn trình diễn tính năng \"Claude tag\" mới hoạt động trực tiếp trong Slack.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-04"
+        },
+        {
+          "term": "Training & certification updates",
+          "termVi": "Cập nhật đào tạo & chứng chỉ",
+          "summaryVi": "Thông tin mới về hoạt động đào tạo và cấp chứng chỉ dành cho các đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-04"
+        },
+        {
+          "term": "Partner customer story",
+          "termVi": "Câu chuyện khách hàng của đối tác",
+          "summaryVi": "Chia sẻ thực tế về một trường hợp triển khai thành công cùng khách hàng do đối tác thực hiện.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-04"
+        },
+        {
+          "term": "Program & funding updates",
+          "termVi": "Cập nhật chương trình & tài trợ",
+          "summaryVi": "Các thông báo mới về chính sách chương trình đối tác và nguồn tài trợ (funding) hỗ trợ triển khai.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-04"
+        }
+      ]
+    }
+  ]
+}

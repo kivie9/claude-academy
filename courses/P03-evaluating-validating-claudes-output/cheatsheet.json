@@ -1,0 +1,95 @@
+{
+  "summaryVi": "Trang bị phương pháp đánh giá và thẩm định đầu ra của Claude theo ba chuẩn tham chiếu, nhận diện ảo giác và thiên lệch, áp dụng kỹ thuật neo nguồn và biết khi nào cần con người rà soát.",
+  "highlights": [
+    "Discernment",
+    "Diligence",
+    "Grounding Techniques",
+    "Output Formats"
+  ],
+  "groups": [
+    {
+      "titleVi": "Thẩm định & Nhận diện Lỗi",
+      "titleEn": "Discernment & Failure Patterns",
+      "items": [
+        {
+          "term": "Discernment",
+          "termVi": "Năng lực Thẩm định",
+          "summaryVi": "Đánh giá đầu ra một cách hệ thống về độ chính xác, tính đầy đủ và mức độ phù hợp trước khi đưa vào sử dụng.",
+          "lessonSlug": "02-01-discernment-evaluating-accuracy-completeness-and-fitness"
+        },
+        {
+          "term": "Three Evaluation References",
+          "termVi": "Ba chuẩn tham chiếu đánh giá",
+          "summaryVi": "Kiểm tra mọi đầu ra theo ba mốc cố định: yêu cầu đã đặt (Requirements), tài liệu nguồn (Source material) và chuẩn mực nghề nghiệp.",
+          "lessonSlug": "02-01-discernment-evaluating-accuracy-completeness-and-fitness"
+        },
+        {
+          "term": "Stakes Calibration",
+          "termVi": "Căn chỉnh độ sâu kiểm tra",
+          "summaryVi": "Điều chỉnh mức độ rà soát dựa trên rủi ro hậu quả và phân loại đầu ra theo 3 hướng: dùng được, cần sửa, hoặc người tự làm.",
+          "lessonSlug": "02-01-discernment-evaluating-accuracy-completeness-and-fitness"
+        },
+        {
+          "term": "Hallucinations",
+          "termVi": "Ảo giác",
+          "summaryVi": "Các khẳng định nghe hợp lý nhưng không có căn cứ, chi tiết bịa đặt cụ thể hoặc giọng điệu tự tin che giấu sự không chắc chắn.",
+          "lessonSlug": "03-01-hallucinations-inconsistencies-and-bias"
+        },
+        {
+          "term": "Inconsistencies & Bias",
+          "termVi": "Mâu thuẫn & Thiên lệch",
+          "summaryVi": "Mâu thuẫn nội tại giữa các đoạn trong cùng câu trả lời hoặc thiên lệch xác nhận (confirmation bias) theo cách đặt vấn đề.",
+          "lessonSlug": "03-01-hallucinations-inconsistencies-and-bias"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kiểm chứng & Neo nguồn",
+      "titleEn": "Fact-Checking & Grounding",
+      "items": [
+        {
+          "term": "Permit \"I don't know\"",
+          "termVi": "Cho phép thừa nhận không biết",
+          "summaryVi": "Chỉ dẫn rõ cho Claude được phép nói không biết và giới hạn chỉ dùng nguồn cung cấp để giảm bịa đặt ngay từ prompt.",
+          "lessonSlug": "04-01-fact-checking-and-grounding-techniques"
+        },
+        {
+          "term": "Quote First, Then Analyze",
+          "termVi": "Trích dẫn trước, phân tích sau",
+          "summaryVi": "Yêu cầu Claude trích dẫn nguyên văn từ nguồn và gắn trích dẫn kiểm chứng được trước khi đưa ra nhận định.",
+          "lessonSlug": "04-01-fact-checking-and-grounding-techniques"
+        },
+        {
+          "term": "Best-of-N Comparison",
+          "termVi": "So sánh Best-of-N",
+          "summaryVi": "Đối chiếu nhiều lượt sinh kết quả và kiểm chứng lại với các nguồn chính thống để phát hiện sai lệch.",
+          "lessonSlug": "04-01-fact-checking-and-grounding-techniques"
+        }
+      ]
+    },
+    {
+      "titleVi": "Mẫn cán & Định dạng Đầu ra",
+      "titleEn": "Diligence & Output Formats",
+      "items": [
+        {
+          "term": "Diligence",
+          "termVi": "Năng lực Mẫn cán",
+          "summaryVi": "Áp dụng ngưỡng rủi ro (mức độ nghiêm trọng, khả năng đảo ngược) để xác định các đầu ra bắt buộc con người phải rà soát trước khi phát hành.",
+          "lessonSlug": "05-01-diligence-when-human-review-is-non-negotiable"
+        },
+        {
+          "term": "Audience Editing Passes",
+          "termVi": "Biên tập cho đối tượng đọc",
+          "summaryVi": "Rà soát bản nháp qua 3 bước: độ rõ ràng (Clarity), giọng điệu (Tone) và trình bày (Formatting) trước khi bàn giao.",
+          "lessonSlug": "06-01-editing-and-adapting-output-for-your-audience"
+        },
+        {
+          "term": "Code-Executed Path",
+          "termVi": "Thực thi mã để xác minh số liệu",
+          "summaryVi": "Chọn định dạng Inline, Artifacts, Structured hay thực thi mã tùy mục đích; ưu tiên chạy mã khi cần số liệu tính toán tin cậy.",
+          "lessonSlug": "07-01-choosing-output-formats-inline-artifacts-structured-code-executed"
+        }
+      ]
+    }
+  ]
+}

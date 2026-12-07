@@ -22,6 +22,9 @@ const RoleDetailPage = lazyWithRetry(() =>
 const CoursePage = lazyWithRetry(() =>
   import('./pages/CoursePage').then((m) => ({ default: m.CoursePage }))
 );
+const CourseQuizPage = lazyWithRetry(() =>
+  import('./pages/CourseQuizPage').then((m) => ({ default: m.CourseQuizPage }))
+);
 const LessonPage = lazyWithRetry(() =>
   import('./pages/LessonPage').then((m) => ({ default: m.LessonPage }))
 );
@@ -33,6 +36,9 @@ const RoadmapsPage = lazyWithRetry(() =>
 );
 const UpdatesPage = lazyWithRetry(() =>
   import('./pages/UpdatesPage').then((m) => ({ default: m.UpdatesPage }))
+);
+const CheatSheetsPage = lazyWithRetry(() =>
+  import('./pages/CheatSheetsPage').then((m) => ({ default: m.CheatSheetsPage }))
 );
 
 export const App: React.FC = () => {
@@ -48,10 +54,12 @@ export const App: React.FC = () => {
               <Route path={ROUTES.ROADMAPS} element={<RoadmapsPage />} />
               <Route path={ROUTES.ROLE_PATTERN} element={<RoleDetailPage />} />
               <Route path={ROUTES.UPDATES} element={<UpdatesPage />} />
+              <Route path={ROUTES.CHEATSHEETS} element={<CheatSheetsPage />} />
               <Route path={ROUTES.DASHBOARD} element={<NotebookPage />} />
               <Route path={ROUTES.NOTEBOOK} element={<NotebookPage defaultTab="notes" />} />
               <Route path={ROUTES.ACCOUNT} element={<AccountPage />} />
               <Route path={ROUTES.COURSE_PATTERN} element={<CoursePage />} />
+              <Route path={ROUTES.COURSE_QUIZ_PATTERN} element={<CourseQuizPage />} />
               <Route path={ROUTES.LESSON_PATTERN} element={<LessonPage />} />
               <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
             </Route>

@@ -391,9 +391,15 @@
           "markdown_en": "**\n\n# Course quiz\n\n    10 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/certificate-quiz"
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-jdsg5ee7.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-gr4qqmzq.png"
+  }
 }

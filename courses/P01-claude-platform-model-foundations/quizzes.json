@@ -1,0 +1,174 @@
+{
+  "courseSlug": "claude-platform-model-foundations",
+  "academyCourseUrl": "https://anthropic-partners.skilljar.com/claude-platform-model-foundations",
+  "fetchedAt": "2026-12-07T01:23:59.504Z",
+  "lessons": {
+    "08-01-module-1-quiz-platform-and-model-selection": {
+      "quizId": "p01-module-1-quiz",
+      "source": "partner",
+      "title": "Module 1 Quiz · Platform & Model Selection",
+      "titleVi": "Bài kiểm tra Module 1 · Lựa chọn Nền tảng & Model",
+      "academyUrl": "https://anthropic-partners.skilljar.com/claude-platform-model-foundations/486586/scorm/150nrjj19ybs6",
+      "passingPercentage": 80,
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "p01-m1-q1",
+          "text": "An operations analyst runs a weekly inventory reconciliation. Each week she uploads a new inventory file, compares it against a reorder threshold document that has not changed in a year, and produces a formatted exception report. Which configuration best fits this workflow?",
+          "textVi": "Một chuyên viên phân tích vận hành thực hiện đối soát tồn kho hàng tuần. Mỗi tuần cô ấy tải lên một tệp tồn kho mới, so sánh với tài liệu ngưỡng đặt hàng lại không thay đổi suốt một năm qua, và tạo báo cáo ngoại lệ đã định dạng. Cấu hình nào phù hợp nhất với quy trình làm việc (workflow) này?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "p01-q1-a",
+              "text": "A new Chat conversation each week, with the threshold document and inventory file pasted in",
+              "textVi": "Một cuộc hội thoại Chat mới mỗi tuần, dán trực tiếp tài liệu ngưỡng và tệp tồn kho vào"
+            },
+            {
+              "id": "p01-q1-b",
+              "text": "A Project with the threshold document in the knowledge base, standing instructions for the exception format, and Code Execution for the comparison calculations",
+              "textVi": "Một Project với tài liệu ngưỡng trong cơ sở tri thức (knowledge base), hướng dẫn cố định cho định dạng báo cáo ngoại lệ, và Code Execution để thực hiện các phép tính so sánh"
+            },
+            {
+              "id": "p01-q1-c",
+              "text": "Research with the inventory file uploaded each week",
+              "textVi": "Sử dụng Research kèm tệp tồn kho được tải lên mỗi tuần"
+            },
+            {
+              "id": "p01-q1-d",
+              "text": "Artifacts saved from each week's session as the primary continuity mechanism",
+              "textVi": "Lưu Artifacts từ phiên làm việc mỗi tuần làm cơ chế duy trì ngữ cảnh chính"
+            }
+          ],
+          "correctOptionId": "p01-q1-b",
+          "explanationEn": "A Project fits a recurring task with a stable reference document in its knowledge base, standing instructions (or a Skill) enforce a consistent output format, and Code Execution ensures accurate numeric comparisons.",
+          "explanationVi": "Project phù hợp cho tác vụ lặp lại với tài liệu tham chiếu ổn định trong cơ sở tri thức, hướng dẫn cố định (hoặc Skill) đảm bảo định dạng đầu ra nhất quán, và Code Execution giúp so sánh số liệu chính xác."
+        },
+        {
+          "id": "p01-m1-q2",
+          "text": "A financial planner asks Claude to calculate compound interest on a portfolio scenario with five input variables. Which approach produces the most trustworthy result?",
+          "textVi": "Một chuyên viên hoạch định tài chính yêu cầu Claude tính lãi kép cho một kịch bản danh mục đầu tư với năm biến đầu vào. Cách tiếp cận nào tạo ra kết quả đáng tin cậy nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "p01-q2-a",
+              "text": "Asking Claude to calculate it in a Chat conversation and reviewing the answer manually",
+              "textVi": "Yêu cầu Claude tính toán trong một cuộc hội thoại Chat và tự kiểm tra lại kết quả thủ công"
+            },
+            {
+              "id": "p01-q2-b",
+              "text": "Uploading the variables to a Project and asking Claude to estimate the figure",
+              "textVi": "Tải các biến lên một Project và yêu cầu Claude ước tính con số"
+            },
+            {
+              "id": "p01-q2-c",
+              "text": "Using Code Execution to run the calculation and return a verified result",
+              "textVi": "Sử dụng Code Execution để chạy phép tính và trả về kết quả đã được xác minh"
+            },
+            {
+              "id": "p01-q2-d",
+              "text": "Using Research to find comparable portfolio scenarios from public sources",
+              "textVi": "Sử dụng Research để tìm các kịch bản danh mục đầu tư tương tự từ nguồn công khai"
+            }
+          ],
+          "correctOptionId": "p01-q2-c",
+          "explanationEn": "Code Execution runs actual code to produce a verified computational result, whereas prose generation only produces a plausible estimate that may contain arithmetic errors.",
+          "explanationVi": "Code Execution chạy mã thực tế để tạo ra kết quả tính toán đã được xác minh, trong khi sinh văn bản thông thường chỉ đưa ra ước tính có vẻ hợp lý nhưng dễ sai sót số học."
+        },
+        {
+          "id": "p01-m1-q3",
+          "text": "A legal team needs to review 500 standard vendor agreements and classify each as low, medium, or high risk based on a clear, well-defined rubric. The classification criteria are unambiguous and the task will run to completion in one session. Which model is most appropriate?",
+          "textVi": "Một đội ngũ pháp chế cần rà soát 500 hợp đồng nhà cung cấp tiêu chuẩn và phân loại từng hợp đồng theo mức độ rủi ro thấp, trung bình hoặc cao dựa trên một bộ tiêu chí (rubric) rõ ràng, được định nghĩa chặt chẽ. Tiêu chí phân loại không mơ hồ và tác vụ sẽ chạy hoàn tất trong một phiên. Model nào phù hợp nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "p01-q3-a",
+              "text": "Opus, for highest accuracy on legal content",
+              "textVi": "Opus, để đạt độ chính xác cao nhất đối với nội dung pháp lý"
+            },
+            {
+              "id": "p01-q3-b",
+              "text": "Sonnet, for balanced performance across all professional tasks",
+              "textVi": "Sonnet, để cân bằng hiệu năng trên mọi tác vụ chuyên môn"
+            },
+            {
+              "id": "p01-q3-c",
+              "text": "Haiku, for fast and efficient structured classification at volume",
+              "textVi": "Haiku, để phân loại có cấu trúc nhanh chóng và hiệu quả với khối lượng lớn"
+            },
+            {
+              "id": "p01-q3-d",
+              "text": "The default model, since model selection is not adjustable for this task type",
+              "textVi": "Model mặc định, vì không thể điều chỉnh lựa chọn model cho loại tác vụ này"
+            }
+          ],
+          "correctOptionId": "p01-q3-c",
+          "explanationEn": "Structured classification at high volume using an unambiguous rubric is Haiku's ideal use case; Opus is reserved for tasks requiring nuanced judgment.",
+          "explanationVi": "Phân loại có cấu trúc ở khối lượng lớn với bộ tiêu chí rõ ràng là thế mạnh của Haiku; Opus chỉ cần thiết khi việc phân loại đòi hỏi suy luận sắc thái phức tạp."
+        },
+        {
+          "id": "p01-m1-q4",
+          "text": "A consultant has been working in a single Claude session for two hours on a complex analysis. In the last 30 minutes, responses have stopped reflecting the analytical framework she defined at the start of the session. What is the most appropriate response?",
+          "textVi": "Một chuyên viên tư vấn đã làm việc trong một phiên Claude duy nhất suốt hai giờ cho một phân tích phức tạp. Trong 30 phút gần đây, các câu trả lời không còn phản ánh khung phân tích mà cô ấy đã xác định ở đầu phiên. Phản ứng phù hợp nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "p01-q4-a",
+              "text": "Increase the model tier to Opus to restore output quality",
+              "textVi": "Nâng cấp tầng model lên Opus để khôi phục chất lượng đầu ra"
+            },
+            {
+              "id": "p01-q4-b",
+              "text": "Repeat the analytical framework in the current conversation to restore the context",
+              "textVi": "Lặp lại khung phân tích trong cuộc hội thoại hiện tại để khôi phục ngữ cảnh"
+            },
+            {
+              "id": "p01-q4-c",
+              "text": "Start a new conversation, paste a summary of decisions and progress, and continue from there",
+              "textVi": "Bắt đầu cuộc hội thoại mới, dán bản tóm tắt các quyết định và tiến độ, rồi tiếp tục từ đó"
+            },
+            {
+              "id": "p01-q4-d",
+              "text": "Enable Research to give Claude access to additional external context",
+              "textVi": "Bật Research để Claude truy cập thêm ngữ cảnh bên ngoài"
+            }
+          ],
+          "correctOptionId": "p01-q4-c",
+          "explanationEn": "The long session has hit context degradation. Starting a fresh conversation with a concise summary resets the context cleanly, whereas repeating instructions extends a degraded session and upgrading to Opus does not fix context exhaustion.",
+          "explanationVi": "Phiên làm việc dài đã gặp tình trạng suy giảm ngữ cảnh. Bắt đầu cuộc hội thoại mới kèm bản tóm tắt súc tích giúp làm sạch ngữ cảnh, trong khi lặp lại hướng dẫn chỉ kéo dài phiên đã suy giảm và nâng lên Opus không giải quyết được việc cạn kiệt ngữ cảnh."
+        },
+        {
+          "id": "p01-m1-q5",
+          "text": "A consultant works on two separate client accounts using Claude and wants to ensure that context from Client A sessions does not appear in Client B sessions. What is the correct configuration?",
+          "textVi": "Một chuyên viên tư vấn làm việc trên hai tài khoản khách hàng riêng biệt bằng Claude và muốn đảm bảo ngữ cảnh từ các phiên của Khách hàng A không xuất hiện trong các phiên của Khách hàng B. Cấu hình đúng là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "p01-q5-a",
+              "text": "Use Incognito mode for all sessions to prevent any Memory persistence",
+              "textVi": "Sử dụng Incognito mode cho mọi phiên để ngăn hoàn toàn việc lưu Memory"
+            },
+            {
+              "id": "p01-q5-b",
+              "text": "Clear Memory manually at the start of each session before switching clients",
+              "textVi": "Xóa Memory thủ công ở đầu mỗi phiên trước khi chuyển khách hàng"
+            },
+            {
+              "id": "p01-q5-c",
+              "text": "Set up separate Projects for each client account and use Project-scoped Memory",
+              "textVi": "Thiết lập các Project riêng biệt cho từng tài khoản khách hàng và sử dụng Memory giới hạn theo Project"
+            },
+            {
+              "id": "p01-q5-d",
+              "text": "Use a different model tier for each client to maintain separate contexts",
+              "textVi": "Sử dụng tầng model khác nhau cho từng khách hàng để duy trì ngữ cảnh tách biệt"
+            }
+          ],
+          "correctOptionId": "p01-q5-c",
+          "explanationEn": "Project-scoped Memory keeps Memory isolated per Project, so setting up separate Projects for each client cleanly prevents cross-client context bleed.",
+          "explanationVi": "Memory giới hạn theo Project giữ cho Memory tách biệt trên từng Project, vì vậy tạo Project riêng cho mỗi khách hàng sẽ ngăn chặn hoàn toàn việc lẫn ngữ cảnh giữa các khách hàng."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

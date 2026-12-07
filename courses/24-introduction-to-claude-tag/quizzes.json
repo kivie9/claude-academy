@@ -1,0 +1,329 @@
+{
+  "courseSlug": "introduction-to-claude-tag",
+  "academyCourseUrl": "https://academy.claude.com/courses/introduction-to-claude-tag",
+  "fetchedAt": "2026-12-07T01:23:59.197Z",
+  "lessons": {
+    "05-01-course-quiz": {
+      "quizId": "2jx5vsvskk8v",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/introduction-to-claude-tag/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 15,
+      "questions": [
+        {
+          "id": "7kjpaw3rs0z7",
+          "text": "You tag Claude in a channel and nothing happens: no reaction, no reply. What does that most likely mean?",
+          "textVi": "Bạn gắn thẻ (tag) Claude trong một kênh nhưng không có gì xảy ra: không reaction, không phản hồi. Điều này nhiều khả năng có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "o92pezjbhkdl",
+              "text": "Claude is still working; long tasks post nothing until they finish",
+              "textVi": "Claude vẫn đang xử lý; các tác vụ dài không đăng gì cho đến khi hoàn tất"
+            },
+            {
+              "id": "mn29x8fcele8",
+              "text": "Claude isn't added to this channel, or isn't turned on for it",
+              "textVi": "Claude chưa được thêm vào kênh này hoặc chưa được bật cho kênh đó"
+            },
+            {
+              "id": "e62y5uqyfzz5",
+              "text": "The channel is private, and Claude only replies in public channels",
+              "textVi": "Kênh này là kênh riêng tư, còn Claude chỉ trả lời trong kênh công khai"
+            },
+            {
+              "id": "acimre5974rx",
+              "text": "Your message needs to start with @Claude rather than mention it mid-sentence",
+              "textVi": "Tin nhắn của bạn cần bắt đầu bằng @Claude thay vì nhắc tên ở giữa câu"
+            }
+          ],
+          "correctOptionId": "mn29x8fcele8",
+          "explanationEn": "Lesson 1.1 notes that if you tag Claude in a channel and get no reply, Claude likely hasn't been added to or turned on for that channel yet.",
+          "explanationVi": "Bài 1.1 nêu rõ nếu bạn tag Claude trong kênh mà không thấy phản hồi, nhiều khả năng Claude chưa được thêm vào hoặc chưa được bật cho kênh đó."
+        },
+        {
+          "id": "yuflopjqmbe4",
+          "text": "You want a weekday morning brief built from the channels you follow, for you alone. Where do you set it up?",
+          "textVi": "Bạn muốn có bản tóm tắt sáng các ngày trong tuần tổng hợp từ những kênh bạn theo dõi, chỉ dành riêng cho bạn. Bạn thiết lập nó ở đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "jc7avuezqk9z",
+              "text": "In a DM with Claude",
+              "textVi": "Trong tin nhắn trực tiếp (DM) với Claude"
+            },
+            {
+              "id": "0tiahgl7di9e",
+              "text": "In a private channel, so what Claude learns stays with that channel",
+              "textVi": "Trong một kênh riêng tư để những gì Claude học được nằm lại ở kênh đó"
+            },
+            {
+              "id": "ydys8ion09qu",
+              "text": "In the busiest of those channels, and ask Claude to send the brief only to you",
+              "textVi": "Trong kênh sôi nổi nhất và yêu cầu Claude chỉ gửi bản tóm tắt cho riêng bạn"
+            },
+            {
+              "id": "pq7eedvzmniu",
+              "text": "In your own Claude app outside Slack, since a brief isn't channel work",
+              "textVi": "Trong ứng dụng Claude riêng bên ngoài Slack, vì bản tóm tắt không phải việc của kênh"
+            }
+          ],
+          "correctOptionId": "jc7avuezqk9z",
+          "explanationEn": "Lesson 1.2 walks through setting up a personal morning brief in a DM with Claude, which keeps the routine private to you alone.",
+          "explanationVi": "Bài 1.2 hướng dẫn thiết lập bản tóm tắt buổi sáng cá nhân trong DM với Claude để giữ quy trình và kết quả riêng tư cho một mình bạn."
+        },
+        {
+          "id": "s9msp44lzhd6",
+          "text": "You want to know which tools Claude can use from #support-escalations. What gives you the current answer?",
+          "textVi": "Bạn muốn biết Claude có thể dùng những công cụ nào từ kênh #support-escalations. Cách nào cho bạn câu trả lời chính xác hiện tại?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "23t2dqlpmypt",
+              "text": "The Connectors page in your own Claude account",
+              "textVi": "Trang Connectors trong tài khoản Claude cá nhân của bạn"
+            },
+            {
+              "id": "sth48407yg4z",
+              "text": "Asking Claude in a DM what it can access",
+              "textVi": "Hỏi Claude trong DM xem nó truy cập được gì"
+            },
+            {
+              "id": "dvjvqi96b1jh",
+              "text": "The list of apps installed in the Slack workspace",
+              "textVi": "Danh sách các ứng dụng đã cài trong Slack workspace"
+            },
+            {
+              "id": "gkb0ys1wp9ku",
+              "text": "Asking Claude in #support-escalations what it can access there",
+              "textVi": "Hỏi trực tiếp Claude trong #support-escalations xem nó có thể truy cập gì tại đó"
+            }
+          ],
+          "correctOptionId": "gkb0ys1wp9ku",
+          "explanationEn": "Lessons 1.3 and 1.5 recommend asking `@Claude what can you access from here?` directly inside the target channel to see the tools connected to that specific channel.",
+          "explanationVi": "Bài 1.3 và 1.5 khuyến nghị hỏi trực tiếp `@Claude what can you access from here?` ngay trong kênh đó để biết các công cụ được kết nối riêng cho kênh."
+        },
+        {
+          "id": "aasxh4lt3a4q",
+          "text": "Your support team posts customer feedback in its public channel, #support, and its four leads discuss that feedback in their private channel, #support-leads. The leads want Claude to write a first draft of this week's feedback summary, revise it among themselves, and then present it to the whole team at Friday's review. Where should they ask Claude for the draft, and why?",
+          "textVi": "Nhóm hỗ trợ đăng phản hồi khách hàng trong kênh công khai #support, còn bốn trưởng nhóm thảo luận về phản hồi đó trong kênh riêng tư #support-leads. Các trưởng nhóm muốn Claude viết bản nháp đầu tiên cho bản tóm tắt tuần này, cùng nhau chỉnh sửa rồi trình bày cho cả nhóm vào buổi rà soát thứ Sáu. Họ nên yêu cầu Claude viết bản nháp ở đâu và tại sao?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "cgxbqptrdbtc",
+              "text": "In #support, so Claude can also draw on the leads' discussion in #support-leads",
+              "textVi": "Trong #support, để Claude có thể tham khảo cả thảo luận của các trưởng nhóm ở #support-leads"
+            },
+            {
+              "id": "svapyjmlve53",
+              "text": "In #support, so Claude keeps its draft from the rest of the team until Friday",
+              "textVi": "Trong #support, để Claude giữ bản nháp khỏi phần còn lại của nhóm cho đến thứ Sáu"
+            },
+            {
+              "id": "lwcvlxb2ue66",
+              "text": "In #support-leads, so Claude can draw on the leads' discussion and search #support too",
+              "textVi": "Trong #support-leads, để Claude có thể khai thác thảo luận của các trưởng nhóm và tìm kiếm thêm từ kênh công khai #support"
+            },
+            {
+              "id": "s3qd3pw33rdm",
+              "text": "In #support-leads, so the fixes the leads make there go into the workspace notes",
+              "textVi": "Trong #support-leads, để các chỉnh sửa của trưởng nhóm đi thẳng vào ghi chú toàn workspace"
+            }
+          ],
+          "correctOptionId": "lwcvlxb2ue66",
+          "explanationEn": "Lessons 1.3–1.5 explain that Claude cannot read private channels from a public channel, whereas from `#support-leads` it can use the private discussion and also search public `#support`.",
+          "explanationVi": "Bài 1.3–1.5 giải thích rằng Claude không thể đọc kênh riêng tư từ kênh công khai, nhưng khi ở trong `#support-leads` nó vừa đọc được thảo luận riêng vừa tìm kiếm được ở kênh công khai `#support`."
+        },
+        {
+          "id": "krv3eqzf14fl",
+          "text": "In the public channel #eng-ops, the team tells Claude to remember a decision for the channel. Where will Claude use that decision later?",
+          "textVi": "Trong kênh công khai #eng-ops, nhóm yêu cầu Claude ghi nhớ một quyết định cho kênh này. Sau này Claude sẽ áp dụng quyết định đó ở đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "4uxwxpdp3qyx",
+              "text": "In later threads in #eng-ops, and in no other channel",
+              "textVi": "Trong các luồng (thread) sau này tại #eng-ops, và không áp dụng ở kênh nào khác"
+            },
+            {
+              "id": "ue1ybjdewl9a",
+              "text": "In every channel of the workspace, public and private",
+              "textVi": "Trong mọi kênh của workspace, cả công khai lẫn riêng tư"
+            },
+            {
+              "id": "6sc2ickaj3et",
+              "text": "In every public channel, but not in private ones",
+              "textVi": "Trong mọi kênh công khai, nhưng không áp dụng ở kênh riêng tư"
+            },
+            {
+              "id": "lmi95cvldk3p",
+              "text": "Only in the thread where the team asked Claude to remember it",
+              "textVi": "Chỉ trong chính luồng nơi nhóm đã yêu cầu Claude ghi nhớ"
+            }
+          ],
+          "correctOptionId": "4uxwxpdp3qyx",
+          "explanationEn": "Lesson 2.1 states that channel notes (`@Claude remember for this channel: ...`) are scoped strictly to that channel and apply in later threads there, nowhere else.",
+          "explanationVi": "Bài 2.1 nêu rõ ghi chú của kênh (`@Claude remember for this channel: ...`) chỉ giới hạn trong kênh đó và được áp dụng cho các thread sau này tại đó."
+        },
+        {
+          "id": "cfu527tbhtfx",
+          "text": "Which of these belongs in the channel's instructions rather than its memory?",
+          "textVi": "Nội dung nào sau đây thuộc về hướng dẫn kênh (channel instructions) thay vì bộ nhớ (Memory) của kênh?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "v67osuow19su",
+              "text": "Acme's fiscal year starts in February",
+              "textVi": "Năm tài chính của Acme bắt đầu vào tháng Hai"
+            },
+            {
+              "id": "4d0u89ot1ekl",
+              "text": "Legal paused the Initech contract until the 20th",
+              "textVi": "Pháp chế đã tạm dừng hợp đồng Initech đến ngày 20"
+            },
+            {
+              "id": "305ur96kb2po",
+              "text": "Dana is out next week, so Sam is covering renewals and pricing questions until she is back",
+              "textVi": "Dana nghỉ tuần tới, nên Sam sẽ phụ trách gia hạn và câu hỏi về giá cho đến khi cô ấy quay lại"
+            },
+            {
+              "id": "00t3wk1ijsmg",
+              "text": "This channel prepares customer calls; scheduling questions go to #sales-ops",
+              "textVi": "Kênh này dùng để chuẩn bị các cuộc gọi khách hàng; câu hỏi về lịch hẹn chuyển sang #sales-ops"
+            }
+          ],
+          "correctOptionId": "00t3wk1ijsmg",
+          "explanationEn": "Lesson 2.1 explains that channel instructions hold enduring rules about what the channel is for and how to handle requests, whereas temporary or factual details belong in memory.",
+          "explanationVi": "Bài 2.1 giải thích rằng hướng dẫn kênh lưu các quy tắc lâu dài về mục đích kênh và cách xử lý yêu cầu, còn thông tin sự kiện hoặc tạm thời thuộc về bộ nhớ (Memory)."
+        },
+        {
+          "id": "46xo7npeo5b1",
+          "text": "You told Claude to remember a fact for the channel and it turns out to be wrong. You delete the message where you said it. What happens to what Claude saved?",
+          "textVi": "Bạn đã bảo Claude ghi nhớ một thông tin cho kênh nhưng hóa ra nó bị sai. Bạn xóa tin nhắn đó đi. Điều gì xảy ra với thông tin Claude đã lưu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "mw49tdufz88g",
+              "text": "It disappears, because memory is rebuilt from whatever messages remain in the channel",
+              "textVi": "Nó biến mất, vì bộ nhớ được tạo lại từ những tin nhắn còn lại trong kênh"
+            },
+            {
+              "id": "ndnh2y4txprm",
+              "text": "It is marked unverified until someone confirms it again",
+              "textVi": "Nó bị đánh dấu chưa xác minh cho đến khi có người xác nhận lại"
+            },
+            {
+              "id": "d149abs35dg1",
+              "text": "It stays until someone tells Claude to correct or forget it",
+              "textVi": "Nó vẫn tồn tại cho đến khi có người bảo Claude sửa lại hoặc quên nó đi"
+            },
+            {
+              "id": "whxsow25c9jy",
+              "text": "It fades once newer threads stop referring to it",
+              "textVi": "Nó tự mờ dần khi các thread mới hơn không còn nhắc đến"
+            }
+          ],
+          "correctOptionId": "d149abs35dg1",
+          "explanationEn": "Lesson 2.1 notes that saved memory persists independently of the original Slack message—someone must tell Claude to correct or forget the entry (or an Owner can delete it in admin settings).",
+          "explanationVi": "Bài 2.1 nêu rõ bộ nhớ đã lưu tồn tại độc lập với tin nhắn Slack ban đầu—cần yêu cầu Claude sửa hoặc quên mục đó (hoặc Owner xóa trong cài đặt quản trị)."
+        },
+        {
+          "id": "8kvkedca4eka",
+          "text": "#help-desk gets many questions the pinned docs already answer. Why does turning on proactive replies there get people answers sooner?",
+          "textVi": "Kênh #help-desk nhận được nhiều câu hỏi mà tài liệu đã ghim (pinned docs) đã có sẵn câu trả lời. Tại sao việc bật phản hồi chủ động (proactive replies) ở đó giúp mọi người nhận câu trả lời sớm hơn?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "7nbr0vu2fukj",
+              "text": "Proactive replies let Claude read the channel and pinned docs, which it can't see when it's only tagged",
+              "textVi": "Phản hồi chủ động cho phép Claude đọc kênh và tài liệu đã ghim, thứ mà nó không thấy nếu chỉ được tag"
+            },
+            {
+              "id": "lxc1ns5ujw2y",
+              "text": "With proactive replies on, Claude answers without checking the pinned docs, so it replies faster",
+              "textVi": "Khi bật phản hồi chủ động, Claude trả lời mà không cần kiểm tra tài liệu đã ghim nên nhanh hơn"
+            },
+            {
+              "id": "y1fnnlft50eb",
+              "text": "Claude already reads the channel and its docs, and weighs each new message to decide whether to reply",
+              "textVi": "Claude vốn đã đọc được kênh và tài liệu, và khi bật tính năng này nó sẽ cân nhắc từng tin nhắn mới để quyết định có tự trả lời hay không"
+            },
+            {
+              "id": "mtra6yfmtcpw",
+              "text": "Proactive replies tell Claude which questions are its job there, so it answers those right away",
+              "textVi": "Phản hồi chủ động tự động chỉ định cho Claude câu hỏi nào thuộc nhiệm vụ của nó để trả lời ngay"
+            }
+          ],
+          "correctOptionId": "y1fnnlft50eb",
+          "explanationEn": "Lesson 2.2 explains that with proactive replies enabled, Claude reads the channel and its docs and weighs each incoming message to decide whether to jump in without being tagged.",
+          "explanationVi": "Bài 2.2 giải thích rằng khi bật phản hồi chủ động, Claude đọc kênh cùng tài liệu liên quan và cân nhắc từng tin nhắn mới để quyết định có tự tham gia trả lời mà không cần được tag."
+        },
+        {
+          "id": "j7l2upzgc1f4",
+          "text": "Claude is partway through a task in a channel, and you can see it heading the wrong way. What do you do, and why?",
+          "textVi": "Claude đang làm dở một tác vụ trong kênh và bạn thấy nó đang đi sai hướng. Bạn nên làm gì và tại sao?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "qev936069g8p",
+              "text": "Reply in the task's thread, because Claude reads each reply there while it works, with no new tag",
+              "textVi": "Trả lời ngay trong thread của tác vụ đó, vì Claude đọc mọi phản hồi trong thread khi đang làm việc mà không cần tag lại"
+            },
+            {
+              "id": "3ebnq9ynfw0z",
+              "text": "Post a new message tagging Claude, because a new tag interrupts the running task so it restarts with the fix",
+              "textVi": "Đăng một tin nhắn mới tag Claude, vì tag mới sẽ ngắt tác vụ đang chạy để khởi động lại với phần sửa lỗi"
+            },
+            {
+              "id": "2tiv0mv9rcph",
+              "text": "Edit your original request, because Claude sees the edit and updates the plan it is working from",
+              "textVi": "Chỉnh sửa yêu cầu gốc của bạn, vì Claude thấy thay đổi và cập nhật kế hoạch đang chạy"
+            },
+            {
+              "id": "wo0f5zeild79",
+              "text": "Reply in the task's thread and tag Claude, because Claude doesn't read replies there unless they tag it",
+              "textVi": "Trả lời trong thread của tác vụ và tag Claude, vì Claude không đọc phản hồi ở đó trừ khi được tag"
+            }
+          ],
+          "correctOptionId": "qev936069g8p",
+          "explanationEn": "Lesson 1.1 explicitly states that you can reply in the task's thread to add context or change course—Claude reads every reply in that thread while it works, with no new tag required.",
+          "explanationVi": "Bài 1.1 nêu rõ bạn có thể trả lời ngay trong thread của tác vụ để bổ sung ngữ cảnh hoặc đổi hướng—Claude đọc mọi phản hồi trong thread khi đang chạy mà không cần tag lại."
+        },
+        {
+          "id": "5rn9bmv2w94r",
+          "text": "You want Claude to own keeping a launch unblocked. Which message sets that up best?",
+          "textVi": "Bạn muốn Claude chịu trách nhiệm giữ cho đợt ra mắt (launch) không bị tắc nghẽn. Tin nhắn nào thiết lập điều đó tốt nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "0z778bzzu90v",
+              "text": "Each morning, tell me what looks overdue and wait for me to decide what to do about each one",
+              "textVi": "Mỗi sáng, báo cho tôi những mục có vẻ quá hạn và chờ tôi quyết định xử lý từng mục"
+            },
+            {
+              "id": "wl4jtaxrr9ty",
+              "text": "Own the launch end to end and use your judgment; no need to check in before it ships",
+              "textVi": "Chịu trách nhiệm toàn bộ đợt ra mắt từ đầu đến cuối và tự phán đoán; không cần hỏi lại trước khi phát hành"
+            },
+            {
+              "id": "enpfv5yedzo3",
+              "text": "You own keeping the launch unblocked: watch the tracker, chase what's missing, and bring me scope or timeline decisions",
+              "textVi": "Bạn phụ trách giữ cho đợt ra mắt thông suốt: theo dõi tracker, đôn đốc những phần còn thiếu và báo lại tôi các quyết định về phạm vi hoặc tiến độ"
+            },
+            {
+              "id": "5d1k1w8pigui",
+              "text": "Post a launch status update here every two hours so nothing gets missed",
+              "textVi": "Đăng cập nhật trạng thái ra mắt tại đây mỗi hai giờ để không bỏ sót điều gì"
+            }
+          ],
+          "correctOptionId": "enpfv5yedzo3",
+          "explanationEn": "Lessons 3.1 and 4.1 teach that effective delegation tells Claude both what outcome it owns (watching the tracker, chasing missing info) and which decisions (scope or timeline) come back to a human.",
+          "explanationVi": "Bài 3.1 và 4.1 hướng dẫn rằng ủy quyền hiệu quả cần nêu rõ đầu việc Claude sở hữu (theo dõi tracker, thu thập thông tin thiếu) và những quyết định nào (phạm vi, tiến độ) cần đưa về cho con người."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

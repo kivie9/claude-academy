@@ -1,0 +1,59 @@
+{
+  "summaryVi": "Nền tảng tư vấn Claude Code cho khách hàng: hiểu bản chất agent chạy trong codebase, cách chọn giữa Haiku, Sonnet và Opus, và cách ánh xạ 7 lộ trình triển khai với hạ tầng đám mây và yêu cầu quản trị.",
+  "highlights": [
+    "Claude Code CLI",
+    "Haiku / Sonnet / Opus",
+    "Effort Tuning",
+    "7 Deployment Paths"
+  ],
+  "groups": [
+    {
+      "titleVi": "Bản chất Claude Code & Lựa chọn Model",
+      "titleEn": "Claude Code & Model Selection",
+      "items": [
+        {
+          "term": "Agentic CLI in the Codebase",
+          "termVi": "Agent dòng lệnh trong codebase",
+          "summaryVi": "Claude Code lấy CLI làm lõi, làm việc trực tiếp trong repository qua vòng lặp agentic (đọc file, lập kế hoạch, thực thi lệnh và kiểm tra cùng lập trình viên).",
+          "lessonSlug": "01-01-what-claude-code-is-and-how-it-behaves-in-a-codebase"
+        },
+        {
+          "term": "Haiku / Sonnet / Opus",
+          "termVi": "Gia đình model Claude",
+          "summaryVi": "Bắt đầu với Sonnet cho hầu hết công việc sản xuất, chuyển sang Opus cho suy luận chuyên sâu kéo dài và dùng Haiku khi ưu tiên tốc độ và chi phí.",
+          "lessonSlug": "01-02-claude-family-model-selection-and-tradeoffs"
+        },
+        {
+          "term": "Effort Tuning",
+          "termVi": "Điều chỉnh mức độ suy luận",
+          "summaryVi": "Thay đổi mức effort (như high hoặc xhigh) là đòn bẩy tối ưu hiệu năng rẻ hơn trước khi quyết định nâng cấp lên model đắt hơn.",
+          "lessonSlug": "01-02-claude-family-model-selection-and-tradeoffs"
+        }
+      ]
+    },
+    {
+      "titleVi": "Lộ trình Triển khai Nền tảng",
+      "titleEn": "Platform Deployment Paths",
+      "items": [
+        {
+          "term": "Seven Deployment Paths",
+          "termVi": "Bảy lộ trình triển khai",
+          "summaryVi": "Gồm Claude.ai Teams, Claude.ai Enterprise, Amazon Bedrock, Google Cloud Vertex AI, Microsoft Azure AI Foundry, Anthropic API và Anthropic Console.",
+          "lessonSlug": "01-03-platform-options-at-a-glance-enterprise-api-deployment-paths"
+        },
+        {
+          "term": "Claude.ai Enterprise Controls",
+          "termVi": "Tầng kiểm soát Enterprise",
+          "summaryVi": "Enterprise không chỉ là nhiều seat hơn mà là tầng quản trị và kiểm soát bảo mật; cần lưu ý loại seat phù hợp khi dùng theo mức tiêu thụ (usage-based).",
+          "lessonSlug": "01-03-platform-options-at-a-glance-enterprise-api-deployment-paths"
+        },
+        {
+          "term": "Cloud-Native Routing",
+          "termVi": "Định tuyến qua đám mây khách hàng",
+          "summaryVi": "Định tuyến qua Bedrock, Vertex AI hoặc Azure AI Foundry khi khách hàng có cam kết chi tiêu đám mây sẵn có hoặc yêu cầu lưu trú dữ liệu theo vùng.",
+          "lessonSlug": "01-03-platform-options-at-a-glance-enterprise-api-deployment-paths"
+        }
+      ]
+    }
+  ]
+}

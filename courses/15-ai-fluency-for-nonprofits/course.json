@@ -42,7 +42,7 @@
       "folder": "sections/01-introduction-and-ai-fluency-framework",
       "title": "Introduction and AI Fluency framework",
       "title_vi": "",
-      "summary": "",
+      "summary": "Define AI Fluency and learn the four interconnected competencies—Delegation, Description, Discernment, and Diligence—that form the foundation of this course.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -120,7 +120,7 @@
       "folder": "sections/02-the-description-discernment-loop",
       "title": "The Description-Discernment loop",
       "title_vi": "",
-      "summary": "",
+      "summary": "Practice crafting context-rich prompts and critically evaluating AI outputs through research and writing examples.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -214,7 +214,7 @@
       "folder": "sections/03-the-delegation-diligence-loop",
       "title": "The Delegation-Diligence loop",
       "title_vi": "",
-      "summary": "",
+      "summary": "Make thoughtful decisions about what tasks to delegate to AI while taking responsibility for high-stakes considerations like data privacy and analytical accuracy.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -437,7 +437,119 @@
           "markdown_en": "**\n\n# AI Fluency for Nonprofits - Course Quiz\n\n    13 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/course-quiz"
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-obzp5frx.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-jwu1vbjk.png"
+  },
+  "inside_course": [
+    {
+      "title": "Introduction and AI Fluency framework",
+      "section_index": 1,
+      "lesson_count_label": "2 lessons",
+      "description": "Define AI Fluency and learn the four interconnected competencies—Delegation, Description, Discernment, and Diligence—that form the foundation of this course.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/93ea2704d7fb2d7ff49e81f38c52f3afdb238718509e0738faf524825ae928f6.webp",
+          "alt": "The 4D Framework title beside a person speaking on video, with labels Delegation, Description, Discernment and Diligence.",
+          "width": 923,
+          "height": 519
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/b605a802e16dbc2b562fbaf858e9b80320afaba8cc18161813b26c262ec036df.webp",
+          "alt": "Nonprofit AI use as mission centered, purposeful use and impact for your communities, beside a person speaking on video.",
+          "width": 921,
+          "height": 516
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/7d803a8ff580204b78ac890e045a5780af1e502bfb72fd24affe2003c5212792.webp",
+          "alt": "The three kinds of Description, Product for what you want, Process for the AI's approach, and Performance for its behavior.",
+          "width": 921,
+          "height": 515
+        }
+      ]
+    },
+    {
+      "title": "The Description-Discernment loop",
+      "section_index": 2,
+      "lesson_count_label": "2 lessons",
+      "description": "Practice crafting context-rich prompts and critically evaluating AI outputs through research and writing examples.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/a348914c8538a3d84b86a7aa1cedd11ebea79f9bc5c89052a99309f065481d4b.webp",
+          "alt": "Moss and Momentum, expanding from Portland to Seattle, works with AI to report on Seattle housing for low income individuals.",
+          "width": 922,
+          "height": 513
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/a183b3c96a00b47e98f76c60e1a7a676397e02ded819c7de12ffd4e9495d8ab4.webp",
+          "alt": "Claude research report on Seattle transitional housing policy, marked complete from 533 sources, with inline citations.",
+          "width": 921,
+          "height": 516
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/fa3ecfc1d217fbad86f0bf6e8832463e852516d9067daa363a0a3a5dfb0fcdea.webp",
+          "alt": "Four strategies such as uploading past successful proposals and being specific in revisions, with a person speaking on video.",
+          "width": 917,
+          "height": 514
+        }
+      ]
+    },
+    {
+      "title": "The Delegation-Diligence loop",
+      "section_index": 3,
+      "lesson_count_label": "2 lessons",
+      "description": "Make thoughtful decisions about what tasks to delegate to AI while taking responsibility for high-stakes considerations like data privacy and analytical accuracy.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/220b7715a859513fd169a458ca2688182848ddf496495148e3cd81f8e6b44708.webp",
+          "alt": "Loop diagram with arrows both ways between boxes Delegation and Diligence, beside a person speaking on video.",
+          "width": 917,
+          "height": 515
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/5b6e21df488d357883805d5d2715576feef1c5fc735d69a21406cb20cdfbaae6.webp",
+          "alt": "Privacy Information slide pointing to privacy.claude.com and trust.anthropic.com, beside a person speaking on video.",
+          "width": 921,
+          "height": 516
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/9de2ebcf1ffac4105007037640d7a117ab8109ee9ba849c8479fa9e86a28f2fc.webp",
+          "alt": "Claude says the data has no enrollment date column so it infers timing from attendance patterns, beside a six-chart report.",
+          "width": 922,
+          "height": 515
+        }
+      ]
+    },
+    {
+      "title": "Putting it all together",
+      "section_index": 4,
+      "lesson_count_label": "2 lessons",
+      "description": "Apply all four dimensions of the 4D Framework to automate workflows and integrate AI thoughtfully into your organization.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/647aa4270aca57c7a854aab57a6ad7d3a1a336eaac18c1939deb133faf2c57f5.webp",
+          "alt": "AI can handle receipt requests and event detail and process questions, while humans handle ticket transfers and complaints.",
+          "width": 924,
+          "height": 517
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/5638929630aaa22b5bd03818ed13015240a68787362655910255f43eeb11afe7.webp",
+          "alt": "Creation Diligence sorts emails for AI or humans, Deployment avoids automating everything, Transparency keeps relationships.",
+          "width": 921,
+          "height": 517
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/aac73bac86c5992027d8ec328ddc9e3c5ac4adcdc0868ca653aa54aa11d7eb86.webp",
+          "alt": "Organizational AI policy with quality and oversight, transparency and values alignment, beside a person speaking on video.",
+          "width": 920,
+          "height": 516
         }
       ]
     }

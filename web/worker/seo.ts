@@ -3,7 +3,7 @@ import type { Env } from './env';
 const SITE_NAME = 'Claude Academy';
 const DEFAULT_TITLE = 'Claude Academy · Học & Dịch Song ngữ EN / VI';
 const DEFAULT_DESCRIPTION =
-  'Nền tảng tự học song ngữ Anh - Việt trọn bộ 29 khóa học và 530 bài giảng từ Anthropic / Claude Academy.';
+  'Nền tảng tự học song ngữ Anh - Việt trọn bộ 80 khóa học và 995 bài giảng từ Anthropic / Claude Academy & Partner Academy.';
 const META_DESC_MAX = 160;
 const OG_IMAGE_PATH = '/og-image.png';
 const COURSE_PREFIX = '/course/';
@@ -23,6 +23,14 @@ interface PageMeta {
 }
 
 const STATIC_ROUTE_META: Readonly<Record<string, PageMeta>> = Object.freeze({
+  '/certifications': {
+    title: `Chứng chỉ & Huy hiệu · ${SITE_NAME}`,
+    description:
+      'Lộ trình ôn thi 5 Chứng chỉ chính thức (Associate, Developer, Architect) và Huy hiệu Claude Code Partner Badge từ Anthropic.',
+    canonicalPath: '/certifications',
+    ogType: 'website',
+    noindex: false,
+  },
   '/roadmaps': {
     title: `Lộ trình học · ${SITE_NAME}`,
     description:
@@ -36,6 +44,14 @@ const STATIC_ROUTE_META: Readonly<Record<string, PageMeta>> = Object.freeze({
     description:
       'Tổng hợp breaking changes về model mặc định và phiên bản SDK mới so với bài giảng gốc của Claude Academy.',
     canonicalPath: '/updates',
+    ogType: 'website',
+    noindex: false,
+  },
+  '/cheatsheets': {
+    title: `Thư viện Cheat Sheet · ${SITE_NAME}`,
+    description:
+      'Tra cứu nhanh từ khóa, khái niệm cốt lõi và lệnh quan trọng của trọn bộ 80 khóa học Claude Academy song ngữ EN / VI.',
+    canonicalPath: '/cheatsheets',
     ogType: 'website',
     noindex: false,
   },

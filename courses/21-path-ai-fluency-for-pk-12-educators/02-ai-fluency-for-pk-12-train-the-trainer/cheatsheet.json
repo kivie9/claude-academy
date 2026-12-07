@@ -1,0 +1,71 @@
+{
+  "summaryVi": "Khóa học hợp tác giữa Anthropic và AFT trang bị cho giáo viên pK–12 bộ tài liệu workshop hoàn chỉnh để chủ trì đào tạo năng lực AI Fluency cho đồng nghiệp.",
+  "highlights": [
+    "Train the Trainer",
+    "Bộ công cụ Workshop",
+    "Khung 4D",
+    "An toàn dữ liệu học sinh"
+  ],
+  "groups": [
+    {
+      "titleVi": "Bộ công cụ Đào tạo Giảng viên",
+      "titleEn": "Train the Trainer Kit",
+      "items": [
+        {
+          "term": "Train the trainer kit",
+          "termVi": "Bộ tài liệu đào tạo giảng viên",
+          "summaryVi": "Bộ tài nguyên sẵn sàng triển khai gồm slide, hướng dẫn điều phối và sổ tay học viên để tổ chức workshop AI Fluency.",
+          "lessonSlug": "01-01-introduction-from-learner-to-trainer"
+        },
+        {
+          "term": "The deck",
+          "termVi": "Slide bài giảng",
+          "summaryVi": "Bộ slide trình chiếu từng bước toàn bộ buổi tập huấn, được thiết kế để chiếu trực tiếp cho giáo viên.",
+          "lessonSlug": "02-01-how-to-use-the-kit"
+        },
+        {
+          "term": "The facilitator guide",
+          "termVi": "Hướng dẫn điều phối viên",
+          "summaryVi": "Tài liệu chứa các ý chính, ghi chú người nói và cách tổ chức hoạt động cho từng slide giúp giảng viên tự tin dẫn dắt.",
+          "lessonSlug": "02-01-how-to-use-the-kit"
+        },
+        {
+          "term": "The learner workbook",
+          "termVi": "Sổ tay người học",
+          "summaryVi": "Tài liệu thực hành (HTML điền trực tiếp hoặc PDF in được) dành cho học viên làm bài tập Khung 4D trong workshop.",
+          "lessonSlug": "02-03-learner-workbook"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thực hành & Nguyên tắc An toàn",
+      "titleEn": "Facilitation & Guardrails",
+      "items": [
+        {
+          "term": "The 4D Framework",
+          "termVi": "Khung 4D",
+          "summaryVi": "Nền tảng cốt lõi gồm Delegation, Description, Discernment và Diligence làm trục xuyên suốt các hoạt động tập huấn.",
+          "lessonSlug": "01-01-introduction-from-learner-to-trainer"
+        },
+        {
+          "term": "Role, Task, Context, Format, Constraint",
+          "termVi": "5 yếu tố mô tả yêu cầu",
+          "summaryVi": "Khung cấu trúc giúp giáo viên tham gia workshop viết prompt rõ ràng (Vai trò, Nhiệm vụ, Bối cảnh, Định dạng, Ràng buộc).",
+          "lessonSlug": "02-03-learner-workbook"
+        },
+        {
+          "term": "Delegation matrix",
+          "termVi": "Ma trận ủy quyền",
+          "summaryVi": "Hoạt động trong sổ tay giúp giáo viên phân loại tác vụ nào nên giao AI và tác vụ nào cần giữ quyền kiểm soát.",
+          "lessonSlug": "02-03-learner-workbook"
+        },
+        {
+          "term": "Student privacy guardrail",
+          "termVi": "Nguyên tắc bảo vệ dữ liệu học sinh",
+          "summaryVi": "Quy tắc bắt buộc sử dụng công cụ được học khu phê duyệt và tuyệt đối không nhập thông tin định danh học sinh.",
+          "lessonSlug": "02-03-learner-workbook"
+        }
+      ]
+    }
+  ]
+}

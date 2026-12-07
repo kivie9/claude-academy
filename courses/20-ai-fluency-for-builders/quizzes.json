@@ -1,0 +1,267 @@
+{
+  "courseSlug": "ai-fluency-for-builders",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-builders",
+  "fetchedAt": "2026-12-07T01:23:58.429Z",
+  "lessons": {
+    "06-02-course-quiz": {
+      "quizId": "20x08j1gm8nwk",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-builders/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 6,
+      "questions": [
+        {
+          "id": "2lyttcybohpwf",
+          "text": "What does AI Fluency mean?",
+          "textVi": "AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "msz8u5zknv70",
+              "text": "The ability to build AI systems from scratch",
+              "textVi": "Khả năng tự xây dựng hệ thống AI từ đầu"
+            },
+            {
+              "id": "2i0tu3a1u7wg0",
+              "text": "The ability to automate every development task",
+              "textVi": "Khả năng tự động hóa mọi tác vụ phát triển phần mềm"
+            },
+            {
+              "id": "24bevjqlj5h",
+              "text": "The ability to use every AI tool available",
+              "textVi": "Khả năng sử dụng mọi công cụ AI hiện có"
+            },
+            {
+              "id": "3bmzydvrvaaux",
+              "text": "The ability to use AI in ways that are efficient, effective, ethical, and safe",
+              "textVi": "Khả năng sử dụng AI một cách năng suất, hiệu quả, có đạo đức và an toàn"
+            }
+          ],
+          "correctOptionId": "3bmzydvrvaaux",
+          "explanationEn": "AI Fluency is the ability to collaborate with AI in ways that are efficient, effective, ethical, and safe.",
+          "explanationVi": "AI Fluency là khả năng cộng tác với AI một cách năng suất, hiệu quả, có đạo đức và an toàn."
+        },
+        {
+          "id": "3eo0s02oeqtgf",
+          "text": "What are the four competencies in the 4D Framework?",
+          "textVi": "Bốn năng lực trong Khung 4D là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3v0haxtc0y43u",
+              "text": "Data, Design, Delivery, Documentation",
+              "textVi": "Data, Design, Delivery, Documentation"
+            },
+            {
+              "id": "1ttccqyylril8",
+              "text": "Define, Draft, Deploy, Debug",
+              "textVi": "Define, Draft, Deploy, Debug"
+            },
+            {
+              "id": "2b389n74sdxv2",
+              "text": "Delegation, Description, Discernment, Diligence",
+              "textVi": "Delegation, Description, Discernment, Diligence"
+            },
+            {
+              "id": "291q1mg9r1nv1",
+              "text": "Discovery, Development, Deployment, Debugging",
+              "textVi": "Discovery, Development, Deployment, Debugging"
+            }
+          ],
+          "correctOptionId": "2b389n74sdxv2",
+          "explanationEn": "The four competencies in the 4D Framework are Delegation, Description, Discernment, and Diligence.",
+          "explanationVi": "Bốn năng lực trong Khung 4D gồm Delegation, Description, Discernment và Diligence."
+        },
+        {
+          "id": "1tx3i9m66g8kz",
+          "text": "According to the Builder’s Toolkit, where is AI weakest?",
+          "textVi": "Theo Bộ công cụ của người xây dựng (Builder’s Toolkit), AI yếu nhất ở khâu nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "34gqnkhwq8r6k",
+              "text": "Documentation and scaffolding",
+              "textVi": "Viết tài liệu và tạo khung mã nguồn (scaffolding)"
+            },
+            {
+              "id": "3vjbib9wyb7lr",
+              "text": "Empathy, Judgment, and Shipping",
+              "textVi": "Thấu cảm (Empathy), Phán đoán (Judgment) và Phát hành (Shipping)"
+            },
+            {
+              "id": "1zw50f62jfa91",
+              "text": "Code generation and testing",
+              "textVi": "Sinh mã và kiểm thử"
+            },
+            {
+              "id": "147vefmis5y09",
+              "text": "Architecture and implementation",
+              "textVi": "Kiến trúc và triển khai chi tiết"
+            }
+          ],
+          "correctOptionId": "3vjbib9wyb7lr",
+          "explanationEn": "AI is strongest in the middle of the Builder's Toolkit (design, architecture, implementation) and weakest at Empathy, Judgment, and Shipping—which must stay in human hands.",
+          "explanationVi": "AI mạnh nhất ở phần giữa của Builder's Toolkit (thiết kế, kiến trúc, triển khai) và yếu nhất ở Empathy (Thấu cảm), Judgment (Phán đoán) và Shipping (Phát hành)."
+        },
+        {
+          "id": "ndmjhxdmrqk0",
+          "text": "Which of the following is safe to delegate to AI?",
+          "textVi": "Công việc nào sau đây an toàn để ủy quyền (delegate) cho AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "328asfqy6bn58",
+              "text": "Deciding whether a feature should ship",
+              "textVi": "Quyết định xem một tính năng có nên được phát hành hay không"
+            },
+            {
+              "id": "14tqq9t9v38v6",
+              "text": "Generating a first draft of implementation code",
+              "textVi": "Tạo bản nháp đầu tiên của mã triển khai"
+            },
+            {
+              "id": "3jor1kbsa897",
+              "text": "Determining what the user actually needs",
+              "textVi": "Xác định điều người dùng thực sự cần"
+            },
+            {
+              "id": "34ibfub7m9y1j",
+              "text": "Deciding whether the product solves the right problem",
+              "textVi": "Quyết định xem sản phẩm có giải quyết đúng vấn đề hay không"
+            }
+          ],
+          "correctOptionId": "14tqq9t9v38v6",
+          "explanationEn": "Delegating implementation—like generating a first draft of code—is safe when guided by clear specs and tests, whereas user empathy and shipping judgment should not be delegated.",
+          "explanationVi": "Việc ủy quyền triển khai như tạo bản nháp mã nguồn đầu tiên là an toàn khi có đặc tả và bài kiểm thử rõ ràng, trong khi sự thấu cảm và phán đoán phát hành phải do con người giữ."
+        },
+        {
+          "id": "qhv6lliidfbk",
+          "text": "What is the correct order of the Description Chain?",
+          "textVi": "Thứ tự đúng của Chuỗi Mô tả (Description Chain) là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "32c6quro30mnc",
+              "text": "AI instruction → technical spec → product requirement → user voice",
+              "textVi": "AI instruction → technical spec → product requirement → user voice"
+            },
+            {
+              "id": "2x36aa7u0u7rd",
+              "text": "Product requirement → AI instruction → user voice → technical spec",
+              "textVi": "Product requirement → AI instruction → user voice → technical spec"
+            },
+            {
+              "id": "2sh9f6gtaq2sl",
+              "text": "User voice → product requirement → technical spec → AI instruction",
+              "textVi": "User voice → product requirement → technical spec → AI instruction"
+            },
+            {
+              "id": "c7ebidhy0pey",
+              "text": "Technical spec → user voice → product requirement → AI instruction",
+              "textVi": "Technical spec → user voice → product requirement → AI instruction"
+            }
+          ],
+          "correctOptionId": "2sh9f6gtaq2sl",
+          "explanationEn": "The Description Chain flows from User voice → product requirement → technical spec → AI instruction, with the builder acting as translator at each link.",
+          "explanationVi": "Chuỗi Mô tả (Description Chain) đi theo trình tự: User voice (tiếng nói người dùng) → product requirement → technical spec → AI instruction."
+        },
+        {
+          "id": "29a6l3w85v9mt",
+          "text": "“The code works, but no one wants to use it” is a failure at which discernment lens?",
+          "textVi": "“Mã chạy được nhưng không ai muốn dùng” là thất bại ở lăng kính đánh giá (discernment lens) nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3k3zxbkcc9l5",
+              "text": "Responsible Impact",
+              "textVi": "Responsible Impact"
+            },
+            {
+              "id": "26op9e8l4dwdz",
+              "text": "Functional Integrity",
+              "textVi": "Functional Integrity"
+            },
+            {
+              "id": "1k5kc2l7fylv4",
+              "text": "Experience Quality",
+              "textVi": "Experience Quality"
+            },
+            {
+              "id": "2eolwnocv6cle",
+              "text": "Production Readiness",
+              "textVi": "Production Readiness"
+            }
+          ],
+          "correctOptionId": "1k5kc2l7fylv4",
+          "explanationEn": "When code runs (Functional Integrity) and is production-ready, failing to deliver a usable, desirable user experience is a failure at the Experience Quality lens.",
+          "explanationVi": "Khi mã đã chạy đúng chức năng nhưng không mang lại trải nghiệm tốt khiến người dùng không muốn sử dụng, đó là thất bại ở lăng kính Experience Quality."
+        },
+        {
+          "id": "20ya36gmzh21z",
+          "text": "Before shipping something AI helped build, what does Diligence require?",
+          "textVi": "Trước khi phát hành (ship) sản phẩm có sự hỗ trợ xây dựng của AI, năng lực Diligence đòi hỏi điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3ecjzi1k8ms9i",
+              "text": "Understanding what the code does and being accountable for the outcome",
+              "textVi": "Hiểu rõ đoạn mã làm gì và chịu trách nhiệm cho kết quả cuối cùng"
+            },
+            {
+              "id": "kj11nshyjo50",
+              "text": "Checking that the latest model was used",
+              "textVi": "Kiểm tra xem đã sử dụng model mới nhất hay chưa"
+            },
+            {
+              "id": "1wanl48wik2ea",
+              "text": "Getting AI to review its own work one more time",
+              "textVi": "Nhờ AI tự rà soát lại công việc của chính nó thêm một lần nữa"
+            },
+            {
+              "id": "3u4hq05sedpp7",
+              "text": "Confirming that all AI-generated tests pass",
+              "textVi": "Xác nhận tất cả các bài kiểm thử do AI tạo ra đều vượt qua"
+            }
+          ],
+          "correctOptionId": "3ecjzi1k8ms9i",
+          "explanationEn": "Diligence requires standing behind what you build—understanding what the code actually does and taking full accountability before shipping.",
+          "explanationVi": "Diligence đòi hỏi bạn phải chịu trách nhiệm với sản phẩm mình tạo ra—hiểu rõ mã nguồn làm gì và đảm bảo trách nhiệm giải trình trước khi phát hành."
+        },
+        {
+          "id": "g2vchnb2fhbb",
+          "text": "Why should you write acceptance tests before writing any code?",
+          "textVi": "Tại sao bạn nên viết acceptance tests trước khi viết bất kỳ dòng mã nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1kjcrzjcetenx",
+              "text": "To give both you and AI a shared definition of “done” from the start",
+              "textVi": "Để tạo ra định nghĩa chung về trạng thái \"hoàn thành\" (done) cho cả bạn và AI ngay từ đầu"
+            },
+            {
+              "id": "1fz0c6qz79foz",
+              "text": "To make AI generate better syntax",
+              "textVi": "Để giúp AI sinh cú pháp tốt hơn"
+            },
+            {
+              "id": "33zvz17c549v3",
+              "text": "To limit how much AI can change in your codebase",
+              "textVi": "Để giới hạn mức độ AI có thể thay đổi trong Codebase của bạn"
+            },
+            {
+              "id": "38n6qp5nr6e1k",
+              "text": "To comply with standard engineering practices",
+              "textVi": "Để tuân thủ các quy trình kỹ thuật tiêu chuẩn"
+            }
+          ],
+          "correctOptionId": "1kjcrzjcetenx",
+          "explanationEn": "Writing acceptance tests upfront expresses intent clearly and gives both you and AI a shared, verifiable definition of \"done\" before any implementation begins.",
+          "explanationVi": "Viết acceptance tests ngay từ đầu giúp diễn đạt rõ ý định và tạo cho cả bạn lẫn AI một định nghĩa chung, có thể kiểm chứng về trạng thái \"hoàn thành\" trước khi viết mã."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

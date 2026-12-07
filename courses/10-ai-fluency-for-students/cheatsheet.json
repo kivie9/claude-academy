@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học giúp sinh viên phát triển năng lực AI Fluency qua bộ khung 4D để biến AI thành bạn đồng hành học tập, hoạch định sự nghiệp và sử dụng có trách nhiệm.",
+  "highlights": [
+    "4D Framework",
+    "AI Learning Partner",
+    "Career Planning",
+    "Human in the Loop",
+    "Personal AI Policy"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng & Bạn đồng hành học tập",
+      "titleEn": "Foundations & Learning Partner",
+      "items": [
+        {
+          "term": "4D Framework",
+          "termVi": "Bộ khung 4D",
+          "summaryVi": "Áp dụng Delegation, Description, Discernment và Diligence để phát triển kỹ năng cộng tác AI bền vững.",
+          "lessonSlug": "01-02-ai-fluency-framework"
+        },
+        {
+          "term": "Augmentation vs Automation",
+          "termVi": "Tăng cường học tập so với Làm thay",
+          "summaryVi": "Phân biệt rõ việc dùng AI để hỗ trợ tư duy học tập thay vì để AI làm hộ và thay thế năng lực phản biện.",
+          "lessonSlug": "02-01-ai-as-a-learning-partner"
+        },
+        {
+          "term": "Learning Context Document",
+          "termVi": "Tài liệu bối cảnh học tập",
+          "summaryVi": "Tài liệu cá nhân mô tả bối cảnh học thuật, phong cách học và ranh giới sử dụng AI để định hướng các phiên sau.",
+          "lessonSlug": "01-02-ai-fluency-framework"
+        },
+        {
+          "term": "AI Learning Partner",
+          "termVi": "Bạn đồng hành học tập AI",
+          "summaryVi": "Cấu hình vai trò và quy tắc học tập cho AI theo từng nhu cầu: giải bài, ôn khái niệm, luyện thi, viết và đọc hiểu.",
+          "lessonSlug": "02-01-ai-as-a-learning-partner"
+        },
+        {
+          "term": "Living Learning Journal",
+          "termVi": "Nhật ký học tập sống",
+          "summaryVi": "Hệ thống ghi chép và theo dõi sự tiến bộ học tập liên tục qua thời gian cùng trợ lý AI.",
+          "lessonSlug": "02-01-ai-as-a-learning-partner"
+        }
+      ]
+    },
+    {
+      "titleVi": "Sự nghiệp & Trách nhiệm cá nhân",
+      "titleEn": "Career Planning & Responsibility",
+      "items": [
+        {
+          "term": "Career Exploration & Map",
+          "termVi": "Khám phá & Bản đồ sự nghiệp",
+          "summaryVi": "Kết hợp AI thu thập thông tin ngành nghề và tự phản tư để xây dựng lộ trình phát triển sự nghiệp.",
+          "lessonSlug": "02-02-ai-in-career-planning"
+        },
+        {
+          "term": "CV/Resume & Mock Interview",
+          "termVi": "Cải thiện CV & Phỏng vấn thử",
+          "summaryVi": "Nhận góp ý CV theo mô tả công việc mà vẫn giữ giọng văn riêng, đồng thời luyện phỏng vấn với AI đóng vai coach.",
+          "lessonSlug": "02-02-ai-in-career-planning"
+        },
+        {
+          "term": "Human in the Loop",
+          "termVi": "Con người làm trung tâm kiểm soát",
+          "summaryVi": "Giữ vai trò chủ động đánh giá, quyết định và chịu trách nhiệm cuối cùng trong mọi tương tác với AI.",
+          "lessonSlug": "03-01-being-the-human-in-the-loop"
+        },
+        {
+          "term": "Personal AI Policy",
+          "termVi": "Chính sách AI cá nhân",
+          "summaryVi": "Bản cam kết cá nhân nêu rõ khi nào dùng/không dùng AI, nguyên tắc minh bạch, duy trì kỹ năng và đạo đức.",
+          "lessonSlug": "03-01-being-the-human-in-the-loop"
+        }
+      ]
+    }
+  ]
+}

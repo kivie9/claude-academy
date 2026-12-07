@@ -145,7 +145,7 @@
       "folder": "sections/03-accessing-claude-with-the-api",
       "title": "Accessing Claude with the API",
       "title_vi": "",
-      "summary": "",
+      "summary": "Start here for the fundamentals. Covers API authentication, basic requests, conversation management, system prompts, and structured output generation.",
       "summary_vi": "",
       "lesson_count": 13,
       "lessons": [
@@ -192,7 +192,59 @@
               "text": "The usage is a count of the number of tokens that you fed into the model and the number of tokens that were generated. The stop reason will tell you exactly why the model decided to stop generating text, whether it hits a natural end of sequence token, or maybe it exceeded the allotted number of tokens. Once your server has received this response, it will send the generated text back to your web or mobile app, where you will display it on a screen. So that is the entire flow. Now, we covered many topics in this video. I don't expect you to memorize any of this just yet. The only goal is to start to get you familiar with some common terminology around accessing Claude through the API."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/2a8244ea430c62fdba1dc04c5a8be19c3521ef69da5867972b57cffa5330668a.png",
+              "alt": "Chat window with a message from \"You\" reading \"What is quantum computing?\", a blank input box and a Send button."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/f2be1422feb4399a4ecba83971b60af28f5e24d17216187cc556c028010e81c0.png",
+              "alt": "Step 1, Request to Server: a web or mobile app sends \"What is quantum computing?\" as a request to your server."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/0493a78d946db722b5fbc9f4159087862d456795fbf9fe40e36810953d7752d1.png",
+              "alt": "Request to Anthropic API step: input text is placed inside a \"user\" message, which is then placed in a list of messages."
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/704feacd29e60dae08515ac27f3e9ddcb3eddb08106d4f7f3b002d15cd0b313f.png",
+              "alt": "Tokenization: the user input \"What is quantum computing?\" split into tokens \"What\", \"is\", \"quantum\", \"computing\" and \"?\"."
+            },
+            {
+              "after_block_index": 22,
+              "url": "https://academy.claude.com/assets/media/15f619b73e9b8952cc63089b361503b08988f46c87d5697006a6b3c9387ab916.png",
+              "alt": "Diagram branching \"quantum\" to the four meanings listed below, plus its Latin root \"quantus\", meaning how much."
+            },
+            {
+              "after_block_index": 29,
+              "url": "https://academy.claude.com/assets/media/e2001111a3cedb337f59a6d1768fef3e42b173f2d6179906efb70a5d30e72ded.png",
+              "alt": "The Contextualization stage of the Anthropic API joined to five columns of decimals, such as -0.34 and 0.87, linked by arcs."
+            },
+            {
+              "after_block_index": 31,
+              "url": "https://academy.claude.com/assets/media/05f4f7ac62981908ebfab9b6c1e9275063d2f9bbe9803e8044701d315659283a.png",
+              "alt": "Next-word probabilities from the output layer: 30% \"Quantum\", 23% \"Great\", 19% \"Are\", 10% \"What\", 10% \"This\", 8% \"To\"."
+            },
+            {
+              "after_block_index": 34,
+              "url": "https://academy.claude.com/assets/media/03c7c33b48f1a1fa54cdc99021b279a5626fe6156e80a8bd122c9fef23799f16.png",
+              "alt": "Output tokens \"Quantum mechanics is a form of computing.\" end in an end-of-sequence token, with the three stop checks below."
+            },
+            {
+              "after_block_index": 42,
+              "url": "https://academy.claude.com/assets/media/e23c1a9b0b32516371d83b64dfa477347342a7de1fa33781bb3edacdfe9af1c6.png",
+              "alt": "Response flowing from the Anthropic API back to the Anthropic SDK on your server, with output text in an \"assistant\" message."
+            },
+            {
+              "after_block_index": 43,
+              "url": "https://academy.claude.com/assets/media/76fd18d820096e675367b412d908db48d94e83ba107b5fea7a7fa2495ea4dd47.png",
+              "alt": "A chat app's question \"What is quantum computing?\" goes to your server's Anthropic SDK, then the Anthropic API, and back."
+            }
+          ]
         },
         {
           "index": 2,
@@ -232,6 +284,18 @@
           "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/making-a-request",
           "academy_updates": [
             "Updated setup/model snippet on Claude Academy:\n```python\n%pip install \"anthropic<1\" python-dotenv\n\nANTHROPIC_API_KEY=\"your-api-key-here\"\n```"
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/55f119c1083eb138edab083661b27282ea566c2ba8f0631589b49da134ab941e.png",
+              "alt": "The client.messages.create call with callouts labeling its three parameters, model, max_tokens and messages, listed below."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/2c405eb7735d611b01e3a8883390c6d64f8d0cc48cd3c00f078278e34a8e46fc.png",
+              "alt": "Chat window where the user message asks \"What is quantum computing?\" and the assistant message is the AI reply defining it."
+            }
           ]
         },
         {
@@ -250,7 +314,29 @@
           "markdown_en": "When working with the Anthropic API and Claude, there's a crucial concept you need to understand: **Claude doesn't store any of your conversation history**. Each request you make is completely independent, with no memory of previous exchanges.\n\nThis means if you want to have a multi-turn conversation where Claude remembers context from earlier messages, you need to handle the conversation state yourself.\n\n## The Problem with Stateless Conversations\n\nLet's say you ask Claude \"What is quantum computing?\" and get a good response. Then you follow up with \"Write another sentence\" - Claude has no idea what you're referring to. It will write a sentence about something completely random because it has no memory of the quantum computing discussion.\n\n## How Multi-Turn Conversations Work\n\nTo maintain conversation context, you need to do two things:\n\n- Manually maintain a list of all messages in your code\n\n- Send the complete message history with every request\n\nHere's the flow that actually works:\n\n- Send your initial user message to Claude\n\n- Take Claude's response and add it to your message list as an assistant message\n\n- Add your follow-up question as another user message\n\n- Send the entire conversation history to Claude\n\n## Building Helper Functions\n\nTo make conversation management easier, you can create three helper functions:\n\n```\ndef add_user_message(messages, text):\n user_message = {\"role\": \"user\", \"content\": text}\n messages.append(user_message)\n\ndef add_assistant_message(messages, text):\n assistant_message = {\"role\": \"assistant\", \"content\": text}\n messages.append(assistant_message)\n\ndef chat(messages):\n message = client.messages.create(\n model=model,\n max_tokens=1000,\n messages=messages,\n )\n return message.content[0].text\n```\n\n## Putting It All Together\n\nHere's how you use these functions to maintain a conversation:\n\n```\n# Start with an empty message list\nmessages = []\n\n# Add the initial user question\nadd_user_message(messages, \"Define quantum computing in one sentence\")\n\n# Get Claude's response\nanswer = chat(messages)\n\n# Add Claude's response to the conversation history\nadd_assistant_message(messages, answer)\n\n# Add a follow-up question\nadd_user_message(messages, \"Write another sentence\")\n\n# Get the follow-up response with full context\nfinal_answer = chat(messages)\n```\n\nNow Claude will understand that \"Write another sentence\" refers to expanding on the quantum computing definition, because you've provided the complete conversation context.\n\nThese helper functions will be useful throughout your work with Claude, making it much easier to build applications that can maintain meaningful conversations over multiple exchanges.",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/9c1dc4368828d62049ad0a2e94dbea0391952f9d4da7558e6c7679b8ad588dd0.png",
+              "alt": "Chat window: a user asks \"What's quantum computing? Answer in one sentence.\" then \"Write another sentence\", each answered."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/299a47c5bc9dcb0ccb20b610b6721258dfc93a496c339edba7059d05902c1724.png",
+              "alt": "The Anthropic API and Claude do not store any messages, so to have a \"conversation\" you need the two things listed below."
+            },
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/f3234489c46416119591e65b8035ca594afc90e22a07bea9b95ae8f799472485.png",
+              "alt": "A user message goes to Claude, whose assistant reply starting \"Quantum computing is a method\" joins the message list."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/54d53af2c82f05b8dbdc5ba81ac55ee66452d42e40c45fa70fbfa076d20f1b5b.png",
+              "alt": "Messages in request: the user question, Claude's assistant reply and the follow-up user message all go to Claude at once."
+            }
+          ]
         },
         {
           "index": 5,
@@ -340,7 +426,19 @@
               "text": "it. So now I'm going to rerun that cell. I'll go back down to the next one. And if I call chat without any system keyword argument being passed in, no problem. Everything is going to work just fine. And if I decide that I do want to provide a system prompt, yep, that's going to work just fine as well. OK, so this looks good. So we now got support for a system prompt inside of our chat function."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/0118ce8922f623441ea2d64984febb0aa8224932b3f8dafabc41999b06c5e189.png",
+              "alt": "Math Tutor Specialist requirements, listed below, beside a chat window where the AI reply shows three dots."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/ad3b9ae04c6d043380c590fe8251279fc6664c44f784fade1efdb2a4b728969f.png",
+              "alt": "Three benefits of system prompts, which customize Claude's tone and style of response, with the math tutor code shown below."
+            }
+          ]
         },
         {
           "index": 7,
@@ -422,6 +520,33 @@
           "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/temperature",
           "academy_updates": [
             "This lesson works with Claude Haiku 4.5 and with the anthropic package below version 1, both set up in \"Making a request\". Claude 4.7 and later models return an error for any temperature other than the default of 1.0, and later versions of the package have no temperature argument. On those models, guide the output with your prompt . The effort parameter is a different control, for how much work Claude puts into a response."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/d88e34ddc8dede2219a3b48dd70c0246d1d57f9421edbf5508b3ec17ca5596be.png",
+              "alt": "Diagram of next token probabilities: \"about\" 0.3, \"would\" 0.2, \"of\", \"is\" and \"when\" 0.1 each, \"makes\" and \"we\" 0.05 each."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/066db96fb6fbe8c816070295886b62a7f4bfbcec4823836371de30b427e32f8d.png",
+              "alt": "The token list turned into a bar chart: \"about\" 30%, \"would\" 20%, \"of\", \"is\" and \"when\" 10% each, \"makes\" and \"we\" 5%."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/1345e847362297d980051e8fa1a09f75074f81aa372169ed04e5e6bbd1aa2c07.png",
+              "alt": "At low temperature \"about\" is 100% and the rest 0%; at high temperature the seven tokens get 23, 18, 15, 12, 12, 11 and 9%."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/ad9d8c12ce4f80eac3c35f45f397cc9500410be5fefe502f9487ff3dab0f4d40.png",
+              "alt": "Temperature demo slider at 0.49: \"about\" near 60 percent, \"would\", \"of\", \"is\", \"when\", \"makes\" and \"we\" under 10 percent."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/a7a05b01e4202fe72e12d28d91354ffae30d7343e648ef450cb8015e0418a8c9.png",
+              "alt": "Low, medium and high temperature ranges and their uses, listed below, with an arrow from \"Less creative\" to \"More creative\"."
+            }
           ]
         },
         {
@@ -497,7 +622,34 @@
               "text": "So we have a record of the entire conversation that was had with a particular user. Let me show you how we can collect all these different events and present them all assembled together inside of one single final message. I'm going to replace this print statement right here with a pass, just so we don't have any printing there. And then after it, I'll do a stream.getfinalmessage. And now if I run this again, we are still streaming back a response and we could print it if we wanted to, but we're also going to take all the individual events we get back and assemble them together into one final message, which we could then store inside the database or do whatever else we need to do with it."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/b677fa9ad3691de38586f695074f86d29f7920d7afdf51b0114cc57707bcbbdb.png",
+              "alt": "Chat app sends \"What is quantum computing?\" to our server, which relays it to Claude and gets an assistant message back."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/75db72aa31a223044a968e76b43a324eb25c751002be314d3ab94ae137c9ac6c.png",
+              "alt": "Our server passes \"What is quantum computing?\" to Claude, which can take 10-30s, while the app's AI reply shows three dots."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/383a3ef0267d731d42ae032c4a7946df84a9a0de6d78e5abbdf02db3b606a23f.png",
+              "alt": "Claude replies to \"What is quantum computing?\" with an initial response, then the events \"Quantum\", \"computing\" and \"is\"."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/b05e5fa5712d1f4223b7da33e9f3400fe48ce1503eb6001f5fa22963fd4f80e8.png",
+              "alt": "The stream event types listed above arriving in order from Claude, with ContentBlockDelta repeated three times."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/f3eb92bf758b0bf8c34fdec38ed54393f1c79ad7f8152fdc3dcfdd1e2bde058d.png",
+              "alt": "Notebook output for the streaming code above, starting with a RawMessageStartEvent and then a RawContentBlockStartEvent."
+            }
+          ]
         },
         {
           "index": 11,
@@ -550,6 +702,18 @@
           "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/structured-data",
           "academy_updates": [
             "This lesson works with Claude Haiku 4.5, the model this course uses. Claude 4.6 and later models return an error when a request ends with a prefilled assistant message. On those models, use structured outputs to get JSON."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/f9a2ebeaa89109fd4f9b690a4a4e7587e8268c582c2ce1945205a184cbc49220.png",
+              "alt": "EventBridge Rule Generator app: input \"Rule to monitor EC2 instances\", a Generate button, and clean JSON with a copy button."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/d46178d7619b14e8d9d2d2f417e6a49c407f09791f929e4e6e58d21e82375c2a.png",
+              "alt": "A stop sequence and a prefilled assistant message that opens a json block make Claude write only the JSON, not a description."
+            }
           ]
         },
         {
@@ -617,7 +781,8 @@
           "markdown_en": "**\n\n# Quiz on Accessing Claude with the API\n\n 8 questions\n\n Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-accessing-claude-with-the-api"
         }
       ]
     },
@@ -662,7 +827,19 @@
               "text": "So whenever you write a prompt, I highly recommend going with option number three. Run your prompt through an evaluation pipeline to get an objective score that will tell you how well your prompt is performing. You can then try to iterate on your prompt a little bit and make sure that it's performing as well as it possibly can."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/c1b0e1164b44e2de255137a6950d9a3795f2ab17eaa22cae93abba5aa021b66e.png",
+              "alt": "Improving and evaluating prompts: side-by-side definitions of prompt engineering and prompt evaluation, described below."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/332ba59ed8712471e1810909958b12131598e00e5640618a75b9b4ed2b0bdb3e.png",
+              "alt": "Diagram branching from drafting a prompt into the three options and their tradeoffs, described below."
+            }
+          ]
         },
         {
           "index": 2,
@@ -703,7 +880,44 @@
               "text": "I would then have a score for prompt version one and prompt version two. I could then compare these two scores and whichever score is greater or higher. It's kind of an objective sign, better than nothing that tells me that prompt V2 in this case is perhaps the better version of our prompt. So now that we have a high level overview of this entire process, as I mentioned, we're gonna start to implement our own custom eval framework inside of a Jupyter notebook. So let's get started on an implementation in the next video."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/c7dc99eee2300e25b5e601d4873fb6fc50dd72ef7781e054a2da3139d7087179.png",
+              "alt": "The five steps of the prompt eval workflow, from drafting a prompt to changing the prompt and repeating, described below."
+            },
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/1d125564307d10c1fce46b50e731bd38b8ef51381dd330927f826d17d698f007.png",
+              "alt": "The initial prompt draft shown above, with a note that we will not know if it is effective until we evaluate it objectively."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/204aa70281126d75cbe56bb5b8925018ba22f69d862b09c5d33b05e508dc5620.png",
+              "alt": "The eval workflow at the Create an Eval Dataset step: a \"Question\" column holding the three questions listed below."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/cbbc8e6ec17e34a40c891f578de10dbe3642a10e0de6a0a863df5db43759bed3.png",
+              "alt": "A prompt with a question placeholder, three test questions such as \"What's 2+2?\", and Claude's replies such as \"2 + 2 = 4\"."
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/d78f04e3f2294bee5d220762184603602cb18750c969c3e0c547d017f78a8068.png",
+              "alt": "Grader stage of the eval pipeline highlighted: the three question and answer pairs go into a grader, scored 10, 4 and 9."
+            },
+            {
+              "after_block_index": 25,
+              "url": "https://academy.claude.com/assets/media/8ea9ee875981cf215a529a826e10a560adeede1df88e88a22c4670ffce24845e.png",
+              "alt": "The five-step eval workflow with the last step, \"Change Prompt and Repeat\", highlighted and the revised prompt shown below."
+            },
+            {
+              "after_block_index": 33,
+              "url": "https://academy.claude.com/assets/media/b0a62f4f11b13c7465479f01619c313baac6f88f43b133557f8a3dfd90faccad.png",
+              "alt": "Prompt v1 scored 7.66, and prompt v2, which adds \"Answer the question with ample detail\", scored 8.7."
+            }
+          ]
         },
         {
           "index": 3,
@@ -749,7 +963,19 @@
               "text": "will open up a file in my right mode. I'm going to call the file dataset.json. and then json.dump with an indent of two. So I'm going to run this again. After that cell runs inside the same directory as my notebook, I should find a dataset.json file and inside there should be our list of tasks. Okay, this is a good start. We've got our eval dataset put together."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/6d85c55bc852b848bbb2134be168cea47694efd00ca16c27d916ac5b42d693b3.png",
+              "alt": "The goal, input and output for the AWS code prompt, and the prompt labeled Prompt v1, which is shown in the code below."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/3cd11bc1bff4b671835524c61c0e5d23159f0cc6fe7b91e6a2e89171afd008a2.png",
+              "alt": "JSON array of task objects, such as \"Create a Python function to extract the AWS account ID from an ARN\", then many more."
+            }
+          ]
         },
         {
           "index": 4,
@@ -806,7 +1032,24 @@
               "text": "So now the last thing we really have to do here is take the input and the result that we got out of Claude and feed it into one of these different graders. So this finally is the time where we're going to start to learn about graders. We're going to start to discuss them in the next video."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/64d40e95dac4305cfdda9bfc6ab60eee60d2528ac46b4b6674818d9311b900e3.png",
+              "alt": "A prompt with a question placeholder, three test questions such as \"What's 2+2?\", and Claude's replies such as \"2 + 2 = 4\"."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/732c8965fceec81fbac30b178226d8a7d9567b0aed4572d2f277e63301663aa3.png",
+              "alt": "A prompt with a question placeholder, three test questions such as \"What's 2+2?\", and Claude's replies such as \"2 + 2 = 4\"."
+            },
+            {
+              "after_block_index": 27,
+              "url": "https://academy.claude.com/assets/media/540a756ccda5e09456278d435f4a92449606bb5a96b40737918a11a25c3311c4.png",
+              "alt": "Grader stage of the eval pipeline highlighted: the three question and answer pairs go into a grader, scored 10, 4 and 9."
+            }
+          ]
         },
         {
           "index": 5,
@@ -875,7 +1118,24 @@
               "text": "And maybe we could give better guidance on how to grade things, but at least we have a score that we can start to focus on and try to increase."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/4ddd6988ba49fadfcd2e95aeb3da98a4d9537d0bf0918d0223eaf0d97ce1bc50.png",
+              "alt": "Code, model and human graders compared; model and human graders can also compare two versions of an output, described below."
+            },
+            {
+              "after_block_index": 27,
+              "url": "https://academy.claude.com/assets/media/73dbc7e22915d1004fcfe651c18a37312bbf0d5ed7e2973048ff77364e1ada21.png",
+              "alt": "\"How will we know if our prompt is producing good outputs?\" answered by the three criteria described below."
+            },
+            {
+              "after_block_index": 31,
+              "url": "https://academy.claude.com/assets/media/f105fac52c912c56853b65e239d1d3836e77b466273e5f0432528e6ed7098e61.png",
+              "alt": "\"Format\" and \"Valid Syntax\" are grouped under a code grader and \"Task Following\" under a model grader, as explained below."
+            }
+          ]
         },
         {
           "index": 6,
@@ -937,7 +1197,19 @@
               "text": "try to change our prompt a little bit and hopefully improve our score."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/3c6bf7193334cab50f7910cb1452d6040adf5db458aee00aede282f8f941b232.png",
+              "alt": "Format and Valid Syntax grouped under the code grader and Task Following under the model grader, described below."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/e7c24c3b0c715e22948139bca5bef571b6ac38282b475fce938b9ae388e77ef5.png",
+              "alt": "The three validators below parse output as JSON, parse it to a Python abstract syntax tree, or compile it as a regex."
+            }
+          ]
         },
         {
           "index": 7,
@@ -1005,7 +1277,8 @@
           "markdown_en": "**\n\n# Quiz on Prompt Evaluation\n\n 6 questions\n\n Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-prompt-evaluation"
         }
       ]
     },
@@ -1015,7 +1288,7 @@
       "folder": "sections/05-prompt-engineering-techniques",
       "title": "Prompt engineering techniques",
       "title_vi": "",
-      "summary": "",
+      "summary": "Learn to write prompts that actually work. Focuses on prompting strategies, evaluation frameworks, and systematic testing approaches.",
       "summary_vi": "",
       "lesson_count": 7,
       "lessons": [
@@ -1093,7 +1366,34 @@
               "text": "open up that file inside of your browser with a simple drag and drop, you're going to see a really nicely formatted report that gives you output on every single test case that was executed along with the score, the reasoning, solution criteria, and so on. And you can also see the actual output too. So I'm going to use this little dashboard quite a bit in order to take a look at the output of the Eval and understand how I actually need to improve my prompt. All right, I apologize for the long video here, but now hopefully you have an idea of some of the setup that we're doing inside of this module. So now all we really have to do, as you can see, we have really bad score right now. All we have to do is start to improve our prompt. So let's start to take a look at our first prompt engineering technique in the next video."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/135340165a55b554a968a55352c565b5d180ee9d685cc339021feb685f620efa.png",
+              "alt": "Prompt evaluation, automated testing of prompts, leads to prompt engineering practices such as structuring with XML tags."
+            },
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/c932d83fda9997cf44eedfc316055d33807ac4050bf2818a482afb1bc4f96693.png",
+              "alt": "Five prompt engineering steps, repeating the last two, and a note to use the improved eval pipeline in 001_prompting.ipynb."
+            },
+            {
+              "after_block_index": 10,
+              "url": "https://academy.claude.com/assets/media/38a6bdc804f9e639fe11c3770baccc08aa7669075905278386f1f01cbd413ffe.png",
+              "alt": "Input height 180cm, weight 75kg, goal \"maintain weight and improve power\", lactose intolerance, output about 3000 calories."
+            },
+            {
+              "after_block_index": 27,
+              "url": "https://academy.claude.com/assets/media/2fd0f9ee259eec89733058334e131c87c93a044ab903477ced9e647b681c7a42.png",
+              "alt": "Prompt Evaluation Report with 50 test cases, average score 2.3 of 10 and a 0.0 percent pass rate, then a row per case."
+            },
+            {
+              "after_block_index": 28,
+              "url": "https://academy.claude.com/assets/media/5c83046a90e65b8d86f42b83334b201c7b01071c9c7f88803dc2568a65ed45c5.png",
+              "alt": "Prompt Evaluation Report with 50 test cases, average score 2.3 of 10 and a 0.0 percent pass rate, then a row per case."
+            }
+          ]
         },
         {
           "index": 2,
@@ -1126,7 +1426,14 @@
               "text": "Now let's rerun the cell to get our updated prompt and then rerun the Eval itself. And see if this does anything to improve our score. And I bet as you can guess, yeah, we're probably going to do a little bit better than we did previously. So I think before I had a 2.32, now I'm up to a 3.92. Definitely an improvement, but still not great. So let's move on to the next video and take a look at our next prompt engineering topic in order to improve our prompt a little bit more."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/3aff74318725fd873feca04b57d26c3ab7c16c8ac1c47a6a71d9f1eeacdc4994.png",
+              "alt": "Side-by-side rules for clear prompts and direct prompts, each with a weak prompt and a better one, described below."
+            }
+          ]
         },
         {
           "index": 3,
@@ -1171,7 +1478,24 @@
               "text": "one technique versus the other? Well, I would generally recommend almost always listing out qualities that the output should have as I'm showing on the left hand side on just about any prompt you ever work on. And you will usually want to provide steps that the model should follow, as shown on the right-hand side, any time you're asking Claude to work on a more complex problem, where you want to kind of force Claude to consider a wider view or some extra topics beyond what it naturally might want to consider. For example, consider the prompt on the right-hand side of the screen, where I ask Claude to figure out why a sales team's numbers have dropped in the last quarter. In this scenario, we might want to force Claude to consider some extra viewpoints or extra pieces of data that it might not otherwise immediately consider. All right, so now that we've got a better idea of what it really means to be specific and this idea of adding guidelines or steps as the situation warrants, let's take another break right here and then move on to our next prompt engineering topic in just a moment."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/369e6e634eb42154aaf3f7556b6a44d2a40762bf7e657cf5798953211f0236c3.png",
+              "alt": "The same short story prompt labeled \"Not Great\" beside a \"Better!\" version that adds three numbered guidelines."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/559eb8d6c6972037d53b153f4d4982147cd2500c28b50a44607ba101d31a0afa.png",
+              "alt": "The same short story prompt twice, once with a list of qualities the output should have and once with four steps to follow."
+            },
+            {
+              "after_block_index": 33,
+              "url": "https://academy.claude.com/assets/media/b2d486f7abc21edf5eff45f496e925048b9576561ce269c6a8befdf89fd3254c.png",
+              "alt": "An example prompt asking for a one page decision report on a sales team's 30% drop, with five numbered steps to follow."
+            }
+          ]
         },
         {
           "index": 4,
@@ -1212,7 +1536,24 @@
               "text": "So let's see if we go up or down. And I end up going up quite a bit. Now, you probably not going to see an improvement quite this large. As a reminder, I'm using a little bit more simple and basic model just so I get some exaggerated returns in these improvements to the prompt. So if you do not see quite a big a jump in quality, that is totally fine."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/31cfcf31ba1bc9fe15a2543c9236fc3509f70793a5414192e4bb642b9ddd5704.png",
+              "alt": "A prompt with no XML tags: it asks for a decision report, interpolates sales_records, then lists five numbered steps."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/36d7ff6d8c95678b923927f86e231dcb43dec2d8cffd63e4c7394e2334c25fd5.png",
+              "alt": "Prompt for a one page decision report on a 30% sales drop, with the records in sales_records tags and five analysis steps."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/06552fb30df1c3da1b204e2c362c55d78c2aa236d4c6a149b1e55bc594752e58.png",
+              "alt": "The same debugging prompt twice: \"Not Great\" with code and docs run together, and \"Better\" with my_code and docs tags."
+            }
+          ]
         },
         {
           "index": 5,
@@ -1265,7 +1606,24 @@
               "text": "I'm going to rerun this and are we going to go up or down. We end up going up just a little bit to 7.96. Well, let's wrap things up. As a reminder, this technique is often referred to as one shot or multi-shot prompting. One shot is where you provide a single example, multi-shot is where you provide multiple examples. And this is a technique you're going to very often use anytime you want to make sure Claude handles corner cases, or especially when you want Claude to make sure it matches some kind of complex output format."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/07550ea11708a358f557446c0e1d64478b7bf9bcaf6acb1fa9b1fb1795ad7d3c.png",
+              "alt": "The prompt for the tweet quoted below: it wraps the tweet in input_tweet tags and asks for \"Positive\" or \"Negative\"."
+            },
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/d9149d7ef35a29ea692ee8fb875c5da77a86c357a87aa2cb7f173fd143fa7ef2.png",
+              "alt": "The sentiment prompt, now with two examples: \"Great game tonight!\" to \"Positive\" and a sarcastic tweet to \"Negative\"."
+            },
+            {
+              "after_block_index": 24,
+              "url": "https://academy.claude.com/assets/media/fd159d6bcdc25f88c8a4617225a19ac38d830f70042fd53f7aa8236ec416042b.png",
+              "alt": "Prompt Evaluation Report, each row giving a meal plan test case, its criteria, Claude's output and a score, here 10 and 8."
+            }
+          ]
         },
         {
           "index": 6,
@@ -1328,7 +1686,8 @@
           "markdown_en": "# Quiz on Prompt Engineering Techniques\n\n5 questions\n\nStart",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-prompt-engineering-techniques"
         }
       ]
     },
@@ -1377,7 +1736,24 @@
               "text": "weather data so it can generate a final response and send it back to us."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/7a56097855870a241e86e6aebf9a40546c898a218a6cf78ac2cf297bea9fed5f.png",
+              "alt": "A chat app asks Claude about the weather in San Francisco, and Claude replies that it has no up-to-date weather information."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/8d6e5b5237acf900f920f9bc54947932fa54381db1740a9f4142de989f26b805.png",
+              "alt": "Diagram of the four messages exchanged between our server and Claude during tool use, described step by step below."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/b2048973b52dc55b7893964773d11f087ad7e47f853b0f114beb7a2bd3248314.png",
+              "alt": "Diagram of the four messages between our server and Claude for a weather query, described step by step below."
+            }
+          ]
         },
         {
           "index": 2,
@@ -1410,7 +1786,19 @@
               "text": "So we have three issues right here. We are going to make three separate tools, one at a time. Here's what each tool is going to do. We're going to have a very simple tool that we're going to get started with. It's going to help us understand what tool calling is all about. Its only job is to get the current date time. So that means the current date plus the time. The second tool we will make will add a duration to a date time. So this will allow us to say something like take the current date and add 20 days to it and what would the resulting day be. And then finally, we will make a reminder setting tool as well."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/0b1a7a20c9a0a4d57723e9c95065d706990ddccabbba00944372d861507b1785.png",
+              "alt": "In a chat, a user asks for a reminder for a doctor's appointment a week from Thursday, a goal that takes 3 to 4 custom tools."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/d1042ce4670eec51e35842b37d919f53d8285a0da854a7661546e4e3b3ef62eb.png",
+              "alt": "The three tools to build: get the current date time, add duration to date time, and set a reminder, described below."
+            }
+          ]
         },
         {
           "index": 3,
@@ -1460,7 +1848,19 @@
               "text": "Unfortunately, we can't very easily validate the exact structure. Make sure that this thing is a valid string format time formatter. But we can at least check and make sure that we are not passing in an empty string. So I might decide to add in a little bit of validation here with a if not date format. And then if we fail that validation check, I might raise a value error and say something like date format cannot be empty. So now if I try to call get current daytime with an empty string, I would end up getting an error message and it's going to tell me date format cannot be empty. Now to be honest with you, it's kind of unlikely that Claude is going to make this mistake of passing in an empty string here, but at least from the off chance that it does, we are providing some signal back to Claude and we are kind of telling it how it can fix up the error. It can try to call get current date time again and make sure that it passes in a date format that is not empty."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/dda5ecca119baaad2ad7715a7b3ff75b3dc2f78c066743b39ee8cf9729a6d999.png",
+              "alt": "Claude needs to know the current date and time, isn't perfect with date time addition, and we need a way to set a reminder."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/e09d448523765b2c0c8ad186a307550c52c7030fa50874ed420e3ff6e35080d6.png",
+              "alt": "The get_weather function: it raises a ValueError if location is empty, then calls a weather API and returns JSON."
+            }
+          ]
         },
         {
           "index": 4,
@@ -1501,7 +1901,24 @@
               "text": "will be underscore schema. So the same name underscore schema. And it makes it a lot easier to keep track of my different schemas. There's one last thing I'm going to do. At the top of the cell, I'm going to add in an import from anthropic.types. I will import tool program. I'm going to take this tool param and wrap it around this entire dictionary. So I'll put in right here, tool param, opening parentheses, and then a closing parentheses down here at the bottom. Adding in this tool param thing is not strictly necessary. In other words, our code is still going to work without it, but it's going to prevent a type error later on when we eventually take this schema and make use of it."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/7b614d403e976e500c5742d8337001a444f956a6cb079c01805d5d0da71d85d6.png",
+              "alt": "JSON schema for a get_weather tool: input_schema is an object with a required string property \"location\"."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/770cad2cbde390cb5fabe30c8dd46046297c7491efdac77dce485f94c6580a5c.png",
+              "alt": "Annotated get_weather tool schema with name, description and an input_schema describing a required location string."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/99b70132340d9f18a0c4e56a6bcc5e1aae1e2d4625b4dc159ebc69131fad56f0.png",
+              "alt": "Claude.ai new chat with the prompt and get_current_datetime function in the message box, and a tool use documentation tab."
+            }
+          ]
         },
         {
           "index": 5,
@@ -1546,7 +1963,19 @@
               "text": "dot append. I'm going to put in a new role of assistant. And then our content is going to be the exact list of content blocks out of the response we just got back. So all we have to do is add in response dot content. There we go. So now if I print out messages and run the cell again, We should see that we end up with our user. So that's our original message right there. We now have our assistant message. And inside there is a text block and the tool use block. So now we are correctly building up our conversation history over time by including all the different blocks from all these different messages that we are collecting. So once again, I just want to remind you that we are going to eventually have to go back to the add user message and add assistant message, those two helper functions, and update them to account for dealing with multiple blocks like this."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/fe809f26349ab86a54875e5fae4cad14367d99f5b2fc78c962049cd910bca91b.png",
+              "alt": "An assistant message's Text Block and ToolUse Block with input date_format \"%H:%M:%S\"; blocks are also called \"parts\"."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/9ec6ca3a38f9ba8b097b53f928990ae28fa557aea044899a6099222eafc1fef9.png",
+              "alt": "Notebook cell with add_user_message and add_assistant_message adding \"role\" and \"content\" dictionaries, and a chat function."
+            }
+          ]
         },
         {
           "index": 6,
@@ -1611,7 +2040,34 @@
               "text": "result block is used to inform Claude about the result of running some tool function. So inside this block, we put the current time, which is what Claude was really asking for. then Claude sent us one final result that was just an assistant message with only a text block. And it made use of the input that we fed into it through this tool result block."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/e2516a817e8c2faed5b8b550b6ee5b9ba916b72f3c56bfd3bdd116879ba030f8.png",
+              "alt": "Notebook cell running the unpacking call, which returns the time string \"14:41:05\"."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/9035ae652bfffca0219c19bc8053048d5e0e805cf4853dc2ee526edf54fe7a28.png",
+              "alt": "Example tool result JSON with type \"tool_result\", content \"12:47:13\", is_error False and a matching tool_use_id."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/eec25fde47ed8fa3a64af5f7f3bdf08cd21bf6aa949e1f2d21a3d0bbd549cddd.png",
+              "alt": "Claude sends calculator tool use blocks ab3 for 10 + 10 and po9 for 30 + 30; results return as po9 output 60 then ab3 20."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/72993e2545b7638dc6d900cd6c75834fabc7535ec4019a99ba40c37ab196b61e.png",
+              "alt": "Claude returns tool uses ab3 for 10 + 10 and po9 for 30 + 30; our server replies po9 output 60, then ab3 output 20."
+            },
+            {
+              "after_block_index": 25,
+              "url": "https://academy.claude.com/assets/media/38aff0f2b767f4e5800935acc9f9bc07ecda5b5b0865247b27554671184ec071.png",
+              "alt": "Our server sends Claude the tool schema, the question \"Whats the current time?\", the tool use and tool result blocks."
+            }
+          ]
         },
         {
           "index": 7,
@@ -1677,7 +2133,24 @@
               "text": "to get all the text out of a particular message. All right, so we've taken care of most of our refactor. So now the last step, which we're going to take care of in just a moment, is add in support for multiple tool calls inside of a single conversation. So essentially, we need to implement a function like this. We need to make a function that's going to take in the list of messages, and then continue calling Claude until we get back a sign that Claude doesn't want to call a tool anymore."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/b0e37c02f440c757e74cac66bc67b4bfffd1926e5b471b3840753714d7ee7c5c.png",
+              "alt": "Four messages between our server and Claude, with the full message history omitted for clarity, described below."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/1af13eec2b4e2fa09cd63b9b1ab3c8efb4728b9c2581a26eb81fc924d9c2badd.png",
+              "alt": "Diagram of the steps above as five messages between your server and Claude, using ToolUse and ToolResult blocks."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/f34e1f4fc8abec6af3ca66152b6ac22212d7fbc4c5602ce84c69f75f86c959e4.png",
+              "alt": "The loop in the code above: if Claude isn't asking for a tool we have the final answer, otherwise run the tool and repeat."
+            }
+          ]
         },
         {
           "index": 8,
@@ -1775,7 +2248,19 @@
               "text": "step that we just went through. The entire process of running our conversation until we have a response that is not asking for tool use. And inside of our run tools function, the importance of taking a look at all the different blocks we get back, pulling out just the tool use blocks, and then running a tool for each of those blocks, formulating the response into a tool result, and then sending all the different tool results back into Claude. This video has been long and probably rather confusing, but we've now got an excellent example of multi-turn tool calling. So now the last thing for us to do inside of this project is make sure that we can support multiple different tools. We need to add and support for the adoration to daytime tool and the set reminder tool as well."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/619afcdd851e4c8d20f60d0ba548caa95d90e39ee978922512df9ee2edc3942c.png",
+              "alt": "message.content holds a TextBlock and ToolUseBlocks for \"10 + 10\" and \"30 + 30\", each run and returned as a ToolResultBlock."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/20a806103af124ab925305059a2c5c803b4c6c95af29b2c5019418f5257267db.png",
+              "alt": "Notebook cell where run_tools calls get_current_datetime when the tool name matches, then builds a tool result block."
+            }
+          ]
         },
         {
           "index": 9,
@@ -1821,7 +2306,24 @@
               "text": "We can also go down to the message conversation history. So once again, we've got the user message, the assistant right here that has a text block. And in addition to the text block, once again, a tool use block. So yet again, we're seeing an example here of a message with multiple different blocks inside of it. We then respond with the tool results. We then get some follow up. And from there, I think you understand the process. All right, so that's it. We have wired in multiple different tools to our notebook. Excellent progress."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/a717f46eec75a1fd38b52f641b998d3b0877e98425f802cf5a5e8b0926b2e604.png",
+              "alt": "The three tools we need: get the current date time, add duration to date time and set a reminder, described below."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/d1666c8c7d26379c7ef52c5df390315ad9f3d22d441faad4789dc191c9cc6305.png",
+              "alt": "Notebook output in which set_reminder prints \"Setting the following reminder for 2050-06-27T00:00:00: Doctor's appointment\"."
+            },
+            {
+              "after_block_index": 26,
+              "url": "https://academy.claude.com/assets/media/8c76beac25f0c6a8dbe4d9a2aa9506676c93ce77e4fcc880f92c0c280f803abd.png",
+              "alt": "Each assistant message pairs a TextBlock with a ToolUseBlock, and a tool result is \"Monday, June 27, 2050 12:00:00 AM\"."
+            }
+          ]
         },
         {
           "index": 10,
@@ -1899,7 +2401,39 @@
               "text": "So if I comment that out and I run this again. So now the validation step is going to occur. So let's see how this gets treated. So what the API ends up doing here is it's still going to put in that meta object. But instead of actually being an object, it's going to wrap the entire thing in a string. So now technically, we're really not following the JSON spec in the response here. Our JSON schema, the one we provided, said meta must be an object that had a word count that's a number and a review that's a string. So now meta is a string instead of an object. All right, so let's wrap things up. Once again, tool streaming by itself, not too crazy. We can easily add it into any kind of streaming pipeline you might have already put together. With default tool streaming, if you're generating a large top-level key-value pair, there will be a delay in that generation because the API does some validation step. And if that's a big deal to you, you can always turn on fine-grained tool streaming, which is going to give you a little bit more classic streaming experience, but at the cost of that validation step."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/a523a8aa5daccab15086057e7075c642ace65562eaa27d20b70eaefe984e6c5d.png",
+              "alt": "Claude's streaming events in order, MessageStart to MessageStop, with the ContentBlockDelta events holding the text."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/9d672ffb05b98edeaa68f0fc2602f422e34cb20c57d12b85da784e0bab5fe2ba.png",
+              "alt": "With streaming turned on, three InputJsonEvent replies whose partial_json chunks build the snapshot title \"Vector Storage\"."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/52f7af62354ad269806604388aa6c2e6e2c92b95ed9001030c6c809859add244.png",
+              "alt": "Our server sends save_article_schema and a user message; the Anthropic API shows chunks \"abstract\", \"This paper\" and \"pre\"."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/a60c092a4b7a3a3a10ba6d85763bf57830a6e072447c8c603dc82fbd0ed9827a.png",
+              "alt": "Four buffered chunks join into one \"abstract\" key and value, which the Anthropic API checks against save_article_schema."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/1a9a0fe5d50b398470a49ab69ceb09704550d9d506564747395eaeea81b84798.png",
+              "alt": "The API buffers four chunks until the top level \"abstract\" key-value pair is valid, then sends all four to our server."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/ac9598d42c5f584a7312adf523b8dc95f8e43bf37c58603b5205601021e1a0f3.png",
+              "alt": "Diagram of the Anthropic API sending groups of partial JSON chunks to the server, each group ending mid value, not at a key."
+            }
+          ]
         },
         {
           "index": 11,
@@ -1965,7 +2499,24 @@
               "text": "you might work on, where you might want to edit some files inside of some file system, or something similar, where you don't really have access to a native, full-featured code editor. And this would be a scenario where you would want to make use of the text edit tool."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/e93b28d26689f660d471543d9ed35984562ffe4026dd43106fc3751d68443226.png",
+              "alt": "The text editor tool is built into Claude, but only its schema, so you provide the implementation of the actual tool."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/6587d7fcc5407e1914687ea326582f612d3dff47ade380815b7ca04b69f77ad4.png",
+              "alt": "The text_editor_tool_schema JSON schema and a \"Function\" box showing three question marks, the function you must write."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/9d50519a53752714c54c0c11b27fbd870dc7b5fb2467d57e6b65fb52ba83ea09.png",
+              "alt": "Code editor with main.py open, its only contents the function header \"def greeting\" and an empty line 2."
+            }
+          ]
         },
         {
           "index": 12,
@@ -2031,7 +2582,29 @@
               "text": "Again, this just allows our users to better understand how Claude is actually getting its information."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/f1edc5de25d4a7012a5234100ec3f4c0b7e19dff55beb5188ab2fd847eecba51.png",
+              "alt": "Our server asks about the latest quantum computing developments, then Claude searches the web and answers from three results."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/a9c3f8db3229581f947e3413e39fb2dade885bdf4fcf5ee38cdc8877403d0bbf.png",
+              "alt": "Response blocks with Claude's query \"best exercises building leg muscle strength scientific research\" and a nih.gov result."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/e9e7159ab9e9897fde75dba1dd0c89e889aa76e43600922c6e132d4701e7e4ef.png",
+              "alt": "PubMed home page with a search box and a note that it comprises more than 38 million citations for biomedical literature."
+            },
+            {
+              "after_block_index": 22,
+              "url": "https://academy.claude.com/assets/media/cc9b802fe80ee655ec64e47e7fc881e8dc8078714bfcd536eeab5992ef94aea8.png",
+              "alt": "Six nih.gov source cards at the top, then an Introduction paragraph ending in an inline citation of ncbi.nlm.nih.gov."
+            }
+          ]
         },
         {
           "index": 13,
@@ -2049,7 +2622,8 @@
           "markdown_en": "# Quiz on Tool Use with Claude\n\n7 questions\n\nStart",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-tool-use-with-claude"
         }
       ]
     },
@@ -2059,7 +2633,7 @@
       "folder": "sections/07-rag-and-agentic-search",
       "title": "RAG and Agentic Search",
       "title_vi": "",
-      "summary": "",
+      "summary": "Implementation guide for production RAG systems. Covers text chunking, embeddings, hybrid search with BM25, and multi-index architectures.",
       "summary_vi": "",
       "lesson_count": 7,
       "lessons": [
@@ -2110,7 +2684,29 @@
               "text": "We have to chunk documents. All in all, there's just a lot more work than option number one. So whenever we are considering implementing rag inside an application, we really have to analyze all these different steps and figure out whether or not it is right for our particular use case. All right, so now we have kind of a very, very high level understanding of what rag is all about. Let's start to take a look at the actual implementation of this process in just a moment."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/9336e1577fd9c397b25891aef6ab72ae5cea185403ce12afb76a0566caf23337.jpg",
+              "alt": "The document is private, so Claude has no idea what it contains, with sections such as Executive Summary and Risk Factors."
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/0796a27b99d2c77ccbc31d43070d0943b40e7fb8e1668fde77ab94a7a7d877b2.jpg",
+              "alt": "The whole financial report fed into the prompt above, headed \"Possibly not the best solution\", with limitations listed below."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/4d4ba32470789119f07aa38a33c0cf0ab06879fcc0898efaa0a419d96ec941d7.jpg",
+              "alt": "Financial report split into six chunks of text, such as Strategy Outlook, Balance Sheet and Auditor's Report."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/c853f036f94bee925a22769e20c8725ceac55ea509fb3eb3541e39711327a239.jpg",
+              "alt": "Six chunks such as Strategy Outlook, Balance Sheet and Market Data, with the user's question and a chunk fed into the prompt."
+            }
+          ]
         },
         {
           "index": 2,
@@ -2204,7 +2800,44 @@
               "text": "Well, if we try to split code up into individual sentences, we are probably going to get a lot of unexpected results, because code tends to have periods in very unexpected places. So that might mean that we just fall back to the old reliable standard, which is chunk by character. Chunk by character is not guaranteed to give you the best results, but it's going to work vast majority of the time and it's going to work out reasonably well."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/93d153d95565a34b8f54f369456c4867942a67313e604f11d87c7aa05bb41de0.jpg",
+              "alt": "A source document, an annual financial report, split into six chunks labeled Chunk 1 through Chunk 6."
+            },
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/4e200d418f2f0e07231825504d56487aa94f8ce6ba0baee92b87726603815a2e.jpg",
+              "alt": "The user's question and a chunk are inserted into the prompt, where the chunk calls XDR-47 a \"bug\" we have not seen before."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/8258b5b1db40164bb6e4ecbce20307774f2ae37b64c3cef1efe1a0de0ff3c8f0.jpg",
+              "alt": "Size-based, structure-based and semantic-based chunking compared side by side with tradeoffs, all described below."
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/3e4549a9b1cb208c34fae3610edfc3bfea3186dc7ccf6a13c23df5f098d95fbc.jpg",
+              "alt": "Size-based chunking cuts words: chunk 1 ends \"signific\", chunk 2 starts \"ant\" and ends \"Engineeri\"."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/ce9f3ba91e00a523dec9e8868bc25ced54d746bddb75f1c9504b58a5fb0584be.jpg",
+              "alt": "Three size-based chunks that split words mid-word: \"signific\" then \"ant\", and \"Software Engineeri\" then \"ng\"."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/7aebd7018b93e601d2a19f227f84cf56ed2cd1b3a8cc72a32fe3a306d919f6bb.jpg",
+              "alt": "The outlined chunk in the source document becomes an output chunk that spans both section headers and ends mid-sentence."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/4fd57d1bcc54a111ec6ab2492c4211bc8442b21e92161a25a0f45c8bf9352d4f.jpg",
+              "alt": "Source document split into three chunks: the opening line, Section 1 Medical Research, Section 2 Software Engineering."
+            }
+          ]
         },
         {
           "index": 3,
@@ -2254,7 +2887,44 @@
               "text": "So the real challenge here is not creating embeddings, it's understanding how they actually fit into our overall rag pipeline. So that's going to be the next topic that we investigate."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/974fa9d12a1524d19e048317f4f35b378a1902c079fe4d3af09c7c0e836c3c65.jpg",
+              "alt": "User question \"How many bugs did engineers fix this year?\" and three text chunks, one calling XDR-47 a \"bug\"."
+            },
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/3325be08d94ce03a851f4c322d35ff96cfa8204b7059106d9afc0e4868d3ec21.jpg",
+              "alt": "\"How many bugs did engineers fix this year?\" above a medical chunk that says \"bug\" and a software one on infection vectors."
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/daed6b6448ba1ee01ebfc2c569d5402d42fae6a27e7cab17820de9983390343a.jpg",
+              "alt": "\"I'm very happy today!\", \"That movie wasn't great\" and \"abcd\", each becoming a list of numbers such as 0.279, -0.05."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/1ba79edd89af76870de1a2e598fdba5bf1999248ad3a51598d9d7b9eb0a1464d.jpg",
+              "alt": "Arrows label single numbers in the embedding as scores such as how \"formal\" the text is and how much it talks about fruit."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/ce8910552c50c71fe19d0c7826855c3af57a2d9b9d5c01014fff66ecdf9582d4.jpg",
+              "alt": "The .env file open in an editor with two lines, ANTHROPIC_API_KEY and VOYAGE_API_KEY, each set to \"MY_KEY\"."
+            },
+            {
+              "after_block_index": 23,
+              "url": "https://academy.claude.com/assets/media/458bbee724a04696d648d5b0db1b8bbcf5ce7f07369ab9e01ab50a1a9bb9a7cf.jpg",
+              "alt": "Notebook cell that reads report.md, chunks it by section and embeds the first chunk, output starting -0.054, 0.015."
+            },
+            {
+              "after_block_index": 25,
+              "url": "https://academy.claude.com/assets/media/6cdd71446c9d39fbdfd455c4b73f032d4b70a713a03f9dcfb0d5c4ce2c2ac52d.jpg",
+              "alt": "Notebook cell embedding the first chunk of report.md; the output is a long list of decimals starting -0.054, 0.015."
+            }
+          ]
         },
         {
           "index": 4,
@@ -2307,7 +2977,49 @@
               "text": "Again, this is something you're going to see very often in vector database documentation. So just be aware of it whenever you see the term cosine distance and cosine similarity. So now that we understand some of this math at a very high level, let's get back on track. Once we have found a text chunk with a high similarity to the user's question, we're going to take the user's question, add it into our prompt, and the text chunk that we found that's most relevant and put that into our prompt as well. We then take that prompt and send it off to Claude. And that's the entire process in great, great detail. So now that we understand everything from start to finish with all the kind of tech behind the scenes going on and even some of the math, let's start to implement this inside of a notebook in just a moment."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/1c6024225dad73fada93c00f906e21481bda277e98e164ee3908249d755c33f8.jpg",
+              "alt": "The two text chunks pass through an imaginary embedding model that outputs the two-number embeddings described below."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/b0b0f52420d14c562fd858ebf39efc43183b404aff62060b54d31ca072c65f90.jpg",
+              "alt": "Unit circle with Medical Research toward about medicine and Software Engineering toward about software, each arrow 1.0 long."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/960fec87071810a0749f2e3ffe9bf1bb685528f49a0b7afb345a3243abb8c041.jpg",
+              "alt": "Embeddings \"0.944, 0.331\" for medical research and \"0.295, 0.955\" for software engineering feeding a vector database."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/ef6c3835ed29fe61ebd9a5d4370e1073f223a554dbf9a1b96f1f6abde34486c8.jpg",
+              "alt": "The imaginary embedding model embeds the user's question as 0.1 and 0.89, kind of medicine related but focused on software."
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/2a20e27d81673e835dbf1c2255a27581ba285856bdc42fde513926c99743989f.jpg",
+              "alt": "The embed user query and find closest embeddings stage, noting \"Company\" is kind of medicine related but focused on software."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/a4804e2a776df06830d99d10fcd91c12c6c8c838237aae8b70b01c06881ec656.jpg",
+              "alt": "Unit circle where the user query vector nearly overlaps the Software Engineering vector and sits far from Medical Research."
+            },
+            {
+              "after_block_index": 24,
+              "url": "https://academy.claude.com/assets/media/dc431d596ad7aac6818c2c3a8f658b1a6863230b00d8f6c9a40ea2a9b0fa692e.jpg",
+              "alt": "Unit circle with angle \"a\" from the user query to Software Engineering and \"b\" to Medical Research, plus cosine formulas."
+            },
+            {
+              "after_block_index": 37,
+              "url": "https://academy.claude.com/assets/media/002860bcc0873314dac1120a0de2a988889028fb121c3ccc0877edc75cf1aeec.jpg",
+              "alt": "Diagram of the user's question and the retrieved software engineering chunk feeding the prompt template quoted below."
+            }
+          ]
         },
         {
           "index": 5,
@@ -2357,7 +3069,19 @@
               "text": "So we get back section two as our best result. We also see the cosine distance here. So it's 0.71. And the next closest chunk is at .72, and that was the methodology section. So these were the two chunks that were found most relevant for the user query that we just submitted. All right, so that is our entire RAG workflow. Now all this works, but there is one or two scenarios where everything doesn't quite work as expected. So there are still a couple of improvements that we could add into our workflow, and let's start to discuss those in just a moment."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/d01ad508108acf9be182f919d40936aae58fa506b3ba7369de80ef3a07bb314b.jpg",
+              "alt": "The user query embedded as \"0.1, 0.89\" goes to the vector database, which returns the \"closest\" vector, \"0.295, 0.955\"."
+            },
+            {
+              "after_block_index": 29,
+              "url": "https://academy.claude.com/assets/media/3e38c77065e6cd9eb3fe086e50825137c5cbdf94ec96e7e6e62fe779637ae295.jpg",
+              "alt": "Notebook where step 3 adds each embedding and its chunk to the vector store, shown above; steps 4 and 5 are still comments."
+            }
+          ]
         },
         {
           "index": 6,
@@ -2431,7 +3155,29 @@
               "text": "Whenever a user submits a query, we're going to forward it off to both of these different search systems. We're going to get back a set of results from both and we're going to merge those results together. And hopefully we'll have all the best outcomes of semantic search along with some of the more classic results of lexical search as well."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/70c28e6ea41ef1b6e429a236cf7e1b400fb381192b3f2f7cb677dff3258634b7.jpg",
+              "alt": "A user question goes to both semantic search, with embeddings and a vector database, and lexical search, then results merge."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/0ec069929590b569f490d1bbccc1964b2fca265e22bf73cba5af6035b7369505.jpg",
+              "alt": "A user question goes to both semantic search, with embeddings and a vector database, and lexical search, then results merge."
+            },
+            {
+              "after_block_index": 10,
+              "url": "https://academy.claude.com/assets/media/a9bade45bcf8be7e852c8666d0ad7485a1a90f8c193790c59cf2f96485c807b9.jpg",
+              "alt": "Diagram of the four BM25 steps for the query \"a INC-2023-Q4-011\", described step by step below."
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/564b141a17bdd4138fc98a93002b6fd80a396c602e70fa4e9319cac2a58f2399.jpg",
+              "alt": "BM25 search output listing Software Engineering at about 0.27, Cybersecurity Analysis at 0.33 and Methodology at 0.94."
+            }
+          ]
         },
         {
           "index": 7,
@@ -2489,7 +3235,44 @@
               "text": "different searching functionality. And as long as it has that search function and the add document function, We can very easily add it, have it generate some results, and then merge the results along with the results coming from the other search methodologies as well. Okay, so let's say this is a good success, but we're not quite done yet. There's still some other techniques that we're going to go over to improve the accuracy of our rag pipeline."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/841de3dd2498b6abea4ec4b1c8e249bf013c75fda5306e8ebb4291126d1adebd.jpg",
+              "alt": "A user question goes to both semantic search, with embeddings and a vector database, and lexical search, then results merge."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/6a0de30359d580ae3cb7891111b887273e564ebedbb26b42ed70bbe1501a5dae.jpg",
+              "alt": "Tables of ranks 1 to 3 from VectorIndex, scored 0.234, 0.913 and 1.327, and BM25Index, scored 0.184, 0.414 and 0.781."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/0e763ee4ad98f118835eae963cd07ebad356935b7b3572b60bd088caeba15ccc.jpg",
+              "alt": "The VectorIndex and BM25Index ranked chunk lists merging into one table giving each text chunk its rank from both indexes."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/391f12a30a1f250062b7bfa66a3877163f9dc5edfc1613ac0128a2ca3cc1c54a.jpg",
+              "alt": "Table of each chunk's rank from vector and BM25 and its RRF score, noting a higher score means a more relevant chunk."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/d9bd5a5627706194dba4a8e65f051923d1048f3da5f26daabc0b2ba7e81f9e28.jpg",
+              "alt": "Table of three text chunks with their vector and BM25 ranks, RRF score and final rank; higher score means more relevant."
+            },
+            {
+              "after_block_index": 28,
+              "url": "https://academy.claude.com/assets/media/2dc7491d64f74713e58baf91cfb83fa2e0abc2bff8a962df866955ce0d2c5d68.jpg",
+              "alt": "Retriever diagram: a user question goes to VectorIndex and BM25Index, whose results merge, plus a placeholder ???Index."
+            },
+            {
+              "after_block_index": 29,
+              "url": "https://academy.claude.com/assets/media/b1af010519330112fe5663609bc83585f40020db179068956bae537d83fb5f13.jpg",
+              "alt": "Retriever wrapping VectorIndex and BM25Index: the question about INC-2023-Q4-011 goes to both, whose results are merged."
+            }
+          ]
         }
       ]
     },
@@ -2567,6 +3350,23 @@
           "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/extended-thinking",
           "academy_updates": [
             "Updated setup/model snippet on Claude Academy:\n```python\ndef chat(\n    messages,\n    system=None,\n    temperature=1.0,\n    stop_sequences=[],\n    tools=None,\n    thinking=False,\n    thinking_budget=1024\n):\n\nif thinking:\n    params[\"max_tokens\"] = thinking_budget + 1000\n    params[\"thinking\"] = {\n        \"type\": \"enabled\",\n        \"budget_tokens\": thinking_budget\n    }\n```"
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/60d09f38b5026991011add92839f1a4c9b0d63f9f915469028e6113a6bc9e50c.jpg",
+              "alt": "Our server sends \"Write a short guide on recursion\" and Claude's assistant message has a thinking block then a text block."
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/a9c2236d86a958a619a6f9a637c7d3a09dad17867bac860f15be695d74286f07.jpg",
+              "alt": "Assistant message JSON: a thinking block with a highlighted signature token, then a text block \"A Guide to Recursion\"."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/a9c2236d86a958a619a6f9a637c7d3a09dad17867bac860f15be695d74286f07.jpg",
+              "alt": "Assistant message JSON: a thinking block with a highlighted signature token, then a text block \"A Guide to Recursion\"."
+            }
           ]
         },
         {
@@ -2645,7 +3445,39 @@
               "text": "Getting good results out of Claude when feeding images in all comes down to your prompting technique. Just as we examined a lot different ways of improving your prompt when using plain text, those same techniques apply to the world of images as well. So I would really encourage you to always make sure that you put together a very well-developed and well-evaluated prompt. Because if you rely upon simple prompts like what I'm putting in right here, it's probably not going to work quite as well as you might expect."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/98c768b5f76c2323de2b36964b308e2de4ad89ee155b489ac419e0aeab21b045.jpg",
+              "alt": "A slide with an older version of the image limits and token formula listed below, beside the image block and text block code also shown below."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/2e3de7bc759472bad884263d83f216e3b4a429052afd5a01a1359acd4137788a.jpg",
+              "alt": "Our server sends a user message with an image block of raw image data and a text block; Claude replies \"I see a tall tree\"."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/89054de9a3667eb929a019f59efb5db86e9f3a95713b6fa67925a98be65293ee.jpg",
+              "alt": "A photo labeled \"Image has 12 marbles\" with a count question, and Claude's reply of 13 marbles marked wrong by a red X."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/6cec588debfe41c1968153ee66e3a161fa086e614f9ef28ba0cfb5176e2cff58.jpg",
+              "alt": "With the marbles photo and methodology prompt below, Claude replies \"I count 12 marbles in this image\", with a green check."
+            },
+            {
+              "after_block_index": 20,
+              "url": "https://academy.claude.com/assets/media/0dd5c0bdeb2a02989bf35771a4fabb86e4c6cc8acc45ba3e74d887f1e9825931.jpg",
+              "alt": "Prompt says a marble photo has 11 marbles, then asks about a second photo; Claude answers 12, with a green check."
+            },
+            {
+              "after_block_index": 24,
+              "url": "https://academy.claude.com/assets/media/cee23b7082e886a69fbe447eb40637e2c9d1bb60fafbd7b04756588c3439f043.jpg",
+              "alt": "Satellite photo of a house ringed by dense tree canopy, with arrows marking the three fire risks listed below."
+            }
+          ]
         },
         {
           "index": 3,
@@ -2679,7 +3511,14 @@
               "text": "And then finally, the question that we're asking of Claude about this document, rather than feeding in our big prompt that we have in the previous cell, I'm going to ask Claude to summarize the document in one sentence. And let's see what we get out of Claude. So I'm going to run this. And there's the summary. It looks like it successfully read the contents of that PDF file. Now, Claude has the ability to not only read text out of a PDF, it can also read images or charts, tables, and so on. So you should really think of Claude as being like a one stop shop for extracting just about any kind of information out of a PDF document."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/6cc28f96e5c7497f59f73de8868a22b1d33047ea4074f99dd4e0d993b16ebe90.jpg",
+              "alt": "earth.pdf open over the notebook code, showing page 1 of 3 of the Wikipedia article Earth with a photo of Earth."
+            }
+          ]
         },
         {
           "index": 4,
@@ -2733,7 +3572,29 @@
               "text": "now use this to build up a very similar interface to the one I just showed you inside the browser. So again, you can cite from plain text or PDF documents. Either way, I really recommend you make use of the citations feature anytime that it's critical to make sure that users can somehow investigate how Claude is building up its response and ensure that Claude is drawing information from some source documents, either a PDF or plain text."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/acd587075d92213562edeea50e9dccc8a5ed4c4c8474f5e669bec3dc54e9702f.jpg",
+              "alt": "The source document earth.pdf, page 1 of 4, showing the Wikipedia article on Earth, open over the notebook code."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/8c3469eb501a1d2cdb2b07d59d3b83ed42c47b3636f0c413942887a57a502a9c.jpg",
+              "alt": "Example citation values: a cited_text sentence about Earth's atmosphere, document_index 0, title earth.pdf, pages 4 to 5."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/2b7dd19d40b53383e053c90045559770e559173fb4550acdcd0f8bd388eb60f8.jpg",
+              "alt": "Example values for the citation fields above: a sentence about volcanic activity, document index 0, earth.pdf, pages 4 to 5."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/cf4ccf4c29402413b993b325a33c33bb63cafab2e27be3148430f9e37eee9613.jpg",
+              "alt": "A page of text on how Earth's atmosphere and oceans formed, with blue citation markers numbered 1 to 7 after claims."
+            }
+          ]
         },
         {
           "index": 5,
@@ -2770,7 +3631,44 @@
               "text": "all that work or put it into some temporary data store. Then if we ever make a follow-up request and we include the exact same input user message, Claude could go into its cache and say, hey, I just saw this exact same message a moment ago and I saved the work of all the analysis around that particular message. So rather than re-analyze the message again, it could reuse all the work that it did previously. And hopefully this would dramatically speed up the process of generating some out of text because again, we are reusing some work that we had already done. This idea of saving some work from request to be used later on is exactly what prompt caching is all about. So let's come back in just a moment and we're going to walk through some of the implementation details of prompt caching and really understand how it is implemented by Claude."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/f34cfa8bf918544d8a4e65f33ee2a4a05df4b0e28c320fe58209e698fe879d0f.jpg",
+              "alt": "A typical request: our server sends Claude a user message, \"Summarize this long text:\" then a text placeholder."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/2c5fc9b8ab8589af3aaf26b0c0665ec1a9e089f9179e38b8f8465d286c104709.jpg",
+              "alt": "The first three of the steps below are work done on the input message only; the fourth generates the summary Claude returns."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/c5670ac3a8561da33cfc6e7a1422f0ea6c4b3ff4be41950c6052ae130f608365.jpg",
+              "alt": "Claude says \"I'm ready to process the next request!\" while the four steps listed above sit in a dashed box labeled \"Trash\"."
+            },
+            {
+              "after_block_index": 10,
+              "url": "https://academy.claude.com/assets/media/162ab5f5fd0caa46c6da9ebc1b3027957dbd1134738199add3b54de2f830b602.jpg",
+              "alt": "Follow up request sends Claude the same summarize message as before, its summary, and a user message asking for more focus."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/3e5343f6f0943e88aac09a6b77080067181f0f6a66a7248b75c87567b34c5d11.jpg",
+              "alt": "Follow-up request of three messages: a user request to summarize a long text, the summary, then a request for more focus."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/c53467e87036b0620d17f59efb60a8f2f2901c8b45932d3cbb1a86d9d8385797.jpg",
+              "alt": "Claude's preprocessing steps, such as tokenizing the prompt, now sit in the Cache box, and the Trash box is empty."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/4bbeab1fdbfa0b11b72db93eb6bf1387decf17ac54318d1a57a341b731914bb9.jpg",
+              "alt": "Cache table pairing a user message that asks Claude to summarize a long text with the three preprocessing steps it saves."
+            }
+          ]
         },
         {
           "index": 6,
@@ -2819,7 +3717,49 @@
               "text": "here, no problem. We're going to save ourselves the work of having to reprocess the entire list of tools and system prompt and user message as well. Likewise, if we change the first user message, well, then we're going to invalidate the cache for everything down here, but we'll still have the cache work for our list of tools. So we are very often going to add in multiple different cache breakpoints if appropriate. We might decide to cache our entire list of tools and the system prompt and maybe some number of messages as well. Exactly where you place these different breakpoints really just comes down to your particular application. The very last thing I want to share with you is that there is a minimum content length for caching. So in order to cache some amount of content, we must cache at least 1,024 tokens. So on the top right-hand example, I've got a cache breakpoint on a message that has only the text high there. This is definitely not 1,024 tokens long, so this content would not be written to the cache. But if I took that text block and duplicated 500 times, now I've probably got greater than 1,024 tokens, so this entire list of different blocks would be cached."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/2779a78a7771a84318b4f9c0eccb40a8caf7e63ff9784cd61a439a54c5fd6f19.jpg",
+              "alt": "A user message with a long prompt text block and a cache_control field set to type \"ephemeral\", the cache breakpoint."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/97c071649fbc50222c537c4b2d0124d2f9f1e1ab86877001cbab0e7b73eeb2cb.jpg",
+              "alt": "Shorthand user_message with content \"Hi there!\" next to longhand with a text block plus cache_control type \"ephemeral\"."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/9d5e67fff198809f45cd5ffef1514639de7a3c14fa37f917d599e7560c8838e3.jpg",
+              "alt": "Work to process the \"Summarize this\" block with the breakpoint is cached, while the later \"Focus on\" block is not."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/bfeefd9e40743a7d88cacfde361f1042185b2699c3f6d66fa75887d9a7ef1aff.jpg",
+              "alt": "The breakpoint sits in the last user message, so Claude's work on the earlier user and assistant messages is cached too."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/a93fd8ec510e4c23603eda04dac8c56ff87d74e1e6c31d379bbd4c6b60e0ed2d.jpg",
+              "alt": "The breakpoint sits on the last user message, \"Focus the summary on\", so Claude reads cached work for all three messages."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/cd81704d36d86dcbfd2d346b4bf71fb3766760c36f39d5bc31e7aad50e27effa.jpg",
+              "alt": "A cache_control field set to type \"ephemeral\" in the last tool definition and in the system prompt block, caching both."
+            },
+            {
+              "after_block_index": 24,
+              "url": "https://academy.claude.com/assets/media/28440d7825fc506d017c5d37035b95eae9cf58b3e9f9c5817c235ea77f275c0c.jpg",
+              "alt": "Tool 3 is the cache breakpoint in Request 1, above the system prompt and messages; Request 2 shows only Tool 1 to Tool 3."
+            },
+            {
+              "after_block_index": 25,
+              "url": "https://academy.claude.com/assets/media/800aa4c461a1938ee496487f3c291e6d196e6a13251c6b1fac261aa34ce3b8e6.jpg",
+              "alt": "Cache breakpoints in request 1 at tool 3 and an assistant message; request 2 repeats tools 1 to 3 and the tool 3 breakpoint."
+            }
+          ]
         },
         {
           "index": 7,
@@ -2959,7 +3899,44 @@
               "text": "file, I'll see a bunch of information that Claude extracted from that CSV file. So this is a great visualization that tells me everything I need to know. So churn right by viewing hours, by monthly cost ranges, and so on, Claude did a very thorough analysis here to help me understand the contents of this file. So as you can see, based upon this demo, combining together the file API and the code execution tool allows us to delegate rather complex tasks off to Claude. Of course, you are not limited to just doing data analysis. You can use the combination of code execution along with the files API to execute a wide variety of different tasks. And it's really up to you to decide how to integrate this into your application."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/ee042cc9aaaaf3d0ce0177dd43d9c26aca27190fbac45d51f37c4318f7b22e07.jpg",
+              "alt": "Our server sends Claude raw image data and the text \"What do you see in this image?\", and Claude replies \"I see a tall tree\"."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/96059a1704f4b5ec3f88bcd6519f2bf178558676fcabf3fdd4e5dc2d66912f6b.jpg",
+              "alt": "Our server sends the file ID in an image block plus \"What do you see in this image?\", and Claude replies \"I see a tall tree\"."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/1d10a3e11cdf7df719894139c9797e7aaa5d19634fbdf4ff35f36937fd8a1cde.jpg",
+              "alt": "Our server asks Claude for PI to the 50th decimal place; Claude returns code, the result \"3.1415926535\" and a text answer."
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/f680a4ba00bc0efa3ab86156263d34ed95e0fb7d7181341677e9b386a246ee33.jpg",
+              "alt": "Workflow listed below: a user message with a container upload block and text, then Claude's reply of code, results and text."
+            },
+            {
+              "after_block_index": 26,
+              "url": "https://academy.claude.com/assets/media/37896049b6036071a0c10181dfa7468260b1c071ebd49e15223861d9918581b0.jpg",
+              "alt": "streaming.csv file with columns such as UserID, SubscriptionTier and TotalViewingHoursLastMonth, and rows from USER_00001."
+            },
+            {
+              "after_block_index": 35,
+              "url": "https://academy.claude.com/assets/media/532b74fcf5245797a3f537305a22a033db55c59faf5995bca4834ad517066a4d.jpg",
+              "alt": "Printed response: a text block about churn drivers, a server tool use block whose code imports pandas, then a tool result."
+            },
+            {
+              "after_block_index": 39,
+              "url": "https://academy.claude.com/assets/media/8c86d9737bcc9bcf07c7a91c64fe2311e8878e713e0c5fab8471de65cc71907b.jpg",
+              "alt": "Downloaded multi-panel churn analysis plot: 500 users, 38.6% churn rate, top churn driver customer service interactions."
+            }
+          ]
         },
         {
           "index": 9,
@@ -2977,7 +3954,8 @@
           "markdown_en": "# Quiz on Features of Claude\n\n    7 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-features-of-claude"
         }
       ]
     },
@@ -2987,7 +3965,7 @@
       "folder": "sections/09-model-context-protocol",
       "title": "Model Context Protocol",
       "title_vi": "",
-      "summary": "",
+      "summary": "The protocol for building modular AI applications. Define custom tools and resources, implement MCP servers and clients, handle the full integration lifecycle.",
       "summary_vi": "",
       "lesson_count": 12,
       "lessons": [
@@ -3034,7 +4012,39 @@
               "text": "people don't quite understand what MCP is all about."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/67a3dc4f3b47c72a974af9fb82c5edaeb37bf4c2107cc64e29446f0442c92a17.jpg",
+              "alt": "MCP architecture: our server holds the MCP client, which connects to two MCP servers, each reaching its own outside service."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/ec4cb615cb147904fb138deaf8beb3ddf64f305dafa05a1f636da5871269c076.jpg",
+              "alt": "Our server holds two tools, get_repos and get_pull_requests, each with a schema and a function that calls the GitHub API."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/fb120ae3e674367b0e6fd0c8d7fc730344b9b6e0979537a1312c3ad8d609b7fc.jpg",
+              "alt": "Our server holding eight GitHub tools, such as get_repos, search_issues and create_file, each with a schema and a function."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/4575f8cefd76631fd1629fa2a56f94fbc052b26c29f9df86e36d2f599a5daf68.jpg",
+              "alt": "Our server holds a get_repos tool made of \"schema\" and \"fn\" blocks, with two-way arrows to an empty MCP server and Claude."
+            },
+            {
+              "after_block_index": 10,
+              "url": "https://academy.claude.com/assets/media/ed302c0ffd32a43180f012372029b6220ad4563cd36214f3077cc29d45b7a06f.jpg",
+              "alt": "Our server connects both ways to Claude and an MCP server whose get_repos tool has a schema and a function calling GitHub."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/8f732f327ed47e73d82dcc2c4056fa8e2b7c923c60a9dab0d1992113af222e5f.jpg",
+              "alt": "Three common questions about MCP servers, on authoring, how they differ from calling an API, and tool use, answered below."
+            }
+          ]
         },
         {
           "index": 2,
@@ -3079,7 +4089,74 @@
               "text": "Now our server has the list of repositories and it can make a follow up request to Claude with the tool result part inside of a user message. So this tool result would include the list of repositories that Claude was asking for. And now Claude has all the information it needs to formulate a final response. So it'll write out some text of something like your repositories are, and then send that back to our server, and our server would send it on back to our user. All right, so this flow, yes, it is rather complicated. The reason I want to show you this is that we are going to see all these different pieces as you and I start to implement our own custom MCP client and MCP server a little bit later on."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/8bdb21c32a46d02cbc360167f39e7fce71d6a04634334136e76ffcaf2daee127.jpg",
+              "alt": "Our server holds the MCP client, talking both ways over standard input/output with a GitHub MCP server running locally."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/4508517b29879b546ebbba8597863458129816ce4aad5c0ee3113f3b30a5a6c3.jpg",
+              "alt": "Our server contains the MCP client, which talks both ways with a separate MCP server for GitHub over WebSockets."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/17af17ed9ff3f229f603c3b59250b5d92786e7b63e7e3c1a30ab284addba1ef4.jpg",
+              "alt": "Our MCP client sends a ListToolsRequest to an MCP server for GitHub, which replies with a ListToolsResult of its tools."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/73bd1e2204d018c2acb8cfc31f580727221ad718074048a27ab315306b8c0a8f.jpg",
+              "alt": "Our MCP client sends a ListToolsRequest to an MCP server for GitHub, which replies with a ListToolsResult of its tools."
+            },
+            {
+              "after_block_index": 10,
+              "url": "https://academy.claude.com/assets/media/44fde20f099c3312553c496d79ed51d3043af6b987109bbbcee429da51776cad.jpg",
+              "alt": "Our server's MCP client sends a CallToolRequest to the MCP server for GitHub, which returns a CallToolResult."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/61428a53b0f6730592f0e711bb8f24e34176883ce9c39ecaf7c8122f72106cc3.jpg",
+              "alt": "Flow diagram with columns for the user, our server, the MCP client, the MCP server, GitHub and Claude, no messages yet."
+            },
+            {
+              "after_block_index": 13,
+              "url": "https://academy.claude.com/assets/media/e964768453610b1138d6d4217761b5f316fa09816587ee5c2e9aad1b3e3acad7.jpg",
+              "alt": "Sequence diagram whose only arrow so far goes from the user to our server, asking \"What repositories do I have?\"."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/2e4cdc634443c2846cf601478dd087dbf77df4850b4f4e022f2f7ad48346d148.jpg",
+              "alt": "Sequence diagram: our server tells the MCP client \"I need a list of tools to send to Claude\", which asks the MCP server."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/461d8942bd83d63419cca305408d14865e2256499763134a4978829c61af0d9a.jpg",
+              "alt": "In the sequence diagram, our server sends the query and the tools to Claude in one step labeled \"Query + Tools\"."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/d35808ae9031b629b0294f919659fde5a005d0ba3ab72b0dff0a0797431d1a32.jpg",
+              "alt": "Flow diagram: after Claude's ToolUse, our server tells the MCP client \"Please run this tool with these args\"."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/2acd9bb9a6ece8248270885ef6e1bd7c803b26ebfd17cd795ae1bcd0133e35de.jpg",
+              "alt": "Sequence diagram across six lanes from User to GitHub, ending with CallToolRequest and the MCP server request to GitHub."
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/df5aca29f01605a07abb6642257466546f29268dc9e96b66d3acd3fbc2ab170f.jpg",
+              "alt": "Sequence diagram of the repository query, which now adds a toolResult message sent from our server to Claude."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/0ed2a940cf9df91c07456642de6995d79618e838efb702be7762d8596caf6ec3.jpg",
+              "alt": "Full sequence diagram ending with Claude's reply beginning \"Your repositories are\" passing through your server to the user."
+            }
+          ]
         },
         {
           "index": 3,
@@ -3125,7 +4202,19 @@
               "text": "So I called my project MCP. And inside there, I've got all my different project files and folders. To run the project, we will run uv run main.py if you're making use of uv. If you are not making use of uv, then it'll be just python main.py. Now I'm making use of uv. So I'm going to do a uv run main.py. And then when I run that, I should see a chat prompt appear. And if I ask what's one plus one, I should see a response rather quickly. That is it for our setup. So now we can start to focus on adding in some new features to this application."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/d0ad72fc54e43e107b684b528bf7e47d626f4ae14b3be7462942e5c75f9772d8.jpg",
+              "alt": "Our MCP client talks both ways with our MCP server, whose tools reach document.pdf, spreadsheet.xlsx, report.txt and spec.md."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/7bfe22eedd2e29cbc789c11373941d64f342dd94001fcfa7a60b980315d6bd58.jpg",
+              "alt": "Our server contains the MCP client, which communicates both ways with a separate MCP server."
+            }
+          ]
         },
         {
           "index": 4,
@@ -3178,7 +4267,19 @@
               "text": "Now that we've got both tools put together, I'm going to delete the Tudu right there. Okay, so this is a good start. We have put together our MCP server and we've implemented two tools inside of it."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/082a7bf4d70a5440dbc71382538ecb6fd90826314c5f0e8571928b66e3fa580d.jpg",
+              "alt": "Our MCP server with tools to read and update a doc, connected to document.pdf, spreadsheet.xlsx, report.txt and spec.md."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/489447300492aceda00605d30f46a8f7042c9a26a20d90e7c1ea7c704ab97b64.jpg",
+              "alt": "Our MCP server with tools to read and update a doc, connected to document.pdf, spreadsheet.xlsx, report.txt and spec.md."
+            }
+          ]
         },
         {
           "index": 5,
@@ -3219,7 +4320,29 @@
               "text": "the server up to an actual application. As you start building your own MCP servers, I expect you'll be using this inspector tool quite a bit. And we'll probably use it a little bit more inside of this module, just to make sure that our server development is going along pretty well."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/d5c53f9c21554c0e600c169c110b95a83b0a13d9859957eca93b5eff2ad2cb37.jpg",
+              "alt": "MCP Inspector dashboard before connecting: transport type STDIO, command uv, a \"Connect\" button and status \"Disconnected\"."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/2bd396b5d7555ecf2b9b0717b004d5839ec0f1b48da39cfed4db5b6774fa0d77.jpg",
+              "alt": "MCP inspector after connecting, showing Connected status and tabs Resources, Prompts, Tools, Ping, Sampling and Roots."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/48c68f10cf289038f2174feb95524d83e867c2473cbe1b4858dd36a108978b64.jpg",
+              "alt": "MCP Inspector Tools tab listing the tools read_doc_contents and edit_document, each with a short description."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/a0a63118f39b5f6feffdbd45ea60891c378b7bd7b969718684b89c983c538d14.jpg",
+              "alt": "MCP Inspector result for read_doc_contents on \"deposition.md\": \"Success\" and text starting \"A report deposition covers\"."
+            }
+          ]
         },
         {
           "index": 6,
@@ -3276,7 +4399,24 @@
               "text": "Claude is going to decide to use the read document tool. And it's going to get the contents of the document. And then we will see that yes, Claude was able to get the contents of that document. We are told that the report is something about a 20 meter condenser tower. All right, so at this point, we have added in some functionality around our client. Remember, the client is what allows us to access some functionality that is implemented inside of the MCP server. At this point in time, we have been able to list out some tools that are created by the server and execute a tool that has been implemented by the server."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/2cfccb3be6530d6842b3c60ca0fd32b40354127209fe9b3c31e74c20d37bde9d.jpg",
+              "alt": "Our server contains the MCP client, which communicates both ways with a separate MCP server."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/4b895d6d4b84708c60bdd4386f0f512a708d4ce366ed3b0e5109068eadd0e9a7.jpg",
+              "alt": "In mcp_client.py, the MCP Client connects to the Client Session, which connects to the separate MCP server."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/158467ac1d84668529172b9a9d600856aa36efc1b44160b8ef6423c9bb6c639b.jpg",
+              "alt": "Sequence diagram of the two steps below: the MCP client sends ListToolsRequest then CallToolRequest and gets each result."
+            }
+          ]
         },
         {
           "index": 7,
@@ -3341,7 +4481,39 @@
               "text": "I have to enter a doc ID. So I'm going to put it in. I want to read the report.pdf file. And I'll read the resource. And now I should see the contents of that particular document. And you'll notice this I'm around. Once again, I get a text plain. So that's a hint to me that this is plain text. And I should not attempt to deserialize it from JSON in any way."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/cd7019a12385a54b4089f63b6e975d484577eeb9af1ca129e405eec83744bf05.jpg",
+              "alt": "An \"@\" typed in a chat prompt opens a list of documents, such as deposition.md and spec.md, each labeled \"Resource\"."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/a170bf8f94380bcc029a6daead85c463cdc8e23ec71b8b2916d277a6408ced76.jpg",
+              "alt": "Typing an at sign lists documents such as design.md, each labeled \"Resource\", and a mention injects report.pdf contents."
+            },
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/8bfda681993ad051a7e85469a51a31a92a3a9978db28b8ffcedf64bd1af0f8ea.jpg",
+              "alt": "Diagram of one MCP server containing two resource definitions, list_docs and fetch_doc, shown in the code below."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/74cf80a71ba587ae82fa642f86a4d79b074d82eefd1428f88a74e51cfddc435d.jpg",
+              "alt": "Decorator code for a direct resource with no parameters in its URI and a templated resource with doc_id, described below."
+            },
+            {
+              "after_block_index": 28,
+              "url": "https://academy.claude.com/assets/media/b26f1ed0bfbe7f7c66d1cdd739b81c0255fbdf1fececc14917f410bc1a9fc24c.jpg",
+              "alt": "MCP Inspector Resources tab, with docs://documents listed under Resources and nothing listed under Resource Templates."
+            },
+            {
+              "after_block_index": 31,
+              "url": "https://academy.claude.com/assets/media/d0d0f67385c33ac2744acab67a33e84d2c464bc3794ce05313c7e903ed281bce.jpg",
+              "alt": "MCP Inspector Resources tab: reading docs://documents returns a JSON list of file names such as deposition.md and plan.md."
+            }
+          ]
         },
         {
           "index": 8,
@@ -3386,7 +4558,19 @@
               "text": "Again, we make use of resources to expose some amount of information from our MCP server."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/4507294b3bff7a349e92761aa2022bc45f4386d2464159f7025ad4cb14bf9357.jpg",
+              "alt": "The MCP client sends a ReadResourceRequest for docs://documents and the MCP server returns a ReadResourceResult of doc names."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/ea5414c511b1692a66e775958203438247800a6dbc43ff2afaa4e001224cf20c.jpg",
+              "alt": "MCP Inspector reading docs://documents/report.pdf, whose text is \"The report details the state of a 20m condenser tower\"."
+            }
+          ]
         },
         {
           "index": 9,
@@ -3443,7 +4627,24 @@
               "text": "Let's, this time around, maybe we'll put in a document ID of how about outlook.pdf. So I'll put that in. And then get prompt. And then here is our list of messages. So these have been put together ahead of time. I've got one message part here. So a text part with our full prompt right there. We could see that the document ID was interpolated into it. Now that we have these messages, we can send them off to Claude. and hopefully we're going to get back some appropriate kind of response. So once again, the entire idea here behind these prompts, we might implement inside of our MCP server, is that the prompts we are defining are going to be well-tested, well-evaluated, really specialized to one particular use case."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/5f7d69d480faff14b7e21847262c84233efa36327c3e0d6d6d2dcab70bf7bc2e.jpg",
+              "alt": "The user's one-line prompt beside a tested prompt that sets a document conversion role, formatting rules and analysis tags."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/84a38d591693bf225b995367ff7fccf144660f56aa6b3b483a81ff337d457490.jpg",
+              "alt": "An MCP server containing a prompt named \"format\", whose format_document function returns a list of messages, shown below."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/f46550b4a90f9d9de05b62081605e8a294a2b479f0bacbebd3db58df099230f2.jpg",
+              "alt": "MCP Inspector showing the \"format\" prompt with doc_id outlook.pdf and the Get Prompt result, one message with role \"user\"."
+            }
+          ]
         },
         {
           "index": 10,
@@ -3480,7 +4681,24 @@
               "text": "Once we have put our prompt together, we'll define a prompt inside the MCP server. And then our client can ask for that prompt at any point in time. When we ask for the prompt, we will put in some number of arguments that will be provided to this prompting function right here as keyword arguments. And then our function can make use of those keyword arguments inside the prompt itself."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/bef88ee945842a861b65523d7ad31701a48b3d65f806646cc12a7d1e567fc11c.jpg",
+              "alt": "MCP server code defining a prompt named \"format\" that rewrites the contents of a document in Markdown format."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/65779584e09ca0af5e0dd86aa055a63359caab1f40166d6177cf41791bbbef50.jpg",
+              "alt": "Terminal running uv run main.py with \"/format plan.md\" typed and a file autocomplete list with plan.md highlighted."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/54a5c301f264fa401686469980f42b8356d2fcd9b063c328129fc597a4915f92.jpg",
+              "alt": "Terminal markdown with a resource table row reading \"Development Team 5 FTE Phases 1-5\" and a Risk Management section."
+            }
+          ]
         },
         {
           "index": 11,
@@ -3539,7 +4757,8 @@
           "markdown_en": "# Quiz on Model Context Protocol\n\n    6 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-model-context-protocol"
         }
       ]
     },
@@ -3549,7 +4768,7 @@
       "folder": "sections/10-anthropic-apps-claude-code-and-computer-use",
       "title": "Anthropic apps - Claude Code and computer use",
       "title_vi": "",
-      "summary": "",
+      "summary": "Two powerful Anthropic tools in action. Claude Code accelerates development workflows, Computer Use automates UI interactions. Includes MCP integration patterns.",
       "summary_vi": "",
       "lesson_count": 4,
       "lessons": [
@@ -3576,7 +4795,14 @@
               "text": "In this module, we're going to take a look at two applications that have been built and deployed by Anthropic. They are Claude code and computer use. Claude code is a terminal-based coding assistant. I'm going to help you go through the setup process and then we're going to use Claude code on a very small sample project to understand exactly how it works. After that, we're going to take a look at computer use. Computer use is a set of tools that dramatically expands Claude's capabilities. Both Claude code and computer use are extremely useful in their own right, but there's another reason that we're going to discuss them. You see, Claude code and computer use are perfect examples of agents. And once we understand how they work, we'll be much better prepared to understand what agents are and how to build an effective agent. So let's go through the setup process of Claude code in the next video."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/cee9918e5c26d41e73d9c123d60219e2b3896030b46dca1fa7e3605e2b6bf82d.jpg",
+              "alt": "Three-stage plan: Claude Code, then Computer Use, then Agents, with each stage described below."
+            }
+          ]
         },
         {
           "index": 2,
@@ -3605,7 +4831,19 @@
               "text": "you'll do a NPM install command that will install Claude Code itself. Once installation is complete, run the command Claude at your terminal. This will prompt you to log in to your Anthropic account. Now a full setup guide can be found at the official Anthropic documentation at docs.anthropic.com. Now I'm going to let you go through this setup process on your own, again, just these three steps right here. As soon as you are done, we're going to walk through a little project together and see what Claude Code can really do for us."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/c84a726b55331870dddf0280c55847a4c95d02af3f8d14ef0766b1692d4a7df3.jpg",
+              "alt": "Claude Code terminal welcoming you to the research preview, asking how it can help, and prompting Try \"fix lint errors\"."
+            },
+            {
+              "after_block_index": 9,
+              "url": "https://academy.claude.com/assets/media/640fa9f720b8896d0f4fd1fbe95de4f465c3383bd07829ec5e7996404613a967.jpg",
+              "alt": "Timeline of the three Claude Code setup steps."
+            }
+          ]
         },
         {
           "index": 3,
@@ -3679,7 +4917,29 @@
               "text": "Then I'm going to add in some very clear instructions to think of some tests that it might write to evaluate this new feature that we want to build. Again, I'm going to ask it specifically to not write any code just yet. The suggestions I get back are really solid. Now, I don't really want to have to worry about tests 6, 7, and 8 because those are a little bit more specialized beyond what we're doing right now. So I'm going to ask Claude to just implement tests one through five. Now we will move on to the last step, where we will ask Claude to write out some code to make these tests pass. Very good, all the tests pass. Now, before we move on, I just want to remind you one more time that Claude Code really is an effort multiplier. You can put in very simple directions, and Claude will do its best. But you can dramatically increase Claude's effectiveness by putting in a little bit of effort on your side as well."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/75870c12a77b65c49c1dca513d3185f6c6b4ef834ec50693930c42ec9e6b22c7.jpg",
+              "alt": "Five project phases, Discover, Design, Build, Deploy and \"Support and Scale\", each with three Claude Code tasks."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/8c58fa20841988d5575a0a2945a5c28c1b91de3e9dc219d7124bc7b1d00590b7.jpg",
+              "alt": "Claude Code terminal with \"/init\" typed and the suggestion \"Initialize a new CLAUDE.md file with codebase documentation\"."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/36bb6cefda973951d74b6802cbf419dcf534e0a4670600726efbd6c377a26b6d.jpg",
+              "alt": "Three-step workflow: feed context into Claude, tell it to plan a solution, then ask it to implement, described below."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/782fe3ea4ddc18e7561231913e54e244618f02b5f4a201102b46f298335854b5.jpg",
+              "alt": "Claude Code terminal in VS Code with /clear typed, its help reading \"Clear conversation history and free up context\"."
+            }
+          ]
         },
         {
           "index": 4,
@@ -3712,7 +4972,29 @@
               "text": "So this actually is the contents of that file. This ability to consume MCP servers adds an incredible amount of flexibility to Claude Code, and really opens the door to some really interesting development opportunities. For example, you might decide to add in a series of MCP servers related to your particular development flow. For example, if you use Sentry for production monitoring, you can add a Sentry MCP server to allow Claude to fetch details about errors that are occurring in production. If you make use of JIRA, you can add in an MCP server that will allow Claude to view the contents of specific tickets. If you're a Slack user, you can add Slack to message you whenever Claude is completed working on some particular problem. These are just a small fraction of the possible enhancements that you can add into Claude Code. So it would definitely worth your time to think about how you can enhance your particular development workflow."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/c7d903c092a62340a1e9c36abc2c3f5f317356fbb499f42dd3958547285b9ab3.jpg",
+              "alt": "The MCP client inside Claude Code connects to two separate MCP servers, each reaching its own outside service."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/5d7db0b4cc0fa80349a1beb409118e8f25f26dd3b00c205dd4b7aa7efc365570.jpg",
+              "alt": "Claude Code contains the MCP client, which calls the document_path_to_markdown tool we just authored on our MCP server."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/e24f0d96487a127d94ed519aea57e010b3ba629cf9c85e3d305bcc7160e36646.jpg",
+              "alt": "Terminal markdown output: table of user-controlled Prompts, application-controlled Resources, model-controlled Tools."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/2f33a85e6b8751b88d028085e29ede0a0894cb36a5d02e7e0175e55477336f02.jpg",
+              "alt": "Table of six popular MCP servers and the functionality each adds to Claude, listed below."
+            }
+          ]
         }
       ]
     },
@@ -3765,7 +5047,29 @@
               "text": "the reason I'm showing you these different workflows is so that you can use these same patterns on your own projects and hopefully find some success with them because they have worked well for other engineers."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/6db9874df97b98ce0ce72868d34fec46e48fedd6d60dc3bef2d612cb85df09d0.jpg",
+              "alt": "Side-by-side definitions of workflows and agents and when to use each, described below."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/475ec94686fa222e4b1688c797ad1bca74ee0adfe97e64b87ae33db48eff75c4.jpg",
+              "alt": "The four-step image to CAD workflow listed below, with the grading step looping back to the modeling step, then Done."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/6e905a34d6fdbae76cacdeb9e1f4efe70582c873b356de4151035d80fc804d17.jpg",
+              "alt": "The four-step image to CAD workflow listed below, with the grading step looping back to the modeling step, then Done."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/6d5990ee32406b753772b80bf2b96404bf53c97163f62cc74afdd9f32d97368f.jpg",
+              "alt": "Evaluator-optimizer loop: Input to Producer, Submission to Grader, then Feedback back to Producer or Accepted to Output."
+            }
+          ]
         },
         {
           "index": 2,
@@ -3806,7 +5110,34 @@
               "text": "The second benefit is that we can very easily improve and evaluate the prompts that are being used inside of each subtask. Finally, this flow can generally scale very well. We can add in additional subtasks at any point if we want to without really subtracting from the other subtasks that are being executed."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/6134b073c1690e2611d33cfe57a507609803cf240b5121dd3a4ce25794ed7979.jpg",
+              "alt": "A single message from the server to Claude with an image block and a text block asking which material suits the part."
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/e330c0e6739aada8fe24e7e8d3ea5585ae19e889337ef841676d5c2c1f704630.jpg",
+              "alt": "A single user message from the server to Claude with an image block and a text block of metal then polymer criteria."
+            },
+            {
+              "after_block_index": 6,
+              "url": "https://academy.claude.com/assets/media/63f8f53ec4207c51a5ab00d6c6ce131c5474111c70e4265c7d6bfaa12aa7fe67.jpg",
+              "alt": "Four parallel user messages to Claude, each an image block and a text block of metal, polymer, ceramic or composite criteria."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/f04eb0e6bb916a2feda6f38d2aaeacc77a9e5bd5b3691f98c490718822b5e716.jpg",
+              "alt": "Four material criteria each go to Claude, and the four analysis results feed one Claude for a final material recommendation."
+            },
+            {
+              "after_block_index": 14,
+              "url": "https://academy.claude.com/assets/media/a8cc3d1e7acd451749f86df00b2813bc473f08a6fe8dc0effd309bfaf1f736e1.jpg",
+              "alt": "Diagram of one user task splitting into three parallelizable sub-tasks that feed an aggregator, with the steps listed below."
+            }
+          ]
         },
         {
           "index": 3,
@@ -3851,7 +5182,39 @@
               "text": "on just the restrictions that you really care about, and will hopefully rewrite the article in a style that you are really looking for. So once again, even though prompt chaining seems like something kind of obvious and simple, this does end up being something that you're going to use rather often, anytime that you have a task for Claude with many constraints, and Claude doesn't seem to be always following those constraints as much as you might expect."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/96b938619cc1738c61e6ffb050112e862587e589e52a3276f0593a5e43f91632.jpg",
+              "alt": "Timeline of the six steps in a workflow that automates creating and posting videos to social media, listed below."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/98a20df2668f4b4b2e0b6be8a9de778904628ecce5094400ea6c0f6211185349.jpg",
+              "alt": "Chaining diagram: \"Input\" passes through Processing Task 1, 2 and 3 to \"Output\", with the benefits listed below."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/b02ce48f4e01c16d86ce4f4688a104aba1ec46a3ce27da52a17fde50001aee95.jpg",
+              "alt": "User message asking Claude for a comprehensive article on article_subject, with constraints such as no condescending tone."
+            },
+            {
+              "after_block_index": 22,
+              "url": "https://academy.claude.com/assets/media/33278ff38ada091ae08cd3519410f6fa08ea3f659ffc48f51e7c517a27e3ddbd.jpg",
+              "alt": "Claude answers the long prompt with an emoji-filled Python article calling itself your \"friendly neighborhood AI assistant\"."
+            },
+            {
+              "after_block_index": 25,
+              "url": "https://academy.claude.com/assets/media/81211c1e085ccfd9c9d479140244e0a14eb4a7ce63071b97ddcf5fd1696de774.jpg",
+              "alt": "Claude's reply to a long prompt: an emoji-filled Python functions article that calls itself an AI assistant."
+            },
+            {
+              "after_block_index": 26,
+              "url": "https://academy.claude.com/assets/media/6fb082af53113ae210324feca90f598413994e7f81f71f09d241fcca122ff955.jpg",
+              "alt": "Server sends Claude a long prompt, gets a response that violates many constraints, then sends the revision prompt below."
+            }
+          ]
         },
         {
           "index": 4,
@@ -3888,7 +5251,34 @@
               "text": "Each of these different routing options might have a different workflow implemented inside of it or a customized prompt or a customized set of tools that are specialized for handling the exact task that the user is asking for."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/c861b4e4c23f03be11fcb1abcf4d0a28ed345c73c3f06c91864f68b4ae94dbd1.jpg",
+              "alt": "Timed video scripts for the topics Programming and Surfing: one explains Python functions, the other celebrates surfing."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/b0c1eaf72ed561f17973769422d9e1eed68e38492e9cafe0bfe6a9253c0bc9a8.jpg",
+              "alt": "Table pairing each of the six video genres above with a full script generation prompt containing a \"TOPIC\" placeholder."
+            },
+            {
+              "after_block_index": 16,
+              "url": "https://academy.claude.com/assets/media/9e2cd80ddfae6fab473f7f31ffac7e9eba1e9fdfc1636fe521c73e7319b8c9dc.jpg",
+              "alt": "The server sends the categorization prompt below as a user message and Claude returns the assistant message \"Educational\"."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/d59a1066f0963fcd4a835cf9e8336aa30399554712455e1b8d9f006b99490f8f.jpg",
+              "alt": "Server sends the educational prompt about Python functions to Claude, which replies with a placeholder educational script."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/0b78f406652dc020251e48927c0156d40edc591b8cd47d13e56a1246e233f4fb.jpg",
+              "alt": "Diagram of a router that sends the user input to only one of three paths, each a workflow, prompt, set of tools, etc."
+            }
+          ]
         },
         {
           "index": 5,
@@ -3933,7 +5323,39 @@
               "text": "that set of tools in rather unexpected ways. So for example, it would enable a flow like what you see on the left-hand side, where a user might chat with our agent and ask it to create and post a video on Python programming. But this set of tools might also allow for more dynamic interactions with the user. For example, on the right-hand side, a user might ask for a video, but first ask the agent to generate a sample cover image to use in the video. Then our agent could first generate an image, show it to the user, get the user's approval, and then go into the video generation process."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/8478d80427e9081aa66a7084783dfb337ac19806a7d4a29e7c2705ac54474fc3.jpg",
+              "alt": "Goal and tools feed into Claude, which plans to use them; reliable, economical task completion is often harder with agents."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/7d814984b14a8cf9d543c3f61882d8abac783e7ce893730b5fc78f059839182c.jpg",
+              "alt": "Table of the three datetime tools listed below, under the point that we rely on Claude to combine different tools."
+            },
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/7c1d89fa8e71f13aa3a2e6f097bdf0c47ce192d6e716044928dd3b3012a67209.jpg",
+              "alt": "Six tasks mapped to tool chains, such as a dated reminder to set_reminder and a 1000th birthday to add_duration_to_datetime."
+            },
+            {
+              "after_block_index": 11,
+              "url": "https://academy.claude.com/assets/media/4f6caa40d08beb99072be1d57118d7d346bd5d52c2307242d249cf1819ba7de0.jpg",
+              "alt": "Tools Claude Code has, including LS and WebFetch, versus tools it does not have such as Run Tests and Create Migration."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/39ba419929e69d84456f4ad31a7c3296b292eb15d7a64a5a158efc0e65291fc0.jpg",
+              "alt": "The four tools for a social media video agent: bash, generate_image, text_to_speech and post_media, listed below."
+            },
+            {
+              "after_block_index": 26,
+              "url": "https://academy.claude.com/assets/media/0980bf9ff221f46f8d110f9a53eeea730ca1d487090685740bec60708bac5497.jpg",
+              "alt": "Two Marketing Agent chats: one to create and post a Python video, one where the agent offers an image and asks if it works."
+            }
+          ]
         },
         {
           "index": 6,
@@ -3970,7 +5392,24 @@
               "text": "We might tell Claude to extract a screenshot from every second or every 10 seconds, and take a look at the screenshots just to make sure that the video looks as it kind of expects it to look. This allows Claude to inspect the results of its actions, the actual video I created, and make sure that it's completing the task as it should."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/8fb6489f9d8bf216dc22ffefecae3dbdf9eb367a07f09ff53080d363473ab140.jpg",
+              "alt": "Claude uses the computer tool to type \"Did you read @\", and the returned screenshot shows \"Did you re\" in the page text box."
+            },
+            {
+              "after_block_index": 5,
+              "url": "https://academy.claude.com/assets/media/825e7df94d6e3891a5a84429752a55d1fd1e9235d055fd0dcc63749c409111a0.jpg",
+              "alt": "Asked to add an \"/items\" route, Claude reads 31 lines of main.py, then updates it with 5 additions defining get_items."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/e2c437773ebb87855e6b5aeca1780327e09ff202c87ef8850ca900132e1f5797.jpg",
+              "alt": "The task to create a video on Python and post it to social media, tools such as bash, and a system prompt, sent to Claude."
+            }
+          ]
         },
         {
           "index": 7,
@@ -4003,7 +5442,14 @@
               "text": "At the end of the day, agents are really interesting, but remember, your primary goal as an engineer is to solve problems reliably. Users probably don't care that you've made a fancy agent. They really just want a product that's going to work 100% of the time. So with this in mind, the general recommendation is to always focus on implementing workflows where possible and only resort to agents when they are truly required."
             }
           ],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/a55b1534d0e760005a8891cf18d2f189e197116031c75e6fc6bfee1636f9c739.jpg",
+              "alt": "Side-by-side comparison of workflows and agents, with a summary, benefits and downsides for each, described below."
+            }
+          ]
         },
         {
           "index": 8,
@@ -4021,7 +5467,8 @@
           "markdown_en": "# Quiz on Agents and Workflows\n\n    7 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-agents-and-workflows"
         }
       ]
     },
@@ -4042,7 +5489,7 @@
           "title": "Final Assessment",
           "title_vi": "",
           "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api/290899",
-          "is_quiz": false,
+          "is_quiz": true,
           "en_file": "sections/12-final-assessment/01-final-assessment.en.md",
           "bilingual_file": "sections/12-final-assessment/01-final-assessment.bilingual.md",
           "srt_file": null,
@@ -4051,7 +5498,8 @@
           "markdown_en": "# Final Assessment\n\n    23 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api/final-assessment"
         }
       ]
     },
@@ -4101,6 +5549,189 @@
             }
           ],
           "transcript_vi": []
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/building-with-the-claude-api",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-fbajem3t.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-mp5ojhrh.png"
+  },
+  "inside_course": [
+    {
+      "title": "Accessing Claude with the API",
+      "section_index": 3,
+      "lesson_count_label": "9 lessons",
+      "description": "Start here for the fundamentals. Covers API authentication, basic requests, conversation management, system prompts, and structured output generation.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/65d9c77d19069e0a25025a1bac897649f7dcab8d514282d725436041b1032e1a.webp",
+          "alt": "Anthropic API steps from tokenization to generation, which stops at max tokens, a stop sequence or an End of Sequence token.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/3b6f54695aca003b8556b47e30dc3f2eda967104dfb769b889af232e94485a12.webp",
+          "alt": "Prefilling the last assistant message with the opening words Coffee is better because, so Claude continues from there.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/69f49d7a6908d7d0bdb2ce3fb248859cf79e407c358e91f09ae04d7df00f7748.webp",
+          "alt": "Neural network mapping the input words What do you think to next token probabilities such as 0.3 for about and 0.2 for would.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "Prompt engineering techniques",
+      "section_index": 5,
+      "lesson_count_label": "6 lessons",
+      "description": "Learn to write prompts that actually work. Focuses on prompting strategies, evaluation frameworks, and systematic testing approaches.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/d698fb2758b8ed953ec2cfc8e7934e389082145a2fb60a4bb10de21011d637a8.webp",
+          "alt": "Prompt engineering improves prompts with practices such as multishot prompting; prompt evaluation tests them automatically.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/1157fd1c808773ec1f720ca71df8f148add31efa70af71075514b13d30a9d33d.webp",
+          "alt": "Four stage evaluation pipeline from drafting a prompt to a grader that scores three answers 10, 4 and 9, averaged to 7.66.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/3faf1b34d9377396ec512bb0eef3232556c30cf8c59bc77a196e9a06de9e4958.webp",
+          "alt": "When to list steps for the model, such as troubleshooting and decision making, plus a five step prompt on a 30% sales drop.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "Tool use with Claude",
+      "section_index": 6,
+      "lesson_count_label": "13 lessons",
+      "description": "Extend Claude with custom tools and functions. Build apps with function calling, multi-turn tool interactions, and built-in utilities.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/26a857680b2257cd55080cf5b802b91f3fe31fea574c2305ce8d1f28e97b84cc.webp",
+          "alt": "Tool Function slide with a get_weather Python function that raises a ValueError if location is empty, and best practices.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/21f493533eb94b561db9153d92ec5b8cd12de2b043f2755c2637f2422ccf3975.webp",
+          "alt": "The Text Editor Tool, built into Claude as a schema you implement, lets Claude view, create and edit files and undo edits.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "RAG and Agentic Search",
+      "section_index": 7,
+      "lesson_count_label": "7 lessons",
+      "description": "Implementation guide for production RAG systems. Covers text chunking, embeddings, hybrid search with BM25, and multi-index architectures.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/a5455a0f1df401818be5b948b2f9786e2f33b83e19824f8a61d89ec1a8a01e6f.webp",
+          "alt": "Chunks of text such as Balance Sheet and Market Data, with only Risk Factors and the user's question placed in the prompt.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/acc3f04cdfda2ce579d78c264ba0bb765e3c9141b4954e847382f45f87dea9dd.webp",
+          "alt": "An embedding model turns the texts I'm very happy today, That movie wasn't great and abcd each into a list of numbers.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/6fc4994e21018a93d1fa0fa9a31e50a1777ed8993a9c113e43e10db4912ec7d3.webp",
+          "alt": "Cosine similarity slide where the user query vector scores 0.983 with Software Engineering and 0.398 with Medical Research.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "Model Context Protocol",
+      "section_index": 9,
+      "lesson_count_label": "11 lessons",
+      "description": "The protocol for building modular AI applications. Define custom tools and resources, implement MCP servers and clients, handle the full integration lifecycle.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/0685a333a949af8f486bb2fe0b1197e16226f0772059eaef4695cf4b76aaa724.webp",
+          "alt": "Our server's MCP client connects to two MCP servers with tools, prompts and resources, each connecting to an outside service.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/56a99dc9e075adf0f948eac55e468a1dbfb9d7c9dcb2ec07ca28df80fa2d7fab.webp",
+          "alt": "Our server holds the MCP client, which sends a CallToolRequest to an MCP server for GitHub and gets back a CallToolResult.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/82cc1d661480e5a93a155e970acf22d664e1d4ed95cc366dced134e947eb74dd.webp",
+          "alt": "Our server talks both ways with Claude and a GitHub MCP server whose get_repos tool, a schema and a function, calls GitHub.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "Anthropic apps - Claude Code and computer use",
+      "section_index": 10,
+      "lesson_count_label": "4 lessons",
+      "description": "Two powerful Anthropic tools in action. Claude Code accelerates development workflows, Computer Use automates UI interactions. Includes MCP integration patterns.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/25c938bf7dcb31204d07112d94b882d5e5f0a69d935b23ada35ab80922e95ed8.webp",
+          "alt": "Six difficulties around agents, such as defining an agent, agents versus workflows, testing and evaluation, and context.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/b02c642dc6885de790925dc4fd7206f1b2ba032d9c25f81a9d4a4ce8cc5b2e53.webp",
+          "alt": "Five project stages, Discover, Design, Build, Deploy, Support and Scale, each with three tasks such as Search documentation.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/56c699640bbe391d01a890e098a030b6997637c8788d5d8d3938f66e0d117941.webp",
+          "alt": "Diagram of the feature_a and feature_b worktree branches, each with one commit, merging back into the main branch.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "Agents and workflows",
+      "section_index": 11,
+      "lesson_count_label": "8 lessons",
+      "description": "Architecture patterns for autonomous AI systems. Understand parallel execution, operation chaining, conditional routing, and effective debugging strategies.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/c7eae918e3b3b5c4f3a474fab4372132e5cee4377cee4342832387a689dfcbe7.webp",
+          "alt": "Four Image to CAD workflow steps, feed image to Claude, model with CadQuery, render, then grade and loop back to fix issues.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/00921240f4849ab3b335b6107a9d3d6e3c8e0f30e4f90729263a8bc68327c23b.webp",
+          "alt": "Parallelization workflow diagram in which a user task splits into three parallelizable sub-tasks feeding an aggregator.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/89950619fe86a53f58f15a1475bd517728215498009f69153075447d5a75bb79.webp",
+          "alt": "Evaluator-optimizer workflow in which a Producer and a Grader trade submissions and feedback until output is accepted.",
+          "width": 3452,
+          "height": 1944
         }
       ]
     }

@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Xây dựng năng lực phán đoán về quản trị và sử dụng AI có trách nhiệm: sàng lọc use case, đánh giá độ tin cậy của Skill, phân loại độ nhạy cảm dữ liệu và kiểm soát rủi ro đạo đức.",
+  "highlights": [
+    "Use-Case Screening",
+    "Skill Trust",
+    "Data Classification",
+    "Ethical Review"
+  ],
+  "groups": [
+    {
+      "titleVi": "Sàng lọc Use Case & Độ tin cậy Skill",
+      "titleEn": "Use-Case Screening & Skill Trust",
+      "items": [
+        {
+          "term": "Delegation Screening Criteria",
+          "termVi": "Tiêu chí sàng lọc use case",
+          "summaryVi": "Đánh giá use case dựa trên khả năng đảo ngược, hậu quả sai sót, nhu cầu sáng tạo/thấu cảm của con người và trách nhiệm giải trình.",
+          "lessonSlug": "02-01-appropriate-vs-inappropriate-use-cases"
+        },
+        {
+          "term": "Three Use-Case Classifications",
+          "termVi": "Ba mức phân loại use case",
+          "summaryVi": "Phân loại bài toán thành 3 nhóm: phù hợp hoàn toàn, phù hợp khi có con người rà soát, hoặc không phù hợp.",
+          "lessonSlug": "02-01-appropriate-vs-inappropriate-use-cases"
+        },
+        {
+          "term": "Skill Trust Evaluation",
+          "termVi": "Đánh giá độ tin cậy của Skill",
+          "summaryVi": "Xem Skill như phần mềm: kiểm tra nguồn gốc (Source), phạm vi truy cập (Reach) và mức độ phù hợp trước khi bật, leo thang hay từ chối.",
+          "lessonSlug": "03-01-skill-trust-and-feature-level-risk"
+        }
+      ]
+    },
+    {
+      "titleVi": "Phân loại Dữ liệu & Kiểm soát Tính năng",
+      "titleEn": "Data Sensitivity & Feature Controls",
+      "items": [
+        {
+          "term": "Data Classification",
+          "termVi": "Phân loại dữ liệu",
+          "summaryVi": "Phân loại dữ liệu trước khi tải lên: dữ liệu được phép dùng, dữ liệu cần rà soát/ẩn danh trước, và dữ liệu tuyệt đối không đưa vào.",
+          "lessonSlug": "04-01-data-sensitivity-privacy-and-feature-controls"
+        },
+        {
+          "term": "Redaction & Anonymization",
+          "termVi": "Che giấu & ẩn danh dữ liệu",
+          "summaryVi": "Loại bỏ thông tin định danh cá nhân (PII) hoặc bí mật kinh doanh trước khi xử lý, đồng thời tránh che quá mức làm hỏng tác vụ.",
+          "lessonSlug": "04-01-data-sensitivity-privacy-and-feature-controls"
+        },
+        {
+          "term": "Incognito Mode",
+          "termVi": "Chế độ ẩn danh",
+          "summaryVi": "Công cụ kiểm soát ở cấp độ tính năng giúp phiên làm việc không lưu lịch sử khi xử lý các nội dung cần hạn chế lưu vết.",
+          "lessonSlug": "04-01-data-sensitivity-privacy-and-feature-controls"
+        },
+        {
+          "term": "Memory Persistence Controls",
+          "termVi": "Kiểm soát lưu trữ Memory",
+          "summaryVi": "Quản lý lưu trữ Memory cá nhân, thiết lập Memory cấp tổ chức và hiểu rõ ranh giới sandbox của thực thi mã.",
+          "lessonSlug": "04-01-data-sensitivity-privacy-and-feature-controls"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tuân thủ Chính sách & Đạo đức",
+      "titleEn": "Policy Diligence & Ethics",
+      "items": [
+        {
+          "term": "Usage Audit",
+          "termVi": "Kiểm tra sử dụng theo chính sách",
+          "summaryVi": "Áp dụng khung quản trị nhất quán trong công việc hằng ngày và định kỳ đối chiếu thực tế sử dụng với chính sách tổ chức.",
+          "lessonSlug": "05-01-organizational-policies-and-diligence-as-a-habit"
+        },
+        {
+          "term": "Bias & Fairness Risk",
+          "termVi": "Rủi ro thiên lệch & công bằng",
+          "summaryVi": "Nhận diện thiên lệch ẩn trong đầu ra thông thường bắt nguồn từ cách đặt prompt hoặc dữ liệu đầu vào.",
+          "lessonSlug": "06-01-ethical-implications-bias-fairness-transparency"
+        },
+        {
+          "term": "Transparency & Disclosure",
+          "termVi": "Minh bạch & công bố sử dụng AI",
+          "summaryVi": "Đảm bảo tính minh bạch khi tài liệu có sự hỗ trợ của AI thay vì trình bày như sản phẩm hoàn toàn do con người viết.",
+          "lessonSlug": "06-01-ethical-implications-bias-fairness-transparency"
+        }
+      ]
+    }
+  ]
+}

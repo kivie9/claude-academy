@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Khóa học hướng dẫn tối ưu quy trình tool use với Messages API: gọi đúng công cụ, giảm độ trễ bằng song song và streaming, dùng tool của Anthropic và cắt giảm chi phí.",
+  "highlights": [
+    "Strict Tool Use",
+    "Parallel & Streaming",
+    "Code Execution & Web Search",
+    "Programmatic Tool Calling"
+  ],
+  "groups": [
+    {
+      "titleVi": "Độ tin cậy, Song song & Streaming",
+      "titleEn": "Reliability, Parallelism & Streaming",
+      "items": [
+        {
+          "term": "Tool description",
+          "termVi": "Mô tả tool chi tiết",
+          "summaryVi": "Claude chỉ nhìn thấy định nghĩa tool chứ không thấy mã nguồn; mô tả rõ khi nào nên và không nên gọi giúp chọn đúng công cụ.",
+          "lessonSlug": "01-01-creating-tools-that-claude-picks"
+        },
+        {
+          "term": "strict: true",
+          "termVi": "Ràng buộc schema nghiêm ngặt",
+          "summaryVi": "Cài đặt trên tool khiến API ép quá trình lấy mẫu tuân theo đúng ngữ pháp schema, loại bỏ hoàn toàn đầu vào sai kiểu dữ liệu.",
+          "lessonSlug": "01-02-strict-tool-use-stop-rejecting-your-own-calls"
+        },
+        {
+          "term": "additionalProperties: false",
+          "termVi": "Cấm thuộc tính ngoài schema",
+          "summaryVi": "Thuộc tính bắt buộc trong JSON schema khi bật strict tool use để đảm bảo mô hình không tự sinh thêm trường không mong muốn.",
+          "lessonSlug": "01-02-strict-tool-use-stop-rejecting-your-own-calls"
+        },
+        {
+          "term": "Parallel tool calling",
+          "termVi": "Gọi tool song song",
+          "summaryVi": "Claude có thể phát nhiều khối tool_use trong một lượt cho các tác vụ độc lập; cần chạy tất cả và trả toàn bộ kết quả trong một message.",
+          "lessonSlug": "02-01-parallel-tool-calling-cut-the-latency"
+        },
+        {
+          "term": "stream: true",
+          "termVi": "Streaming tool call",
+          "summaryVi": "Nhận phản hồi qua server-sent events để hiển thị ngay tên tool Claude vừa chọn trên UI thay vì để người dùng chờ vòng xoay bị đơ.",
+          "lessonSlug": "02-02-streaming-tool-calls-no-more-frozen-spinners"
+        }
+      ]
+    },
+    {
+      "titleVi": "Công cụ từ Anthropic",
+      "titleEn": "Tools Anthropic Provides",
+      "items": [
+        {
+          "term": "Code execution",
+          "termVi": "Thực thi mã trên sandbox",
+          "summaryVi": "Tool phía server chạy Python và Bash trong container cô lập không ra mạng ngoài, phù hợp xử lý dữ liệu, bảng tính chính xác.",
+          "lessonSlug": "03-01-code-execution-claude-runs-the-code-it-writes"
+        },
+        {
+          "term": "Web search (Dynamic filtering)",
+          "termVi": "Tìm kiếm web có lọc động",
+          "summaryVi": "Tool phía server cho phép giới hạn tên miền tin cậy và chạy mã lọc hậu xử lý kết quả trong sandbox trước khi đưa vào context window.",
+          "lessonSlug": "03-02-web-search-answers-from-the-sites-you-trust"
+        },
+        {
+          "term": "Computer use",
+          "termVi": "Tự động hóa giao diện desktop",
+          "summaryVi": "Cho phép Claude thao tác chuột, bàn phím trong container chuyên biệt đối với các phần mềm cũ không có API hay CLI, kèm bước duyệt của người dùng.",
+          "lessonSlug": "03-03-computer-use-automate-desktop-software-with-no-api"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tối ưu Chi phí Tool-heavy",
+      "titleEn": "Cost Optimization",
+      "items": [
+        {
+          "term": "Programmatic tool calling",
+          "termVi": "Gọi tool qua script trong sandbox",
+          "summaryVi": "Cho phép script trong code execution tự gọi các tool được đánh dấu và chỉ in kết quả cuối cho Claude, tránh dồn dữ liệu trung gian vào context.",
+          "lessonSlug": "04-01-cut-the-cost-of-tool-heavy-workflows"
+        },
+        {
+          "term": "Prompt caching (tools)",
+          "termVi": "Lưu cache định nghĩa tool",
+          "summaryVi": "Gắn cache cho danh sách định nghĩa tool lặp đi lặp lại giữa các lượt gọi để giảm mạnh chi phí input token.",
+          "lessonSlug": "04-01-cut-the-cost-of-tool-heavy-workflows"
+        }
+      ]
+    }
+  ]
+}

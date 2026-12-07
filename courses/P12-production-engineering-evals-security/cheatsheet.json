@@ -1,0 +1,108 @@
+{
+  "summaryVi": "Khóa học trang bị kỹ thuật đưa agent từ môi trường phát triển lên production: xây dựng eval, kiểm thử, xử lý lỗi, tối ưu chi phí và bảo mật.",
+  "highlights": [
+    "Evals & LLM-as-judge",
+    "Testing & Tracing",
+    "Failure Handling",
+    "Cost & Orchestration",
+    "Prompt Injection Defense"
+  ],
+  "groups": [
+    {
+      "titleVi": "Đánh giá & Kiểm thử",
+      "titleEn": "Evals & Testing",
+      "items": [
+        {
+          "term": "Eval",
+          "termVi": "Bộ đánh giá chuẩn",
+          "summaryVi": "Tập hợp các ca đầu vào, hành vi kỳ vọng và thang chấm điểm định nghĩa rõ tiêu chuẩn hoàn thành trước khi phát hành.",
+          "lessonSlug": "02-01-defining-done-before-you-ship-evals-and-a-calibrated-judge"
+        },
+        {
+          "term": "Exact or string match",
+          "termVi": "Khớp chính xác / chuỗi",
+          "summaryVi": "Phương pháp chấm tự động khi đầu ra chỉ có một dạng đúng duy nhất, giúp kiểm tra nhanh và không tốn thêm chi phí gọi LLM.",
+          "lessonSlug": "02-01-defining-done-before-you-ship-evals-and-a-calibrated-judge"
+        },
+        {
+          "term": "Code-graded checks",
+          "termVi": "Kiểm tra bằng code",
+          "summaryVi": "Dùng mã nguồn để xác thực cấu trúc dữ liệu đầu ra (như JSON schema hoặc định dạng trường bắt buộc) một cách tất định.",
+          "lessonSlug": "02-01-defining-done-before-you-ship-evals-and-a-calibrated-judge"
+        },
+        {
+          "term": "LLM-as-judge",
+          "termVi": "Dùng LLM làm giám khảo",
+          "summaryVi": "Sử dụng mô hình ngôn ngữ để chấm chất lượng các đầu ra mở; cần hiệu chỉnh với dữ liệu người chấm mẫu trước khi tin cậy.",
+          "lessonSlug": "02-01-defining-done-before-you-ship-evals-and-a-calibrated-judge"
+        },
+        {
+          "term": "Tracing",
+          "termVi": "Truy vết thực thi",
+          "summaryVi": "Ghi lại từng bước xử lý từ unit, functional đến end-to-end để định vị chính xác điểm gãy ở khâu chuyển giao.",
+          "lessonSlug": "03-01-testing-and-tracing"
+        }
+      ]
+    },
+    {
+      "titleVi": "Xử lý Lỗi & Chọn Model",
+      "titleEn": "Failure Handling & Model Selection",
+      "items": [
+        {
+          "term": "Retriable vs. Terminal Failure",
+          "termVi": "Lỗi thử lại được vs. lỗi dừng",
+          "summaryVi": "Phân loại lỗi (như rate limit, timeout có thể thử lại với backoff) tách biệt khỏi lỗi đầu vào sai để tránh retry vô ích.",
+          "lessonSlug": "04-01-surviving-production-failure-tool-errors"
+        },
+        {
+          "term": "Explicit Tool Errors",
+          "termVi": "Trả lỗi công cụ tường minh",
+          "summaryVi": "Lỗi từ công cụ phải được trả về rõ ràng cho Claude xử lý tiếp thay vì nuốt lỗi hoặc làm sập toàn bộ yêu cầu.",
+          "lessonSlug": "04-01-surviving-production-failure-tool-errors"
+        },
+        {
+          "term": "Model Routing",
+          "termVi": "Định tuyến model",
+          "summaryVi": "Chọn tầng model mặc định (Haiku, Sonnet, Opus) theo cân bằng chi phí, độ trễ, chất lượng và nâng cấp khi có tín hiệu tác vụ khó.",
+          "lessonSlug": "05-01-model-selection-in-production"
+        }
+      ]
+    },
+    {
+      "titleVi": "Chi phí & Điều phối",
+      "titleEn": "Cost & Orchestration",
+      "items": [
+        {
+          "term": "Prompt Caching",
+          "termVi": "Lưu đệm prompt",
+          "summaryVi": "Tái sử dụng phần tiền tố ổn định (system prompt, định nghĩa công cụ) đã xử lý để giảm chi phí token và độ trễ.",
+          "lessonSlug": "06-01-keeping-cost-latency-and-reliability-in-budget-across-agents"
+        },
+        {
+          "term": "Message Batches API",
+          "termVi": "",
+          "summaryVi": "Xử lý hàng loạt tác vụ không cần phản hồi tức thì để đánh đổi độ trễ lấy mức giảm chi phí khoảng 50%.",
+          "lessonSlug": "06-01-keeping-cost-latency-and-reliability-in-budget-across-agents"
+        }
+      ]
+    },
+    {
+      "titleVi": "Bảo mật & Rào chắn",
+      "titleEn": "Security & Guardrails",
+      "items": [
+        {
+          "term": "Prompt Injection",
+          "termVi": "Tiêm nhiễm prompt",
+          "summaryVi": "Mối đe dọa khi agent đọc nội dung bên ngoài không đáng tin cậy (như trang web) có chứa chỉ dẫn ẩn điều khiển hành vi agent.",
+          "lessonSlug": "07-01-securing-the-integration-against-untrusted-input-and-a-regulated-review"
+        },
+        {
+          "term": "PreToolUse Hook",
+          "termVi": "Hook chặn trước khi gọi công cụ",
+          "summaryVi": "Cơ chế thực thi bắt buộc chạy trước mỗi tool call để kiểm tra đường dẫn, ghi audit log và từ chối thao tác vượt quyền.",
+          "lessonSlug": "07-01-securing-the-integration-against-untrusted-input-and-a-regulated-review"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "courseSlug": "ai-fluency-for-k-12-educators",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
+  "fetchedAt": "2026-12-07T01:23:58.546Z",
+  "lessons": {
+    "06-02-course-quiz": {
+      "quizId": "316kueltdznke",
+      "source": "academy",
+      "title": "Course Quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 6,
+      "questions": [
+        {
+          "id": "8iigv0oumb6b",
+          "text": "What does AI Fluency mean?",
+          "textVi": "AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "123wb74icy5ki",
+              "text": "Coding and training AI models for classroom use",
+              "textVi": "Lập trình và huấn luyện các mô hình AI để dùng trong lớp học"
+            },
+            {
+              "id": "3qmyd5gd9ux02",
+              "text": "Using AI efficiently, effectively, ethically, and safely",
+              "textVi": "Sử dụng AI một cách năng suất, hiệu quả, có đạo đức và an toàn"
+            },
+            {
+              "id": "23xhbnwq22m49",
+              "text": "Letting AI handle instructional decisions for you",
+              "textVi": "Để AI tự xử lý các quyết định giảng dạy thay cho bạn"
+            },
+            {
+              "id": "iksobzqvbxjk",
+              "text": "Producing AI outputs as fast as possible",
+              "textVi": "Tạo ra đầu ra từ AI nhanh nhất có thể"
+            }
+          ],
+          "correctOptionId": "3qmyd5gd9ux02",
+          "explanationEn": "AI Fluency means collaborating with AI efficiently, effectively, ethically, and safely while keeping your pedagogical expertise central.",
+          "explanationVi": "AI Fluency có nghĩa là cộng tác với AI một cách năng suất, hiệu quả, có đạo đức và an toàn, đồng thời giữ vai trò trung tâm cho chuyên môn sư phạm của bạn."
+        },
+        {
+          "id": "mazk7v7ivmpo",
+          "text": "Which of these are NOT a limitation of current generative AI models as of when this course was written?",
+          "textVi": "Điều nào sau đây KHÔNG phải là hạn chế của các mô hình AI tạo sinh hiện nay tính đến thời điểm khóa học này được biên soạn?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "25roe0qp7ofi5",
+              "text": "LLMs cannot create new information, just analyze existing data",
+              "textVi": "LLM không thể tạo thông tin mới, chỉ có thể phân tích dữ liệu sẵn có"
+            },
+            {
+              "id": "1caex90ji44b6",
+              "text": "LLMs sometimes make up information and hallucinate",
+              "textVi": "LLM đôi khi bịa đặt thông tin và tạo ra ảo giác (hallucination)"
+            },
+            {
+              "id": "26rcuhelfqj6v",
+              "text": "LLMs are unpredictable by default, also known as non-deterministic, which requires special awareness when consistency and accuracy are critical",
+              "textVi": "LLM mặc định mang tính không tất định (non-deterministic), đòi hỏi lưu ý đặc biệt khi tính nhất quán và độ chính xác là yếu tố then chốt"
+            },
+            {
+              "id": "35t0n7bjsfgmp",
+              "text": "LLMs have a knowledge cutoff date based on when they were trained, after which they have no innate knowledge of the world",
+              "textVi": "LLM có mốc cắt kiến thức (knowledge cutoff) dựa trên thời điểm được huấn luyện, sau mốc đó mô hình không có kiến thức nội tại về thế giới"
+            }
+          ],
+          "correctOptionId": "25roe0qp7ofi5",
+          "explanationEn": "Generative AI models can generate new content and novel combinations—hallucination, non-determinism, and knowledge cutoffs are actual limitations covered in the course.",
+          "explanationVi": "Các mô hình AI tạo sinh có khả năng tạo ra nội dung mới; trong khi đó ảo giác (hallucination), tính không tất định và mốc cắt kiến thức mới là các hạn chế thực tế của LLM."
+        },
+        {
+          "id": "3oqu89vnfv8j5",
+          "text": "A middle school math teacher wants AI to help create differentiated practice problems. Which of the following is the best example of Description?",
+          "textVi": "Một giáo viên toán THCS muốn AI hỗ trợ tạo các bài tập luyện tập phân hóa trình độ. Phương án nào sau đây là ví dụ tốt nhất về Description?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1dynczhat6ao7",
+              "text": "The teacher asks AI to check whether the problems align with Common Core standards.",
+              "textVi": "Giáo viên nhờ AI kiểm tra xem các bài toán có phù hợp với chuẩn Common Core hay không."
+            },
+            {
+              "id": "1y6c7lnqc2ldy",
+              "text": "The teacher writes: \"Create 10 word problems on ratios for 6th graders at three difficulty levels. Use real-world contexts like cooking and sports. Avoid money scenarios since we covered those last week.\"",
+              "textVi": "Giáo viên viết: \"Hãy tạo 10 bài toán có lời văn về tỉ số cho học sinh lớp 6 ở ba mức độ khó. Dùng bối cảnh thực tế như nấu ăn và thể thao. Tránh các tình huống về tiền bạc vì lớp đã học tuần trước.\""
+            },
+            {
+              "id": "13n6abk2rhtla",
+              "text": "The teacher types: \"Give me math problems.\"",
+              "textVi": "Giáo viên gõ: \"Cho tôi các bài toán.\""
+            },
+            {
+              "id": "11qvfl27jo5ja",
+              "text": "The teacher pastes a worksheet and asks: \"Is this good?\"",
+              "textVi": "Giáo viên dán một phiếu bài tập vào và hỏi: \"Phiếu này ổn không?\""
+            }
+          ],
+          "correctOptionId": "1y6c7lnqc2ldy",
+          "explanationEn": "Effective Description specifies the product, grade level, difficulty tiers, real-world contexts, and explicit constraints (such as what to avoid).",
+          "explanationVi": "Description hiệu quả cần nêu rõ sản phẩm mong muốn, cấp lớp, mức độ khó, bối cảnh thực tế và các ràng buộc cụ thể (như nội dung cần tránh)."
+        },
+        {
+          "id": "24lwy4xidwqql",
+          "text": "A 4th-grade teacher receives an AI-generated book list for his class. What does Discernment look like?",
+          "textVi": "Một giáo viên lớp 4 nhận được danh sách sách do AI gợi ý cho lớp mình. Biểu hiện của Discernment là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3tb3vl4jk4mv0",
+              "text": "He uses all ten titles since AI recommendations are typically reliable.",
+              "textVi": "Thầy sử dụng cả mười đầu sách vì các gợi ý của AI thường đáng tin cậy."
+            },
+            {
+              "id": "rmy5h3hnkmrx",
+              "text": "He asks AI to re-rank the list by Lexile level and reading difficulty.",
+              "textVi": "Thầy yêu cầu AI xếp hạng lại danh sách theo mức Lexile và độ khó đọc."
+            },
+            {
+              "id": "2o3d7sfak3ct4",
+              "text": "He verifies titles exist and removes ones that don't fit his students and/or content.",
+              "textVi": "Thầy xác minh các đầu sách có tồn tại thật không và loại bỏ những cuốn không phù hợp với học sinh hoặc nội dung học."
+            },
+            {
+              "id": "3ifljlc02gzqw",
+              "text": "He Googles two titles to confirm they're real, assumes the rest are fine.",
+              "textVi": "Thầy tìm Google hai cuốn để xác nhận có thật rồi mặc định các cuốn còn lại đều ổn."
+            }
+          ],
+          "correctOptionId": "2o3d7sfak3ct4",
+          "explanationEn": "Discernment means verifying AI outputs against reality (catching hallucinated titles) and evaluating their fit for your specific students and learning goals.",
+          "explanationVi": "Discernment là việc kiểm chứng đầu ra của AI với thực tế (tránh sách ảo) và đánh giá mức độ phù hợp với học sinh cũng như mục tiêu bài học."
+        },
+        {
+          "id": "3l5hevd31acqc",
+          "text": "A high school teacher is preparing a unit. Which of the following best describes an act of Delegation?",
+          "textVi": "Một giáo viên THPT đang chuẩn bị một học phần. Phương án nào sau đây mô tả đúng nhất hành động Delegation?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "34xf1vpkv4cep",
+              "text": "The teacher pastes her state standards into AI and asks it to identify which ones the unit already addresses.",
+              "textVi": "Giáo viên dán chuẩn chương trình của bang vào AI và nhờ xác định học phần đã đáp ứng được những chuẩn nào."
+            },
+            {
+              "id": "36d1e1j7g9qn",
+              "text": "The teacher cuts two categories from an AI-generated rubric after noticing it hallucinated additional standards.",
+              "textVi": "Giáo viên xóa hai tiêu chí khỏi bảng rubric do AI tạo sau khi phát hiện AI bịa thêm chuẩn."
+            },
+            {
+              "id": "11vb3eyfjk5nt",
+              "text": "The teacher has AI generate comprehension checks and vocabulary lists but decides to write the reflection prompts herself.",
+              "textVi": "Giáo viên để AI tạo câu hỏi kiểm tra đọc hiểu và danh sách từ vựng, nhưng tự mình viết các câu hỏi chiêm nghiệm."
+            },
+            {
+              "id": "3539z9az4dd3r",
+              "text": "The teacher writes a detailed prompt specifying an 8th grade reading level, tone, and learning goals before asking AI to draft a text set.",
+              "textVi": "Giáo viên viết một prompt chi tiết nêu rõ trình độ đọc lớp 8, giọng điệu và mục tiêu học tập trước khi nhờ AI phác thảo bộ văn bản."
+            }
+          ],
+          "correctOptionId": "11vb3eyfjk5nt",
+          "explanationEn": "Delegation is deciding which tasks to hand off to AI (like vocabulary lists and comprehension checks) and which to keep human (like designing reflection prompts).",
+          "explanationVi": "Delegation là quyết định phần việc nào giao cho AI (như danh sách từ vựng, câu hỏi đọc hiểu) và phần việc nào con người tự đảm nhiệm (như viết câu hỏi chiêm nghiệm)."
+        },
+        {
+          "id": "mjlshiwhapff",
+          "text": "A school counselor uses AI to draft a family letter about an upcoming event. Which best represents Diligence?",
+          "textVi": "Một cố vấn học đường dùng AI để phác thảo thư gửi gia đình về sự kiện sắp tới. Phương án nào thể hiện rõ nhất Diligence?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1e6530bh9e04w",
+              "text": "She asks AI to revise it repeatedly until the tone feels exactly right.",
+              "textVi": "Cô nhờ AI chỉnh sửa nhiều lần cho đến khi giọng điệu thật sự ưng ý."
+            },
+            {
+              "id": "1czh1q7d3ujh8",
+              "text": "She sends it as-is since it sounds appropriately professional and warm. It was written with context on her writing style, so it “sounds like her.”",
+              "textVi": "Cô gửi nguyên bản vì nghe chuyên nghiệp và ấm áp, lại được viết theo ngữ cảnh văn phong của cô nên \"nghe giống cô\"."
+            },
+            {
+              "id": "2qondtaz8xd10",
+              "text": "She verifies dates, takes a careful read and makes any changes herself before sending, and owns accountability for the final letter and disclosing the her use of AI.",
+              "textVi": "Cô kiểm chứng ngày tháng, đọc kỹ và tự chỉnh sửa trước khi gửi, đồng thời chịu trách nhiệm về bức thư cuối cùng và công khai việc có sử dụng AI."
+            },
+            {
+              "id": "d1f8ps6tcok6",
+              "text": "She notes it was AI-generated and sends it without further changes.",
+              "textVi": "Cô ghi chú thư được tạo bằng AI rồi gửi đi mà không chỉnh sửa thêm."
+            }
+          ],
+          "correctOptionId": "2qondtaz8xd10",
+          "explanationEn": "Diligence combines Deployment Diligence (verifying facts/dates and reviewing carefully), Transparency Diligence (disclosing AI use), and full accountability for what reaches families.",
+          "explanationVi": "Diligence kết hợp việc kiểm chứng thông tin, tự rà soát chỉnh sửa, công khai minh bạch việc dùng AI và chịu trách nhiệm hoàn toàn về nội dung gửi tới gia đình."
+        },
+        {
+          "id": "2n54y8pnj7pqx",
+          "text": "Before entering student performance data into an AI tool, which action best protects student privacy under the Family Educational Rights and Privacy Act (FERPA)?",
+          "textVi": "Trước khi nhập dữ liệu kết quả học tập của học sinh vào một công cụ AI, hành động nào bảo vệ quyền riêng tư của học sinh tốt nhất theo Đạo luật FERPA?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "tlj61rw7ypn5",
+              "text": "Only include data for students who are performing below grade level.",
+              "textVi": "Chỉ đưa dữ liệu của những học sinh có kết quả dưới mức chuẩn lớp."
+            },
+            {
+              "id": "11jnog14pppmf",
+              "text": "Remove names but keep student ID numbers for accurate record-matching.",
+              "textVi": "Xóa tên nhưng giữ lại mã số học sinh để đối chiếu hồ sơ chính xác."
+            },
+            {
+              "id": "omz7gqrgdiiz",
+              "text": "Use student initials instead of full names to obscure their identity.",
+              "textVi": "Dùng chữ cái viết tắt thay cho họ tên đầy đủ để che giấu danh tính."
+            },
+            {
+              "id": "25qv6qox6ku7f",
+              "text": "Replace student names and IDs with randomly assigned codes you control.",
+              "textVi": "Thay thế tên và mã số học sinh bằng các mã ngẫu nhiên do bạn tự quản lý."
+            }
+          ],
+          "correctOptionId": "25qv6qox6ku7f",
+          "explanationEn": "Replacing both student names and official IDs with random codes that only you control prevents AI tools from accessing personally identifiable student data under FERPA.",
+          "explanationVi": "Thay thế cả tên và mã số học sinh bằng mã ngẫu nhiên do bạn kiểm soát giúp ngăn dữ liệu định danh cá nhân lọt vào công cụ AI theo quy định FERPA."
+        },
+        {
+          "id": "1fko8l8fvjx2b",
+          "text": "Which of these tasks is most appropriate to involve AI?",
+          "textVi": "Nhiệm vụ nào sau đây phù hợp nhất để có sự tham gia của AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1qybxkmpt6t6m",
+              "text": "Grading student work that requires judgment of voice or reasoning",
+              "textVi": "Chấm điểm bài làm của học sinh đòi hỏi đánh giá giọng văn hoặc lập luận"
+            },
+            {
+              "id": "5ne0qntuyxz1",
+              "text": "Generating practice problems at varied difficulty levels",
+              "textVi": "Tạo các bài tập luyện tập ở nhiều mức độ khó khác nhau"
+            },
+            {
+              "id": "2nfp78xlzlno8",
+              "text": "Deciding which student should receive a behavior referral",
+              "textVi": "Quyết định học sinh nào cần bị lập phiếu nhắc nhở hành vi"
+            },
+            {
+              "id": "2sfov5mdokg8n",
+              "text": "Writing an email to a parent whose child has been struggling at school",
+              "textVi": "Viết email gửi phụ huynh có con đang gặp khó khăn ở trường"
+            },
+            {
+              "id": "28lq507va2one",
+              "text": "Writing IEP goals without your review or input",
+              "textVi": "Viết mục tiêu IEP mà không có sự xem xét hay đóng góp của bạn"
+            }
+          ],
+          "correctOptionId": "5ne0qntuyxz1",
+          "explanationEn": "Generating differentiated practice problems is well suited for AI assistance, while sensitive student communication, discipline decisions, and unreviewed IEP goals require human judgment.",
+          "explanationVi": "Việc tạo bài tập luyện tập theo nhiều mức độ khó rất phù hợp để AI hỗ trợ, trong khi các quyết định kỷ luật, trao đổi nhạy cảm với phụ huynh hay mục tiêu IEP cần sự phán đoán của con người."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Khóa học hướng dẫn vị trí của Claude Fable 5.1 trong dải mô hình, các bước chuyển đổi bản dựng khách hàng và cách chạy kiểm tra chéo mô hình trên khối lượng công việc thực tế.",
+  "highlights": [
+    "Claude Fable 5.1",
+    "Cross-model check",
+    "Effort setting",
+    "Enterprise Safeguards",
+    "Pre-flight card"
+  ],
+  "groups": [
+    {
+      "titleVi": "Định vị & Di chuyển sang Fable 5.1",
+      "titleEn": "Positioning & Migration to Fable 5.1",
+      "items": [
+        {
+          "term": "Claude Fable 5.1",
+          "termVi": "",
+          "summaryVi": "Mô hình mới trong dải sản phẩm Anthropic; cần đánh giá tác vụ nào nên chuyển sang, giữ nguyên hay kiểm thử trước.",
+          "lessonSlug": "01-01-meet-claude-fable-5-1"
+        },
+        {
+          "term": "Three-question placement",
+          "termVi": "Phân bổ mô hình qua 3 câu hỏi",
+          "summaryVi": "Đặt đúng workload vào mô hình phù hợp bằng 3 câu hỏi và tính chi phí theo mỗi tác vụ hoàn thành trên lưu lượng thực tế.",
+          "lessonSlug": "01-02-where-it-fits-which-model-for-which-job"
+        },
+        {
+          "term": "Five-item pre-migration checklist",
+          "termVi": "Checklist 5 mục trước khi di chuyển",
+          "summaryVi": "Danh sách 5 bước kiểm tra cần chạy trước khi đưa bản dựng lên production nhằm phòng ngừa sự cố tương thích.",
+          "lessonSlug": "01-03-moving-a-build-to-fable-5-1"
+        },
+        {
+          "term": "Enterprise Frontier Safeguards",
+          "termVi": "",
+          "summaryVi": "Chính sách bảo vệ dữ liệu và lưu trữ (data retention) áp dụng cho khách hàng doanh nghiệp, cần xác nhận điều kiện với account team Anthropic.",
+          "lessonSlug": "01-03-moving-a-build-to-fable-5-1"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thực hành API & Tinh chỉnh cấu hình",
+      "titleEn": "API Practice & Configuration",
+      "items": [
+        {
+          "term": "claude-fable-5-1",
+          "termVi": "",
+          "summaryVi": "Mã định danh mô hình dùng khi di chuyển lời gọi API từ claude-opus-5 và đo lường đầu ra, độ trễ cũng như lượng token.",
+          "lessonSlug": "01-04-exercise-migrate-one-call-to-fable-5-1"
+        },
+        {
+          "term": "Effort setting",
+          "termVi": "Thiết lập mức effort",
+          "summaryVi": "Tham số điều chỉnh mức độ suy luận của mô hình; bài tập so sánh mức tiêu thụ token và chất lượng phản hồi ở hai mức effort khác nhau.",
+          "lessonSlug": "01-04-exercise-migrate-one-call-to-fable-5-1"
+        },
+        {
+          "term": "stop = refusal",
+          "termVi": "Trạng thái từ chối (refusal)",
+          "summaryVi": "Tình huống phản hồi dừng với lý do refusal cần được xử lý và kiểm tra cơ chế fallback khi di chuyển lời gọi API.",
+          "lessonSlug": "01-04-exercise-migrate-one-call-to-fable-5-1"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kiểm tra chéo & Triển khai khách hàng",
+      "titleEn": "Cross-Model Check & Client Playbook",
+      "items": [
+        {
+          "term": "Pass/fail criteria",
+          "termVi": "Tiêu chí đạt/không đạt",
+          "summaryVi": "Thiết lập 3–5 tiêu chí đạt/không đạt cho workload khách hàng trước khi chạy thử nghiệm so sánh giữa mô hình cũ và Fable 5.1.",
+          "lessonSlug": "01-05-the-cross-model-check"
+        },
+        {
+          "term": "Workload scorecard",
+          "termVi": "Bảng điểm khối lượng công việc",
+          "summaryVi": "Bảng chấm điểm từng mô hình (Haiku 4.5, Sonnet 5, Opus 5, Fable 5.1) trên cùng đầu vào để đưa ra khuyến nghị rõ ràng cho khách hàng.",
+          "lessonSlug": "01-06-exercise-cross-model-check-on-two-workloads"
+        },
+        {
+          "term": "Pre-flight card",
+          "termVi": "Thẻ kiểm tra trước triển khai",
+          "summaryVi": "Mẫu tóm tắt kiểm tra chéo mô hình trên một thẻ duy nhất, dùng trước mọi workload mới hoặc mỗi đợt ra mắt mô hình mới.",
+          "lessonSlug": "01-08-make-it-yours"
+        }
+      ]
+    }
+  ]
+}

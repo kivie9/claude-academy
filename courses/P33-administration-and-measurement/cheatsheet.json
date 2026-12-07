@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Khóa học bao phủ công tác quản trị trước ngày khởi động và đo lường vận hành Claude Code: phân quyền vai trò, quản lý ghế sử dụng, Analytics API, Compliance API, OpenTelemetry, audit logs và kiểm soát chi phí.",
+  "highlights": [
+    "Admin Console & Seats",
+    "Analytics API",
+    "Compliance API",
+    "OpenTelemetry",
+    "Cost Attribution"
+  ],
+  "groups": [
+    {
+      "titleVi": "Quản trị Trước Khởi động",
+      "titleEn": "Pre-Kickoff Administration",
+      "items": [
+        {
+          "term": "Role Hierarchy",
+          "termVi": "Hệ thống phân cấp vai trò",
+          "summaryVi": "Phân định rõ quyền giữa Primary Owner, Owner và Admin trong Admin Console để tránh lỗi gán sai vai trò trước ngày khởi động.",
+          "lessonSlug": "01-01-seat-management-and-admin-console"
+        },
+        {
+          "term": "Seat Types",
+          "termVi": "Các loại ghế sử dụng",
+          "summaryVi": "Mô hình thanh toán và loại ghế quyết định lập trình viên nào được phép xác thực và truy cập Claude Code.",
+          "lessonSlug": "01-01-seat-management-and-admin-console"
+        },
+        {
+          "term": "Spend Limits",
+          "termVi": "Hạn mức chi tiêu",
+          "summaryVi": "Hạn mức chi tiêu mặc định cấp tổ chức là $0; cần cấu hình trước qua Admin Console hoặc endpoint /organizations/{id}/spend-limits.",
+          "lessonSlug": "01-06-cost-monitoring-attribution-and-spend-controls"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đo lường & Quan sát Hệ thống",
+      "titleEn": "Measurement & Observability",
+      "items": [
+        {
+          "term": "Analytics API & Admin Console",
+          "termVi": "Bảng điều khiển & Analytics API",
+          "summaryVi": "Cung cấp tín hiệu áp dụng qua Settings > Analytics với các chỉ số như session.count, active_time.total, lines_of_code.count, commit.count và pull_request.count.",
+          "lessonSlug": "01-02-analytics-api-for-usage-and-adoption"
+        },
+        {
+          "term": "Compliance API",
+          "termVi": "",
+          "summaryVi": "Bề mặt duy nhất ghi nhận nội dung hội thoại thực tế (what was discussed) phục vụ eDiscovery, DLP/CASB và tích hợp SIEM.",
+          "lessonSlug": "01-03-compliance-api-for-audit-and-oversight"
+        },
+        {
+          "term": "CLAUDE_CODE_ENABLE_TELEMETRY=1",
+          "termVi": "Bật telemetry OpenTelemetry",
+          "summaryVi": "Biến môi trường kích hoạt xuất dữ liệu thực thi qua OTLP (OTEL_METRICS_EXPORTER, OTEL_LOGS_EXPORTER) tới SIEM của khách hàng.",
+          "lessonSlug": "01-04-opentelemetry-pipeline-setup"
+        },
+        {
+          "term": "OTEL_LOG_TOOL_DETAILS=1",
+          "termVi": "Ghi chi tiết công cụ OTel",
+          "summaryVi": "Cờ opt-in giúp pipeline OpenTelemetry ghi nhận chi tiết sự kiện thực thi công cụ (what was executed).",
+          "lessonSlug": "01-04-opentelemetry-pipeline-setup"
+        },
+        {
+          "term": "Audit Logs",
+          "termVi": "Nhật ký kiểm toán",
+          "summaryVi": "Ghi lại các sự kiện quản trị và thay đổi trong tổ chức (admin events), không chứa nội dung hội thoại hay chi tiết thực thi.",
+          "lessonSlug": "01-05-audit-logs-and-querying"
+        }
+      ]
+    },
+    {
+      "titleVi": "Giám sát & Phân bổ Chi phí",
+      "titleEn": "Cost Monitoring & Attribution",
+      "items": [
+        {
+          "term": "claude_code.cost.usage",
+          "termVi": "Chỉ số chi phí theo phiên",
+          "summaryVi": "Metric ước tính chi phí phát ra theo từng phiên (per session), hỗ trợ phân bổ chi phí (charge-back) theo model và query_source.",
+          "lessonSlug": "01-06-cost-monitoring-attribution-and-spend-controls"
+        },
+        {
+          "term": "OTEL_RESOURCE_ATTRIBUTES",
+          "termVi": "Thuộc tính tài nguyên OTel",
+          "summaryVi": "Cho phép gắn nhãn tùy chỉnh bổ sung lên dữ liệu OTel để phân bổ chi phí và mức sử dụng token (claude_code.token.usage) theo từng nhóm.",
+          "lessonSlug": "01-06-cost-monitoring-attribution-and-spend-controls"
+        }
+      ]
+    }
+  ]
+}

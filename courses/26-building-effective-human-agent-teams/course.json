@@ -186,9 +186,15 @@
           "markdown_en": "",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/building-effective-human-agent-teams/course-quiz"
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-n6mhsfmo.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-fp5skept.png"
+  }
 }

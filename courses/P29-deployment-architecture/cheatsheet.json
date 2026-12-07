@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Hướng dẫn kiến trúc sư chọn và bảo vệ lộ trình triển khai Claude Code trước khi khởi động dự án: đánh giá khoảng trống tính năng, cấu hình proxy/TLS doanh nghiệp, thiết kế LLM gateway và giải đáp câu hỏi ZDR/cư trú dữ liệu.",
+  "highlights": [
+    "4 Deployment Paths",
+    "Parity Gaps",
+    "Corporate Proxy & TLS",
+    "LLM Gateway",
+    "ZDR & Data Residency"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khung Quyết định & Khoảng trống Tính năng",
+      "titleEn": "Decision Framework & Parity Gaps",
+      "items": [
+        {
+          "term": "Deployment Decision Framework",
+          "termVi": "Khung quyết định triển khai",
+          "summaryVi": "Chọn lộ trình (Claude.ai Enterprise, Bedrock, Vertex AI, Foundry/API) trước khi khởi động dựa trên cam kết đám mây, SSO/Entra ID, thanh toán và tuân thủ.",
+          "lessonSlug": "01-01-deployment-decision-framework"
+        },
+        {
+          "term": "Feature Parity Gaps",
+          "termVi": "Khoảng trống tính năng tương đương",
+          "summaryVi": "Xác định trước các khác biệt theo từng lộ trình như thời gian duyệt Model Garden, bật MCP tool search hay hỗ trợ prompt caching theo vùng.",
+          "lessonSlug": "01-02-feature-parity-gaps-and-flags"
+        },
+        {
+          "term": "One-Page Gap Memo",
+          "termVi": "Bản ghi nhớ khoảng trống 1 trang",
+          "summaryVi": "Trình bày ngắn gọn các khoảng trống tính năng trước khi ký hợp đồng để tránh sự cố bất ngờ thành lỗi kỹ thuật ở tuần đầu kích hoạt.",
+          "lessonSlug": "01-02-feature-parity-gaps-and-flags"
+        }
+      ]
+    },
+    {
+      "titleVi": "Mạng Doanh nghiệp & LLM Gateway",
+      "titleEn": "Corporate Proxy & LLM Gateway",
+      "items": [
+        {
+          "term": "Proxy Environment Variables",
+          "termVi": "Biến môi trường Proxy",
+          "summaryVi": "Cấu hình HTTPS_PROXY, HTTP_PROXY và NO_PROXY để điều hướng lưu lượng Claude Code qua proxy doanh nghiệp và loại trừ các host nội bộ.",
+          "lessonSlug": "01-03-corporate-proxy-configuration"
+        },
+        {
+          "term": "TLS Inspection & Cert Store",
+          "termVi": "Kiểm tra TLS & Kho chứng chỉ",
+          "summaryVi": "Xử lý lỗi chứng chỉ tự ký bằng NODE_EXTRA_CA_CERTS, CLAUDE_CODE_CERT_STORE và cấu hình mTLS qua CLAUDE_CODE_CLIENT_CERT/KEY.",
+          "lessonSlug": "01-03-corporate-proxy-configuration"
+        },
+        {
+          "term": "LLM Gateway vs. Proxy",
+          "termVi": "LLM Gateway so với Proxy",
+          "summaryVi": "Khác với proxy chỉ chuyển tiếp lưu lượng, LLM gateway hiểu giao thức để xoay vòng khóa API tập trung, tiêm thông tin xác thực và ghi audit log.",
+          "lessonSlug": "01-04-llm-gateway-pattern"
+        },
+        {
+          "term": "Gateway Session Headers",
+          "termVi": "Header phiên trên Gateway",
+          "summaryVi": "Cấu hình ANTHROPIC_BASE_URL và tận dụng header phiên của Claude Code (như trên LiteLLM) để báo cáo chi phí và phân bổ ngân sách theo từng đội.",
+          "lessonSlug": "01-04-llm-gateway-pattern"
+        }
+      ]
+    },
+    {
+      "titleVi": "Cư trú Dữ liệu & Tuân thủ",
+      "titleEn": "Data Residency & Compliance",
+      "items": [
+        {
+          "term": "Zero Data Retention (ZDR)",
+          "termVi": "Chính sách không lưu giữ dữ liệu",
+          "summaryVi": "Hiểu chính xác phạm vi và điều kiện áp dụng ZDR thay vì coi đây là khẩu hiệu chung khi trả lời bảng câu hỏi bảo mật của khách hàng.",
+          "lessonSlug": "01-05-data-residency-compliance-posture-zdr-eligibility"
+        },
+        {
+          "term": "Data Residency by Path",
+          "termVi": "Cư trú dữ liệu theo lộ trình",
+          "summaryVi": "Nơi dữ liệu suy luận được xử lý và lưu trữ phụ thuộc trực tiếp vào lộ trình triển khai đã chọn (API trực tiếp hay qua đám mây của khách hàng).",
+          "lessonSlug": "01-05-data-residency-compliance-posture-zdr-eligibility"
+        },
+        {
+          "term": "Anthropic Trust Center",
+          "termVi": "Trung tâm tin cậy Anthropic",
+          "summaryVi": "Tra cứu chứng nhận bảo mật và tài liệu tuân thủ chính thức tại trust.anthropic.com, tuyệt đối không tự suy diễn cam kết ngoài phạm vi.",
+          "lessonSlug": "01-05-data-residency-compliance-posture-zdr-eligibility"
+        }
+      ]
+    }
+  ]
+}

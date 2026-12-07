@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Khóa học cung cấp khung 3 giai đoạn (Activation, Acceleration, Expansion) để triển khai và thúc đẩy áp dụng Claude for Enterprise bền vững, từ thiết lập kỹ thuật, quản lý thay đổi đến mở rộng quy mô.",
+  "highlights": [
+    "Activation Phase",
+    "Acceleration Phase",
+    "Expansion Phase",
+    "Center of Excellence",
+    "Train the Trainer"
+  ],
+  "groups": [
+    {
+      "titleVi": "Giai đoạn 1: Kích hoạt (Activation)",
+      "titleEn": "Phase 1: Activation",
+      "items": [
+        {
+          "term": "Three-Phase Adoption Framework",
+          "termVi": "Khung áp dụng 3 giai đoạn",
+          "summaryVi": "Lộ trình chuyển đổi doanh nghiệp với Claude qua 3 giai đoạn: Activation (nền tảng), Acceleration (tăng tốc) và Expansion (mở rộng).",
+          "lessonSlug": "01-01-welcome-to-claude-for-enterprise"
+        },
+        {
+          "term": "Cross-Functional Project Team",
+          "termVi": "Đội ngũ dự án liên phòng ban",
+          "summaryVi": "Tập hợp Project Manager, Executive Sponsor, IT Lead, Enablement Lead và Internal Comms Lead trước khi thiết lập kỹ thuật.",
+          "lessonSlug": "01-03-administrative-pre-work-assembling-your-success-team"
+        },
+        {
+          "term": "Primary Owner Checklist",
+          "termVi": "Danh sách kiểm tra Primary Owner",
+          "summaryVi": "Quy trình cấu hình Claude for Enterprise từ lúc mua giấy phép, thiết lập xác thực SSO đến cấp phát người dùng.",
+          "lessonSlug": "01-04-provisioning-claude"
+        },
+        {
+          "term": "Leading & Lagging Indicators",
+          "termVi": "Chỉ số dẫn dắt & Chỉ số kết quả",
+          "summaryVi": "Đo lường thành công thay đổi văn hóa bằng các chỉ số sớm và chỉ số đầu ra kết hợp với thực hành chia sẻ thành công.",
+          "lessonSlug": "01-05-creating-a-culture-for-successful-change-management"
+        },
+        {
+          "term": "\"Why Claude\" Narrative",
+          "termVi": "Thông điệp \"Why Claude\"",
+          "summaryVi": "Thông điệp điều hành gắn kết việc ra mắt Claude với mục tiêu tổ chức, làm trục xuyên suốt truyền thông ngày Launch và enablement hub.",
+          "lessonSlug": "01-07-launch"
+        }
+      ]
+    },
+    {
+      "titleVi": "Giai đoạn 2: Tăng tốc (Acceleration)",
+      "titleEn": "Phase 2: Acceleration",
+      "items": [
+        {
+          "term": "Trainers vs. Champions",
+          "termVi": "Giảng viên nội bộ vs. Champion",
+          "summaryVi": "Phân biệt vai trò Trainers (đào tạo kỹ năng AI Fluency) và Champions (thúc đẩy áp dụng thực tế trong từng đội nhóm).",
+          "lessonSlug": "01-06-enabling-your-organization"
+        },
+        {
+          "term": "Center of Excellence (COE)",
+          "termVi": "Trung tâm Xuất sắc",
+          "summaryVi": "Đội ngũ và quy trình chuyên trách lan tỏa thực hành tốt, ghi nhận kết quả và duy trì 3 nguyên tắc quản lý thay đổi sau ngày ra mắt.",
+          "lessonSlug": "01-09-building-a-center-of-excellence"
+        },
+        {
+          "term": "Trainer Office Hours",
+          "termVi": "Giờ giải đáp cho Trainer",
+          "summaryVi": "Các buổi làm việc định kỳ giúp cập nhật tính năng mới, tháo gỡ vướng mắc và nhân rộng các Shared Projects hiệu quả.",
+          "lessonSlug": "01-10-continuous-train-the-trainer-enablement"
+        }
+      ]
+    },
+    {
+      "titleVi": "Giai đoạn 3: Mở rộng (Expansion)",
+      "titleEn": "Phase 3: Expansion",
+      "items": [
+        {
+          "term": "Impact Assessment & Iteration",
+          "termVi": "Đánh giá tác động & Lặp cải tiến",
+          "summaryVi": "Đo lường tác động thực tế, truyền thông chiến lược để củng cố kết quả và tối ưu hóa liên tục quy trình ứng dụng AI.",
+          "lessonSlug": "01-12-measure-impact-celebrate-and-iterate"
+        },
+        {
+          "term": "Claude Code & API Expansion",
+          "termVi": "Mở rộng sang Claude Code & API",
+          "summaryVi": "Tận dụng nền tảng Enterprise trưởng thành để mở rộng sang Claude Code, tích hợp API và các trường hợp sử dụng nâng cao.",
+          "lessonSlug": "01-13-exploring-new-products-and-use-cases"
+        }
+      ]
+    }
+  ]
+}

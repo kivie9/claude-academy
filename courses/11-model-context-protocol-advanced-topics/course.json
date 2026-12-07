@@ -105,6 +105,18 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling",
           "academy_updates": [
             "This course teaches MCP as it worked before the 2026-07-28 revision of the specification. That revision deprecates sampling, logging, and roots. It also drops the initialize handshake and session IDs that the transport lessons describe. Everything in this course still runs on version 1 of the MCP Python SDK, which the walkthrough projects install."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/cb728a616db60fc4e2b6b6191c62f5c0dd7770d080941b822b02c0954e4a4d3d.png",
+              "alt": "Sequence diagram of Option 1: the MCP server is given direct access to Claude, so after the research tool fetches Wikipedia results the server itself asks Claude to summarize them"
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/1d73e4eb39a54733f0f7b64d2ec3498ec05ba9019aeea13d8299419f9b50ca33.png",
+              "alt": "Sequence diagram of Option 2: the MCP server generates a prompt and asks the MCP client \"Could you call Claude for me?\", the client calls Claude on the server's behalf and returns the results of the call"
+            }
           ]
         },
         {
@@ -195,6 +207,18 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots",
           "academy_updates": [
             "The 2026-07-28 revision of the MCP specification deprecates roots. They still work on version 1 of the MCP Python SDK, which this course uses."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/66d3ffe272f217a29fd4303500eda429377e1faf736e955ba4eb1beecfa324fb.png",
+              "alt": "Diagram titled \"If roots didn't exist...\": an MCP server exposes a convert_video tool that converts a .mp4 video file to .mov and requires a path to a video file on the local machine"
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/4afa0dcda9acc081796c2f7085a9c4a065c602e19f7ce1827c11c0fafcc12b58.png",
+              "alt": "A chat where the user says \"Convert biking.mp4 to mov format\" next to a local filesystem tree with Movies, Documents, and Photos folders; biking.mp4 is highlighted deep inside Movies/Sports, a location Claude can't see"
+            }
           ]
         },
         {
@@ -270,6 +294,23 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/json-message-types",
           "academy_updates": [
             "This lesson describes MCP messages as they worked before the 2026-07-28 revision of the specification. In that revision servers no longer start requests of their own. Servers and clients built on version 1 of the MCP Python SDK, which this course uses, still work as described here."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/ebaf35d65cc22155c2737dcd9eda65cf974aacd5ec5ba2ce0f00dd50c28ca8e0.png",
+              "alt": "MCP client sends a tools/call request for tool \"add\" with a 5 and b 3; the server returns text \"8\" and isError false."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/3e75ce9b60eb0c890a6cd94cf6a2d26e8fb616344d16fdac0a83d8bd7d74ab52.png",
+              "alt": "The MCP specification at github.com/modelcontextprotocol/modelcontextprotocol defines how clients and servers should behave."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/7cc6ab727a5d1a61841a0018791df5aa4f6c6e87467fc1010b0585b3ac696483.png",
+              "alt": "Four request-result message pairs and four notification messages that need no response, all listed below."
+            }
           ]
         },
         {
@@ -292,6 +333,28 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-stdio-transport",
           "academy_updates": [
             "The 2026-07-28 revision of the MCP specification drops the initialize handshake that this lesson describes. Clients and servers on version 1 of the MCP Python SDK, which this course uses, still begin every connection with the handshake."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/e5533b780e5ccba1af64a28d58d79c8d7a88dd1a580e901dc743a7dd079eb683.png",
+              "alt": "Diagram of the stdio transport: an MCP client sends messages to an MCP server through the server's stdin, and the server sends messages back through stdout; either side can send a message at any time, and it only works when both run on the same machine"
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/784e9ecbcbd5acd3a10550ae854375721ece9fabec09c5222d7ebe3cf062ad8c.png",
+              "alt": "Sequence diagram of the MCP handshake: the client sends an Initialize Request to the server, the server replies with an Initialize Result, then the client sends an Initialized Notification for which no result comes back"
+            },
+            {
+              "after_block_index": 18,
+              "url": "https://academy.claude.com/assets/media/ec6d64526e67257959ecb4f3322f076fd761db1a8487a63b4f24cce6bbc9c05a.png",
+              "alt": "Chart of MCP message types between client and server: client-initiated request/result pairs like Call Tool Request → Call Tool Result, server-initiated pairs like Create Message Request and List Roots Request, plus one-way notifications from each side that don't require a response"
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/d6a31cbd16c8c478c000b93a0f2e89f20eb88a48d779f5214fa8c7fc28bdfd0d.png",
+              "alt": "Diagram titled \"How can we implement each of these with stdio?\" listing four patterns - initial request from client to server, response from server to client, initial request from server to client, and response from client to server - next to an MCP client connected to an MCP server's stdin and stdout"
+            }
           ]
         },
         {
@@ -314,6 +377,33 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-streamablehttp-transport",
           "academy_updates": [
             "This lesson describes the streamable HTTP transport as it worked before the 2026-07-28 revision of the MCP specification. In that revision each request stands alone, with no initialize handshake and no session ID. Servers and clients built on version 1 of the MCP Python SDK, which this course uses, still work the way this lesson describes."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/b92b78cda59328feffcb32e77408df22b6c94e3ee94b9077da7de42aece93f76.png",
+              "alt": "The MCP client on your computer and the MCP server on a remote machine, talking both ways over streamable HTTP transport."
+            },
+            {
+              "after_block_index": 1,
+              "url": "https://academy.claude.com/assets/media/75cfbece553b5f35edc67a839efeeff9027fa1d3d58fa84c95ecf1d374807319.png",
+              "alt": "The MCP client and a remote MCP server exchange JSON over HTTP, which makes all four communication patterns challenging."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/c294c167879d9aef5f58e0b6def54d78dfd04546172974e9891c117666c3bf02.png",
+              "alt": "HTTP client sends a POST to https://my-server.com/api and the server responds; applies to all HTTP requests, not just MCP."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/453bc7c551e0d45a15632325326e930ff847e52156ddb69553b94f2c4166e411.png",
+              "alt": "The server does not know the address of the client, and a note adds this applies to all HTTP requests, not just with MCP."
+            },
+            {
+              "after_block_index": 19,
+              "url": "https://academy.claude.com/assets/media/d2b9ff4ddcfc40dd9d6e4f7c24166e59b7bef8aba1d0509fcffcfe6c139c4eee.png",
+              "alt": "Checks on client requests and server responses, a cross on server-initiated requests, a question mark on client responses."
+            }
           ]
         },
         {
@@ -336,6 +426,28 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/streamablehttp-in-depth",
           "academy_updates": [
             "The 2026-07-28 revision of the MCP specification drops the initialize handshake and the session ID that this lesson describes. Servers and clients built on version 1 of the MCP Python SDK, which this course uses, still work this way."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/672d7ee890f7d2e488ee062732d8008b8078bff2b894368a541d09a88be1cdbf.png",
+              "alt": "The three initialization messages listed below; the Initialized Notification carries the session ID and gets no result back."
+            },
+            {
+              "after_block_index": 12,
+              "url": "https://academy.claude.com/assets/media/1de391510a4e8d81ff4ffe1c2d5c6fb6fec62feb30774c185761940f89fa40bd.png",
+              "alt": "GET mcp-server.com/mcp/ with an mcp-session-id header, answered by an SSE response that can be held open arbitrarily long."
+            },
+            {
+              "after_block_index": 15,
+              "url": "https://academy.claude.com/assets/media/bc825054ffd31454af897765d4cb2449c4470ad2353473fb03a5e2939734f32c.png",
+              "alt": "Between two SSE responses from the MCP server, the client sends a Call Tool Request POST with an mcp-session-id header."
+            },
+            {
+              "after_block_index": 21,
+              "url": "https://academy.claude.com/assets/media/857a3d847a1d27824d158e7c882db0524ea37819fe699d6c252317a92b9f57fb.png",
+              "alt": "Call Tool Request POSTs to mcp-server.com/mcp/ with the mcp-session-id header; SSE responses can stay open arbitrarily long."
+            }
           ]
         },
         {
@@ -363,6 +475,43 @@
           "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport",
           "academy_updates": [
             "The 2026-07-28 revision of the MCP specification drops session IDs, so every request stands alone there. On version 1 of the MCP Python SDK, which this course uses, sessions and the two flags in this lesson still work as described."
+          ],
+          "academy_images": [
+            {
+              "after_block_index": 2,
+              "url": "https://academy.claude.com/assets/media/d376b529089d3d3e0886cd907fcb7b7087fe871a9d3edcc6f962f1f0d8be9592.png",
+              "alt": "Three MCP clients, one labeled \"You\" and two labeled \"Someone else\", all connecting to one MCP server on a remote machine."
+            },
+            {
+              "after_block_index": 3,
+              "url": "https://academy.claude.com/assets/media/88f8b947de6b9cb531701bbac11cd8906fd3ad50bb66a094323ab0682439fa3b.png",
+              "alt": "Three MCP clients, yours and two others, plus 99999 other people, all connecting to one MCP server on a remote machine."
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/036078bb89586b9d4de699ed6fceda9ce3c80aab728cc167db0e9c7958ebaf05.png",
+              "alt": "Three MCP clients, yours and two others, all route through one load balancer that distributes to three MCP servers."
+            },
+            {
+              "after_block_index": 7,
+              "url": "https://academy.claude.com/assets/media/8a2bab206daccb2d03c12a16e4a9e5ac6dc27c72a46c7d7cd4385ac8738f5f0e.png",
+              "alt": "A \"GET SSE Response\" arrow from one of two MCP servers up to the MCP client, with the load balancer between them."
+            },
+            {
+              "after_block_index": 8,
+              "url": "https://academy.claude.com/assets/media/b92d21851ccfc52b59ec99b9d493a82beb562369a934a9ae78b8643d73bb9325.png",
+              "alt": "One MCP client, two servers: GET SSE Response from one, POST SSE Response with Create Message Request and Call Tool Result."
+            },
+            {
+              "after_block_index": 10,
+              "url": "https://academy.claude.com/assets/media/602d481b3eb2cd00ffe8969ef1d88e489e6714d2ca814b8dbcc7f4303d0dc008.png",
+              "alt": "FastMCP constructor with the stateless_http=True and json_response=True arguments, each tied to the trade-offs listed below."
+            },
+            {
+              "after_block_index": 17,
+              "url": "https://academy.claude.com/assets/media/685167d8dee5bd3aa4196febf9063335586d8d0b5c72bb8745d8f5d24ff09971.png",
+              "alt": "Diagram with a solid POST SSE Response arrow from the MCP client to the server and a dashed grey GET SSE Response arrow back."
+            }
           ]
         }
       ]
@@ -384,7 +533,7 @@
           "title": "Assessment on MCP concepts",
           "title_vi": "",
           "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296301",
-          "is_quiz": false,
+          "is_quiz": true,
           "en_file": "sections/04-assessment-and-next-steps/01-assessment-on-mcp-concepts.en.md",
           "bilingual_file": "sections/04-assessment-and-next-steps/01-assessment-on-mcp-concepts.bilingual.md",
           "srt_file": null,
@@ -393,7 +542,8 @@
           "markdown_en": "**\n\n# Assessment on MCP Concepts\n\n    10 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/assessment-on-mcp-concepts"
         },
         {
           "index": 2,
@@ -412,6 +562,59 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": []
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-oippap07.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-pe7rwjtj.png"
+  },
+  "inside_course": [
+    {
+      "title": "Core MCP features",
+      "section_index": 2,
+      "lesson_count_label": "6 lessons",
+      "description": "Learn the advanced features that make MCP servers more powerful. Covers sampling to offload AI costs to clients, implementing progress notifications for better UX, and using roots to safely handle file access.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/5bdcc9418bd07c5514ede460169762602818f352a497bb5389d5e08a1907e376.webp",
+          "alt": "Option 2 diagram where the MCP server researches Wikipedia, then asks the MCP client to call Claude and report back.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/f9b2a456fc8a67e74c926b9657c97e15a9b36d6a1f50676256d0d75e919ca6ce.webp",
+          "alt": "Logging and progress notifications, with a Python research tool that calls context.info and context.report_progress.",
+          "width": 3452,
+          "height": 1944
+        }
+      ]
+    },
+    {
+      "title": "Transports and communication",
+      "section_index": 3,
+      "lesson_count_label": "5 lessons",
+      "description": "Understand how MCP messages flow between clients and servers. Explores the JSON message protocol, STDIO transport for local development, and the complexities of StreamableHTTP including when to sacrifice features for scalability.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/19e52532332101ba2897a869fd8863891b38f603c8e9286b0ea3a55ad6ba9637.webp",
+          "alt": "Any transport must support initial requests from the MCP client and from the MCP server, plus a response from the server.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/834d063d1f71a0a1f2df2aeac1f4da0b2f3929e74af70ab0c234dd327cbe5986.webp",
+          "alt": "MCP request messages such as Call Tool Request paired with their results, plus notifications, sent by the client or server.",
+          "width": 3452,
+          "height": 1944
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/d729ba2e72f1ed18852a81918d0a2e8c3f9d40b033c67d114d47572c44272bea.webp",
+          "alt": "Client Call Tool Request posted to the MCP server, and two server-sent events responses that can stay open arbitrarily long.",
+          "width": 3452,
+          "height": 1944
         }
       ]
     }

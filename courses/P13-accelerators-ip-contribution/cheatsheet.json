@@ -1,0 +1,96 @@
+{
+  "summaryVi": "Khóa học hướng dẫn đóng gói giải pháp chạy được thành tài sản tái sử dụng (accelerator), đóng góp mã nguồn và triển khai kiểm soát phiên bản an toàn.",
+  "highlights": [
+    "Accelerator",
+    "Contribution Readiness",
+    "Version Pinning",
+    "Data Residency",
+    "Trust Boundaries"
+  ],
+  "groups": [
+    {
+      "titleVi": "Đóng gói & Đóng góp Tài sản",
+      "titleEn": "Packaging & Contribution",
+      "items": [
+        {
+          "term": "Accelerator",
+          "termVi": "",
+          "summaryVi": "Giải pháp được đóng gói để dự án sau cấu hình lại thay vì viết từ đầu: tách tham số riêng của khách hàng, ghi rõ giả định và kèm eval.",
+          "lessonSlug": "02-01-packaging-a-working-build-so-the-next-engagement-starts-from-an-asset"
+        },
+        {
+          "term": "Contribution Readiness",
+          "termVi": "Mức độ sẵn sàng đóng góp",
+          "summaryVi": "Điều kiện để người bảo trì chấp nhận PR: mã nguồn gọn đúng kênh, ví dụ chạy được, bài test xác minh, quyền và ghi nhận bản quyền.",
+          "lessonSlug": "04-01-moving-an-asset-from-private-reuse-into-shared-infrastructure-a-maintainer-accep"
+        }
+      ]
+    },
+    {
+      "titleVi": "Yêu cầu & Vòng đời Hệ thống",
+      "titleEn": "Requirements & Lifecycle",
+      "items": [
+        {
+          "term": "Functional Requirements",
+          "termVi": "Yêu cầu chức năng",
+          "summaryVi": "Mô tả cụ thể hệ thống phải làm gì từ bài toán nghiệp vụ để làm căn cứ kiểm thử và thiết kế kiến trúc.",
+          "lessonSlug": "06-01-from-business-requirements-to-functional-and-infrastructure-requirements"
+        },
+        {
+          "term": "Infrastructure Requirements",
+          "termVi": "Yêu cầu hạ tầng",
+          "summaryVi": "Các ràng buộc về vùng lưu trú dữ liệu, độ trễ, mô hình danh tính và tuân thủ quyết định nơi workload được phép chạy.",
+          "lessonSlug": "06-01-from-business-requirements-to-functional-and-infrastructure-requirements"
+        },
+        {
+          "term": "Systems Lifecycle",
+          "termVi": "Vòng đời hệ thống",
+          "summaryVi": "Chu trình gồm Requirements, Design, Build, Test, Deploy, Operate, Iterate với cổng kiểm soát chuyển pha dựa trên kết quả eval.",
+          "lessonSlug": "06-03-systems-lifecycle-for-claude-applications"
+        }
+      ]
+    },
+    {
+      "titleVi": "Triển khai & So sánh Nền tảng",
+      "titleEn": "Deployment & Platforms",
+      "items": [
+        {
+          "term": "Version Pinning",
+          "termVi": "Ghim phiên bản model",
+          "summaryVi": "Sử dụng mã định danh phiên bản đầy đủ (pinned snapshot) thay cho alias động để tránh thay đổi ngầm định làm hỏng production.",
+          "lessonSlug": "07-01-choosing-where-a-claude-workload-runs-and-versioning-what-ships"
+        },
+        {
+          "term": "Amazon Bedrock / Google Vertex AI",
+          "termVi": "",
+          "summaryVi": "Nền tảng đám mây triển khai Claude gắn liền với hệ thống quản lý danh tính (IAM) và vùng hạ tầng sẵn có của khách hàng.",
+          "lessonSlug": "07-01-choosing-where-a-claude-workload-runs-and-versioning-what-ships"
+        },
+        {
+          "term": "Data Residency",
+          "termVi": "Lưu trú dữ liệu",
+          "summaryVi": "Ràng buộc tuân thủ bắt buộc dữ liệu phải được xử lý trong vùng địa lý chỉ định (ví dụ EU-only), thường quyết định việc chọn nền tảng.",
+          "lessonSlug": "09-01-comparing-platforms-on-latency-compliance-and-cost-so-the-choice-survives-review"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ranh giới Tin cậy",
+      "titleEn": "Trust Boundaries",
+      "items": [
+        {
+          "term": "Trust Boundary",
+          "termVi": "Ranh giới tin cậy",
+          "summaryVi": "Mọi điểm nối nơi dữ liệu, bí mật hoặc đầu vào không tin cậy di chuyển giữa các thành phần đều phải được đánh dấu và kiểm soát.",
+          "lessonSlug": "11-01-coordinating-several-claude-deployments-with-the-trust-boundaries-holding-under-"
+        },
+        {
+          "term": "Least Privilege",
+          "termVi": "Đặc quyền tối thiểu",
+          "summaryVi": "Áp dụng phạm vi danh tính và quyền truy cập hẹp nhất cho từng thành phần, đặc biệt với MCP server kết nối hệ thống nhạy cảm.",
+          "lessonSlug": "11-01-coordinating-several-claude-deployments-with-the-trust-boundaries-holding-under-"
+        }
+      ]
+    }
+  ]
+}

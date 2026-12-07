@@ -37,7 +37,7 @@
       "folder": "sections/01-introduction",
       "title": "Introduction",
       "title_vi": "",
-      "summary": "",
+      "summary": "This video frames the moment creators are in and sets the central stance of the course: begin with no AI use, and from there use the analytical tools introduced in the course to make informed, intentional decisions about AI use in your creative practice.",
       "summary_vi": "",
       "lesson_count": 1,
       "lessons": [
@@ -86,7 +86,7 @@
       "folder": "sections/02-the-creative-lenses",
       "title": "The Creative Lenses",
       "title_vi": "",
-      "summary": "",
+      "summary": "This video introduces the first analytical tool, the Creative Value Lens, which names three kinds of value creative work produces: Creative Expression, Human Connection, and Distinctiveness. It examines each dimension, how they interact, and how authenticity relates to the value of creative work. This video introduces the Production Lens, which describes Production Constraints, the baseline costs of making creative work, and Technological Complexity, how technology acts on those constraints. It closes on a structural observation: as production constraints fall, the Value Lens dimensions matter more, not less. When baseline output is cheap, the differentiator is what the work is for and what makes it specific.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -172,7 +172,7 @@
       "folder": "sections/03-the-ai-fluency-framework",
       "title": "The AI Fluency Framework",
       "title_vi": "",
-      "summary": "",
+      "summary": "This video introduces the AI Fluency Framework: the ability to interact with AI systems in ways that are effective, efficient, ethical, and safe. The framework breaks fluency into four interconnected competencies: Delegation, Description, Discernment, and Diligence. It examines each competency and demonstrates how they form the Two Nested Loops.",
       "summary_vi": "",
       "lesson_count": 1,
       "lessons": [
@@ -221,7 +221,7 @@
       "folder": "sections/04-the-inner-loop",
       "title": "The Inner Loop",
       "title_vi": "",
-      "summary": "",
+      "summary": "This video examines your own creative practice using the inner loop of Description and Discernment: articulating what you do, how you do it, and how you work, and using that articulation to create explicit standards to evaluate work against.",
       "summary_vi": "",
       "lesson_count": 1,
       "lessons": [
@@ -273,7 +273,7 @@
       "folder": "sections/05-the-outer-loop",
       "title": "The Outer Loop",
       "title_vi": "",
-      "summary": "",
+      "summary": "This video points your analytical toolkit at an actual decision, using the Delegation-Diligence loop to break down when and how to apply AI to your creative work. AI use in creative practice also brings common pitfalls; this video names them while building the muscle to know when to step back and not delegate.",
       "summary_vi": "",
       "lesson_count": 1,
       "lessons": [
@@ -319,7 +319,7 @@
       "folder": "sections/06-putting-it-all-together",
       "title": "Putting it all together",
       "title_vi": "",
-      "summary": "",
+      "summary": "This video names the five shapes a Delegation decision tends to take. They split along one clear line: whether AI-generated material appears in the final work the audience encounters. No AI, Consultant, and Tool Builder sit on one side of the line. Co-Creator and Medium sit on the other. This video assembles the full analytical flow using one illustrator's work and workflows to demonstrate how to move from articulating your practice, to analyzing your work using the lenses, to applying Delegation and Diligence to land at different outcomes for different pieces of work.",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -424,9 +424,138 @@
           "markdown_en": "**\n\n# AI Fluency for Creative Work - Course quiz\n\n      This short assessment completes the course. You need 80% to pass, and you can retake it as many times as you need.\n\n    13 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-fluency-for-creative-work/course-quiz"
         }
       ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/ai-fluency-for-creative-work",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-lzbtkji5.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-i1ebz4s6.png"
+  },
+  "inside_course": [
+    {
+      "title": "Introduction",
+      "section_index": 1,
+      "lesson_count_label": "1 lesson",
+      "description": "This video frames the moment creators are in and sets the central stance of the course: begin with no AI use, and from there use the analytical tools introduced in the course to make informed, intentional decisions about AI use in your creative practice.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/016d8ad2297c76fd3e756fc58a1e9db1554fca4e4116a77e3c0263baa3e5652d.webp",
+          "alt": "Welcome to AI Fluency for Creative Work",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "title": "The Creative Lenses",
+      "section_index": 2,
+      "lesson_count_label": "2 lessons",
+      "description": "This video introduces the first analytical tool, the Creative Value Lens, which names three kinds of value creative work produces: Creative Expression, Human Connection, and Distinctiveness. It examines each dimension, how they interact, and how authenticity relates to the value of creative work. This video introduces the Production Lens, which describes Production Constraints, the baseline costs of making creative work, and Technological Complexity, how technology acts on those constraints. It closes on a structural observation: as production constraints fall, the Value Lens dimensions matter more, not less. When baseline output is cheap, the differentiator is what the work is for and what makes it specific.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/59c72d5c1637e748ae4cf247cdbe35f1196bda61906873b6817fb8e174b0addf.webp",
+          "alt": "The Creative Value Lens",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/ef1c27ef81fff239b6b9f3f8abd78c63ba02d5b941c47aa0809a33deb8bf4ea4.webp",
+          "alt": "The Production Lens: time, effort, resources and technological complexity",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "title": "The AI Fluency Framework",
+      "section_index": 3,
+      "lesson_count_label": "1 lesson",
+      "description": "This video introduces the AI Fluency Framework: the ability to interact with AI systems in ways that are effective, efficient, ethical, and safe. The framework breaks fluency into four interconnected competencies: Delegation, Description, Discernment, and Diligence. It examines each competency and demonstrates how they form the Two Nested Loops.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/391fa50a83b05f41fd6f907adba5a70e78e8c2cb188ebd54d4c774f3b115d4ce.webp",
+          "alt": "The 4D Framework",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/6b868db8eed206eeff56d7142c04f9df171b7931c21b4e8d86a917bf23fcdf1c.webp",
+          "alt": "The 4D Framework: Delegation, Description, Discernment and Diligence",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "title": "The Inner Loop",
+      "section_index": 4,
+      "lesson_count_label": "1 lesson",
+      "description": "This video examines your own creative practice using the inner loop of Description and Discernment: articulating what you do, how you do it, and how you work, and using that articulation to create explicit standards to evaluate work against.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/350896ba6f4e4b5b2c55551eb1578a7ba929d26b43860f51e1b6595b8d46d1f0.webp",
+          "alt": "Description and Discernment for Your Practice",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/333fb9b06b295c8473e8b580ae775e9ca10ec2eca5bee095341cd6cca48cfc71.webp",
+          "alt": "Describe your practice, set standards: product, process, performance and explicit standards",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "title": "The Outer Loop",
+      "section_index": 5,
+      "lesson_count_label": "1 lesson",
+      "description": "This video points your analytical toolkit at an actual decision, using the Delegation-Diligence loop to break down when and how to apply AI to your creative work. AI use in creative practice also brings common pitfalls; this video names them while building the muscle to know when to step back and not delegate.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/d15f71ee79c8a15123bdf43426a07d10be730937c1951ba4e8c402f1f84f4cc4.webp",
+          "alt": "Delegation and Diligence",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/02057b099c2e92906117150d6684637d43191f7286a5dadd3cfb171f978f471e.webp",
+          "alt": "Running the outer loop: problem awareness, platform awareness, task delegation and diligence",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "title": "Putting it all together",
+      "section_index": 6,
+      "lesson_count_label": "2 lessons",
+      "description": "This video names the five shapes a Delegation decision tends to take. They split along one clear line: whether AI-generated material appears in the final work the audience encounters. No AI, Consultant, and Tool Builder sit on one side of the line. Co-Creator and Medium sit on the other. This video assembles the full analytical flow using one illustrator's work and workflows to demonstrate how to move from articulating your practice, to analyzing your work using the lenses, to applying Delegation and Diligence to land at different outcomes for different pieces of work.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/8d824546ec847905a40de02ec58b3875ef19ed8ee30e51373558070309183d4b.webp",
+          "alt": "Five AI roles, one dividing line: No AI, Consultant, Tool Builder, Co-Creator and Medium",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/aead763ca02ab80b581712613635f2de8f35213adbc5099a937cd222eaa0d87f.webp",
+          "alt": "Putting It All Together",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "title": "Conclusion and badge",
+      "section_index": null,
+      "lesson_count_label": "1 lesson",
+      "description": "Complete the course quiz to earn your completion badge.",
+      "images": []
     }
   ]
 }

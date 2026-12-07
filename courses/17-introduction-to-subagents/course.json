@@ -166,5 +166,10 @@
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/introduction-to-subagents",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-l5wi601c.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-feblj9px.png"
+  }
 }

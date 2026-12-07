@@ -1,0 +1,72 @@
+{
+  "summaryVi": "Khóa học trang bị cho giảng viên và chuyên gia thiết kế bài giảng phương pháp giảng dạy và đánh giá năng lực AI Fluency dựa trên Bộ khung 4D trong môi trường đào tạo.",
+  "highlights": [
+    "4D Framework",
+    "Delegation-Diligence",
+    "Description-Discernment",
+    "4D Assessment Rubrics",
+    "Disciplinary AI"
+  ],
+  "groups": [
+    {
+      "titleVi": "Phương pháp & Vòng lặp giảng dạy 4D",
+      "titleEn": "Teaching Approaches & 4D Loops",
+      "items": [
+        {
+          "term": "Teaching Approaches",
+          "termVi": "Các hướng tiếp cận giảng dạy 4D",
+          "summaryVi": "Lựa chọn và điều chỉnh linh hoạt giữa 4 cách dạy Bộ khung 4D: tuyến tính (linear), phi tuyến tính (non-linear), tập trung (focused) hoặc theo vòng lặp (loop-based).",
+          "lessonSlug": "01-01-welcome-and-approaches-to-teaching-ai-fluency"
+        },
+        {
+          "term": "Delegation-Diligence Loop",
+          "termVi": "Vòng lặp Ủy quyền - Trách nhiệm",
+          "summaryVi": "Khung tư duy giúp sinh viên ra quyết định chiến lược và đạo đức về việc có nên, khi nào và làm thế nào để giao việc cho AI một cách có trách nhiệm.",
+          "lessonSlug": "01-02-the-delegation-diligence-loop"
+        },
+        {
+          "term": "Description-Discernment Loop",
+          "termVi": "Vòng lặp Mô tả - Thẩm định",
+          "summaryVi": "Rèn luyện kỹ năng xây dựng môi trường nhận thức qua hội thoại liên tục với AI, vượt ra khỏi các câu lệnh đơn lẻ để vừa mô tả rõ ràng vừa thẩm định kết quả.",
+          "lessonSlug": "01-03-the-description-discernment-loop"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đánh giá, Thiết kế bài tập & Chuyên ngành",
+      "titleEn": "Assessment, Assignments & Discipline",
+      "items": [
+        {
+          "term": "3 Assessment Approaches",
+          "termVi": "Ba hướng đánh giá năng lực 4D",
+          "summaryVi": "Kết hợp đánh giá dựa trên kết quả đầu ra (outcome-based), quá trình làm việc (process-based) và sự chiêm nghiệm (reflection-based) cùng các chỉ báo quan sát được.",
+          "lessonSlug": "02-01-how-do-we-assess-the-4ds"
+        },
+        {
+          "term": "4D Rubric Design",
+          "termVi": "Thiết kế Rubric đánh giá 4D",
+          "summaryVi": "Xây dựng các chỉ báo hành vi quan sát được và định dạng bảng tiêu chí (rubric) phù hợp với bối cảnh giảng dạy cụ thể của từng môn học.",
+          "lessonSlug": "02-01-how-do-we-assess-the-4ds"
+        },
+        {
+          "term": "Authentic Assignments",
+          "termVi": "Thiết kế bài tập thực tiễn",
+          "summaryVi": "Xây dựng bài tập phản ánh đúng sự hợp tác với AI ngoài đời thực, tích hợp tính lặp (iteration) để sinh viên vừa phát triển vừa chứng minh năng lực AI Fluency.",
+          "lessonSlug": "02-02-designing-assignments-for-ai-fluency"
+        },
+        {
+          "term": "AI's Impact on Discipline",
+          "termVi": "Tác động của AI lên ngành học",
+          "summaryVi": "Phân tích tác động đặc thù của AI lên chương trình học, phương pháp sư phạm và đánh giá trong từng lĩnh vực để xây dựng văn bản định hướng (position paper).",
+          "lessonSlug": "03-01-ai-s-impact-and-your-discipline"
+        },
+        {
+          "term": "Disciplinary 4D Application",
+          "termVi": "Ứng dụng 4D theo chuyên môn ngành",
+          "summaryVi": "Vận dụng kiến thức chuyên sâu của giảng viên để cụ thể hóa Bộ khung 4D cho từng ngành học và xây dựng nhận thức chung trong khoa/bộ môn.",
+          "lessonSlug": "03-02-applying-discipline-expertise-to-ai-fluency"
+        }
+      ]
+    }
+  ]
+}

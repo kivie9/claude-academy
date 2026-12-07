@@ -1,0 +1,101 @@
+{
+  "summaryVi": "Cẩm nang đưa Claude vào toàn bộ 6 giai đoạn của vòng đời phát triển phần mềm (SDLC) từ lập kế hoạch, thiết kế, code, kiểm thử đến triển khai và bảo trì tự động.",
+  "highlights": [
+    "AI-native SDLC",
+    "intent.md & spec.md",
+    "CLAUDE.md, Skills & Hooks",
+    "Continuous Evals & CI/CD"
+  ],
+  "groups": [
+    {
+      "titleVi": "Lập kế hoạch & Thiết kế",
+      "titleEn": "Stage 1–2: Plan & Design",
+      "items": [
+        {
+          "term": "intent.md",
+          "termVi": "",
+          "summaryVi": "Tài liệu proto-spec Markdown dễ đọc và quản lý phiên bản, ghi nhận vấn đề, kết quả kỳ vọng, ràng buộc và câu hỏi mở để khởi đầu SDLC.",
+          "lessonSlug": "02-01-capture-as-intent-md"
+        },
+        {
+          "term": "spec.md",
+          "termVi": "Đặc tả yêu cầu & thiết kế",
+          "summaryVi": "Bản đặc tả do Claude sinh ra từ intent.md dựa trên các skill về bảo mật, tuân thủ, UX để đội kỹ thuật lập kế hoạch triển khai.",
+          "lessonSlug": "03-01-requirements-and-design"
+        },
+        {
+          "term": "Claude Design",
+          "termVi": "",
+          "summaryVi": "Công cụ giúp Product Owner nhanh chóng dựng mockup giao diện trực tiếp từ intent.md cho các hạng mục front-end.",
+          "lessonSlug": "03-01-requirements-and-design"
+        }
+      ]
+    },
+    {
+      "titleVi": "Xây dựng & Tri thức tổ chức",
+      "titleEn": "Stage 3: Build",
+      "items": [
+        {
+          "term": "Claude Code Plan Mode",
+          "termVi": "Chế độ lập kế hoạch mặc định",
+          "summaryVi": "Điểm khởi đầu phiên làm việc nơi Claude đọc spec.md, phỏng vấn kỹ sư và chốt danh sách file, thứ tự làm và rủi ro trước khi sửa code.",
+          "lessonSlug": "04-01-claude-code-plan-mode-as-the-default-starting-point"
+        },
+        {
+          "term": "CLAUDE.md",
+          "termVi": "",
+          "summaryVi": "Tệp ngữ cảnh trong repo chứa quy ước, lệnh chạy, kiến trúc và các lỗi thường gặp để Claude đọc ở đầu mỗi phiên làm việc.",
+          "lessonSlug": "04-02-the-claude-md"
+        },
+        {
+          "term": "Skills",
+          "termVi": "Kỹ năng chuẩn hóa quy trình",
+          "summaryVi": "Cách đóng gói tri thức tổ chức thành hướng dẫn rõ ràng, kiểm soát phiên bản để áp dụng nhất quán như quy trình review API bảo mật.",
+          "lessonSlug": "04-03-skills-as-institutional-knowledge"
+        },
+        {
+          "term": "Parallel sessions & Subagents",
+          "termVi": "Session song song & Subagent",
+          "summaryVi": "Chạy nhiều phiên Claude Code độc lập trên Git worktree riêng hoặc dùng subagent phạm vi hẹp ngay trong một phiên để xử lý nhiều luồng việc.",
+          "lessonSlug": "04-04-parallel-sessions-and-subagents"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kiểm thử, Triển khai & Bảo trì",
+      "titleEn": "Stage 4–6: Test, Deploy & Maintain",
+      "items": [
+        {
+          "term": "Feedback loop",
+          "termVi": "Vòng lặp phản hồi tự kiểm chứng",
+          "summaryVi": "Trang bị test, build hoặc diff ảnh chụp màn hình để Claude tự phát hiện và sửa lỗi trước khi kỹ sư xem lại kết quả.",
+          "lessonSlug": "05-01-give-claude-a-feedback-loop"
+        },
+        {
+          "term": "Continuous evals in CI",
+          "termVi": "Eval liên tục trong CI",
+          "summaryVi": "Bộ kiểm thử sống tự động chạy mỗi khi đổi model, prompt hoặc cấu hình agent nhằm đảm bảo chất lượng đạt chuẩn.",
+          "lessonSlug": "05-02-continuous-evals-in-ci"
+        },
+        {
+          "term": "AI in the PR review loop",
+          "termVi": "AI trong vòng lặp review PR",
+          "summaryVi": "Claude tự động review PR đến theo chính sách tổ chức và xử lý nhận xét trên PR của mình, giúp kỹ sư tập trung đánh giá ý định và rủi ro.",
+          "lessonSlug": "06-01-ai-in-the-pr-review-loop"
+        },
+        {
+          "term": "Hooks as approval gates",
+          "termVi": "Hook làm cổng phê duyệt",
+          "summaryVi": "Cơ chế tạm dừng hoặc chặn hành động triển khai cho đến khi có xác nhận hoặc vé thay đổi đã duyệt từ người quản lý phát hành.",
+          "lessonSlug": "06-02-hooks-as-approval-gates"
+        },
+        {
+          "term": "Headless maintain & Control band",
+          "termVi": "Vận hành tự động & Dải kiểm soát",
+          "summaryVi": "Agent giám sát chạy ngầm từ cảnh báo sự cố tạo intent.md và đi qua các cổng tin cậy độc lập trong giới hạn an toàn cho phép.",
+          "lessonSlug": "07-01-closing-the-loop-on-metrics"
+        }
+      ]
+    }
+  ]
+}

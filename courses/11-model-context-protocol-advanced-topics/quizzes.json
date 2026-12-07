@@ -1,0 +1,329 @@
+{
+  "courseSlug": "model-context-protocol-advanced-topics",
+  "academyCourseUrl": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+  "fetchedAt": "2026-12-07T01:23:59.425Z",
+  "lessons": {
+    "04-01-assessment-on-mcp-concepts": {
+      "quizId": "oiee0rcsftbj",
+      "source": "academy",
+      "title": "Assessment on MCP concepts",
+      "titleVi": "Bài đánh giá về các khái niệm MCP",
+      "academyUrl": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/assessment-on-mcp-concepts",
+      "passingPercentage": 70,
+      "durationMinutes": 8,
+      "questions": [
+        {
+          "id": "zkdrrrtotlq0",
+          "text": "Your MCP server needs to use Claude to summarize data, but you don't want the server to handle API costs. What feature should you use?",
+          "textVi": "MCP server của bạn cần dùng Claude để tóm tắt dữ liệu, nhưng bạn không muốn server phải tự gánh chi phí API. Bạn nên sử dụng tính năng nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2bmyvdqlenlvn",
+              "text": "Progress notifications",
+              "textVi": "Progress notifications (Thông báo tiến độ)"
+            },
+            {
+              "id": "2l4hckt028cvn",
+              "text": "Roots",
+              "textVi": "Roots"
+            },
+            {
+              "id": "28o8u3p1otzwj",
+              "text": "Logging",
+              "textVi": "Logging (Ghi nhật ký)"
+            },
+            {
+              "id": "ecokumd9j0n1",
+              "text": "Sampling",
+              "textVi": "Sampling"
+            }
+          ],
+          "correctOptionId": "ecokumd9j0n1",
+          "explanationEn": "Sampling lets an MCP server request LLM completions through the connected MCP client, so the client handles the API call and associated API costs.",
+          "explanationVi": "Sampling cho phép MCP server yêu cầu suy luận từ mô hình ngôn ngữ thông qua MCP client đang kết nối, nhờ đó client sẽ xử lý lệnh gọi API và chi phí API tương ứng."
+        },
+        {
+          "id": "2xyv29i2hfz1a",
+          "text": "Your MCP tool sends a \"Call Tool Request\" and expects to get back results. What type of message pattern is this?",
+          "textVi": "MCP tool của bạn gửi một \"Call Tool Request\" và kỳ vọng nhận lại kết quả. Đây là kiểu mẫu thông điệp (message pattern) nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2ed63yw82trzu",
+              "text": "Request-result message",
+              "textVi": "Thông điệp Request-result"
+            },
+            {
+              "id": "1p5g4ht88drv0",
+              "text": "Logging message",
+              "textVi": "Thông điệp Logging"
+            },
+            {
+              "id": "2qwrt584hj4ca",
+              "text": "Progress message",
+              "textVi": "Thông điệp Progress"
+            },
+            {
+              "id": "rs72eai6jegf",
+              "text": "Notification message",
+              "textVi": "Thông điệp Notification"
+            }
+          ],
+          "correctOptionId": "2ed63yw82trzu",
+          "explanationEn": "Request-result messages always come in pairs (e.g., Call Tool Request followed by Call Tool Result), unlike one-way notification messages.",
+          "explanationVi": "Thông điệp Request-result luôn đi theo cặp (ví dụ Call Tool Request đi kèm Call Tool Result), khác với các thông điệp Notification một chiều."
+        },
+        {
+          "id": "19jiiju4xal03",
+          "text": "Your StreamableHTTP server needs to send progress updates to clients, but HTTP doesn't normally allow server-initiated requests. How does StreamableHTTP solve this?",
+          "textVi": "StreamableHTTP server của bạn cần gửi cập nhật tiến độ cho client, nhưng HTTP thông thường không cho phép server chủ động gửi request. StreamableHTTP giải quyết điều này như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "jw8pbbli412t",
+              "text": "It creates Server-Sent Events (SSE) connections",
+              "textVi": "Nó tạo các kết nối Server-Sent Events (SSE)"
+            },
+            {
+              "id": "1bbnwib4yqjsn",
+              "text": "It stores messages in a database",
+              "textVi": "Nó lưu trữ thông điệp trong cơ sở dữ liệu"
+            },
+            {
+              "id": "37ryyithl04is",
+              "text": "It uses WebSockets instead",
+              "textVi": "Nó sử dụng WebSockets thay thế"
+            },
+            {
+              "id": "hxqxyzuizlqo",
+              "text": "It switches to stdio transport",
+              "textVi": "Nó chuyển sang stdio transport"
+            }
+          ],
+          "correctOptionId": "jw8pbbli412t",
+          "explanationEn": "StreamableHTTP establishes persistent Server-Sent Events (SSE) connections so the server can push notifications, logs, and server-initiated requests back to the client.",
+          "explanationVi": "StreamableHTTP thiết lập các kết nối Server-Sent Events (SSE) bền vững để server có thể đẩy thông báo, log và các request từ phía server về cho client."
+        },
+        {
+          "id": "2dod8lorjotwm",
+          "text": "A user asks Claude to \"convert video.mp4\" but Claude doesn't know where the file is located. What MCP feature helps solve this?",
+          "textVi": "Một người dùng yêu cầu Claude \"convert video.mp4\" nhưng Claude không biết file nằm ở đâu. Tính năng MCP nào giúp giải quyết vấn đề này?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3e8c58twuta56",
+              "text": "JSON messages",
+              "textVi": "Thông điệp JSON"
+            },
+            {
+              "id": "1y93hwr6dsmwo",
+              "text": "Sampling",
+              "textVi": "Sampling"
+            },
+            {
+              "id": "352syi133ibjr",
+              "text": "Roots",
+              "textVi": "Roots"
+            },
+            {
+              "id": "33irt6sz8izxb",
+              "text": "Progress notifications",
+              "textVi": "Progress notifications (Thông báo tiến độ)"
+            }
+          ],
+          "correctOptionId": "352syi133ibjr",
+          "explanationEn": "Roots tell the MCP server which directories and files on the local machine it is permitted to access, enabling Claude to locate files like `video.mp4`.",
+          "explanationVi": "Roots cho MCP server biết những thư mục và file nào trên máy cục bộ mà nó được phép truy cập, giúp Claude tìm thấy các file như `video.mp4`."
+        },
+        {
+          "id": "gs7z1xhmpk66",
+          "text": "You want simpler HTTP responses without streaming, just getting the final result as plain JSON. Which flag should you enable?",
+          "textVi": "Bạn muốn nhận phản hồi HTTP đơn giản hơn mà không cần streaming, chỉ lấy kết quả cuối cùng dưới dạng JSON thuần. Bạn nên bật cờ (flag) nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3fpsdkaov81mj",
+              "text": "json_response=True",
+              "textVi": "json_response=True"
+            },
+            {
+              "id": "1fb3rzwe64l9g",
+              "text": "stateless_http=True",
+              "textVi": "stateless_http=True"
+            },
+            {
+              "id": "1dqreg3y6rm17",
+              "text": "simple_mode=True",
+              "textVi": "simple_mode=True"
+            },
+            {
+              "id": "34pzi1mwba0vp",
+              "text": "streaming=False",
+              "textVi": "streaming=False"
+            }
+          ],
+          "correctOptionId": "3fpsdkaov81mj",
+          "explanationEn": "Enabling `json_response=True` configures the StreamableHTTP server to return plain JSON responses instead of SSE streams.",
+          "explanationVi": "Bật `json_response=True` sẽ cấu hình StreamableHTTP server trả về phản hồi JSON thuần thay vì luồng SSE."
+        },
+        {
+          "id": "bbk4rbu798l4",
+          "text": "You're developing an MCP server locally and want the simplest way to test communication between client and server on the same machine. Which transport should you use?",
+          "textVi": "Bạn đang phát triển một MCP server cục bộ và muốn cách đơn giản nhất để kiểm thử giao tiếp giữa client và server trên cùng một máy. Bạn nên sử dụng transport nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "39vhc5eejzgq0",
+              "text": "Stdio transport",
+              "textVi": "Stdio transport"
+            },
+            {
+              "id": "2dqkceua9tcif",
+              "text": "WebSocket transport",
+              "textVi": "WebSocket transport"
+            },
+            {
+              "id": "1d87i9p4ah3fc",
+              "text": "HTTP transport",
+              "textVi": "HTTP transport"
+            },
+            {
+              "id": "2ud28nrar6hwk",
+              "text": "StreamableHTTP transport",
+              "textVi": "StreamableHTTP transport"
+            }
+          ],
+          "correctOptionId": "39vhc5eejzgq0",
+          "explanationEn": "The stdio transport is the simplest and most common choice for local development when the MCP client and server run on the same machine.",
+          "explanationVi": "Stdio transport là lựa chọn đơn giản và phổ biến nhất khi phát triển cục bộ với MCP client và server chạy trên cùng một máy."
+        },
+        {
+          "id": "19veebxwd38q1",
+          "text": "Which transport method requires both client and server to run on the same machine?",
+          "textVi": "Phương thức transport nào yêu cầu cả client và server phải chạy trên cùng một máy?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "40bcu7umvtcm",
+              "text": "HTTP transport",
+              "textVi": "HTTP transport"
+            },
+            {
+              "id": "rllv1obglfqt",
+              "text": "WebSocket transport",
+              "textVi": "WebSocket transport"
+            },
+            {
+              "id": "crmwojkcgfue",
+              "text": "TCP transport",
+              "textVi": "TCP transport"
+            },
+            {
+              "id": "2v9q2wkmsfqd6",
+              "text": "Stdio transport",
+              "textVi": "Stdio transport"
+            }
+          ],
+          "correctOptionId": "2v9q2wkmsfqd6",
+          "explanationEn": "Because stdio transport communicates over standard input/output streams between parent and child processes, both client and server must run on the same machine.",
+          "explanationVi": "Vì stdio transport giao tiếp qua luồng nhập/xuất chuẩn (standard input/output) giữa tiến trình cha và con, cả client và server bắt buộc phải chạy trên cùng một máy."
+        },
+        {
+          "id": "2bd89s4ayz01a",
+          "text": "What are roots in MCP?",
+          "textVi": "Roots trong MCP là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "zcdsla9zgd42",
+              "text": "Administrative users with full system access",
+              "textVi": "Người dùng quản trị có toàn quyền truy cập hệ thống"
+            },
+            {
+              "id": "119xpp5m0kugs",
+              "text": "The primary communication endpoints between clients and servers",
+              "textVi": "Các endpoint giao tiếp chính giữa client và server"
+            },
+            {
+              "id": "1aohwjhppku1v",
+              "text": "The main configuration files for MCP servers",
+              "textVi": "Các file cấu hình chính cho MCP server"
+            },
+            {
+              "id": "2i4mkefhfv97w",
+              "text": "A system that tells MCP servers what files/folders it can access",
+              "textVi": "Một hệ thống cho MCP server biết những file/thư mục nào nó có thể truy cập"
+            }
+          ],
+          "correctOptionId": "2i4mkefhfv97w",
+          "explanationEn": "Roots act as a permission boundary in MCP that tells the server which specific files and folders on the local machine it can access.",
+          "explanationVi": "Roots đóng vai trò ranh giới phân quyền trong MCP, cho server biết chính xác những file và thư mục nào trên máy cục bộ mà nó được phép truy cập."
+        },
+        {
+          "id": "2bivke3ix5pvd",
+          "text": "What is the correct sequence for MCP connection initialization?",
+          "textVi": "Trình tự đúng để khởi tạo kết nối MCP là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2lnln9muz5j3b",
+              "text": "Initialize Result → Initialize Request → Initialized Notification",
+              "textVi": "Initialize Result → Initialize Request → Initialized Notification"
+            },
+            {
+              "id": "3ur6vfa6xzldj",
+              "text": "Initialize Request → Initialize Result → Initialized Notification",
+              "textVi": "Initialize Request → Initialize Result → Initialized Notification"
+            },
+            {
+              "id": "14c5eb7cm330w",
+              "text": "Initialized Notification → Initialize Request → Initialize Result",
+              "textVi": "Initialized Notification → Initialize Request → Initialize Result"
+            },
+            {
+              "id": "2rdcr0t3byt3a",
+              "text": "Initialize Request → Initialized Notification → Initialize Result",
+              "textVi": "Initialize Request → Initialized Notification → Initialize Result"
+            }
+          ],
+          "correctOptionId": "3ur6vfa6xzldj",
+          "explanationEn": "MCP uses a three-message handshake: the client sends an Initialize Request, the server replies with an Initialize Result, and the client confirms with an Initialized Notification.",
+          "explanationVi": "MCP sử dụng quy trình bắt tay 3 thông điệp: client gửi Initialize Request, server phản hồi bằng Initialize Result, và client xác nhận bằng Initialized Notification."
+        },
+        {
+          "id": "cehjdolu810i",
+          "text": "What is sampling in MCP?",
+          "textVi": "Sampling trong MCP là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "snnypsq6hodo",
+              "text": "A method for collecting data from multiple sources",
+              "textVi": "Một phương pháp thu thập dữ liệu từ nhiều nguồn"
+            },
+            {
+              "id": "1gm04nsc9uhmu",
+              "text": "A technique for optimizing server performance",
+              "textVi": "Một kỹ thuật tối ưu hóa hiệu năng server"
+            },
+            {
+              "id": "2c1zb4392nmcj",
+              "text": "A way for servers to access language models through connected MCP clients",
+              "textVi": "Một cách để server truy cập các mô hình ngôn ngữ thông qua MCP client đang kết nối"
+            },
+            {
+              "id": "36ssijbum9yjk",
+              "text": "A process for validating client credentials",
+              "textVi": "Một quy trình xác thực thông tin đăng nhập của client"
+            }
+          ],
+          "correctOptionId": "2c1zb4392nmcj",
+          "explanationEn": "Sampling allows an MCP server to request completions from a language model like Claude through the connected MCP client rather than calling the model API directly.",
+          "explanationVi": "Sampling cho phép MCP server yêu cầu tạo phản hồi từ mô hình ngôn ngữ như Claude thông qua MCP client đang kết nối thay vì gọi trực tiếp API của mô hình."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

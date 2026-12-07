@@ -1,0 +1,113 @@
+{
+  "summaryVi": "Học phần nền tảng giúp làm chủ 4 quyết định trước khi viết prompt: chọn điểm truy cập, kích hoạt lớp năng lực, chọn phân khúc model và quản lý ngữ cảnh.",
+  "highlights": [
+    "Chat, Projects, Artifacts",
+    "Skills, Code & Memory",
+    "Haiku, Sonnet, Opus",
+    "Context Management"
+  ],
+  "groups": [
+    {
+      "titleVi": "Điểm truy cập cốt lõi",
+      "titleEn": "Core Entry Points",
+      "items": [
+        {
+          "term": "Chat",
+          "termVi": "Hội thoại đơn lẻ",
+          "summaryVi": "Điểm truy cập mặc định cho các tác vụ một lần, không có cấu trúc cố định và không cần tái sử dụng bộ tài liệu nền.",
+          "lessonSlug": "03-01-chat-projects-artifacts-research"
+        },
+        {
+          "term": "Projects",
+          "termVi": "Không gian làm việc định kỳ",
+          "summaryVi": "Lưu trữ hướng dẫn cố định (standing instructions) và cơ sở tri thức dùng chung cho công việc lặp lại để không phải nạp lại ngữ cảnh.",
+          "lessonSlug": "03-01-chat-projects-artifacts-research"
+        },
+        {
+          "term": "Artifacts",
+          "termVi": "Sản phẩm đầu ra độc lập",
+          "summaryVi": "Điểm truy cập tạo các tài liệu, mã nguồn hoặc bản trình bày hoàn chỉnh tách biệt khỏi luồng hội thoại để xem và chỉnh sửa.",
+          "lessonSlug": "03-01-chat-projects-artifacts-research"
+        },
+        {
+          "term": "Research",
+          "termVi": "Nghiên cứu đa nguồn",
+          "summaryVi": "Chế độ dành cho các nhiệm vụ cần tổng hợp thông tin cập nhật từ nhiều nguồn dữ liệu khác nhau.",
+          "lessonSlug": "03-01-chat-projects-artifacts-research"
+        }
+      ]
+    },
+    {
+      "titleVi": "Lớp năng lực",
+      "titleEn": "Capability Layer",
+      "items": [
+        {
+          "term": "Skills",
+          "termVi": "Quy trình chuẩn hóa",
+          "summaryVi": "Định nghĩa các bước thực hiện nhất quán có thể tái sử dụng cho những quy trình nghiệp vụ lặp đi lặp lại.",
+          "lessonSlug": "04-01-skills-and-code-execution"
+        },
+        {
+          "term": "Code Execution",
+          "termVi": "Thực thi mã kiểm chứng",
+          "summaryVi": "Cho phép Claude chạy mã để xử lý dữ liệu và xác minh tính toán chính xác thay vì ước lượng bằng văn bản thuần túy.",
+          "lessonSlug": "04-01-skills-and-code-execution"
+        },
+        {
+          "term": "Memory",
+          "termVi": "Bộ nhớ dài hạn",
+          "summaryVi": "Ghi nhớ các thông tin công việc quan trọng xuyên suốt các phiên (có tách biệt theo từng Project) và cần được rà soát, cập nhật định kỳ.",
+          "lessonSlug": "04-02-memory"
+        },
+        {
+          "term": "Incognito mode",
+          "termVi": "Chế độ ẩn danh",
+          "summaryVi": "Áp dụng cho chat độc lập ngoài Project để giữ phiên trò chuyện nhạy cảm không lưu vào lịch sử chat hay Memory.",
+          "lessonSlug": "04-02-memory"
+        }
+      ]
+    },
+    {
+      "titleVi": "Lựa chọn Model",
+      "titleEn": "Model Tiers",
+      "items": [
+        {
+          "term": "Haiku",
+          "termVi": "",
+          "summaryVi": "Model nhanh và tiết kiệm nhất trong dòng Claude, phù hợp cho các tác vụ có cấu trúc rõ ràng như phân loại hay trích xuất.",
+          "lessonSlug": "05-01-haiku-sonnet-opus"
+        },
+        {
+          "term": "Sonnet",
+          "termVi": "",
+          "summaryVi": "Model cân bằng giữa tốc độ và năng lực suy luận, đáp ứng hiệu quả phần lớn công việc chuyên môn hằng ngày.",
+          "lessonSlug": "05-01-haiku-sonnet-opus"
+        },
+        {
+          "term": "Opus",
+          "termVi": "",
+          "summaryVi": "Model có năng lực phân tích sâu và thấu đáo nhất, dành cho bài toán phức tạp hoặc sản phẩm đòi hỏi chất lượng cao.",
+          "lessonSlug": "05-01-haiku-sonnet-opus"
+        }
+      ]
+    },
+    {
+      "titleVi": "Quản lý Ngữ cảnh",
+      "titleEn": "Context Management",
+      "items": [
+        {
+          "term": "Context window",
+          "termVi": "Cửa sổ ngữ cảnh",
+          "summaryVi": "Ngân sách bộ nhớ làm việc hữu hạn của mỗi cuộc hội thoại; càng nhiều tin nhắn và tài liệu thì ngân sách càng thu hẹp.",
+          "lessonSlug": "06-01-context-limits-conversation-hygiene-and-memory-management"
+        },
+        {
+          "term": "Restart, Summarize, Persist",
+          "termVi": "Khởi động lại, Tóm tắt, Lưu trữ",
+          "summaryVi": "Ba cách xử lý khi ngữ cảnh suy giảm: mở hội thoại mới, nhờ Claude tóm tắt trạng thái trước khi chuyển, hoặc lưu vào Memory/Project.",
+          "lessonSlug": "06-01-context-limits-conversation-hygiene-and-memory-management"
+        }
+      ]
+    }
+  ]
+}

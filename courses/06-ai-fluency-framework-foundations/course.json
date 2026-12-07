@@ -584,7 +584,8 @@
           "markdown_en": "**\n\n## Loading...",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-fluency-framework-foundations/certificate-of-completion"
         },
         {
           "index": 3,
@@ -606,5 +607,10 @@
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-nnfpzhuh.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-myzw6s2f.png"
+  }
 }

@@ -444,7 +444,95 @@
           "markdown_en": "**\n\n# Claude Code 101 Quiz\n\n    7 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/claude-code-101/course-quiz"
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/claude-code-101",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-bfpfnf0h.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-nahn65a2.png"
+  },
+  "inside_course": [
+    {
+      "title": "What is Claude Code?",
+      "section_index": 1,
+      "lesson_count_label": "2 lessons",
+      "description": "Before you write your first prompt, it helps to know what's actually happening when Claude Code runs. This section explains what separates an AI coding agent from a chat-based assistant, then walks through the agentic loop — gather context, take action, verify results — and the tools and permissions that govern each step. You'll come away with a mental model that makes everything in the rest of the course click.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/f3f8601abc89482c2dff18caa08559f50cf354ab4afbc987d17baf3497c43ebe.webp",
+          "alt": "What is Claude Code? introduction video",
+          "width": 750,
+          "height": 424
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/f6ce8becca8105c3a825b2735b711fb69c6f8c57238998ecb6a11d8fb37a73ab.webp",
+          "alt": "Agentic loop diagram: gather context, take action, verify results",
+          "width": 1998,
+          "height": 1118
+        }
+      ]
+    },
+    {
+      "title": "Your first prompt",
+      "section_index": 2,
+      "lesson_count_label": "2 lessons",
+      "description": "Get Claude Code running wherever you already work — in the terminal, inside VS Code or JetBrains, in Claude Desktop, or on the web. Then write your first prompt and see how manual mode, accept edits, auto mode, and Plan Mode change the way Claude responds, so you can pick the right level of oversight for the task in front of you.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/c2deac535ccf8f76f8500b9b21ac768c7f2184cfbb9a41b06c441db221278d55.webp",
+          "alt": "Installing Claude Code from the terminal",
+          "width": 1301,
+          "height": 763
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/fc5d6d80530612974166d59deff6b0fa8176f1b6a7625521c02af9e849a69487.webp",
+          "alt": "Claude in Chrome browser extension",
+          "width": 379,
+          "height": 226
+        }
+      ]
+    },
+    {
+      "title": "Daily workflows",
+      "section_index": 3,
+      "lesson_count_label": "3 lessons",
+      "description": "This is where Claude Code becomes part of how you ship. Learn the Explore → Plan → Code → Commit rhythm for tackling real tasks, use the context-management commands to keep long sessions fast and focused, and review what Claude changed, with your own eyes and a fresh-context reviewer, before you commit it.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/748c538ad8ccba07f4d2383a9c823daec03412c57cb2da573b58b603a816b348.webp",
+          "alt": "Spawning a code-reviewer subagent in Claude Code",
+          "width": 857,
+          "height": 489
+        }
+      ]
+    },
+    {
+      "title": "Customizing Claude Code",
+      "section_index": 4,
+      "lesson_count_label": "5 lessons",
+      "description": "Out of the box, Claude Code is general-purpose. This section shows you how to make it yours: write a CLAUDE.md file so it remembers your project's conventions, build subagents and skills for the workflows you repeat, wire in external systems through MCP servers, and add hooks for deterministic guardrails. By the end you'll have a setup tuned to the way your team actually works.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/0ae9230fa9bd43f8d0cf694b149bd8b311a893f79b94b660136310909e2bd842.webp",
+          "alt": "Editing a CLAUDE.md project memory file in VS Code",
+          "width": 999,
+          "height": 551
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/b1a06d488fbd0b3bd40c5226de55c92181a9e9b83f959615ce75d8d21faf5cbc.webp",
+          "alt": "Connecting Claude Code to a Linear MCP server",
+          "width": 484,
+          "height": 246
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/805d1fe947397190164712de4dff83d32460cb51718ec55e40ef47ed3117fbc9.webp",
+          "alt": "Configuring hooks in .claude/settings.json",
+          "width": 499,
+          "height": 281
         }
       ]
     }

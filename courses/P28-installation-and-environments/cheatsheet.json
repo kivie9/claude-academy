@@ -1,0 +1,84 @@
+{
+  "summaryVi": "Hướng dẫn chuẩn bị và triển khai Claude Code qua các môi trường: kiểm tra điều kiện IT trước khi cài CLI, tích hợp VS Code/JetBrains, thao tác terminal, cô lập bằng sandbox/dev container và chạy headless trong CI.",
+  "highlights": [
+    "CLI Prerequisites",
+    "VS Code & JetBrains",
+    "Terminal & /compact",
+    "Sandbox & Containers",
+    "Headless CI (-p)"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cài đặt CLI & Tích hợp IDE",
+      "titleEn": "CLI Install & IDE Integrations",
+      "items": [
+        {
+          "term": "OS & Prerequisites Check",
+          "termVi": "Kiểm tra hệ điều hành & điều kiện IT",
+          "summaryVi": "Xác nhận trước ngày cài đặt trên macOS, Linux hoặc Windows (Native / WSL) để tránh lỗi mạng, xác thực hoặc biến PATH như command not found: claude.",
+          "lessonSlug": "01-01-cli-install-and-prerequisites-across-os-and-platforms"
+        },
+        {
+          "term": "VS Code & JetBrains Integrations",
+          "termVi": "Tích hợp VS Code và JetBrains",
+          "summaryVi": "Extension hiển thị còn terminal thực thi; VS Code có extension gốc trong khi JetBrains cần cài cả CLI lẫn plugin chuyên dụng.",
+          "lessonSlug": "01-02-ide-integrations-vs-code-and-jetbrains"
+        },
+        {
+          "term": "/config",
+          "termVi": "",
+          "summaryVi": "Nơi quản lý các thiết lập liên quan đến IDE như tự kết nối IDE (Auto-connect), tự cài extension và mở phản hồi cuối trong trình soạn thảo ngoài.",
+          "lessonSlug": "01-02-ide-integrations-vs-code-and-jetbrains"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thao tác Terminal & Quản lý Ngữ cảnh",
+      "titleEn": "Terminal Patterns & Shell Setup",
+      "items": [
+        {
+          "term": "/clear, /compact, /context",
+          "termVi": "",
+          "summaryVi": "Bộ lệnh quản lý cửa sổ ngữ cảnh trong phiên làm việc giúp làm sạch phiên, nén hội thoại hoặc kiểm tra dung lượng ngữ cảnh đang dùng.",
+          "lessonSlug": "01-03-terminal-patterns-and-shell-setup"
+        },
+        {
+          "term": "Esc, Esc Esc & Shift+Tab",
+          "termVi": "Phím tắt điều khiển phiên",
+          "summaryVi": "Phím tắt dừng/quay lại thao tác và chuyển đổi giữa các chế độ default, auto-accept edits và plan ngay trong terminal.",
+          "lessonSlug": "01-03-terminal-patterns-and-shell-setup"
+        },
+        {
+          "term": "Bash Mode & Shell Piping",
+          "termVi": "Chế độ bash & truyền dữ liệu qua pipe",
+          "summaryVi": "Dùng chế độ bash để chạy lệnh trực tiếp và pipe dữ liệu đầu vào từ shell làm cầu nối sang tự động hóa CI.",
+          "lessonSlug": "01-03-terminal-patterns-and-shell-setup"
+        }
+      ]
+    },
+    {
+      "titleVi": "Cô lập Sandbox & Chế độ Headless CI",
+      "titleEn": "Sandboxing & Headless CI",
+      "items": [
+        {
+          "term": "Sandbox & Dev Containers",
+          "termVi": "Cô lập bằng Sandbox & Container",
+          "summaryVi": "Phân biệt các lớp cô lập: sandbox bên trong của Claude Code kết hợp với ranh giới ngoài từ dev container để đáp ứng yêu cầu bảo mật IT.",
+          "lessonSlug": "01-04-development-containers-and-sandboxed-execution"
+        },
+        {
+          "term": "settings.json Sandbox Groups",
+          "termVi": "Nhóm cấu hình sandbox trong settings.json",
+          "summaryVi": "Cấu hình chi tiết phạm vi cô lập qua ba nhóm trường trong settings.json: sandbox, permissions và network.",
+          "lessonSlug": "01-04-development-containers-and-sandboxed-execution"
+        },
+        {
+          "term": "-p & --output-format json",
+          "termVi": "Chế độ headless cho CI/CD",
+          "summaryVi": "Dùng cờ -p (print/non-interactive) cùng --output-format json để chạy Claude Code theo script trong pipeline như GitHub Actions không cần lập trình viên tương tác.",
+          "lessonSlug": "01-05-headless-and-non-interactive-mode-for-scripted-and-ci-use"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "courseSlug": "teaching-ai-fluency",
+  "academyCourseUrl": "https://academy.claude.com/courses/teaching-ai-fluency",
+  "fetchedAt": "2026-12-07T01:23:59.465Z",
+  "lessons": {
+    "04-01-certificate-of-completion": {
+      "quizId": "3urvk1faaxbv",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/teaching-ai-fluency/certificate-of-completion",
+      "passingPercentage": 80,
+      "durationMinutes": 9,
+      "questions": [
+        {
+          "id": "3fyr6tjm5pkjw",
+          "text": "In the linear approach to teaching AI Fluency, students move through the 4Ds in which order?",
+          "textVi": "Theo cách tiếp cận tuyến tính để giảng dạy AI Fluency, người học đi qua 4D theo thứ tự nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1icu64yll7bl8",
+              "text": "Delegation, Description, Discernment, Diligence",
+              "textVi": "Delegation, Description, Discernment, Diligence"
+            },
+            {
+              "id": "awa6kouc4ulk",
+              "text": "Description, Delegation, Diligence, Discernment",
+              "textVi": "Description, Delegation, Diligence, Discernment"
+            },
+            {
+              "id": "1nalr2wce3hgx",
+              "text": "Diligence, Delegation, Description, Discernment",
+              "textVi": "Diligence, Delegation, Description, Discernment"
+            },
+            {
+              "id": "kkqx9fjd0i2y",
+              "text": "Discernment, Description, Delegation, Diligence",
+              "textVi": "Discernment, Description, Delegation, Diligence"
+            }
+          ],
+          "correctOptionId": "1icu64yll7bl8",
+          "explanationEn": "The linear approach moves step-by-step through the 4Ds in sequence: Delegation, Description, Discernment, and Diligence.",
+          "explanationVi": "Cách tiếp cận tuyến tính đi từng bước qua 4D theo đúng trình tự: Delegation, Description, Discernment và Diligence."
+        },
+        {
+          "id": "esq1kk83vybt",
+          "text": "The focused approach to teaching AI Fluency involves:",
+          "textVi": "Cách tiếp cận tập trung (focused approach) để giảng dạy AI Fluency bao gồm:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "174vnge0e0ss2",
+              "text": "Starting with the most advanced concepts",
+              "textVi": "Bắt đầu với các khái niệm nâng cao nhất"
+            },
+            {
+              "id": "kuucgnbeqyk5",
+              "text": "Focusing only on technical skills",
+              "textVi": "Chỉ tập trung vào các kỹ năng kỹ thuật"
+            },
+            {
+              "id": "3sotgxobnkb3i",
+              "text": "Deep exploration of a single D at a time",
+              "textVi": "Khám phá chuyên sâu từng năng lực D tại một thời điểm"
+            },
+            {
+              "id": "fscs1z64qaup",
+              "text": "Teaching all 4Ds simultaneously",
+              "textVi": "Giảng dạy đồng thời cả 4D"
+            }
+          ],
+          "correctOptionId": "3sotgxobnkb3i",
+          "explanationEn": "The focused approach involves deep diving into a single D competency at a time rather than covering all four at once.",
+          "explanationVi": "Cách tiếp cận tập trung (focused approach) đi sâu vào từng năng lực D một tại một thời điểm thay vì học dàn trải cả bốn."
+        },
+        {
+          "id": "11oama8qos7jm",
+          "text": "The Delegation-Diligence loop primarily addresses:",
+          "textVi": "Vòng lặp Delegation-Diligence chủ yếu giải quyết vấn đề gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "204abvq1u9lx2",
+              "text": "Strategic and ethical decision-making",
+              "textVi": "Ra quyết định chiến lược và đạo đức"
+            },
+            {
+              "id": "1n4d51i9ch8f3",
+              "text": "Technical implementation",
+              "textVi": "Triển khai kỹ thuật"
+            },
+            {
+              "id": "11imf9hbeuu67",
+              "text": "Tactical, iterative collaboration",
+              "textVi": "Cộng tác chiến thuật, mang tính lặp lại"
+            },
+            {
+              "id": "embivvdsu4ig",
+              "text": "Prompt engineering techniques",
+              "textVi": "Các kỹ thuật viết prompt"
+            }
+          ],
+          "correctOptionId": "204abvq1u9lx2",
+          "explanationEn": "The Delegation-Diligence loop handles big-picture strategic and ethical decision-making about whether, when, and how to collaborate with AI.",
+          "explanationVi": "Vòng lặp Delegation-Diligence xử lý các quyết định chiến lược và đạo đức ở tầm vĩ mô về việc có nên dùng AI, dùng khi nào và như thế nào."
+        },
+        {
+          "id": "21fs5sab298br",
+          "text": "The Description-Discernment loop focuses on:",
+          "textVi": "Vòng lặp Description-Discernment tập trung vào:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1txyw0hs93fbb",
+              "text": "Tactical, iterative collaboration",
+              "textVi": "Cộng tác chiến thuật, mang tính lặp lại"
+            },
+            {
+              "id": "39mjvovgf1fsd",
+              "text": "Strategic and ethical decision-making",
+              "textVi": "Ra quyết định chiến lược và đạo đức"
+            },
+            {
+              "id": "1lu30q2k4h5f7",
+              "text": "Policy development",
+              "textVi": "Xây dựng chính sách"
+            },
+            {
+              "id": "vjgrpiq9zybt",
+              "text": "Institutional compliance",
+              "textVi": "Tuân thủ quy định của tổ chức"
+            }
+          ],
+          "correctOptionId": "1txyw0hs93fbb",
+          "explanationEn": "The Description-Discernment loop focuses on tactical, moment-to-moment iterative collaboration—refining shared context and evaluating outputs.",
+          "explanationVi": "Vòng lặp Description-Discernment tập trung vào sự cộng tác chiến thuật, lặp đi lặp lại trong từng bước tương tác để tinh chỉnh ngữ cảnh và đánh giá đầu ra."
+        },
+        {
+          "id": "1i01in7opp3uv",
+          "text": "The non-linear approach to teaching AI Fluency involves:",
+          "textVi": "Cách tiếp cận phi tuyến tính (non-linear approach) để giảng dạy AI Fluency bao gồm:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1nq9jrs4kcoio",
+              "text": "Starting with the most advanced concepts",
+              "textVi": "Bắt đầu với các khái niệm nâng cao nhất"
+            },
+            {
+              "id": "14n82zmx4o4h3",
+              "text": "Teaching all 4Ds as an interconnected network",
+              "textVi": "Giảng dạy cả 4D như một mạng lưới liên kết chặt chẽ với nhau"
+            },
+            {
+              "id": "7h1hy48y4w5s",
+              "text": "Focusing only on technical skills",
+              "textVi": "Chỉ tập trung vào các kỹ năng kỹ thuật"
+            },
+            {
+              "id": "8cxnqlfr46mn",
+              "text": "Deep exploration of a single D at a time",
+              "textVi": "Khám phá chuyên sâu từng năng lực D tại một thời điểm"
+            }
+          ],
+          "correctOptionId": "14n82zmx4o4h3",
+          "explanationEn": "The non-linear approach treats the 4Ds as an interconnected network, allowing learners to start anywhere and move flexibly between competencies.",
+          "explanationVi": "Cách tiếp cận phi tuyến tính xem 4D như một mạng lưới liên kết chặt chẽ, cho phép người học bắt đầu từ bất kỳ đâu và di chuyển linh hoạt giữa các năng lực."
+        },
+        {
+          "id": "2ci7zbfg35lz6",
+          "text": "Outcome-based assessment primarily focuses on:",
+          "textVi": "Đánh giá dựa trên kết quả (Outcome-based assessment) chủ yếu tập trung vào:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3x6t7m31krng",
+              "text": "Ethical considerations",
+              "textVi": "Các cân nhắc về đạo đức"
+            },
+            {
+              "id": "2hgkrrmz1lh4w",
+              "text": "What students produce through AI collaboration",
+              "textVi": "Sản phẩm mà người học tạo ra thông qua cộng tác với AI"
+            },
+            {
+              "id": "kvopyrvmgn9g",
+              "text": "The journey of collaboration",
+              "textVi": "Hành trình cộng tác"
+            },
+            {
+              "id": "jtr03rqmat8m",
+              "text": "How students think about their thinking",
+              "textVi": "Cách người học suy nghĩ về tư duy của chính mình"
+            }
+          ],
+          "correctOptionId": "2hgkrrmz1lh4w",
+          "explanationEn": "Outcome-based assessment focuses on the final products students produce through AI collaboration, such as improved outputs or system comparisons.",
+          "explanationVi": "Đánh giá dựa trên kết quả tập trung vào sản phẩm cuối cùng mà người học tạo ra thông qua việc cộng tác với AI."
+        },
+        {
+          "id": "3ni43t5d44dic",
+          "text": "Process-based assessment examines:",
+          "textVi": "Đánh giá dựa trên quy trình (Process-based assessment) xem xét điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "pi8317o1nzyi",
+              "text": "How students work with AI over time",
+              "textVi": "Cách người học làm việc với AI theo thời gian"
+            },
+            {
+              "id": "32md6xlqxo5po",
+              "text": "Final products only",
+              "textVi": "Chỉ xem xét sản phẩm cuối cùng"
+            },
+            {
+              "id": "2imfe7wwyzh28",
+              "text": "Test scores",
+              "textVi": "Điểm số bài kiểm tra"
+            },
+            {
+              "id": "3rg2hiezv9exd",
+              "text": "Attendance records",
+              "textVi": "Hồ sơ điểm danh"
+            }
+          ],
+          "correctOptionId": "pi8317o1nzyi",
+          "explanationEn": "Process-based assessment examines how students work with AI over time—making invisible decision-making visible through annotated chat logs or narrations.",
+          "explanationVi": "Đánh giá dựa trên quy trình xem xét cách người học làm việc với AI theo thời gian, giúp quá trình ra quyết định trở nên minh bạch hơn."
+        },
+        {
+          "id": "51dk86xi2w1i",
+          "text": "Reflection-based assessment evaluates:",
+          "textVi": "Đánh giá dựa trên chiêm nghiệm (Reflection-based assessment) đánh giá điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2wx8igfaepkyf",
+              "text": "Metacognitive awareness",
+              "textVi": "Nhận thức siêu nhận thức (metacognitive awareness)"
+            },
+            {
+              "id": "2ckaxj3tlb91s",
+              "text": "Technical proficiency",
+              "textVi": "Thành thạo kỹ thuật"
+            },
+            {
+              "id": "3rrgbtc390xt9",
+              "text": "Speed of task completion",
+              "textVi": "Tốc độ hoàn thành nhiệm vụ"
+            },
+            {
+              "id": "2bvz4uvl83wti",
+              "text": "Peer relationships",
+              "textVi": "Mối quan hệ với bạn học"
+            }
+          ],
+          "correctOptionId": "2wx8igfaepkyf",
+          "explanationEn": "Reflection-based assessment evaluates metacognitive awareness—how students think about their own thinking, choices, and AI collaboration.",
+          "explanationVi": "Đánh giá dựa trên chiêm nghiệm đo lường nhận thức siêu nhận thức—tức cách người học tự suy ngẫm về tư duy và lựa chọn cộng tác với AI của mình."
+        },
+        {
+          "id": "3il74ecnhvvla",
+          "text": "As an AI Fluency assignment component, peer review helps students:",
+          "textVi": "Là một thành phần bài tập AI Fluency, đánh giá đồng đẳng (peer review) giúp người học:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2ub73nypyl9pl",
+              "text": "Avoid individual work",
+              "textVi": "Tránh phải làm việc cá nhân"
+            },
+            {
+              "id": "1w3iaaqrh183p",
+              "text": "Share answers",
+              "textVi": "Chia sẻ đáp án cho nhau"
+            },
+            {
+              "id": "ikndd5lk026t",
+              "text": "Reduce instructor workload only",
+              "textVi": "Chỉ giúp giảm khối lượng công việc cho giảng viên"
+            },
+            {
+              "id": "2p2ytp66sxdzy",
+              "text": "Develop Discernment through evaluating others' work",
+              "textVi": "Phát triển Discernment thông qua việc đánh giá bài làm của người khác"
+            }
+          ],
+          "correctOptionId": "2p2ytp66sxdzy",
+          "explanationEn": "Peer review helps manage grading volume while giving students structured practice in Discernment as they critically evaluate peers' AI-assisted work.",
+          "explanationVi": "Đánh giá đồng đẳng không chỉ giảm tải chấm bài mà còn giúp người học rèn luyện Discernment thông qua việc đánh giá phản biện bài làm của bạn học."
+        },
+        {
+          "id": "1mpelytn4cd7w",
+          "text": "Teaching AI Fluency through scenarios can help students understand:",
+          "textVi": "Giảng dạy AI Fluency thông qua các tình huống thực tế (scenarios) giúp người học hiểu:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "dstsvrn8sd40",
+              "text": "Historical context",
+              "textVi": "Bối cảnh lịch sử"
+            },
+            {
+              "id": "1gf56yrl5i5zz",
+              "text": "How competencies connect in practice",
+              "textVi": "Các năng lực kết nối với nhau như thế nào trong thực tiễn"
+            },
+            {
+              "id": "1xpuft2nb2buf",
+              "text": "Theory only",
+              "textVi": "Chỉ phần lý thuyết"
+            },
+            {
+              "id": "36zjrxsqpsk8a",
+              "text": "Technical specifications",
+              "textVi": "Thông số kỹ thuật"
+            }
+          ],
+          "correctOptionId": "1gf56yrl5i5zz",
+          "explanationEn": "Teaching through scenarios helps students see how the 4D competencies connect in practice rather than treating them as isolated checkboxes.",
+          "explanationVi": "Giảng dạy qua tình huống giúp người học thấy cách các năng lực 4D kết nối với nhau trong thực tiễn thay vì xem chúng như các đầu mục tách rời."
+        },
+        {
+          "id": "376x8nj1rflak",
+          "text": "Student policy statements are powerful AI Fluency assignment components because they:",
+          "textVi": "Tuyên bố chính sách cá nhân của người học (Student policy statements) là thành phần bài tập AI Fluency hiệu quả vì chúng:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3aut7zj02wf7f",
+              "text": "Require very deep reflection",
+              "textVi": "Đòi hỏi sự chiêm nghiệm rất sâu sắc"
+            },
+            {
+              "id": "1dr57sxjfid42",
+              "text": "All of these",
+              "textVi": "Tất cả các phương án trên"
+            },
+            {
+              "id": "p8dpyqey3xeg",
+              "text": "Help students develop their own values, strategies, and methods for fluent AI collaboration",
+              "textVi": "Giúp người học phát triển giá trị, chiến lược và phương pháp riêng để cộng tác AI thành thạo"
+            },
+            {
+              "id": "3v7w5fofc5s7a",
+              "text": "Help students feel empowered and accountable for their AI interactions",
+              "textVi": "Giúp người học cảm thấy chủ động và có trách nhiệm với các tương tác AI của mình"
+            }
+          ],
+          "correctOptionId": "1dr57sxjfid42",
+          "explanationEn": "Personal policy statements require deep reflection, help students articulate their own values and strategies, and foster ownership and accountability.",
+          "explanationVi": "Tuyên bố chính sách cá nhân đòi hỏi sự chiêm nghiệm sâu sắc, giúp người học hình thành giá trị và chiến lược riêng, đồng thời nâng cao tính chủ động và trách nhiệm."
+        },
+        {
+          "id": "33gvxt1nrd29i",
+          "text": "In engaging in conversations to integrate the 4Ds into a specific discipline, it is important to ask:",
+          "textVi": "Khi trao đổi để tích hợp 4D vào một chuyên ngành cụ thể, điều quan trọng là cần đặt câu hỏi:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "30397qdy1xq4l",
+              "text": "How do we communicate in our discipline?",
+              "textVi": "Chúng ta giao tiếp như thế nào trong chuyên ngành của mình?"
+            },
+            {
+              "id": "2pf92uct5af7r",
+              "text": "What does quality look like in our field?",
+              "textVi": "Chất lượng được thể hiện như thế nào trong lĩnh vực của chúng ta?"
+            },
+            {
+              "id": "b2vqzlebeifl",
+              "text": "What are our field's values and standards?",
+              "textVi": "Giá trị và tiêu chuẩn của lĩnh vực chúng ta là gì?"
+            },
+            {
+              "id": "2tmtlr0daixv4",
+              "text": "All of these",
+              "textVi": "Tất cả các phương án trên"
+            }
+          ],
+          "correctOptionId": "2tmtlr0daixv4",
+          "explanationEn": "Integrating the 4Ds into a discipline requires making tacit knowledge explicit by asking about communication norms, quality standards, and field values.",
+          "explanationVi": "Tích hợp 4D vào một chuyên ngành đòi hỏi làm rõ tri thức ẩn thông qua các câu hỏi về chuẩn mực giao tiếp, tiêu chí chất lượng và giá trị của ngành."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

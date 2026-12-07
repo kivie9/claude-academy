@@ -1,0 +1,298 @@
+{
+  "courseSlug": "ai-fluency-for-creative-work",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-creative-work",
+  "fetchedAt": "2026-12-07T01:23:58.465Z",
+  "lessons": {
+    "07-01-course-quiz": {
+      "quizId": "2y886bdhmzl0j",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-creative-work/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 6,
+      "questions": [
+        {
+          "id": "2xv6jsy6neayz",
+          "text": "What are the four competencies in the 4D Framework?",
+          "textVi": "Bốn năng lực trong Khung 4D là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3aa8884clr1xa",
+              "text": "Define, Draft, Deploy, Debug",
+              "textVi": "Define, Draft, Deploy, Debug"
+            },
+            {
+              "id": "1v8qh3qvowuqg",
+              "text": "Data, Design, Delivery, Documentation",
+              "textVi": "Data, Design, Delivery, Documentation"
+            },
+            {
+              "id": "3i0jn2ir05tp2",
+              "text": "Delegation, Description, Discernment, Diligence",
+              "textVi": "Delegation, Description, Discernment, Diligence"
+            },
+            {
+              "id": "29x2dtd3evqtl",
+              "text": "Discovery, Development, Deployment, Debugging",
+              "textVi": "Discovery, Development, Deployment, Debugging"
+            }
+          ],
+          "correctOptionId": "3i0jn2ir05tp2",
+          "explanationEn": "The four competencies in the 4D Framework are Delegation, Description, Discernment, and Diligence.",
+          "explanationVi": "Bốn năng lực trong Khung 4D gồm Delegation, Description, Discernment và Diligence."
+        },
+        {
+          "id": "paiehqg8evvq",
+          "text": "The course's recommended starting position for any creative project is:",
+          "textVi": "Điểm khởi đầu được khóa học khuyến nghị cho bất kỳ dự án sáng tạo nào là:",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2qywclzuw7zox",
+              "text": "No AI, then let analysis determine whether and how to opt in",
+              "textVi": "Không dùng AI (No AI), sau đó để quá trình phân tích quyết định có tham gia AI hay không và bằng cách nào"
+            },
+            {
+              "id": "2a3krpvdb5rby",
+              "text": "Integrate AI everywhere to stay competitive",
+              "textVi": "Tích hợp AI ở mọi nơi để duy trì tính cạnh tranh"
+            },
+            {
+              "id": "31cnhpkxrkpqq",
+              "text": "Avoid AI entirely in creative work",
+              "textVi": "Tránh hoàn toàn AI trong công việc sáng tạo"
+            },
+            {
+              "id": "t17pjkum6jap",
+              "text": "Use AI for the parts it does well",
+              "textVi": "Dùng AI cho những phần mà nó làm tốt"
+            }
+          ],
+          "correctOptionId": "2qywclzuw7zox",
+          "explanationEn": "The course recommends starting from a baseline of No AI and using the analytical lenses to intentionally determine whether and how to opt in.",
+          "explanationVi": "Khóa học khuyến nghị bắt đầu từ trạng thái không dùng AI (No AI), rồi dựa vào các lăng kính phân tích để chủ động quyết định có đưa AI vào hay không và đưa vào như thế nào."
+        },
+        {
+          "id": "1tofepkgy8asn",
+          "text": "A writer asks: \"If AI touched this essay, is it still mine?\" What does the course say makes it theirs?",
+          "textVi": "Một tác giả hỏi: \"Nếu AI có chạm vào bài luận này, nó có còn là của tôi không?\" Khóa học cho rằng điều gì khiến tác phẩm vẫn là của họ?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1jr9o00vjxcef",
+              "text": "No AI was used at any stage, from the first idea to the final draft.",
+              "textVi": "Không sử dụng AI ở bất kỳ giai đoạn nào, từ ý tưởng đầu tiên đến bản thảo cuối cùng."
+            },
+            {
+              "id": "11mug0ot1cgz2",
+              "text": "They made the decisions and can say honestly how it was made.",
+              "textVi": "Họ là người đưa ra các quyết định và có thể nói một cách trung thực tác phẩm đã được tạo ra như thế nào."
+            },
+            {
+              "id": "1upgvbl6qe1z2",
+              "text": "Their name is on the byline.",
+              "textVi": "Tên của họ được ghi ở dòng tác giả."
+            },
+            {
+              "id": "1imwxwwkb1le5",
+              "text": "The essay took a long time to write.",
+              "textVi": "Bài luận đã mất nhiều thời gian để viết."
+            }
+          ],
+          "correctOptionId": "11mug0ot1cgz2",
+          "explanationEn": "Authorship and ownership come from making the creative decisions, standing behind the work, and being honest and transparent about how it was made.",
+          "explanationVi": "Quyền tác giả và sự sở hữu đến từ việc bạn là người đưa ra các quyết định sáng tạo, chịu trách nhiệm về tác phẩm và trung thực về cách nó được tạo ra."
+        },
+        {
+          "id": "1y9s9bhqintjc",
+          "text": "According to the Production Lens, what does technology usually do to production constraints (Time, Effort, and Resources)?",
+          "textVi": "Theo Lăng kính Sản xuất (Production Lens), công nghệ thường làm gì đối với các ràng buộc sản xuất (Thời gian, Công sức và Nguồn lực)?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1yq66whwwj2y6",
+              "text": "Rearranges them rather than simply removing them",
+              "textVi": "Sắp xếp lại chúng thay vì đơn thuần loại bỏ chúng"
+            },
+            {
+              "id": "1utjgkt77z7ly",
+              "text": "Always increases them",
+              "textVi": "Luôn làm tăng chúng lên"
+            },
+            {
+              "id": "3tee2hir918ru",
+              "text": "Has no effect on the work",
+              "textVi": "Không có tác động gì đến công việc"
+            },
+            {
+              "id": "1kliwfyezoir0",
+              "text": "Removes them entirely",
+              "textVi": "Loại bỏ hoàn toàn chúng"
+            }
+          ],
+          "correctOptionId": "1yq66whwwj2y6",
+          "explanationEn": "The Production Lens emphasizes that technology rearranges production constraints—lowering some costs while raising, shifting, or introducing new ones—rather than simply removing them.",
+          "explanationVi": "Lăng kính Sản xuất (Production Lens) nhấn mạnh công nghệ sắp xếp lại các ràng buộc (giảm chi phí này nhưng làm tăng hoặc dịch chuyển chi phí khác) chứ không đơn thuần xóa bỏ chúng."
+        },
+        {
+          "id": "3m86emyd5e6zp",
+          "text": "A designer's only standard is \"I know it when I see it.\" Why is that a problem when using AI?",
+          "textVi": "Tiêu chuẩn duy nhất của một nhà thiết kế là \"Tôi nhìn là biết ngay.\" Tại sao điều đó lại là vấn đề khi sử dụng AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "c9ahxfjr436t1",
+              "text": "AI tools refuse to run without a written standards document.",
+              "textVi": "Các công cụ AI từ chối chạy nếu không có tài liệu tiêu chuẩn bằng văn bản."
+            },
+            {
+              "id": "a2ux94s9dzal3",
+              "text": "Standards only matter when a client asks.",
+              "textVi": "Tiêu chuẩn chỉ quan trọng khi khách hàng yêu cầu."
+            },
+            {
+              "id": "i91vfd1py4pm1",
+              "text": "It makes their prompts too long.",
+              "textVi": "Điều đó khiến các prompt của họ quá dài."
+            },
+            {
+              "id": "35e564jgx7no9",
+              "text": "There is nothing explicit to judge the output against.",
+              "textVi": "Không có tiêu chí rõ ràng nào để làm cơ sở đánh giá đầu ra."
+            }
+          ],
+          "correctOptionId": "35e564jgx7no9",
+          "explanationEn": "Without explicit standards, you have no concrete criteria to communicate in Description or to evaluate AI outputs against in Discernment.",
+          "explanationVi": "Nếu không có tiêu chuẩn tường minh, bạn sẽ không có tiêu chí cụ thể để truyền đạt trong Description hay để đối chiếu đánh giá đầu ra trong Discernment."
+        },
+        {
+          "id": "34216v86adz29",
+          "text": "A musician is not sure what they want a track to be, and turns to AI to decide. What does the course advise?",
+          "textVi": "Một nhạc sĩ chưa chắc mình muốn bản nhạc như thế nào nên tìm đến AI để quyết định. Khóa học khuyên gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2bb5y7e1tmmpc",
+              "text": "Switch to a more expensive tool.",
+              "textVi": "Chuyển sang một công cụ đắt tiền hơn."
+            },
+            {
+              "id": "18286v0mkncku",
+              "text": "Skip the Diligence checks to save some time.",
+              "textVi": "Bỏ qua các bước kiểm tra Diligence để tiết kiệm thời gian."
+            },
+            {
+              "id": "142onuoidhuae",
+              "text": "Let AI decide, then disclose that it did.",
+              "textVi": "Để AI quyết định, rồi công khai rằng AI đã quyết định."
+            },
+            {
+              "id": "erv7uzg3hhj03",
+              "text": "Step back and get clear on the problem.",
+              "textVi": "Lùi lại một bước và làm rõ vấn đề cần giải quyết."
+            }
+          ],
+          "correctOptionId": "erv7uzg3hhj03",
+          "explanationEn": "Problem Awareness comes first: before reaching for an AI tool, step back and get clear on your creative problem, goals, and intent.",
+          "explanationVi": "Problem Awareness luôn đi trước: trước khi tìm đến công cụ AI, hãy lùi lại để xác định rõ vấn đề sáng tạo và ý định của bạn."
+        },
+        {
+          "id": "ai6evv35327g",
+          "text": "Before sharing a finished piece that AI helped create, what does Diligence ask of you?",
+          "textVi": "Trước khi chia sẻ một tác phẩm hoàn chỉnh có sự hỗ trợ của AI, năng lực Diligence yêu cầu bạn làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1xn4jxxrbqxut",
+              "text": "Make sure you used the newest model",
+              "textVi": "Đảm bảo bạn đã sử dụng model mới nhất"
+            },
+            {
+              "id": "24hcena0uwp4i",
+              "text": "Judge it against your own standards, stand behind it as the author, and be transparent about where AI was involved",
+              "textVi": "Đánh giá tác phẩm theo tiêu chuẩn của chính bạn, chịu trách nhiệm với tư cách tác giả và minh bạch về phần có sự tham gia của AI"
+            },
+            {
+              "id": "2deal4993488w",
+              "text": "Confirm the AI checked its own work",
+              "textVi": "Xác nhận AI đã tự kiểm tra lại công việc của chính nó"
+            },
+            {
+              "id": "32diclk482v6s",
+              "text": "Leave AI's role unmentioned so the work reads as fully yours",
+              "textVi": "Không nhắc đến vai trò của AI để tác phẩm trông như hoàn toàn do bạn làm"
+            }
+          ],
+          "correctOptionId": "24hcena0uwp4i",
+          "explanationEn": "Diligence requires judging the finished piece against your own standards, taking authorial accountability, and being transparent about AI's role.",
+          "explanationVi": "Diligence đòi hỏi đánh giá tác phẩm theo tiêu chuẩn của riêng bạn, chịu trách nhiệm với tư cách tác giả và minh bạch về vai trò của AI."
+        },
+        {
+          "id": "2vnwjoiu4f7ae",
+          "text": "A writer finds that AI drafts arrive in seconds, yet the essay still takes a long time. Where does the course say the time goes?",
+          "textVi": "Một tác giả nhận thấy bản nháp của AI xuất hiện chỉ trong vài giây, nhưng bài luận vẫn mất nhiều thời gian để hoàn thành. Khóa học cho biết thời gian đó đã đi đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1qk1wkhkv9bq4",
+              "text": "Waiting for the tool to finish generating.",
+              "textVi": "Chờ công cụ tạo xong nội dung."
+            },
+            {
+              "id": "2026zved27n0i",
+              "text": "Reviewing, revising, and re-prompting the drafts.",
+              "textVi": "Xem xét, chỉnh sửa và viết lại prompt cho các bản nháp."
+            },
+            {
+              "id": "3fqaynikyf57p",
+              "text": "Nowhere: the course says AI removes time costs entirely.",
+              "textVi": "Không đi đâu cả: khóa học nói AI loại bỏ hoàn toàn chi phí thời gian."
+            },
+            {
+              "id": "zd44fwxij1z1t",
+              "text": "Learning to type faster.",
+              "textVi": "Học cách gõ phím nhanh hơn."
+            }
+          ],
+          "correctOptionId": "2026zved27n0i",
+          "explanationEn": "AI shifts time from initial drafting to reviewing, revising, and re-prompting—rearranging effort rather than eliminating it.",
+          "explanationVi": "AI dịch chuyển thời gian từ khâu viết nháp ban đầu sang khâu rà soát, chỉnh sửa và tinh chỉnh lại prompt, tức sắp xếp lại công sức chứ không xóa bỏ hoàn toàn."
+        },
+        {
+          "id": "2jbqr5agj0yvq",
+          "text": "The course sorts AI use into five roles, from No AI to AI as Medium. What is the one question that splits them?",
+          "textVi": "Khóa học phân loại việc sử dụng AI thành năm vai trò, từ No AI đến AI as Medium. Đâu là câu hỏi duy nhất phân tách chúng?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "hp8rksqxivu21",
+              "text": "Is the AI tool free or paid?",
+              "textVi": "Công cụ AI là miễn phí hay trả phí?"
+            },
+            {
+              "id": "3m3d1pdu9p131",
+              "text": "Does any AI-made material end up in the work the audience gets?",
+              "textVi": "Có bất kỳ chất liệu nào do AI tạo ra đi vào tác phẩm cuối cùng đến tay khán giả hay không?"
+            },
+            {
+              "id": "dqjhv3h8zakmm",
+              "text": "How many hours did the project take, from first idea to delivery?",
+              "textVi": "Dự án mất bao nhiêu giờ từ ý tưởng đầu tiên đến khi hoàn giao?"
+            },
+            {
+              "id": "3aj4gyw0dwcpb",
+              "text": "Did the creator enjoy using the tool?",
+              "textVi": "Người sáng tạo có thích sử dụng công cụ đó hay không?"
+            }
+          ],
+          "correctOptionId": "3m3d1pdu9p131",
+          "explanationEn": "The five Delegation roles (No AI, Consultant, Tool Builder vs. Co-Creator, Medium) split along one line: whether AI-generated material ends up in the work the audience encounters.",
+          "explanationVi": "Năm vai trò Delegation được phân tách bởi một ranh giới rõ ràng: liệu có bất kỳ chất liệu nào do AI tạo ra xuất hiện trong tác phẩm cuối cùng gửi đến khán giả hay không."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

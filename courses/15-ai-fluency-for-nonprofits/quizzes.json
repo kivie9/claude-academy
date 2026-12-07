@@ -1,0 +1,329 @@
+{
+  "courseSlug": "ai-fluency-for-nonprofits",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-nonprofits",
+  "fetchedAt": "2026-12-07T01:23:58.587Z",
+  "lessons": {
+    "05-02-course-quiz": {
+      "quizId": "35zflalaj2p4d",
+      "source": "academy",
+      "title": "Course Quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-nonprofits/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 8,
+      "questions": [
+        {
+          "id": "3fqhk33ns75zb",
+          "text": "Which loop helps you make thoughtful, responsible choices about when and how to use AI?",
+          "textVi": "Vòng lặp nào giúp bạn đưa ra những lựa chọn chín chắn và có trách nhiệm về việc khi nào và làm thế nào để sử dụng AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "7hjitye7q4tf",
+              "text": "The Feedback-Iteration loop",
+              "textVi": "Vòng lặp Feedback-Iteration"
+            },
+            {
+              "id": "qhwii94ch4p6",
+              "text": "The Description-Discernment loop",
+              "textVi": "Vòng lặp Description-Discernment"
+            },
+            {
+              "id": "2vpxy6loz6a1d",
+              "text": "The Input-Output loop",
+              "textVi": "Vòng lặp Input-Output"
+            },
+            {
+              "id": "g4ypwr5qlgaw",
+              "text": "The Delegation-Diligence loop",
+              "textVi": "Vòng lặp Delegation-Diligence"
+            }
+          ],
+          "correctOptionId": "g4ypwr5qlgaw",
+          "explanationEn": "The Delegation-Diligence loop guides higher-level, responsible decisions about when, whether, and how to use AI.",
+          "explanationVi": "Vòng lặp Delegation-Diligence định hướng các quyết định chiến lược và có trách nhiệm về việc khi nào, có nên dùng AI hay không và dùng như thế nào."
+        },
+        {
+          "id": "3dc2xjclblqf5",
+          "text": "What are the four competencies in the 4D Framework?",
+          "textVi": "Bốn năng lực trong Khung 4D là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "fbfmcwwrnih7",
+              "text": "Discovery, Development, Deployment, Debugging",
+              "textVi": "Discovery, Development, Deployment, Debugging"
+            },
+            {
+              "id": "qjxxbab3welj",
+              "text": "Data, Design, Delivery, Documentation",
+              "textVi": "Data, Design, Delivery, Documentation"
+            },
+            {
+              "id": "wzrg9mpwkejr",
+              "text": "Direction, Detail, Decision, Determination",
+              "textVi": "Direction, Detail, Decision, Determination"
+            },
+            {
+              "id": "2d0mu4aw1xdtf",
+              "text": "Delegation, Description, Discernment, Diligence",
+              "textVi": "Delegation, Description, Discernment, Diligence"
+            }
+          ],
+          "correctOptionId": "2d0mu4aw1xdtf",
+          "explanationEn": "The four competencies of the 4D Framework are Delegation, Description, Discernment, and Diligence.",
+          "explanationVi": "Bốn năng lực trong Khung 4D gồm Delegation, Description, Discernment và Diligence."
+        },
+        {
+          "id": "1q6eu107xfi9b",
+          "text": "What are the three types of Diligence discussed in the course?",
+          "textVi": "Ba loại hình của Diligence được thảo luận trong khóa học là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3axkcg128iovm",
+              "text": "Input, Processing, and Output",
+              "textVi": "Input, Processing và Output"
+            },
+            {
+              "id": "1hbloxjrwarr9",
+              "text": "Speed, Accuracy, and Efficiency",
+              "textVi": "Speed, Accuracy và Efficiency"
+            },
+            {
+              "id": "5y2wx3jp8cjb",
+              "text": "Planning, Execution, and Review",
+              "textVi": "Planning, Execution và Review"
+            },
+            {
+              "id": "2fq1ma02e0qxm",
+              "text": "Creation, Deployment, and Transparency",
+              "textVi": "Creation, Deployment và Transparency"
+            }
+          ],
+          "correctOptionId": "2fq1ma02e0qxm",
+          "explanationEn": "Diligence consists of Creation Diligence (intentional tool choice), Transparency Diligence (honesty about AI's role), and Deployment Diligence (verifying outputs).",
+          "explanationVi": "Diligence bao gồm Creation Diligence (chủ động chọn công cụ phù hợp), Transparency Diligence (minh bạch về vai trò của AI) và Deployment Diligence (kiểm chứng đầu ra)."
+        },
+        {
+          "id": "1xd8rvo2hfn84",
+          "text": "When deciding what to automate with AI, what question should guide your decision?",
+          "textVi": "Khi quyết định tự động hóa công việc nào bằng AI, câu hỏi nào nên dẫn dắt quyết định của bạn?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1hj0esrld7evl",
+              "text": "\"Should AI do this?\"",
+              "textVi": "\"AI có nên làm việc này không?\""
+            },
+            {
+              "id": "16t2m5hxu1dtx",
+              "text": "\"Can AI do this?\"",
+              "textVi": "\"AI có thể làm việc này không?\""
+            },
+            {
+              "id": "5bnm87plidhi",
+              "text": "\"Is this the newest AI feature?\"",
+              "textVi": "\"Đây có phải tính năng AI mới nhất không?\""
+            },
+            {
+              "id": "2hh9ffqh3cpdx",
+              "text": "\"Will this impress my colleagues?\"",
+              "textVi": "\"Việc này có gây ấn tượng với đồng nghiệp của tôi không?\""
+            }
+          ],
+          "correctOptionId": "1hj0esrld7evl",
+          "explanationEn": "Effective Task Delegation requires asking \"Should AI do this?\"—weighing mission fit and human relationships—not just \"Can AI do this?\"",
+          "explanationVi": "Task Delegation hiệu quả đòi hỏi phải đặt câu hỏi \"AI có nên làm việc này không?\" thay vì chỉ hỏi \"AI có thể làm được không?\"."
+        },
+        {
+          "id": "354znbjwwr58o",
+          "text": "What should you do before sharing sensitive data with AI tools?",
+          "textVi": "Bạn nên làm gì trước khi chia sẻ dữ liệu nhạy cảm với các công cụ AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1ya9v1mwhhpal",
+              "text": "All AI is safe to share sensitive data with",
+              "textVi": "Mọi AI đều an toàn để chia sẻ dữ liệu nhạy cảm"
+            },
+            {
+              "id": "2rpnjebo1y2x4",
+              "text": "Ensure you're using a paid tool",
+              "textVi": "Đảm bảo bạn đang sử dụng công cụ trả phí"
+            },
+            {
+              "id": "3kp2x5273kydd",
+              "text": "Review the terms and conditions of the AI tool",
+              "textVi": "Xem xét điều khoản và điều kiện sử dụng của công cụ AI"
+            },
+            {
+              "id": "1pw2skejnyvta",
+              "text": "You should never share sensitive data with AI",
+              "textVi": "Bạn không bao giờ nên chia sẻ dữ liệu nhạy cảm với AI"
+            }
+          ],
+          "correctOptionId": "3kp2x5273kydd",
+          "explanationEn": "Different AI platforms have different data retention and training policies, so you must review the tool's terms and conditions and match the tool to the task.",
+          "explanationVi": "Mỗi nền tảng AI có chính sách lưu trữ và huấn luyện dữ liệu khác nhau, vì vậy bạn cần xem xét kỹ điều khoản sử dụng của công cụ trước khi chia sẻ dữ liệu nhạy cảm."
+        },
+        {
+          "id": "1kbjnndmfiic3",
+          "text": "What does AI Fluency mean?",
+          "textVi": "AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "179h9tnem4us5",
+              "text": "The ability to code AI systems from scratch",
+              "textVi": "Khả năng lập trình hệ thống AI từ đầu"
+            },
+            {
+              "id": "afk59gqfito4",
+              "text": "The ability to use AI in ways that are efficient, effective, ethical, and safe",
+              "textVi": "Khả năng sử dụng AI một cách năng suất, hiệu quả, có đạo đức và an toàn"
+            },
+            {
+              "id": "2n76dzz1vvzb9",
+              "text": "The ability to use every AI tool on the market",
+              "textVi": "Khả năng sử dụng mọi công cụ AI trên thị trường"
+            },
+            {
+              "id": "1zk8fowud05oy",
+              "text": "The ability to replace human workers with AI",
+              "textVi": "Khả năng thay thế nhân sự con người bằng AI"
+            }
+          ],
+          "correctOptionId": "afk59gqfito4",
+          "explanationEn": "AI Fluency is the ability to collaborate with AI in ways that are efficient, effective, ethical, and safe.",
+          "explanationVi": "AI Fluency là khả năng cộng tác với AI một cách năng suất, hiệu quả, có đạo đức và an toàn."
+        },
+        {
+          "id": "12aqnufykg88o",
+          "text": "What does being \"the human in the loop\" mean for nonprofits?",
+          "textVi": "Làm \"human in the loop\" (con người trong vòng lặp) có ý nghĩa gì đối với các tổ chức phi lợi nhuận?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "48hp0xdy8ici",
+              "text": "Manually typing every AI prompt",
+              "textVi": "Tự gõ thủ công từng prompt cho AI"
+            },
+            {
+              "id": "evfphev1cw24",
+              "text": "Ensuring AI serves your mission and maintaining relationships that define your work",
+              "textVi": "Đảm bảo AI phục vụ sứ mệnh của bạn và duy trì các mối quan hệ định hình công việc của tổ chức"
+            },
+            {
+              "id": "38n0wsmze8uaz",
+              "text": "Checking AI outputs only when you have time",
+              "textVi": "Chỉ kiểm tra đầu ra của AI khi bạn có thời gian"
+            },
+            {
+              "id": "27xfhckh8z7hr",
+              "text": "Letting AI make all decisions to save time",
+              "textVi": "Để AI đưa ra mọi quyết định nhằm tiết kiệm thời gian"
+            }
+          ],
+          "correctOptionId": "evfphev1cw24",
+          "explanationEn": "For nonprofits, being the human in the loop means ensuring AI serves your mission, aligns with your values, and preserves authentic human relationships.",
+          "explanationVi": "Với tổ chức phi lợi nhuận, làm \"human in the loop\" nghĩa là đảm bảo AI phục vụ sứ mệnh, phù hợp giá trị tổ chức và gìn giữ các mối quan hệ con người đích thực."
+        },
+        {
+          "id": "14m1bl397b4o7",
+          "text": "What is the best approach when AI generates a draft for your organization?",
+          "textVi": "Cách tiếp cận tốt nhất khi AI tạo ra bản nháp cho tổ chức của bạn là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1t3td1k65xbg1",
+              "text": "Assume all facts and statistics are accurate",
+              "textVi": "Mặc định mọi dữ kiện và số liệu đều chính xác"
+            },
+            {
+              "id": "3j21j35pehg5e",
+              "text": "Never use any part of AI-generated content",
+              "textVi": "Không bao giờ sử dụng bất kỳ phần nào từ nội dung do AI tạo ra"
+            },
+            {
+              "id": "13nnqjblatusw",
+              "text": "Apply Discernment to verify accuracy and alignment with your voice",
+              "textVi": "Áp dụng Discernment để kiểm chứng độ chính xác và sự phù hợp với giọng văn của tổ chức"
+            },
+            {
+              "id": "3p8llrq44hlb7",
+              "text": "Use it exactly as written to save time",
+              "textVi": "Sử dụng nguyên văn như đã viết để tiết kiệm thời gian"
+            }
+          ],
+          "correctOptionId": "13nnqjblatusw",
+          "explanationEn": "You own the final result, so you should apply Discernment to verify facts, check alignment with your organizational voice, and inject specific details.",
+          "explanationVi": "Bạn chịu trách nhiệm về kết quả cuối cùng, nên cần áp dụng Discernment để kiểm chứng độ chính xác và mức độ phù hợp với giọng văn của tổ chức."
+        },
+        {
+          "id": "1m0h170okt1qd",
+          "text": "What is one effective way to help AI understand your organization's voice when writing?",
+          "textVi": "Một cách hiệu quả để giúp AI hiểu giọng văn của tổ chức bạn khi viết là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "eu6gvuzi2oa2",
+              "text": "Use only generic templates",
+              "textVi": "Chỉ sử dụng các mẫu chung chung"
+            },
+            {
+              "id": "2r9kdxoajqqrt",
+              "text": "Let AI decide what sounds best",
+              "textVi": "Để AI tự quyết định cách viết nào nghe hay nhất"
+            },
+            {
+              "id": "6bhj6xuq7l44",
+              "text": "Ask AI to guess your tone based on your industry",
+              "textVi": "Yêu cầu AI đoán giọng điệu dựa trên lĩnh vực hoạt động của bạn"
+            },
+            {
+              "id": "7759oy4wzf7l",
+              "text": "Upload past successful work as examples",
+              "textVi": "Tải lên các tài liệu đã thực hiện thành công trước đây làm ví dụ"
+            }
+          ],
+          "correctOptionId": "7759oy4wzf7l",
+          "explanationEn": "The Writing with AI lesson recommends uploading past successful work as examples so AI can learn your organization's authentic voice and approach.",
+          "explanationVi": "Bài học Writing with AI khuyến nghị tải lên các tài liệu đã thành công trước đây làm ví dụ để AI nắm bắt đúng giọng văn và cách tiếp cận của tổ chức."
+        },
+        {
+          "id": "1emg10ykjnpjl",
+          "text": "How can you build confidence in AI's data analysis capabilities?",
+          "textVi": "Làm thế nào để bạn xây dựng sự tự tin đối với khả năng phân tích dữ liệu của AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "19jcw2xyhvj6f",
+              "text": "Use powerful AI tools",
+              "textVi": "Sử dụng các công cụ AI mạnh mẽ"
+            },
+            {
+              "id": "36ibjeakhczjf",
+              "text": "Only use AI for data you've never seen before",
+              "textVi": "Chỉ dùng AI cho dữ liệu bạn chưa từng thấy bao giờ"
+            },
+            {
+              "id": "1od4km1xacwuq",
+              "text": "Avoid using AI for any data-related tasks",
+              "textVi": "Tránh sử dụng AI cho mọi tác vụ liên quan đến dữ liệu"
+            },
+            {
+              "id": "ugtxw9stkpxf",
+              "text": "Test AI against data where you already know the correct results",
+              "textVi": "Kiểm thử AI trên dữ liệu mà bạn đã biết sẵn kết quả đúng"
+            }
+          ],
+          "correctOptionId": "ugtxw9stkpxf",
+          "explanationEn": "Testing AI against past data where you already know the correct results helps validate its analytical capabilities and reveal reasoning gaps before applying it to new data.",
+          "explanationVi": "Kiểm thử AI trên dữ liệu cũ mà bạn đã biết sẵn kết quả đúng giúp xác thực năng lực phân tích và phát hiện lỗ hổng suy luận trước khi áp dụng cho dữ liệu mới."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

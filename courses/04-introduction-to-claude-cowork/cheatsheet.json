@@ -1,0 +1,96 @@
+{
+  "summaryVi": "Khóa học thực hành sử dụng Claude Cowork để ủy thác tác vụ nhiều bước trên tệp, thư mục, trình duyệt Chrome và bộ ứng dụng Microsoft 365.",
+  "highlights": [
+    "Claude Cowork",
+    "Global Instructions",
+    "Skills & Plugins",
+    "Claude in Chrome",
+    "Microsoft 365"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khởi đầu với Cowork",
+      "titleEn": "Getting Started with Cowork",
+      "items": [
+        {
+          "term": "Claude Cowork",
+          "termVi": "",
+          "summaryVi": "Chế độ làm việc ủy thác tác vụ nhiều bước để Claude trực tiếp đọc, sửa tệp và thao tác trong môi trường của bạn.",
+          "lessonSlug": "01-01-what-is-claude-cowork"
+        },
+        {
+          "term": "Working Folder & Permissions",
+          "termVi": "Thư mục làm việc & Phân quyền",
+          "summaryVi": "Chỉ định thư mục cục bộ có quyền đọc/ghi, bật connector cần thiết và chọn chế độ duyệt thao tác.",
+          "lessonSlug": "01-02-setting-up-claude-cowork"
+        },
+        {
+          "term": "Scheduled Tasks (/schedule)",
+          "termVi": "Tác vụ định kỳ",
+          "summaryVi": "Thiết lập công việc chạy tự động theo lịch với /schedule hoặc khởi chạy từ xa trên web và di động.",
+          "lessonSlug": "01-03-what-claude-cowork-can-do-for-you"
+        },
+        {
+          "term": "Mid-task Steering",
+          "termVi": "Điều hướng giữa chừng",
+          "summaryVi": "Trả lời câu hỏi làm rõ của Claude, điều chỉnh hướng đi ngay khi đang chạy và nghiệm thu artifact đầu ra.",
+          "lessonSlug": "01-04-hand-claude-cowork-your-first-task"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ngữ cảnh & Tùy biến",
+      "titleEn": "Context & Customization",
+      "items": [
+        {
+          "term": "Global Instructions & Projects",
+          "termVi": "Hướng dẫn chung & Dự án",
+          "summaryVi": "Thiết lập chỉ dẫn áp dụng cho mọi phiên làm việc và gom ngữ cảnh riêng theo từng Project.",
+          "lessonSlug": "02-02-standing-context-global-instructions-and-projects"
+        },
+        {
+          "term": "Skills",
+          "termVi": "Kỹ năng tái sử dụng",
+          "summaryVi": "Thư mục chứa Instructions, Assets, References và Scripts dạy Claude quy trình lặp lại theo chuẩn của bạn.",
+          "lessonSlug": "02-03-skills-teach-claude-cowork-your-way"
+        },
+        {
+          "term": "Plugins",
+          "termVi": "",
+          "summaryVi": "Đóng gói bộ quy trình hoặc tập hợp skills của đội ngũ để cài đặt và chia sẻ qua marketplace.",
+          "lessonSlug": "02-04-plugins-encode-your-team-s-expertise"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tích hợp & An toàn",
+      "titleEn": "Integrations & Safety",
+      "items": [
+        {
+          "term": "Claude in Chrome",
+          "termVi": "Claude trên Chrome",
+          "summaryVi": "Đọc, nhấp và điều hướng các ứng dụng web nội bộ hoặc cổng thông tin cần đăng nhập cùng Cowork.",
+          "lessonSlug": "03-01-claude-in-chrome"
+        },
+        {
+          "term": "Claude for Microsoft 365",
+          "termVi": "Claude cho Microsoft 365",
+          "summaryVi": "Add-in làm việc trực tiếp trong Word, Excel, PowerPoint và Outlook với ngữ cảnh xuyên suốt một hội thoại.",
+          "lessonSlug": "03-02-claude-for-microsoft-365"
+        },
+        {
+          "term": "Safe Workspace Practices",
+          "termVi": "Thực hành làm việc an toàn",
+          "summaryVi": "Dùng thư mục riêng, sao lưu dữ liệu quan trọng, thử trên bản sao và rà soát kế hoạch trước khi duyệt.",
+          "lessonSlug": "04-01-best-practices-for-working-safely"
+        },
+        {
+          "term": "Skill Evals (skill-creator)",
+          "termVi": "Kiểm thử Skill",
+          "summaryVi": "Chạy đánh giá nhẹ qua skill-creator để kiểm chứng chất lượng trước khi xuất bản cho cả đội ngũ.",
+          "lessonSlug": "04-02-validating-skills-for-plugins"
+        }
+      ]
+    }
+  ]
+}

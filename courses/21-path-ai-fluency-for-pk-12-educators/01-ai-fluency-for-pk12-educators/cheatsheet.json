@@ -1,0 +1,101 @@
+{
+  "summaryVi": "Khóa học hợp tác giữa Anthropic và Teach For America giúp giáo viên pK–12 làm chủ năng lực AI Fluency thông qua Khung 4D để hỗ trợ học tập và giữ vững giá trị sư phạm.",
+  "highlights": [
+    "Khung 4D (4D Framework)",
+    "Giáo dục pK–12",
+    "Vòng lặp cộng tác AI",
+    "Đạo đức & FERPA"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khung 4D & Hai vòng lặp",
+      "titleEn": "The 4D Framework & Loops",
+      "items": [
+        {
+          "term": "AI Fluency",
+          "termVi": "Năng lực làm chủ AI",
+          "summaryVi": "Khả năng cộng tác với AI hiệu quả, có trách nhiệm và lấy con người làm trung tâm để phục vụ mục tiêu giảng dạy.",
+          "lessonSlug": "02-01-welcome-to-ai-fluency-for-educators"
+        },
+        {
+          "term": "Delegation",
+          "termVi": "Ủy quyền",
+          "summaryVi": "Quyết định phần việc nào nên giao cho AI, phần nào giáo viên giữ lại, dựa trên mục tiêu sư phạm và bảo mật dữ liệu.",
+          "lessonSlug": "02-02-the-4d-framework"
+        },
+        {
+          "term": "Description",
+          "termVi": "Mô tả",
+          "summaryVi": "Truyền đạt rõ bối cảnh lớp học, đối tượng học sinh, định dạng, giọng văn và tiêu chuẩn đầu ra cho AI.",
+          "lessonSlug": "02-02-the-4d-framework"
+        },
+        {
+          "term": "Discernment",
+          "termVi": "Nhận định & Đánh giá",
+          "summaryVi": "Kiểm tra độ chính xác, mức độ đọc hiểu và sự phù hợp của học liệu AI tạo ra với mục tiêu bài giảng.",
+          "lessonSlug": "04-01-creating-high-quality-ai-outputs"
+        },
+        {
+          "term": "Diligence",
+          "termVi": "Thẩm định & Trách nhiệm",
+          "summaryVi": "Chịu trách nhiệm cuối cùng về tác động đạo đức, quyền riêng tư học sinh và kết quả khi sử dụng AI.",
+          "lessonSlug": "04-02-ethics-and-responsible-ai-use"
+        },
+        {
+          "term": "The Delegation-Diligence loop",
+          "termVi": "Vòng lặp Ủy quyền – Thẩm định",
+          "summaryVi": "Chu trình đánh giá rủi ro và quyết định phạm vi giao việc cho AI gắn liền với trách nhiệm bảo vệ người học.",
+          "lessonSlug": "02-02-the-4d-framework"
+        },
+        {
+          "term": "The Description-Discernment loop",
+          "termVi": "Vòng lặp Mô tả – Đánh giá",
+          "summaryVi": "Quy trình lặp đi lặp lại giữa việc tinh chỉnh prompt và thẩm định đầu ra để tạo học liệu phân hóa chất lượng cao.",
+          "lessonSlug": "04-01-creating-high-quality-ai-outputs"
+        }
+      ]
+    },
+    {
+      "titleVi": "Năng lực & Giới hạn của AI",
+      "titleEn": "AI Capabilities & Limitations",
+      "items": [
+        {
+          "term": "Generative AI",
+          "termVi": "AI tạo sinh",
+          "summaryVi": "Loại AI tạo ra nội dung mới như văn bản, bài giảng hay câu hỏi dựa trên mẫu dữ liệu đã học.",
+          "lessonSlug": "03-01-ai-capabilities-and-limitations"
+        },
+        {
+          "term": "Hallucination",
+          "termVi": "Ảo giác AI",
+          "summaryVi": "Hiện tượng mô hình tạo ra thông tin sai lệch nhưng trình bày với giọng điệu tự tin, đòi hỏi giáo viên kiểm chứng.",
+          "lessonSlug": "03-01-ai-capabilities-and-limitations"
+        },
+        {
+          "term": "Knowledge cutoff",
+          "termVi": "Giới hạn tri thức huấn luyện",
+          "summaryVi": "Mốc thời gian ngừng cập nhật dữ liệu của mô hình, dẫn đến hạn chế về sự kiện mới và suy luận chuyên sâu.",
+          "lessonSlug": "03-01-ai-capabilities-and-limitations"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đạo đức & Sư phạm",
+      "titleEn": "Ethics & Pedagogy",
+      "items": [
+        {
+          "term": "FERPA",
+          "termVi": "Bảo vệ dữ liệu học sinh",
+          "summaryVi": "Quy định bảo mật thông tin học sinh cần tuân thủ nghiêm ngặt khi lựa chọn và nhập dữ liệu vào công cụ AI.",
+          "lessonSlug": "04-02-ethics-and-responsible-ai-use"
+        },
+        {
+          "term": "Personal AI value document",
+          "termVi": "Tài liệu giá trị AI cá nhân",
+          "summaryVi": "Bản cam kết do giáo viên tự xây dựng, xác định ranh giới đạo đức và cách dùng AI phù hợp với triết lý giảng dạy.",
+          "lessonSlug": "04-03-ai-s-constitution-pedagogy-and-you"
+        }
+      ]
+    }
+  ]
+}

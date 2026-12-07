@@ -1,0 +1,72 @@
+{
+  "summaryVi": "Khóa học trang bị kỹ năng bán hàng cốt lõi cho đối tác: trình bày giá trị (pitch) Claude, nhận diện cơ hội theo 3 trụ cột, thực hiện discovery, chọn đúng sản phẩm/mô hình và thiết kế pilot chứng minh giá trị.",
+  "highlights": [
+    "60-Second Pitch",
+    "Three Pillars",
+    "Discovery Questions",
+    "Claude Enterprise",
+    "Pilot Design"
+  ],
+  "groups": [
+    {
+      "titleVi": "Định vị & Khám phá Nhu cầu",
+      "titleEn": "Pitching & Discovery",
+      "items": [
+        {
+          "term": "Three Core Customer Questions",
+          "termVi": "3 câu hỏi cốt lõi của khách hàng",
+          "summaryVi": "Bài pitch 60 giây cần trả lời: Có tin cậy được không? Có chạy trong môi trường hiện tại không? Có giúp đạt mục tiêu không?",
+          "lessonSlug": "01-01-pitch-claude"
+        },
+        {
+          "term": "Three Adoption Pillars",
+          "termVi": "3 trụ cột áp dụng Claude",
+          "summaryVi": "Phân loại cơ hội theo trụ cột từ nhân viên thông minh hơn (Pillar 1), quy trình nhanh hơn (Pillar 2) đến sản phẩm chuyển đổi (Pillar 3).",
+          "lessonSlug": "01-03-identify-opportunities-by-pillar"
+        },
+        {
+          "term": "Discovery Checklist",
+          "termVi": "Quy trình khám phá nhu cầu",
+          "summaryVi": "Tìm use case ở Pillar 1–2, đưa đội ngũ phê duyệt (bảo mật, pháp lý, IT) vào sớm, xác nhận thời gian/ngân sách và chốt pilot.",
+          "lessonSlug": "01-05-run-discovery"
+        }
+      ]
+    },
+    {
+      "titleVi": "Sản phẩm, Mô hình & Thí điểm",
+      "titleEn": "Products, Models & Pilots",
+      "items": [
+        {
+          "term": "Claude Enterprise vs. Claude API",
+          "termVi": "Lựa chọn sản phẩm Claude",
+          "summaryVi": "Claude Enterprise đáp ứng nhu cầu đa số doanh nghiệp; đề xuất bổ sung Claude API khi cần tích hợp trực tiếp vào ứng dụng hoặc quy trình riêng.",
+          "lessonSlug": "01-07-pick-the-right-claude-product"
+        },
+        {
+          "term": "Model Tiers",
+          "termVi": "Các tầng mô hình",
+          "summaryVi": "Giải thích sự khác biệt giữa các mô hình và cách chọn đúng tầng mô hình theo độ phức tạp công việc để tối ưu chi phí.",
+          "lessonSlug": "01-09-models-and-agents"
+        },
+        {
+          "term": "Agents & Usage Growth",
+          "termVi": "Agent & Tăng trưởng mức dùng",
+          "summaryVi": "Giải thích agent là gì và vì sao quy trình agentic thực hiện nhiều bước khiến mức sử dụng (usage) tăng lên.",
+          "lessonSlug": "01-09-models-and-agents"
+        },
+        {
+          "term": "Baseline & Pilot Execution",
+          "termVi": "Đường cơ sở & Chạy thí điểm",
+          "summaryVi": "Chọn 1–2 use case, người phụ trách, chỉ số thành công; ghi nhận quy trình hiện tại trước khi chạy 2 lượt kiểm chứng và họp hàng tuần.",
+          "lessonSlug": "01-11-prove-the-value-of-claude-with-a-pilot"
+        },
+        {
+          "term": "End-to-End Sales Flow",
+          "termVi": "Quy trình bán hàng khép kín",
+          "summaryVi": "Kết nối từ bài pitch 60 giây, phân loại trụ cột, discovery, chọn sản phẩm/mô hình đến chứng minh giá trị qua pilot.",
+          "lessonSlug": "01-13-bringing-it-all-together"
+        }
+      ]
+    }
+  ]
+}

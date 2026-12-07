@@ -1,0 +1,71 @@
+{
+  "summaryVi": "Khóa học hướng dẫn ứng dụng Claude Tag và Claude Cowork để trực sự cố on-call, phân loại escalation P1, tái dựng dòng thời gian và viết báo cáo sau sự cố.",
+  "highlights": [
+    "Claude Tag On-Call",
+    "Escalation Triage",
+    "/incident-response",
+    "/incident-review"
+  ],
+  "groups": [
+    {
+      "titleVi": "Trực Sự cố & Phân loại Escalation",
+      "titleEn": "On-Call & Escalation Triage",
+      "items": [
+        {
+          "term": "Claude Tag Proactive Replies",
+          "termVi": "Phản hồi chủ động của Claude Tag",
+          "summaryVi": "Kết nối giám sát, paging và kho mã nguồn vào kênh on-call để Claude tự nhận cảnh báo, kiểm tra dashboard, log và deploy gần nhất.",
+          "lessonSlug": "01-01-lesson-1"
+        },
+        {
+          "term": "Standing Responsibility",
+          "termVi": "Trách nhiệm thường trực",
+          "summaryVi": "Giao runbook và lịch trực một lần để Claude tự động kiểm tra dashboard theo lịch hoặc đăng bàn giao ca trực vào mỗi thứ Hai.",
+          "lessonSlug": "01-01-lesson-1"
+        },
+        {
+          "term": "Thread Rollback Approval",
+          "termVi": "Phê duyệt rollback tại thread",
+          "summaryVi": "Giới hạn những thay đổi Claude được phép thực hiện và yêu cầu xác nhận phê duyệt rollback ngay trong luồng trao đổi.",
+          "lessonSlug": "01-01-lesson-1"
+        },
+        {
+          "term": "Escalation Triage & Draft-then-Send",
+          "termVi": "Phân loại P1 & soạn nháp trước khi gửi",
+          "summaryVi": "Claude đối chiếu ticket cũ, gắn thẻ đội phụ trách, chỉ @-mention người trực khi gặp P1 và soạn sẵn phản hồi để con người kiểm tra gửi đi.",
+          "lessonSlug": "01-02-lesson-2"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tái dựng Sự cố & Báo cáo Sau sự cố",
+      "titleEn": "Incident Reconstruction & Review",
+      "items": [
+        {
+          "term": "/incident-response",
+          "termVi": "",
+          "summaryVi": "Skill trong plugin Engineering giúp rà soát kênh sự cố trên Claude Cowork và tái dựng dòng thời gian chi tiết thay vì tóm tắt chung.",
+          "lessonSlug": "01-03-lesson-3"
+        },
+        {
+          "term": "Root Cause vs. Contributing Factors",
+          "termVi": "Nguyên nhân gốc rễ vs. yếu tố góp phần",
+          "summaryVi": "Tách bạch nguyên nhân gốc rễ khỏi các yếu tố cộng hưởng, yêu cầu gắn cờ điểm chưa chắc chắn và dùng mẫu báo cáo có sẵn làm ngữ cảnh.",
+          "lessonSlug": "01-03-lesson-3"
+        },
+        {
+          "term": "/runbook & /status-report",
+          "termVi": "",
+          "summaryVi": "Các skill khởi đầu trong plugin Operations hỗ trợ rà soát war room, lượng hóa tác động khách hàng và tách thông tin nội bộ với bên ngoài.",
+          "lessonSlug": "01-04-lesson-4"
+        },
+        {
+          "term": "/incident-review & /schedule",
+          "termVi": "",
+          "summaryVi": "Lưu quy trình tổng kết war room thành lệnh `/incident-review`, đặt lịch chạy tự động bằng `/schedule` và chia sẻ cho cả tổ chức.",
+          "lessonSlug": "01-04-lesson-4"
+        }
+      ]
+    }
+  ]
+}

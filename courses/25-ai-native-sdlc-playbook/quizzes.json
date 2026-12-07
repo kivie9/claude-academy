@@ -1,0 +1,263 @@
+{
+  "courseSlug": "ai-native-sdlc-playbook",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+  "lessons": {},
+  "courseQuiz": {
+    "quizId": "ai-native-sdlc-playbook-review-quiz",
+    "source": "generated_review",
+    "title": "Course Review Quiz: AI-Native SDLC Playbook",
+    "titleVi": "Bài ôn tập cuối khóa: Cẩm nang AI-Native SDLC",
+    "passingPercentage": 80,
+    "durationMinutes": 6,
+    "questions": [
+      {
+        "id": "25-review-q1",
+        "text": "According to the Introduction's play dependency graph, if an organization is unsure where to start adopting the AI-native SDLC playbook, which play is the recommended first step?",
+        "textVi": "Theo sơ đồ phụ thuộc các play trong phần Giới thiệu, nếu một tổ chức chưa chắc nên bắt đầu áp dụng cẩm nang AI-native SDLC từ đâu, play nào được khuyến nghị làm bước đầu tiên?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q1-a",
+            "text": "Closing the loop on metrics, because it automates production monitoring first",
+            "textVi": "Closing the loop on metrics, vì nó tự động hóa giám sát Production trước tiên"
+          },
+          {
+            "id": "25-review-q1-b",
+            "text": "The CLAUDE.md, because it has no prerequisites—requiring only a repository, Claude Code, and one engineer who knows the codebase—and Subagents and Evals build on it",
+            "textVi": "The CLAUDE.md, vì nó không có điều kiện tiên quyết—chỉ cần một repository, Claude Code và một kỹ sư hiểu codebase—đồng thời Subagents và Evals đều xây dựng dựa trên nó"
+          },
+          {
+            "id": "25-review-q1-c",
+            "text": "CI/CD integration and deployment, because it has no prerequisites in the dependency graph",
+            "textVi": "CI/CD integration and deployment, vì nó không có điều kiện tiên quyết trong sơ đồ phụ thuộc"
+          },
+          {
+            "id": "25-review-q1-d",
+            "text": "AI in the PR review loop, because it does not require CLAUDE.md or Subagents",
+            "textVi": "AI in the PR review loop, vì nó không cần CLAUDE.md hay Subagents"
+          }
+        ],
+        "correctOptionId": "25-review-q1-b",
+        "explanationEn": "Section 1 Lesson 1 identifies six Row 1 plays with no prerequisites and recommends starting with `The CLAUDE.md` if unsure, since it needs only a repo, Claude Code, and one knowledgeable engineer, and Subagents and Evals build on it.",
+        "explanationVi": "Chương 1 Bài 1 chỉ ra sáu play hàng đầu không có điều kiện tiên quyết và khuyến nghị bắt đầu với `The CLAUDE.md` nếu còn phân vân, vì chỉ cần repo, Claude Code và một kỹ sư hiểu codebase, làm nền cho Subagents và Evals."
+      },
+      {
+        "id": "25-review-q2",
+        "text": "In Stage 1: Plan, how does capturing ideas as `intent.md` improve on the traditional SDLC planning process?",
+        "textVi": "Ở Giai đoạn 1: Plan, việc ghi nhận ý tưởng dưới dạng `intent.md` cải thiện quy trình lập kế hoạch SDLC truyền thống như thế nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q2-a",
+            "text": "The originator brainstorms with Claude to produce a short, version-controlled proto-spec stating what is wanted, why, and under which constraints, eliminating lossy handoffs",
+            "textVi": "Người khởi xướng brainstorm với Claude để tạo một bản proto-spec ngắn, quản lý phiên bản, nêu rõ muốn gì, tại sao và ràng buộc nào, loại bỏ việc chuyển giao tam sao thất bản"
+          },
+          {
+            "id": "25-review-q2-b",
+            "text": "It replaces Git version control with manual story-point estimation meetings",
+            "textVi": "Nó thay thế quản lý phiên bản Git bằng các buổi họp ước lượng story-point thủ công"
+          },
+          {
+            "id": "25-review-q2-c",
+            "text": "It requires every non-engineer to write production code before a product owner reviews the idea",
+            "textVi": "Nó yêu cầu mọi người không phải kỹ sư phải viết mã Production trước khi product owner xem xét ý tưởng"
+          },
+          {
+            "id": "25-review-q2-d",
+            "text": "It stores requirements only inside ephemeral chat sessions so they are never committed to a repository",
+            "textVi": "Nó chỉ lưu yêu cầu trong các phiên chat tạm thời để không bao giờ commit vào repository"
+          }
+        ],
+        "correctOptionId": "25-review-q2-a",
+        "explanationEn": "Stage 1 Lesson 1 explains that `intent.md` is a human-readable, machine-actionable, version-controlled proto-spec written in the originator's own terms with Claude, removing multi-step handoff loss.",
+        "explanationVi": "Giai đoạn 1 Bài 1 giải thích `intent.md` là bản proto-spec dễ đọc cho người, khả thi cho máy và có quản lý phiên bản do người khởi xướng viết cùng Claude, giúp loại bỏ sai lệch qua nhiều bước chuyển giao."
+      },
+      {
+        "id": "25-review-q3",
+        "text": "How does Stage 2: Design transform the traditional handoff between business analysts and designers?",
+        "textVi": "Giai đoạn 2: Design thay đổi quy trình chuyển giao truyền thống giữa chuyên viên phân tích và nhà thiết kế như thế nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q3-a",
+            "text": "It keeps requirements and design in separate multi-week committee phases with no AI involvement",
+            "textVi": "Nó giữ nguyên hai pha yêu cầu và thiết kế tách biệt kéo dài nhiều tuần mà không có AI tham gia"
+          },
+          {
+            "id": "25-review-q3-b",
+            "text": "Both requirements and design happen in a single prompted session where Claude turns `intent.md` into a spec constrained by organizational Skills (brand, security, compliance, UX)",
+            "textVi": "Cả yêu cầu và thiết kế diễn ra trong một phiên prompt duy nhất, nơi Claude chuyển `intent.md` thành bản spec tuân theo các Skill của tổ chức (thương hiệu, bảo mật, tuân thủ, UX)"
+          },
+          {
+            "id": "25-review-q3-c",
+            "text": "It skips design specifications completely and asks Claude Code to deploy straight to Production",
+            "textVi": "Nó bỏ qua hoàn toàn tài liệu thiết kế và yêu cầu Claude Code Deploy thẳng lên Production"
+          },
+          {
+            "id": "25-review-q3-d",
+            "text": "It delegates final approval of compliance and security risks entirely to an autonomous agent without product owner review",
+            "textVi": "Nó giao toàn bộ quyền phê duyệt cuối cùng về rủi ro tuân thủ và bảo mật cho tác tử tự hành mà không cần product owner xem xét"
+          }
+        ],
+        "correctOptionId": "25-review-q3-b",
+        "explanationEn": "Stage 2 Lesson 1 compresses requirements and design into a single session: Claude takes the approved `intent.md`, applies organizational Skills for brand, security, compliance, and UX, and flags areas of concern for the product owner to review.",
+        "explanationVi": "Giai đoạn 2 Bài 1 nén pha yêu cầu và thiết kế vào một phiên duy nhất: Claude nhận `intent.md` đã duyệt, áp dụng các Skill của tổ chức về thương hiệu, bảo mật, tuân thủ, UX và gắn cờ các điểm cần lưu ý cho product owner rà soát."
+      },
+      {
+        "id": "25-review-q4",
+        "text": "Why does Stage 3: Build recommend starting Claude Code sessions in Plan Mode as the default starting point?",
+        "textVi": "Tại sao Giai đoạn 3: Build khuyến nghị khởi đầu các phiên Claude Code bằng Plan Mode làm điểm xuất phát mặc định?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q4-a",
+            "text": "Plan Mode lets Claude read the codebase without modifying files and iterate with the engineer on a written `plan.md` before code is written, avoiding late rework on finished diffs",
+            "textVi": "Plan Mode cho phép Claude đọc codebase mà không sửa tệp và trao đổi với kỹ sư để hoàn thiện `plan.md` trước khi viết mã, tránh phải sửa lại nhiều trên diff đã hoàn thành"
+          },
+          {
+            "id": "25-review-q4-b",
+            "text": "Plan Mode automatically merges Pull Requests without running tests or human review",
+            "textVi": "Plan Mode tự động gộp Pull Request mà không cần chạy kiểm thử hay con người review"
+          },
+          {
+            "id": "25-review-q4-c",
+            "text": "Plan Mode disables `CLAUDE.md` so Claude relies only on its base training weights",
+            "textVi": "Plan Mode vô hiệu hóa `CLAUDE.md` để Claude chỉ dựa vào trọng số huấn luyện gốc"
+          },
+          {
+            "id": "25-review-q4-d",
+            "text": "Plan Mode runs production deployments directly through MCP servers",
+            "textVi": "Plan Mode chạy triển khai Production trực tiếp qua các MCP server"
+          }
+        ],
+        "correctOptionId": "25-review-q4-a",
+        "explanationEn": "Stage 3 Lesson 1 explains that in Plan Mode Claude reads the codebase without changing anything, interviews the engineer, and commits an approved `plan.md` before implementation begins, catching misalignments early.",
+        "explanationVi": "Giai đoạn 3 Bài 1 giải thích rằng trong Plan Mode, Claude đọc codebase mà không thay đổi gì, trao đổi với kỹ sư và lưu `plan.md` đã duyệt trước khi lập trình, giúp phát hiện lệch hướng từ sớm."
+      },
+      {
+        "id": "25-review-q5",
+        "text": "In Stage 3: Build, how does a parallel session differ from a Subagent?",
+        "textVi": "Trong Giai đoạn 3: Build, một phiên song song (parallel session) khác với Subagent ở điểm nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q5-a",
+            "text": "A parallel session is another full Claude Code instance working a separate task in its own Git worktree, whereas a Subagent runs inside a single session as a scoped helper with its own context window and tool limits",
+            "textVi": "Phiên song song là một thực thể Claude Code đầy đủ khác xử lý tác vụ riêng trong Git worktree riêng, còn Subagent chạy bên trong một phiên như trợ lý giới hạn phạm vi với context window và giới hạn công cụ riêng"
+          },
+          {
+            "id": "25-review-q5-b",
+            "text": "A parallel session shares the exact same Git working directory and conversation history as the first session, whereas a Subagent runs on a separate server",
+            "textVi": "Phiên song song dùng chung chính xác cùng thư mục làm việc Git và lịch sử hội thoại với phiên đầu, còn Subagent chạy trên máy chủ riêng"
+          },
+          {
+            "id": "25-review-q5-c",
+            "text": "Parallel sessions can only run read-only searches, while Subagents are meant for managing multiple Git branches simultaneously",
+            "textVi": "Phiên song song chỉ chạy được tìm kiếm chỉ đọc, trong khi Subagent dùng để quản lý nhiều nhánh Git cùng lúc"
+          },
+          {
+            "id": "25-review-q5-d",
+            "text": "Cross-session messaging between parallel sessions transfers the entire conversation history and all open files automatically",
+            "textVi": "Tin nhắn liên phiên giữa các phiên song song tự động chuyển toàn bộ lịch sử hội thoại và mọi tệp đang mở"
+          }
+        ],
+        "correctOptionId": "25-review-q5-a",
+        "explanationEn": "Stage 3 Lesson 4 distinguishes parallel sessions (separate full Claude Code instances in their own Git worktrees, communicating via text-only cross-session messages) from Subagents (scoped helpers inside one session).",
+        "explanationVi": "Giai đoạn 3 Bài 4 phân biệt phiên song song (các thực thể Claude Code đầy đủ trong Git worktree riêng, trao đổi bằng tin nhắn văn bản) với Subagent (trợ lý giới hạn phạm vi bên trong một phiên)."
+      },
+      {
+        "id": "25-review-q6",
+        "text": "In Stage 4: Test, how does a feedback loop complement Continuous Evals in CI?",
+        "textVi": "Trong Giai đoạn 4: Test, vòng lặp phản hồi (feedback loop) bổ trợ cho Continuous Evals trong CI như thế nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q6-a",
+            "text": "A feedback loop lets Claude verify and fix its own work during implementation (via tests, builds, or screenshot diffs), while Continuous Evals run a live suite of 20–50 real tasks in CI whenever models, prompts, or agent configs change",
+            "textVi": "Vòng lặp phản hồi giúp Claude tự kiểm tra và sửa lỗi ngay khi triển khai (qua test, build, ảnh chụp màn hình), còn Continuous Evals chạy bộ 20–50 tác vụ thực tế trong CI mỗi khi model, prompt hoặc cấu hình agent thay đổi"
+          },
+          {
+            "id": "25-review-q6-b",
+            "text": "A feedback loop runs only once after Production deployment, while Continuous Evals replace unit tests",
+            "textVi": "Vòng lặp phản hồi chỉ chạy một lần sau khi Deploy lên Production, còn Continuous Evals thay thế hoàn toàn unit test"
+          },
+          {
+            "id": "25-review-q6-c",
+            "text": "A feedback loop is identical to a verifier Subagent and never runs during active coding",
+            "textVi": "Vòng lặp phản hồi giống hệt verifier Subagent và không bao giờ chạy trong lúc đang viết mã"
+          },
+          {
+            "id": "25-review-q6-d",
+            "text": "Continuous Evals are static one-time benchmarks that should never be updated when models improve or incidents occur",
+            "textVi": "Continuous Evals là bộ kiểm chuẩn tĩnh chỉ chạy một lần và không bao giờ cần cập nhật khi model tốt hơn hay có sự cố"
+          }
+        ],
+        "correctOptionId": "25-review-q6-a",
+        "explanationEn": "Stage 4 Lesson 1 and Lesson 2 explain that a feedback loop lets Claude self-verify throughout a task (distinct from an end-of-task verifier Subagent), while Continuous Evals test 20–50 real tasks in CI whenever agent configuration or models change.",
+        "explanationVi": "Giai đoạn 4 Bài 1 và Bài 2 giải thích vòng lặp phản hồi giúp Claude tự xác minh liên tục trong tác vụ (khác với verifier Subagent chạy cuối tác vụ), còn Continuous Evals kiểm thử 20–50 tác vụ thực tế trong CI mỗi khi cấu hình agent hoặc model thay đổi."
+      },
+      {
+        "id": "25-review-q7",
+        "text": "In Stage 5: Deploy, how are Hooks used as approval gates, and where should non-negotiable compliance hooks be stored?",
+        "textVi": "Ở Giai đoạn 5: Deploy, Hook được dùng làm cổng phê duyệt (approval gate) như thế nào, và các hook tuân thủ bắt buộc nên được lưu ở đâu?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q7-a",
+            "text": "Hooks run before Claude acts and can allow, ask, or block with an explanation; non-negotiable hooks belong in admin-owned managed settings so engineers cannot disable them",
+            "textVi": "Hook chạy trước khi Claude hành động và có thể cho phép, hỏi xác nhận hoặc chặn kèm giải thích; các hook bắt buộc thuộc về managed settings do admin quản lý để kỹ sư không thể tắt"
+          },
+          {
+            "id": "25-review-q7-b",
+            "text": "Hooks run only after a Pull Request is merged and should be stored in each developer's personal `~/.claude/skills` folder",
+            "textVi": "Hook chỉ chạy sau khi Pull Request đã được merge và nên lưu trong thư mục `~/.claude/skills` cá nhân của từng lập trình viên"
+          },
+          {
+            "id": "25-review-q7-c",
+            "text": "Hooks silently fail without explanation and are stored inside `intent.md`",
+            "textVi": "Hook tự động bỏ qua lỗi mà không giải thích và được lưu bên trong `intent.md`"
+          },
+          {
+            "id": "25-review-q7-d",
+            "text": "Hooks replace CI/CD sandboxes and grant agents standing production credentials",
+            "textVi": "Hook thay thế sandbox CI/CD và cấp cho agent quyền truy cập Production thường trực"
+          }
+        ],
+        "correctOptionId": "25-review-q7-a",
+        "explanationEn": "Stage 5 Lesson 2 specifies that hooks run before Claude acts (allowing, asking, or blocking with a clear explanation), with team hooks in `.claude/settings.json` and non-negotiable hooks in managed settings owned by platform/IT admins.",
+        "explanationVi": "Giai đoạn 5 Bài 2 quy định hook chạy trước khi Claude hành động (cho phép, hỏi hoặc chặn kèm giải thích rõ ràng), trong đó hook của nhóm nằm ở `.claude/settings.json` còn hook bắt buộc nằm ở managed settings do quản trị viên nền tảng/CNTT sở hữu."
+      },
+      {
+        "id": "25-review-q8",
+        "text": "In Stage 6: Maintain, how does the playbook close the loop when a production metric breaches a control band (such as 2σ or 3σ)?",
+        "textVi": "Ở Giai đoạn 6: Maintain, cẩm nang khép kín vòng lặp như thế nào khi một chỉ số Production vượt ngưỡng dải kiểm soát (control band, như 2σ hoặc 3σ)?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "25-review-q8-a",
+            "text": "A trigger invokes Claude headless to diagnose the anomaly, act only through pre-approved gated routes (such as a rollback runbook or `gh pr create`), and write an `intent.md` back into Stage 1, with an eval added once fixed",
+            "textVi": "Một bộ kích hoạt gọi Claude chạy không tương tác (headless) để chẩn đoán bất thường, chỉ hành động qua các lộ trình được cấp phép trước (như runbook rollback hoặc `gh pr create`), và viết `intent.md` quay lại Giai đoạn 1, đồng thời bổ sung eval sau khi sửa xong"
+          },
+          {
+            "id": "25-review-q8-b",
+            "text": "The monitoring script automatically gives Claude unrestricted shell access to edit live production databases directly",
+            "textVi": "Script giám sát tự động cấp cho Claude quyền shell không giới hạn để sửa trực tiếp cơ sở dữ liệu Production"
+          },
+          {
+            "id": "25-review-q8-c",
+            "text": "The system waits passively until an engineer notices the 3 a.m. alert and manually rewrites the entire SDLC spec",
+            "textVi": "Hệ thống chờ thụ động cho đến khi kỹ sư phát hiện cảnh báo lúc 3 giờ sáng và tự viết lại toàn bộ tài liệu SDLC"
+          },
+          {
+            "id": "25-review-q8-d",
+            "text": "Every 1σ fluctuation immediately triggers an automatic production rollback without human triage or confidence gates",
+            "textVi": "Mọi dao động 1σ đều lập tức kích hoạt rollback Production tự động mà không cần con người phân loại hay cổng tin cậy"
+          }
+        ],
+        "correctOptionId": "25-review-q8-a",
+        "explanationEn": "Stage 6 Lesson 1 describes how control-band breaches trigger headless Claude runs that diagnose issues, act strictly through gated routes defined by the tier (e.g., `bands.yaml`), write a new `intent.md` into Stage 1, and add a protective eval once resolved.",
+        "explanationVi": "Giai đoạn 6 Bài 1 mô tả cách các lần vượt dải kiểm soát kích hoạt Claude chạy headless để chẩn đoán sự cố, chỉ hành động qua các lộ trình được cấp phép theo từng bậc (ví dụ `bands.yaml`), viết `intent.md` mới vào Giai đoạn 1 và thêm eval bảo vệ khi đã khắc phục."
+      }
+    ]
+  }
+}

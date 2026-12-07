@@ -84,17 +84,23 @@ export const ROUTES = {
   ROADMAPS: '/roadmaps',
   ROLE_PATTERN: '/roadmaps/role/:roleId',
   UPDATES: '/updates',
+  CHEATSHEETS: '/cheatsheets',
   DASHBOARD: '/dashboard',
   NOTEBOOK: '/notebook',
   ACCOUNT: '/account',
   COURSE_PATTERN: '/course/:courseId',
+  COURSE_QUIZ_PATTERN: '/course/:courseId/quiz',
   LESSON_PATTERN: '/course/:courseId/:lessonSlug',
   certificationPath: (certId: string): string => `/certifications/${certId}`,
   rolePath: (roleId: string): string => `/roadmaps/role/${roleId}`,
   coursePath: (courseId: string): string => `/course/${courseId}`,
+  courseCheatSheetPath: (courseId: string): string => `/course/${courseId}#cheatsheet`,
+  courseQuizPath: (courseId: string): string => `/course/${courseId}/quiz`,
   lessonPath: (courseId: string, lessonSlug: string): string =>
     `/course/${courseId}/${lessonSlug}`,
 } as const;
+
+export const COURSE_REVIEW_QUIZ_SLUG = '__course_review_quiz__' as const;
 
 export const NAV_ITEMS = [
   {
@@ -124,6 +130,13 @@ export const NAV_ITEMS = [
     mobileLabel: 'Cập nhật SDK & Model',
     end: false,
     iconKey: 'updates',
+  },
+  {
+    to: ROUTES.CHEATSHEETS,
+    label: 'Cheat Sheet',
+    mobileLabel: 'Thư viện Cheat Sheet (80 khóa)',
+    end: false,
+    iconKey: 'cheatsheets',
   },
   {
     to: ROUTES.DASHBOARD,
@@ -161,6 +174,7 @@ export const SEARCH_CONFIG = {
     ALL_TITLE_TERMS: 6,
     COURSE_MATCH: 4,
     HEADING_MATCH: 3,
+    KEYWORD_MATCH: 8,
   },
 } as const;
 

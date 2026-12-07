@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học hướng dẫn tạo, cấu hình, chia sẻ và khắc phục sự cố Agent Skills trong Claude Code — các thư mục hướng dẫn markdown tái sử dụng giúp Claude tự động áp dụng đúng lúc.",
+  "highlights": [
+    "SKILL.md",
+    "Progressive Disclosure",
+    "allowed-tools",
+    "Skills vs CLAUDE.md",
+    "Skills Validator"
+  ],
+  "groups": [
+    {
+      "titleVi": "Khái niệm & Cấu trúc Skill",
+      "titleEn": "Skill Concepts & Structure",
+      "items": [
+        {
+          "term": "Agent Skills",
+          "termVi": "Thư mục hướng dẫn tái sử dụng",
+          "summaryVi": "Thư mục chứa tệp SKILL.md giúp dạy Claude Code cách xử lý tác vụ chuyên biệt một lần và tự động nạp theo yêu cầu (on-demand) khi phù hợp.",
+          "lessonSlug": "01-01-what-are-skills"
+        },
+        {
+          "term": "SKILL.md Frontmatter",
+          "termVi": "Phần đầu cấu hình SKILL.md",
+          "summaryVi": "Khai báo các trường metadata tùy chọn như name, description, allowed-tools và model; Claude chỉ đọc name và description khi khởi động để đối khớp yêu cầu.",
+          "lessonSlug": "01-02-creating-your-first-skill"
+        },
+        {
+          "term": "Skill Priority Hierarchy",
+          "termVi": "Thứ tự ưu tiên của Skill",
+          "summaryVi": "Khi trùng tên, thứ tự ưu tiên ghi đè là Enterprise → Personal → Project, trong khi plugin skills nằm ngoài hệ thống phân cấp ưu tiên này.",
+          "lessonSlug": "01-02-creating-your-first-skill"
+        },
+        {
+          "term": "allowed-tools",
+          "termVi": "Phê duyệt trước công cụ",
+          "summaryVi": "Trường metadata giúp cấp quyền sẵn cho các công cụ mà skill cần sử dụng mà không giới hạn Claude chỉ được dùng riêng các công cụ đó.",
+          "lessonSlug": "01-03-configuration-and-multi-file-skills"
+        },
+        {
+          "term": "Progressive Disclosure",
+          "termVi": "Nạp tài nguyên theo tầng",
+          "summaryVi": "Giữ SKILL.md dưới 500 dòng và tách tài liệu/tệp hỗ trợ vào scripts/, references/, assets/ để tiết kiệm cửa sổ ngữ cảnh; script chạy không tốn context.",
+          "lessonSlug": "01-03-configuration-and-multi-file-skills"
+        }
+      ]
+    },
+    {
+      "titleVi": "Phân phối, So sánh & Xử lý lỗi",
+      "titleEn": "Sharing, Comparison & Troubleshooting",
+      "items": [
+        {
+          "term": "Skills vs. CLAUDE.md & Hooks",
+          "termVi": "Phân biệt các công cụ tùy biến",
+          "summaryVi": "Dùng CLAUDE.md cho quy tắc dự án chung, Skills cho quy trình tự động kích hoạt theo ngữ cảnh, Subagents để cô lập tác vụ và Hooks cho tự động hóa sự kiện.",
+          "lessonSlug": "01-04-skills-vs-other-claude-code-features"
+        },
+        {
+          "term": "Sharing & Distribution",
+          "termVi": "Chia sẻ và triển khai Skill",
+          "summaryVi": "Ba cách phân phối: commit Project skills vào Git repository của nhóm, đóng gói qua Plugins/marketplaces hoặc triển khai toàn tổ chức qua Enterprise managed settings.",
+          "lessonSlug": "01-05-sharing-skills"
+        },
+        {
+          "term": "Skills & Subagents",
+          "termVi": "Kết hợp Skill với Subagent",
+          "summaryVi": "Subagent không tự kế thừa skill bạn đã gọi ở luồng chính; cần cấu hình trước các skill cụ thể trực tiếp cho custom subagent.",
+          "lessonSlug": "01-05-sharing-skills"
+        },
+        {
+          "term": "Skills Validator",
+          "termVi": "Công cụ kiểm tra cấu trúc Skill",
+          "summaryVi": "Dùng để phát hiện lỗi cấu trúc trước khi gỡ lỗi các vấn đề phổ biến như skill không kích hoạt, không nạp, dùng nhầm skill, xung đột ưu tiên hay thiếu thư viện.",
+          "lessonSlug": "01-06-troubleshooting-skills"
+        }
+      ]
+    }
+  ]
+}

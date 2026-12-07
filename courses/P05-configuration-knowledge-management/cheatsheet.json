@@ -1,0 +1,83 @@
+{
+  "summaryVi": "Học cách cấu hình Claude một lần để vận hành nhất quán: phân bổ đúng cơ chế trong Claude Projects, quản lý Connectors và tài liệu tải lên, viết chỉ dẫn hệ thống chính xác và bảo trì định kỳ.",
+  "highlights": [
+    "Claude Projects",
+    "Standing Instructions",
+    "Connectors",
+    "Maintenance Cadence"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cơ chế Cấu hình Claude Projects",
+      "titleEn": "Project Configuration Mechanisms",
+      "items": [
+        {
+          "term": "Standing Instructions",
+          "termVi": "Chỉ dẫn thường trực",
+          "summaryVi": "Cơ chế quy định hành vi, giọng điệu, định dạng mặc định và quy tắc kiểm chứng để mọi cuộc hội thoại trong Project tự động kế thừa.",
+          "lessonSlug": "02-01-configuring-claude-projects"
+        },
+        {
+          "term": "Knowledge Base",
+          "termVi": "Kho tri thức dự án",
+          "summaryVi": "Nơi lưu trữ các tài liệu và dữ kiện tham chiếu cố định để Claude bắt đầu làm việc với đầy đủ thông tin nền.",
+          "lessonSlug": "02-01-configuring-claude-projects"
+        },
+        {
+          "term": "Skills",
+          "termVi": "Quy trình đóng gói sẵn",
+          "summaryVi": "Cơ chế chứa các quy trình thao tác chuẩn có thể tái sử dụng giữa các Project hoặc chia sẻ cho cả đội ngũ.",
+          "lessonSlug": "02-01-configuring-claude-projects"
+        },
+        {
+          "term": "Scoped Memory",
+          "termVi": "Bộ nhớ theo phạm vi",
+          "summaryVi": "Cơ chế duy trì tính liên tục ngữ cảnh qua nhiều phiên làm việc trong phạm vi Project được chọn.",
+          "lessonSlug": "02-01-configuring-claude-projects"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tri thức & Chỉ dẫn Hệ thống",
+      "titleEn": "Knowledge Sources & Guardrails",
+      "items": [
+        {
+          "term": "Connectors",
+          "termVi": "Trình kết nối nguồn ngoài",
+          "summaryVi": "Cho phép Claude truy cập các hệ thống bạn cấp quyền như Google Drive hoặc Gmail để tìm tài liệu và email liên quan.",
+          "lessonSlug": "03-01-connectors-and-uploaded-knowledge"
+        },
+        {
+          "term": "Capability Boundaries",
+          "termVi": "Giới hạn năng lực Connector",
+          "summaryVi": "Hiểu rõ những gì từng Connector làm được và không làm được, đồng thời cập nhật tài liệu tải lên để tránh dữ liệu lỗi thời.",
+          "lessonSlug": "03-01-connectors-and-uploaded-knowledge"
+        },
+        {
+          "term": "System-Level Instructions",
+          "termVi": "Chỉ dẫn cấp hệ thống",
+          "summaryVi": "Viết các rào chắn một lần với độ chính xác cao và lường trước các tình huống dùng thực tế; chỉ dẫn mơ hồ sẽ âm thầm mất tác dụng.",
+          "lessonSlug": "04-01-system-level-instructions-that-stick"
+        }
+      ]
+    },
+    {
+      "titleVi": "Bảo trì & Vòng đời Cấu hình",
+      "titleEn": "Configuration Maintenance",
+      "items": [
+        {
+          "term": "Review Cadence",
+          "termVi": "Nhịp rà soát định kỳ",
+          "summaryVi": "Đặt lịch kiểm tra các Project đang hoạt động xem chỉ dẫn còn khớp quy trình hiện tại và kho tri thức đã loại bỏ tài liệu cũ chưa.",
+          "lessonSlug": "05-01-maintaining-configurations"
+        },
+        {
+          "term": "Skills Versioning & Memory Lifecycle",
+          "termVi": "Quản lý phiên bản & Bộ nhớ",
+          "summaryVi": "Theo dõi phiên bản Skills và dọn dẹp vòng đời Memory để ngăn cấu hình bị cũ đi và làm giảm chất lượng đầu ra một cách âm thầm.",
+          "lessonSlug": "05-01-maintaining-configurations"
+        }
+      ]
+    }
+  ]
+}

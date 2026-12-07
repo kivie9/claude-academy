@@ -1,0 +1,71 @@
+{
+  "summaryVi": "Khóa học tổng hợp thực hành mô phỏng chu kỳ kích hoạt Claude Code 30 ngày với khách hàng qua 4 bài tập: tái cấu trúc đa tệp, tạo kiểm thử và gỡ lỗi, tích hợp CI/CD GitHub Actions và xử lý sự cố cuối kỳ.",
+  "highlights": [
+    "Multi-file Refactor",
+    "Bash Mode Testing",
+    "GitHub Actions CI/CD",
+    "Troubleshooting Playbook"
+  ],
+  "groups": [
+    {
+      "titleVi": "Tái cấu trúc & Kiểm thử Thực chiến",
+      "titleEn": "Refactoring & Testing Execution",
+      "items": [
+        {
+          "term": "CLAUDE.md & Config Scope",
+          "termVi": "Thiết lập ngữ cảnh dự án",
+          "summaryVi": "Chuẩn bị tệp CLAUDE.md với 4 trường thông tin cốt lõi và phạm vi cấu hình sạch trước khi chạy lệnh tái cấu trúc đầu tiên.",
+          "lessonSlug": "01-01-multi-file-refactor-exercise"
+        },
+        {
+          "term": "Parallel Orchestration & Context Isolation",
+          "termVi": "Điều phối song song & Cô lập ngữ cảnh",
+          "summaryVi": "Chia tác vụ tái cấu trúc đa tệp cho nhiều subagent chạy song song, mỗi subagent chỉ nhìn thấy module được giao.",
+          "lessonSlug": "01-01-multi-file-refactor-exercise"
+        },
+        {
+          "term": "Bash Mode Test Generation",
+          "termVi": "Tạo kiểm thử bằng Bash Mode",
+          "summaryVi": "Sử dụng bash mode để sinh bộ kiểm thử tự động, đồng thời theo dõi 4 chỉ số scorecard vào Ngày 8 để quyết định cách hỗ trợ lập trình viên.",
+          "lessonSlug": "01-02-test-generation-and-debugging-exercise"
+        },
+        {
+          "term": "Developer Intervention Call",
+          "termVi": "Quyết định can thiệp hỗ trợ",
+          "summaryVi": "Đánh giá tình trạng thực tế của lập trình viên đang gặp bế tắc trước khi quyết định hướng dẫn ngay hay để họ tự xử lý.",
+          "lessonSlug": "01-02-test-generation-and-debugging-exercise"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tích hợp CI/CD & Sổ tay Xử lý Sự cố",
+      "titleEn": "CI/CD Integration & Troubleshooting",
+      "items": [
+        {
+          "term": "GitHub Actions Integration",
+          "termVi": "Tích hợp GitHub Actions",
+          "summaryVi": "Đưa Claude Code vào pipeline CI/CD ở Ngày 14 để quy trình tự động chạy thay vì thao tác thủ công từng người.",
+          "lessonSlug": "01-03-ci-cd-via-github-actions-integration"
+        },
+        {
+          "term": "ANTHROPIC_BASE_URL & CI Auth",
+          "termVi": "Cấu hình xác thực & Proxy trong CI",
+          "summaryVi": "Kiểm tra cấu hình xác thực và biến ANTHROPIC_BASE_URL trong workflow để chẩn đoán lỗi proxy khi job CI thất bại.",
+          "lessonSlug": "01-03-ci-cd-via-github-actions-integration"
+        },
+        {
+          "term": "Context Drift",
+          "termVi": "Trôi ngữ cảnh",
+          "summaryVi": "Một trong bốn chế độ lỗi xuất hiện ở tuần 3–4 mà dữ liệu OTel không báo rõ, cần đọc tình huống thực tế để chẩn đoán.",
+          "lessonSlug": "01-04-troubleshooting-playbook-scenarios"
+        },
+        {
+          "term": "Technical Activation Plan & Handoff",
+          "termVi": "Kế hoạch kích hoạt kỹ thuật & Bàn giao",
+          "summaryVi": "Hoàn thiện tài liệu và quy trình vận hành để đội ngũ champion của khách hàng tự duy trì hệ thống sau khi kết thúc hỗ trợ.",
+          "lessonSlug": "01-04-troubleshooting-playbook-scenarios"
+        }
+      ]
+    }
+  ]
+}

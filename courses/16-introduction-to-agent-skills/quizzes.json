@@ -1,0 +1,232 @@
+{
+  "courseSlug": "introduction-to-agent-skills",
+  "academyCourseUrl": "https://anthropic.skilljar.com/introduction-to-agent-skills",
+  "lessons": {},
+  "courseQuiz": {
+    "quizId": "introduction-to-agent-skills-review-quiz",
+    "source": "generated_review",
+    "title": "Course Review Quiz: Introduction to Agent Skills",
+    "titleVi": "Bài ôn tập cuối khóa: Giới thiệu về Agent Skills",
+    "passingPercentage": 80,
+    "durationMinutes": 6,
+    "questions": [
+      {
+        "id": "16-review-q1",
+        "text": "How does Claude Code load and activate Skills compared to CLAUDE.md and slash commands?",
+        "textVi": "Claude Code nạp và kích hoạt Skills như thế nào so với CLAUDE.md và slash commands?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q1-a",
+            "text": "Claude Code loads the full contents of every SKILL.md into every conversation at startup, just like CLAUDE.md",
+            "textVi": "Claude Code nạp toàn bộ nội dung của mọi tệp SKILL.md vào mọi cuộc hội thoại khi khởi động, giống như CLAUDE.md"
+          },
+          {
+            "id": "16-review-q1-b",
+            "text": "Claude Code loads only skill names and descriptions at startup, then loads the full SKILL.md on demand when a request semantically matches the description",
+            "textVi": "Claude Code chỉ nạp tên và mô tả của skill khi khởi động, sau đó nạp toàn bộ SKILL.md theo nhu cầu khi yêu cầu khớp ngữ nghĩa với phần mô tả"
+          },
+          {
+            "id": "16-review-q1-c",
+            "text": "Skills only activate when you explicitly type their slash command name in the Terminal",
+            "textVi": "Skills chỉ kích hoạt khi bạn gõ rõ tên slash command của chúng trong Terminal"
+          },
+          {
+            "id": "16-review-q1-d",
+            "text": "Skills are stored remotely on Anthropic's servers and fetched only after you approve a permission prompt for each file",
+            "textVi": "Skills được lưu trữ từ xa trên máy chủ của Anthropic và chỉ được tải về sau khi bạn phê duyệt hộp thoại cấp quyền cho từng tệp"
+          }
+        ],
+        "correctOptionId": "16-review-q1-b",
+        "explanationEn": "Lesson 1 and Lesson 2 explain that Claude Code loads only skill names and descriptions at startup and loads the full SKILL.md on demand when your request semantically matches a skill's description.",
+        "explanationVi": "Bài 1 và Bài 2 giải thích rằng Claude Code chỉ nạp tên và mô tả skill khi khởi động, rồi nạp toàn bộ SKILL.md theo nhu cầu khi yêu cầu của bạn khớp ngữ nghĩa với mô tả của skill."
+      },
+      {
+        "id": "16-review-q2",
+        "text": "If an organization deploys an enterprise skill named `code-review` and you also have a personal skill named `code-review` in `~/.claude/skills` and a project skill named `code-review` in `.claude/skills`, which one takes precedence?",
+        "textVi": "Nếu tổ chức triển khai một enterprise skill tên `code-review`, đồng thời bạn cũng có personal skill tên `code-review` trong `~/.claude/skills` và project skill tên `code-review` trong `.claude/skills`, skill nào được ưu tiên?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q2-a",
+            "text": "The project skill in `.claude/skills`, because repository settings override global settings",
+            "textVi": "Project skill trong `.claude/skills`, vì cấu hình của repository ghi đè cấu hình toàn cục"
+          },
+          {
+            "id": "16-review-q2-b",
+            "text": "The personal skill in `~/.claude/skills`, because user preferences always win",
+            "textVi": "Personal skill trong `~/.claude/skills`, vì tùy chọn cá nhân luôn được ưu tiên"
+          },
+          {
+            "id": "16-review-q2-c",
+            "text": "The enterprise skill, because the priority order is Enterprise -> Personal -> Project",
+            "textVi": "Enterprise skill, vì thứ tự ưu tiên là Enterprise -> Personal -> Project"
+          },
+          {
+            "id": "16-review-q2-d",
+            "text": "All three are merged together into a single combined `SKILL.md` at startup",
+            "textVi": "Cả ba được gộp chung thành một tệp `SKILL.md` duy nhất khi khởi động"
+          }
+        ],
+        "correctOptionId": "16-review-q2-c",
+        "explanationEn": "Lesson 2 defines the skill priority hierarchy for name conflicts as Enterprise -> Personal -> Project (while plugin skills are namespaced as `/plugin-name:skill-name` and load alongside them).",
+        "explanationVi": "Bài 2 xác định thứ tự ưu tiên khi trùng tên skill là Enterprise -> Personal -> Project (trong khi plugin skills có namespace `/plugin-name:skill-name` nên nạp song song)."
+      },
+      {
+        "id": "16-review-q3",
+        "text": "What does setting `allowed-tools: Read, Grep, Glob` in a skill's `SKILL.md` frontmatter do?",
+        "textVi": "Việc thiết lập `allowed-tools: Read, Grep, Glob` trong phần frontmatter của `SKILL.md` có tác dụng gì?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q3-a",
+            "text": "It pre-approves those three tools without permission prompts for the rest of the turn, without blocking Claude from using other tools under normal permissions",
+            "textVi": "Nó phê duyệt trước ba công cụ đó để không hiện hộp thoại xin phép trong phần còn lại của lượt, mà không chặn Claude dùng các công cụ khác theo quyền thông thường"
+          },
+          {
+            "id": "16-review-q3-b",
+            "text": "It strictly restricts Claude to only those three tools and forbids editing or writing files while the skill is active",
+            "textVi": "Nó giới hạn cứng Claude chỉ được dùng ba công cụ đó và cấm chỉnh sửa hay ghi tệp khi skill đang hoạt động"
+          },
+          {
+            "id": "16-review-q3-c",
+            "text": "It permanently grants those tools across all future conversations even after the skill finishes",
+            "textVi": "Nó cấp quyền vĩnh viễn cho các công cụ đó trên mọi cuộc hội thoại sau này ngay cả khi skill đã kết thúc"
+          },
+          {
+            "id": "16-review-q3-d",
+            "text": "It forces Claude to call all three tools in sequence before responding",
+            "textVi": "Nó buộc Claude phải gọi lần lượt cả ba công cụ trước khi phản hồi"
+          }
+        ],
+        "correctOptionId": "16-review-q3-a",
+        "explanationEn": "Lesson 3 notes that `allowed-tools` pre-approves the listed tools for the rest of the turn without limiting Claude to them; to remove tools, you use `disallowed-tools`.",
+        "explanationVi": "Bài 3 nêu rõ `allowed-tools` phê duyệt trước các công cụ được liệt kê trong phần còn lại của lượt mà không giới hạn Claude chỉ ở các công cụ đó; muốn gỡ bỏ công cụ thì dùng `disallowed-tools`."
+      },
+      {
+        "id": "16-review-q4",
+        "text": "When building a large skill with utility scripts and detailed documentation, how should you apply progressive disclosure to keep the context window efficient?",
+        "textVi": "Khi xây dựng một skill lớn có các script tiện ích và tài liệu chi tiết, bạn nên áp dụng progressive disclosure (tiết lộ từng phần) như thế nào để tiết kiệm context window?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q4-a",
+            "text": "Paste all reference guides and script source code directly into `SKILL.md` so Claude has everything upfront",
+            "textVi": "Dán toàn bộ tài liệu tham khảo và mã nguồn script trực tiếp vào `SKILL.md` để Claude có sẵn mọi thứ ngay từ đầu"
+          },
+          {
+            "id": "16-review-q4-b",
+            "text": "Keep `SKILL.md` under 500 lines, link to files in `references/`, `scripts/`, and `assets/`, and instruct Claude to run scripts rather than read their contents",
+            "textVi": "Giữ `SKILL.md` dưới 500 dòng, liên kết tới các tệp trong `references/`, `scripts/`, `assets/`, và hướng dẫn Claude chạy script thay vì đọc nội dung script"
+          },
+          {
+            "id": "16-review-q4-c",
+            "text": "Move the skill's `description` into a separate file inside `references/` so the frontmatter stays empty",
+            "textVi": "Chuyển phần `description` của skill sang một tệp riêng trong `references/` để phần frontmatter luôn trống"
+          },
+          {
+            "id": "16-review-q4-d",
+            "text": "Instruct Claude to read every script file in `scripts/` into context before executing it",
+            "textVi": "Hướng dẫn Claude đọc từng tệp script trong `scripts/` vào ngữ cảnh trước khi thực thi"
+          }
+        ],
+        "correctOptionId": "16-review-q4-b",
+        "explanationEn": "Lesson 3 recommends keeping `SKILL.md` under 500 lines, placing supporting files in `references/`, `scripts/`, and `assets/`, and telling Claude to run scripts so only their output consumes tokens.",
+        "explanationVi": "Bài 3 khuyến nghị giữ `SKILL.md` dưới 500 dòng, đặt tệp bổ trợ trong `references/`, `scripts/`, `assets/`, và yêu cầu Claude chạy script để chỉ phần kết quả đầu ra tiêu tốn token."
+      },
+      {
+        "id": "16-review-q5",
+        "text": "You want a linter to run automatically every time Claude saves a file, while keeping your team's TypeScript strict-mode rule active in every conversation. Which combination of Claude Code features fits best?",
+        "textVi": "Bạn muốn trình kiểm tra mã (linter) tự động chạy mỗi khi Claude lưu tệp, đồng thời giữ quy tắc TypeScript strict-mode của nhóm luôn áp dụng trong mọi cuộc hội thoại. Sự kết hợp tính năng Claude Code nào phù hợp nhất?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q5-a",
+            "text": "Put both the linter trigger and the TypeScript strict-mode rule in a single Skill",
+            "textVi": "Đưa cả trình kích hoạt linter và quy tắc TypeScript strict-mode vào cùng một Skill"
+          },
+          {
+            "id": "16-review-q5-b",
+            "text": "Use a Hook for the event-driven linter on file saves and `CLAUDE.md` for the always-on TypeScript standard",
+            "textVi": "Dùng Hook cho việc chạy linter theo sự kiện lưu tệp và dùng `CLAUDE.md` cho tiêu chuẩn TypeScript luôn áp dụng"
+          },
+          {
+            "id": "16-review-q5-c",
+            "text": "Use an MCP server for the TypeScript rule and a Subagent for every file save",
+            "textVi": "Dùng MCP server cho quy tắc TypeScript và Subagent cho mỗi lần lưu tệp"
+          },
+          {
+            "id": "16-review-q5-d",
+            "text": "Use a slash command for the always-on TypeScript rule and `CLAUDE.md` for event-driven file saves",
+            "textVi": "Dùng slash command cho quy tắc TypeScript luôn áp dụng và `CLAUDE.md` cho sự kiện lưu tệp"
+          }
+        ],
+        "correctOptionId": "16-review-q5-b",
+        "explanationEn": "Lesson 4 distinguishes these features: `CLAUDE.md` is for always-on project standards, Hooks are event-driven (such as firing on file saves), and Skills provide on-demand, request-driven expertise.",
+        "explanationVi": "Bài 4 phân biệt rõ: `CLAUDE.md` dành cho tiêu chuẩn dự án luôn áp dụng, Hook chạy theo sự kiện (như khi lưu tệp), còn Skills cung cấp kiến thức chuyên môn theo yêu cầu."
+      },
+      {
+        "id": "16-review-q6",
+        "text": "How do custom Subagents interact with Skills in Claude Code?",
+        "textVi": "Các Subagent tùy chỉnh tương tác với Skills như thế nào trong Claude Code?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q6-a",
+            "text": "Subagents automatically inherit all skills that were already invoked in the main conversation",
+            "textVi": "Subagent tự động kế thừa mọi skill đã được kích hoạt trong cuộc hội thoại chính"
+          },
+          {
+            "id": "16-review-q6-b",
+            "text": "Built-in agents like Explore and Plan automatically preload all project skills at startup",
+            "textVi": "Các agent tích hợp sẵn như Explore và Plan tự động nạp trước toàn bộ project skills khi khởi động"
+          },
+          {
+            "id": "16-review-q6-c",
+            "text": "Subagents do not see already-invoked skills; custom subagents can preload specific skills in full via their `skills` field and can invoke others if `Skill` is in their `tools` list",
+            "textVi": "Subagent không thấy các skill đã gọi trước đó; subagent tùy chỉnh có thể nạp trước đầy đủ các skill qua trường `skills` và có thể gọi skill khác nếu có `Skill` trong danh sách `tools`"
+          },
+          {
+            "id": "16-review-q6-d",
+            "text": "Subagents cannot use skills at all unless the skills are copied into `.claude/agents`",
+            "textVi": "Subagent hoàn toàn không thể dùng skill trừ khi sao chép skill vào thư mục `.claude/agents`"
+          }
+        ],
+        "correctOptionId": "16-review-q6-c",
+        "explanationEn": "Lesson 5 explains that fresh subagents don't see skills invoked in the main conversation and built-in agents don't preload skills, but custom subagents in `.claude/agents` can preload skills in their `skills` field and invoke unlisted skills via the `Skill` tool.",
+        "explanationVi": "Bài 5 giải thích rằng subagent mới không thấy các skill đã gọi ở hội thoại chính và agent tích hợp sẵn không nạp trước skill, nhưng subagent tùy chỉnh trong `.claude/agents` có thể nạp trước skill qua trường `skills` và gọi thêm skill khác qua công cụ `Skill`."
+      },
+      {
+        "id": "16-review-q7",
+        "text": "A skill passes `claude plugin validate` with no syntax errors and appears in your available skills list, but Claude never activates it when you ask a relevant question. What is the most likely cause and fix?",
+        "textVi": "Một skill vượt qua `claude plugin validate` không có lỗi cú pháp và hiển thị trong danh sách skill khả dụng, nhưng Claude không bao giờ kích hoạt nó khi bạn hỏi câu liên quan. Nguyên nhân và cách khắc phục khả dĩ nhất là gì?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "16-review-q7-a",
+            "text": "The `SKILL.md` description lacks semantic overlap with your phrasing; update the description with trigger phrases users actually say",
+            "textVi": "Phần `description` của `SKILL.md` thiếu độ khớp ngữ nghĩa với cách bạn đặt câu hỏi; hãy cập nhật mô tả với các cụm từ kích hoạt mà người dùng thực tế hay nói"
+          },
+          {
+            "id": "16-review-q7-b",
+            "text": "The file must be renamed from `SKILL.md` to `skill.md` in lowercase",
+            "textVi": "Tệp phải được đổi tên từ `SKILL.md` sang chữ thường `skill.md`"
+          },
+          {
+            "id": "16-review-q7-c",
+            "text": "The skill must be moved directly into the `.claude/skills/` root rather than a named subdirectory",
+            "textVi": "Skill phải được di chuyển thẳng ra thư mục gốc `.claude/skills/` thay vì đặt trong thư mục con có tên riêng"
+          },
+          {
+            "id": "16-review-q7-d",
+            "text": "You need to run `chmod +x SKILL.md` so Claude Code has permission to read the markdown file",
+            "textVi": "Bạn cần chạy `chmod +x SKILL.md` để Claude Code có quyền đọc tệp markdown"
+          }
+        ],
+        "correctOptionId": "16-review-q7-a",
+        "explanationEn": "Lesson 6 states that when a valid, loaded skill fails to trigger, the cause is almost always the `description`; adding natural trigger phrases improves semantic matching.",
+        "explanationVi": "Bài 6 chỉ ra rằng khi một skill hợp lệ và đã được nạp nhưng không kích hoạt, nguyên nhân hầu như luôn nằm ở `description`; thêm các cụm từ kích hoạt tự nhiên sẽ cải thiện khả năng khớp ngữ nghĩa."
+      }
+    ]
+  }
+}

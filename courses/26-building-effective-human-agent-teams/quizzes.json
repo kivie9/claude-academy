@@ -1,0 +1,174 @@
+{
+  "courseSlug": "building-effective-human-agent-teams",
+  "academyCourseUrl": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+  "fetchedAt": "2026-12-07T01:23:58.742Z",
+  "lessons": {
+    "03-03-course-quiz": {
+      "quizId": "6nel6qu04vf2",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/building-effective-human-agent-teams/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 4,
+      "questions": [
+        {
+          "id": "q7r4nf0cmcsi",
+          "text": "Four people on a team each ask their own private AI assistant for a summary of yesterday's meeting. What is the most likely result?",
+          "textVi": "Bốn người trong cùng một nhóm lần lượt hỏi trợ lý AI riêng của mình để tóm tắt cuộc họp hôm qua. Kết quả có khả năng cao nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "13vdjaulqjwu",
+              "text": "Four slightly different summaries, with nobody on the same version",
+              "textVi": "Bốn bản tóm tắt hơi khác nhau và không ai có cùng một phiên bản chung"
+            },
+            {
+              "id": "hikcxzn7zjat",
+              "text": "One shared summary, because the assistants pass along what they learn",
+              "textVi": "Một bản tóm tắt dùng chung, vì các trợ lý tự chia sẻ những gì chúng học được"
+            },
+            {
+              "id": "y2gvx0z42e2a",
+              "text": "Four identical summaries, since the assistants run on the same model",
+              "textVi": "Bốn bản tóm tắt giống hệt nhau vì các trợ lý chạy trên cùng một model"
+            },
+            {
+              "id": "u8tq1mxzd080",
+              "text": "A better summary each time, because each request refines the last one",
+              "textVi": "Mỗi lần sau có bản tóm tắt tốt hơn vì mỗi yêu cầu lại tinh chỉnh yêu cầu trước"
+            }
+          ],
+          "correctOptionId": "13vdjaulqjwu",
+          "explanationEn": "Lesson 1.1 contrasts single-player AI with multiplayer AI: when everyone uses private assistants, context stays siloed and people end up with slightly different versions instead of shared understanding.",
+          "explanationVi": "Bài 1.1 so sánh AI đơn lẻ (single-player) với AI đa người dùng (multiplayer): khi mỗi người dùng trợ lý riêng, ngữ cảnh bị phân mảnh và mọi người nhận được các phiên bản khác nhau thay vì thống nhất chung."
+        },
+        {
+          "id": "b06h64zbra7o",
+          "text": "Which set of capabilities separates a multiplayer agent from a traditional chatbot?",
+          "textVi": "Tập hợp khả năng nào phân biệt một tác tử đa người dùng (multiplayer agent) với một chatbot truyền thống?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ikpdp7h6g1o1",
+              "text": "A larger model, faster replies, and a much longer conversation window",
+              "textVi": "Model lớn hơn, phản hồi nhanh hơn và cửa sổ hội thoại dài hơn nhiều"
+            },
+            {
+              "id": "zajlskap3mjk",
+              "text": "Its own identity and credentials, shared memory, and shared context",
+              "textVi": "Danh tính và thông tin xác thực riêng, bộ nhớ dùng chung và ngữ cảnh dùng chung"
+            },
+            {
+              "id": "ld6fln5c3vk6",
+              "text": "Voice input, file uploads, image generation, and web search",
+              "textVi": "Nhập liệu giọng nói, tải tệp lên, tạo ảnh và tìm kiếm web"
+            },
+            {
+              "id": "9yefqfzynxui",
+              "text": "A custom name, a friendly tone, and saved favorite prompts",
+              "textVi": "Tên tùy chỉnh, giọng điệu thân thiện và các prompt yêu thích được lưu lại"
+            }
+          ],
+          "correctOptionId": "zajlskap3mjk",
+          "explanationEn": "Lesson 2.1 defines a multiplayer agent by three core capabilities: its own identity and credentials, shared memory built across the team, and shared context.",
+          "explanationVi": "Bài 2.1 định nghĩa tác tử đa người dùng qua ba khả năng cốt lõi: danh tính và thông tin xác thực riêng, bộ nhớ dùng chung và ngữ cảnh chia sẻ với cả nhóm."
+        },
+        {
+          "id": "wdojsn8g3n5t",
+          "text": "A team's agent keeps planning work on a feature that was cut on Wednesday. The cut was agreed in a direct message between two people. What is the most likely cause?",
+          "textVi": "Tác tử của nhóm vẫn tiếp tục lập kế hoạch cho một tính năng đã bị cắt bỏ vào thứ Tư. Quyết định cắt bỏ được thống nhất qua tin nhắn riêng giữa hai người. Nguyên nhân có khả năng cao nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "qiw0uh3slugp",
+              "text": "The agent's memory filled up and dropped the older decision",
+              "textVi": "Bộ nhớ của tác tử bị đầy và làm rơi mất quyết định cũ"
+            },
+            {
+              "id": "jcvqwpdv9aug",
+              "text": "The agent does not have its own credentials yet",
+              "textVi": "Tác tử chưa có thông tin xác thực riêng"
+            },
+            {
+              "id": "k1c7abnvr0g6",
+              "text": "The decision was never written where the agent can read it",
+              "textVi": "Quyết định đó chưa từng được ghi lại ở nơi tác tử có thể đọc được"
+            },
+            {
+              "id": "16jhovjsoxgz",
+              "text": "The model is out of date and needs an upgrade",
+              "textVi": "Model đã lỗi thời và cần được nâng cấp"
+            }
+          ],
+          "correctOptionId": "k1c7abnvr0g6",
+          "explanationEn": "Lesson 3.1 emphasizes keeping team decisions open and searchable—an agent cannot act on decisions made in private DMs that were never written where it can read them.",
+          "explanationVi": "Bài 3.1 nhấn mạnh cần giữ các quyết định của nhóm công khai và tìm kiếm được—tác tử không thể biết các quyết định nằm trong tin nhắn riêng nếu không được ghi ở nơi nó có thể đọc."
+        },
+        {
+          "id": "hyl5gr4jcnsd",
+          "text": "A team hands its agent a new kind of task: drafting replies to customers. Following the course's approach to trust, what should the first week look like?",
+          "textVi": "Một nhóm giao cho tác tử loại công việc mới: soạn thảo phản hồi cho khách hàng. Theo cách tiếp cận xây dựng niềm tin của khóa học, tuần đầu tiên nên diễn ra như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "vi4dwui8t6j6",
+              "text": "The agent sends replies on its own, and people step in if customers complain",
+              "textVi": "Tác tử tự gửi phản hồi, con người chỉ can thiệp nếu khách hàng phàn nàn"
+            },
+            {
+              "id": "k9rro82eu2hq",
+              "text": "People write the replies and the agent checks them for tone",
+              "textVi": "Con người viết phản hồi và tác tử kiểm tra giọng văn"
+            },
+            {
+              "id": "b8irt3xu0h96",
+              "text": "The agent drafts replies only after it passes a one-time accuracy test",
+              "textVi": "Tác tử chỉ soạn phản hồi sau khi vượt qua một bài kiểm tra độ chính xác một lần"
+            },
+            {
+              "id": "8efqxsuhc1b5",
+              "text": "A person reviews every draft and notes which ones needed a person's call",
+              "textVi": "Một thành viên rà soát mọi bản nháp và ghi chú những trường hợp cần con người quyết định"
+            }
+          ],
+          "correctOptionId": "8efqxsuhc1b5",
+          "explanationEn": "Module 2 and 3 teach earning trust gradually on new tasks: start with human review of every draft and track where human judgment is still needed before expanding autonomy.",
+          "explanationVi": "Chương 2 và 3 hướng dẫn xây dựng niềm tin từng bước với tác vụ mới: bắt đầu bằng việc con người rà soát mọi bản nháp và ghi nhận các điểm cần phán đoán của con người trước khi mở rộng quyền tự chủ."
+        },
+        {
+          "id": "zlpwmawmdomx",
+          "text": "Which of these works best as the written north star for a team and its agent?",
+          "textVi": "Mục tiêu nào sau đây phù hợp nhất làm kim chỉ nam (north star) bằng văn bản cho một nhóm và tác tử của họ?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ac9d3v10wa2m",
+              "text": "Ship on the 14th, no matter what",
+              "textVi": "Phát hành vào ngày 14 bằng mọi giá"
+            },
+            {
+              "id": "2a90dibkr12y",
+              "text": "Do great work, faster and better than last quarter",
+              "textVi": "Làm việc xuất sắc hơn, nhanh hơn và tốt hơn quý trước"
+            },
+            {
+              "id": "ime42adr4sx5",
+              "text": "80% of new users complete the product onboarding flow",
+              "textVi": "80% người dùng mới hoàn thành quy trình làm quen sản phẩm (onboarding)"
+            },
+            {
+              "id": "qiowcbkelkwb",
+              "text": "Use the agent for as many of the team's tasks as possible",
+              "textVi": "Sử dụng tác tử cho càng nhiều tác vụ của nhóm càng tốt"
+            }
+          ],
+          "correctOptionId": "ime42adr4sx5",
+          "explanationEn": "Lesson 2.2 and 3.2 define a strong north star as an ambitious, measurable outcome (such as 80% of new users completing onboarding) rather than vague slogans or arbitrary deadlines.",
+          "explanationVi": "Bài 2.2 và 3.2 định nghĩa một north star tốt là kết quả tham vọng nhưng đo lường được (như 80% người dùng mới hoàn thành onboarding), thay vì khẩu hiệu mơ hồ hay hạn chót cứng nhắc."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

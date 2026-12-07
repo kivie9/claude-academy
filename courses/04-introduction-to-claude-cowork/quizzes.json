@@ -1,0 +1,329 @@
+{
+  "courseSlug": "introduction-to-claude-cowork",
+  "academyCourseUrl": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+  "fetchedAt": "2026-12-07T01:23:59.157Z",
+  "lessons": {
+    "05-01-quiz-on-claude-cowork": {
+      "quizId": "1yn9vvqun31ya",
+      "source": "academy",
+      "title": "Quiz on Claude Cowork",
+      "titleVi": "Bài kiểm tra về Claude Cowork",
+      "academyUrl": "https://academy.claude.com/courses/introduction-to-claude-cowork/quiz-on-claude-cowork",
+      "passingPercentage": 60,
+      "durationMinutes": 8,
+      "questions": [
+        {
+          "id": "2f3lftg9g4dhs",
+          "text": "Which of these tasks is the best fit for Cowork?",
+          "textVi": "Tác vụ nào sau đây phù hợp nhất với Cowork?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "139id85ajhug4",
+              "text": "Fixing a bug in your team's codebase and running the tests",
+              "textVi": "Sửa lỗi trong Codebase của nhóm và chạy kiểm thử"
+            },
+            {
+              "id": "2rs1t1cg6d4w2",
+              "text": "Reading a folder of last month's meeting notes and saving a one-page summary back into it",
+              "textVi": "Đọc một thư mục chứa ghi chú cuộc họp tháng trước và lưu bản tóm tắt một trang vào lại thư mục đó"
+            },
+            {
+              "id": "2lfn5wcwn270n",
+              "text": "Summarizing a single PDF you've uploaded into the chat",
+              "textVi": "Tóm tắt một tệp PDF duy nhất mà bạn đã tải lên Chat"
+            },
+            {
+              "id": "1mcb4tyhndxo5",
+              "text": "Brainstorming names for a new project with Claude",
+              "textVi": "Động não đặt tên cho một dự án mới cùng Claude"
+            }
+          ],
+          "correctOptionId": "2rs1t1cg6d4w2",
+          "explanationEn": "Lesson 1.1 and 1.3 explain that Cowork is built for multi-step, file-based tasks that produce real deliverables in your folders or connected tools, rather than quick chats or software engineering.",
+          "explanationVi": "Bài 1.1 và 1.3 giải thích rằng Cowork được thiết kế cho các tác vụ nhiều bước dựa trên tệp để tạo sản phẩm đầu ra thực tế trong thư mục hoặc công cụ kết nối, thay vì chat nhanh hay lập trình phần mềm."
+        },
+        {
+          "id": "3hty01flgxv2g",
+          "text": "When you connect a working folder in Cowork, what can Claude do with it?",
+          "textVi": "Khi bạn kết nối một thư mục làm việc trong Cowork, Claude có thể làm gì với nó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1bbz6mp5jlkqq",
+              "text": "See file names only, not their contents",
+              "textVi": "Chỉ xem tên tệp, không đọc được nội dung"
+            },
+            {
+              "id": "1a4ku0uufq3p",
+              "text": "Access every folder on your computer from that point on",
+              "textVi": "Truy cập mọi thư mục trên máy tính của bạn từ thời điểm đó"
+            },
+            {
+              "id": "thlwcrp4s360",
+              "text": "Read and write files in that folder (and it asks before deleting)",
+              "textVi": "Đọc và ghi tệp trong thư mục đó (và luôn hỏi trước khi xóa)"
+            },
+            {
+              "id": "3lfhk2bwx1jc4",
+              "text": "Read the files in it, but not make any changes",
+              "textVi": "Đọc các tệp trong đó nhưng không thể thực hiện thay đổi nào"
+            }
+          ],
+          "correctOptionId": "thlwcrp4s360",
+          "explanationEn": "Lesson 1.2 states that Claude can read and write files inside the connected working folder, and always asks before permanently deleting any file.",
+          "explanationVi": "Bài 1.2 nêu rõ Claude có thể đọc và ghi tệp trong thư mục làm việc đã kết nối, đồng thời luôn hỏi ý kiến trước khi xóa vĩnh viễn bất kỳ tệp nào."
+        },
+        {
+          "id": "18t3avnvgcd4z",
+          "text": "A good Cowork prompt typically names which three things?",
+          "textVi": "Một prompt Cowork tốt thường nêu rõ ba yếu tố nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3gnstukxsw7tz",
+              "text": "The model, the temperature, and the token limit",
+              "textVi": "Model, tham số temperature và giới hạn Token"
+            },
+            {
+              "id": "1jtes0n4rav49",
+              "text": "Your name, your team, and your deadline",
+              "textVi": "Tên của bạn, nhóm của bạn và hạn chót"
+            },
+            {
+              "id": "86bat8pcraj4",
+              "text": "A greeting, the question, and a thank-you",
+              "textVi": "Lời chào, câu hỏi và lời cảm ơn"
+            },
+            {
+              "id": "3jr5rhkfgwxdw",
+              "text": "The deliverable you want, the inputs to use, and any nuance like audience or format",
+              "textVi": "Sản phẩm đầu ra mong muốn, dữ liệu đầu vào cần dùng và các sắc thái như đối tượng hoặc định dạng"
+            }
+          ],
+          "correctOptionId": "3jr5rhkfgwxdw",
+          "explanationEn": "Lesson 1.1 and 1.4 show that an effective Cowork prompt specifies the deliverable you want, the inputs/sources to use, and nuances such as audience or format.",
+          "explanationVi": "Bài 1.1 và 1.4 cho thấy một prompt Cowork hiệu quả cần nêu rõ sản phẩm đầu ra mong muốn, nguồn đầu vào cần sử dụng và các sắc thái như đối tượng hay định dạng."
+        },
+        {
+          "id": "305h333c3yih6",
+          "text": "Claude is partway through a task when you realize it's working from the wrong template. What's the best next step?",
+          "textVi": "Claude đang thực hiện dở một tác vụ thì bạn nhận ra nó đang dùng nhầm mẫu (template). Bước tiếp theo tốt nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1ikw9gkxl5pdy",
+              "text": "Wait for it to finish, then start over in a new conversation",
+              "textVi": "Chờ nó làm xong rồi bắt đầu lại ở cuộc trò chuyện mới"
+            },
+            {
+              "id": "2z6vbbo756uja",
+              "text": "You can't change direction once a task has started",
+              "textVi": "Bạn không thể đổi hướng một khi tác vụ đã bắt đầu"
+            },
+            {
+              "id": "1qpea5996gs5d",
+              "text": "Close the app to stop the task",
+              "textVi": "Đóng ứng dụng để dừng tác vụ"
+            },
+            {
+              "id": "1xvynmlpdwgcv",
+              "text": "Tell Claude now and direct it to the right template",
+              "textVi": "Báo cho Claude ngay lúc đó và hướng dẫn nó chuyển sang đúng mẫu"
+            }
+          ],
+          "correctOptionId": "1xvynmlpdwgcv",
+          "explanationEn": "Lesson 1.1 and 1.4 emphasize that you can steer Cowork mid-task at any point—tell Claude immediately and point it to the right template.",
+          "explanationVi": "Bài 1.1 và 1.4 nhấn mạnh bạn có thể điều hướng Cowork giữa chừng bất cứ lúc nào—hãy báo ngay cho Claude và chỉ định đúng mẫu cần dùng."
+        },
+        {
+          "id": "wcuvlm0ciudi",
+          "text": "In the default permission mode, which of these actions will Claude pause and ask you to confirm before taking?",
+          "textVi": "Ở chế độ quyền mặc định, Claude sẽ tạm dừng và hỏi xác nhận trước khi thực hiện hành động nào sau đây?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "254xh8o1xd1pd",
+              "text": "Showing you its plan for a task",
+              "textVi": "Hiển thị kế hoạch cho một tác vụ"
+            },
+            {
+              "id": "25jlg9cjwbbqr",
+              "text": "Searching a SharePoint site via the M365 connector",
+              "textVi": "Tìm kiếm trên trang SharePoint qua connector M365"
+            },
+            {
+              "id": "1osay8wz9lm7y",
+              "text": "Reading a file in your connected folder",
+              "textVi": "Đọc một tệp trong thư mục đã kết nối"
+            },
+            {
+              "id": "1paurfbbau6bx",
+              "text": "Sending a Slack message it drafted",
+              "textVi": "Gửi một tin nhắn Slack mà nó đã soạn thảo"
+            }
+          ],
+          "correctOptionId": "1paurfbbau6bx",
+          "explanationEn": "Lesson 1.1 and 4.1 note that in default permission mode, Claude asks before taking consequential external actions like sending messages, deleting files, or sharing.",
+          "explanationVi": "Bài 1.1 và 4.1 nêu rõ ở chế độ quyền mặc định, Claude luôn hỏi xác nhận trước các hành động quan trọng ra bên ngoài như gửi tin nhắn, xóa tệp hoặc chia sẻ."
+        },
+        {
+          "id": "11qvznb53y5fr",
+          "text": "What's the main difference between global instructions and project instructions in Cowork?",
+          "textVi": "Sự khác biệt chính giữa hướng dẫn toàn cục (global instructions) và hướng dẫn dự án (project instructions) trong Cowork là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3fb6z7irhch8w",
+              "text": "Global instructions apply to every Cowork session; project instructions apply only inside that project",
+              "textVi": "Global instructions áp dụng cho mọi phiên Cowork; project instructions chỉ áp dụng bên trong dự án đó"
+            },
+            {
+              "id": "1qsugyrs0dps",
+              "text": "There's no difference — they're two names for the same setting",
+              "textVi": "Không có sự khác biệt — đó chỉ là hai tên gọi cho cùng một thiết lập"
+            },
+            {
+              "id": "2crkkkdccengj",
+              "text": "Global instructions are permanent; project instructions reset every session",
+              "textVi": "Global instructions là vĩnh viễn; project instructions đặt lại sau mỗi phiên"
+            },
+            {
+              "id": "2q1blpvhpx39q",
+              "text": "Global instructions are set by your admin; project instructions are set by you",
+              "textVi": "Global instructions do quản trị viên thiết lập; project instructions do bạn thiết lập"
+            }
+          ],
+          "correctOptionId": "3fb6z7irhch8w",
+          "explanationEn": "Lesson 2.2 explains that global instructions apply across every Cowork session and chat, whereas project instructions are scoped specifically to that project.",
+          "explanationVi": "Bài 2.2 giải thích rằng global instructions áp dụng cho mọi phiên Cowork và cuộc trò chuyện, trong khi project instructions chỉ áp dụng riêng cho dự án đó."
+        },
+        {
+          "id": "tg50rkivlrlb",
+          "text": "You've set up a scheduled task that only uses your connectors, not files on your computer. What needs to be true for it to run at its set time?",
+          "textVi": "Bạn đã thiết lập một tác vụ định kỳ (scheduled task) chỉ dùng các connector mà không dùng tệp trên máy tính. Điều kiện nào cần thỏa mãn để tác vụ chạy đúng giờ đã đặt?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1aybd458o6d9k",
+              "text": "You're on an Enterprise plan",
+              "textVi": "Bạn đang sử dụng gói Enterprise"
+            },
+            {
+              "id": "27aeermsoentf",
+              "text": "The Claude desktop app is open and your computer is awake",
+              "textVi": "Ứng dụng Claude Desktop đang mở và máy tính của bạn đang thức"
+            },
+            {
+              "id": "207c9x6o8f4ux",
+              "text": "Nothing more — the task runs remotely at its set time",
+              "textVi": "Không cần thêm điều kiện nào — tác vụ chạy từ xa đúng vào thời điểm đã đặt"
+            },
+            {
+              "id": "w9gv80s22zmj",
+              "text": "You're in the conversation watching it",
+              "textVi": "Bạn đang mở cuộc trò chuyện và theo dõi trực tiếp"
+            }
+          ],
+          "correctOptionId": "207c9x6o8f4ux",
+          "explanationEn": "Lesson 1.3 states that scheduled tasks using only connectors run remotely at their set time—your computer and desktop app don't need to be on.",
+          "explanationVi": "Bài 1.3 nêu rõ các tác vụ định kỳ chỉ sử dụng connector sẽ chạy từ xa vào đúng giờ đã đặt—máy tính và ứng dụng desktop không cần phải bật."
+        },
+        {
+          "id": "1uvnippnuzkfb",
+          "text": "Which statement best describes the relationship between skills and plugins?",
+          "textVi": "Phát biểu nào mô tả đúng nhất mối quan hệ giữa Skills và plugins?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1l6kjf71c4m53",
+              "text": "Plugins are built by Anthropic; skills are built by users",
+              "textVi": "Plugins do Anthropic tạo; Skills do người dùng tạo"
+            },
+            {
+              "id": "t6xh60b4lyog",
+              "text": "A plugin bundles skills together so they can be installed in one package",
+              "textVi": "Một plugin đóng gói các Skills lại với nhau để có thể cài đặt trong một gói duy nhất"
+            },
+            {
+              "id": "23fpgyysoqmux",
+              "text": "Skills work in Cowork; plugins only work in Claude Code",
+              "textVi": "Skills hoạt động trong Cowork; plugins chỉ hoạt động trong Claude Code"
+            },
+            {
+              "id": "2cdfvlylrqaq6",
+              "text": "They're two names for the same thing",
+              "textVi": "Chúng chỉ là hai tên gọi cho cùng một thứ"
+            }
+          ],
+          "correctOptionId": "t6xh60b4lyog",
+          "explanationEn": "Lessons 2.4 and 4.2 explain that a plugin bundles related skills (and connectors/commands) together into a single installable package.",
+          "explanationVi": "Bài 2.4 và 4.2 giải thích rằng một plugin đóng gói các Skills liên quan lại với nhau thành một gói duy nhất để dễ cài đặt."
+        },
+        {
+          "id": "izmou4i2b5gf",
+          "text": "What does Claude in Chrome add to Cowork?",
+          "textVi": "Claude in Chrome bổ sung khả năng gì cho Cowork?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "eh2c6r10uglf",
+              "text": "It lets Claude read and act on web pages in your browser",
+              "textVi": "Nó cho phép Claude đọc và thao tác trên các trang web trong trình duyệt của bạn"
+            },
+            {
+              "id": "1dhc855iymmrt",
+              "text": "It replaces the need for connectors entirely",
+              "textVi": "Nó thay thế hoàn toàn nhu cầu sử dụng connector"
+            },
+            {
+              "id": "29wbfovgfetiq",
+              "text": "It lets Claude write and run code in the browser",
+              "textVi": "Nó cho phép Claude viết và chạy mã ngay trong trình duyệt"
+            },
+            {
+              "id": "13c0zg8elui4v",
+              "text": "It's required before you can run any Cowork task",
+              "textVi": "Nó là điều kiện bắt buộc trước khi bạn có thể chạy bất kỳ tác vụ Cowork nào"
+            }
+          ],
+          "correctOptionId": "eh2c6r10uglf",
+          "explanationEn": "Lessons 1.1 and 3.1 explain that Claude in Chrome lets Claude read and act directly on web pages in your browser—ideal for dashboards or portals without a connector.",
+          "explanationVi": "Bài 1.1 và 3.1 giải thích rằng Claude in Chrome cho phép Claude đọc và thao tác trực tiếp trên các trang web trong trình duyệt—rất hữu ích cho dashboard hoặc cổng thông tin chưa có connector."
+        },
+        {
+          "id": "26bvu04upbudu",
+          "text": "What's the recommended habit before you send, publish, or act on something Claude produced in Cowork?",
+          "textVi": "Thói quen được khuyến nghị trước khi bạn gửi, xuất bản hoặc hành động dựa trên kết quả Claude tạo ra trong Cowork là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "e5fr5lhldglj",
+              "text": "Run it through a second Cowork session to double-check",
+              "textVi": "Chạy qua một phiên Cowork thứ hai để kiểm tra chéo"
+            },
+            {
+              "id": "jx2owj0pf42w",
+              "text": "Ask Claude whether it's correct",
+              "textVi": "Hỏi lại Claude xem kết quả đã chính xác chưa"
+            },
+            {
+              "id": "ljap4ixozu0i",
+              "text": "Review it yourself — Claude accelerates the work, but you own the judgment",
+              "textVi": "Tự mình kiểm tra lại — Claude giúp tăng tốc công việc, nhưng bạn mới là người chịu trách nhiệm đánh giá"
+            },
+            {
+              "id": "3dc1cuc4g2gti",
+              "text": "Nothing extra — Cowork outputs are ready to ship as-is",
+              "textVi": "Không cần làm gì thêm — đầu ra của Cowork luôn sẵn sàng sử dụng ngay"
+            }
+          ],
+          "correctOptionId": "ljap4ixozu0i",
+          "explanationEn": "Lesson 4.2 reinforces that you should always review Claude's output yourself before putting your name on it—Claude accelerates the work, but you own the final judgment.",
+          "explanationVi": "Bài 4.2 nhấn mạnh bạn luôn cần tự kiểm tra lại đầu ra của Claude trước khi gửi đi—Claude giúp tăng tốc công việc, nhưng bạn là người nắm quyền đánh giá cuối cùng."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

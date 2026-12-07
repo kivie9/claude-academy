@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Khóa học trang bị rào chắn thực thi bằng hooks tất định, chế độ cấp quyền, kiểm chứng tác vụ không giám sát và quản trị kết nối doanh nghiệp.",
+  "highlights": [
+    "Deterministic Hooks",
+    "Permission Modes",
+    "Release Gates",
+    "EMA Connectors",
+    "Multiplayer Agents"
+  ],
+  "groups": [
+    {
+      "titleVi": "Hook Tất định & Cổng Kiểm soát",
+      "titleEn": "Deterministic Hooks & Gates",
+      "items": [
+        {
+          "term": "Hook Events (PreToolUse, PostToolUse, Stop)",
+          "termVi": "Các sự kiện hook vòng lặp",
+          "summaryVi": "Mã tất định chạy tại các điểm cố định (PreToolUse, PostToolUse, Stop, PreCompact, SessionStart) để bảo đảm quy tắc thay vì chỉ nhắc trong CLAUDE.md.",
+          "lessonSlug": "01-02-lesson-2"
+        },
+        {
+          "term": "Hook Exit Codes (0 vs. 2)",
+          "termVi": "Mã thoát hook (0 và 2)",
+          "summaryVi": "Với hook không trả về JSON: mã 0 là thành công, mã 2 là lỗi chặn thực thi (blocking error), các mã khác mang ý nghĩa cảnh báo.",
+          "lessonSlug": "01-02-lesson-2"
+        },
+        {
+          "term": "Redact Instead of Block",
+          "termVi": "Che dữ liệu thay vì chặn",
+          "summaryVi": "Mẫu rào chắn thực tế cho phép làm sạch hoặc che thông tin nhạy cảm trước khi đi tiếp thay vì làm gián đoạn hoàn toàn luồng công việc.",
+          "lessonSlug": "01-02-lesson-2"
+        },
+        {
+          "term": "Release Gate & Managed Settings",
+          "termVi": "Cổng phát hành & thiết lập quản trị",
+          "summaryVi": "Phân quyền theo môi trường (dev: allow, staging: ask, production: yêu cầu vé thay đổi đã duyệt) kết hợp managed settings cho doanh nghiệp.",
+          "lessonSlug": "01-03-lesson-3"
+        }
+      ]
+    },
+    {
+      "titleVi": "Chế độ Quyền & Xác minh Tự động",
+      "titleEn": "Permission Modes & Verification",
+      "items": [
+        {
+          "term": "Six Permission Modes",
+          "termVi": "Sáu chế độ cấp quyền",
+          "summaryVi": "Gồm Manual, Accept edits, Plan (chuyển bằng shift-tab) cùng Auto, Don't ask và Bypass permissions tùy mức độ tin cậy của tác vụ.",
+          "lessonSlug": "01-04-lesson-4"
+        },
+        {
+          "term": "Don't Ask Mode",
+          "termVi": "Chế độ Don't ask",
+          "summaryVi": "Dành cho các phiên chạy tự động không người giám sát, quyết định trước hành vi được phép mà không dừng lại chờ xác nhận từng bước.",
+          "lessonSlug": "01-04-lesson-4"
+        },
+        {
+          "term": "Unattended Run Verification",
+          "termVi": "Xác minh phiên không giám sát",
+          "summaryVi": "Kiểm tra tương xứng mức tự chủ: xem từ git diff thay vì bản tóm tắt, biến bộ test thành cổng chặn (stop hook) và lấy đánh giá độc lập.",
+          "lessonSlug": "01-05-lesson-5"
+        }
+      ]
+    },
+    {
+      "titleVi": "Connector & Multiplayer Agent",
+      "titleEn": "Connectors & Multiplayer Agents",
+      "items": [
+        {
+          "term": "Enterprise-Managed Authorization (EMA)",
+          "termVi": "Ủy quyền quản trị tập trung",
+          "summaryVi": "Cơ chế cấp quyền sử dụng connector tập trung ở cấp doanh nghiệp qua ba cổng kiểm soát.",
+          "lessonSlug": "01-07-lesson-7"
+        },
+        {
+          "term": "Read vs. Write Access",
+          "termVi": "Phân quyền đọc và ghi",
+          "summaryVi": "Quyết định nhóm người dùng nào được gắn connector nào và ở độ sâu quyền đọc hay quyền ghi.",
+          "lessonSlug": "01-07-lesson-7"
+        },
+        {
+          "term": "Multiplayer Agent & Claude Tag",
+          "termVi": "Agent đa người dùng & Claude Tag",
+          "summaryVi": "Agent cộng tác nhóm (như Claude Tag trên Slack) sở hữu danh tính riêng, bộ nhớ riêng và ngữ cảnh chia sẻ giữa con người với các agent.",
+          "lessonSlug": "01-09-lesson-9"
+        }
+      ]
+    }
+  ]
+}

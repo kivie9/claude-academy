@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học nâng cao giúp đối tác minh họa vị trí của Claude trong quy trình khách hàng, giải thích cấu trúc chi phí, xử lý câu hỏi về dữ liệu/rủi ro/độ chính xác, mở rộng tài khoản và phối hợp bán hàng cùng Anthropic.",
+  "highlights": [
+    "Workflow & Connectors",
+    "Seats & Usage Cost",
+    "Data & Risk",
+    "Account Expansion",
+    "Sell with Anthropic"
+  ],
+  "groups": [
+    {
+      "titleVi": "Kiến trúc Quy trình & Chi phí",
+      "titleEn": "Workflow Fit & Pricing",
+      "items": [
+        {
+          "term": "Workflow & Data Whiteboarding",
+          "termVi": "Vẽ luồng quy trình và dữ liệu",
+          "summaryVi": "Minh họa vị trí Claude nằm trong quy trình doanh nghiệp, nguồn lấy dữ liệu và phạm vi dữ liệu Claude thấy khi kết nối công cụ.",
+          "lessonSlug": "01-01-show-where-claude-sits-and-what-it-connects-to"
+        },
+        {
+          "term": "Seats + Usage Pricing",
+          "termVi": "Cấu trúc giá theo Ghế & Mức dùng",
+          "summaryVi": "Giải thích 2 thành phần chi phí của Claude Enterprise và 3 yếu tố ảnh hưởng chi phí: độ khó tác vụ, lượng đọc/viết và tần suất/số bước.",
+          "lessonSlug": "01-03-grow-the-deal-and-explain-the-cost"
+        }
+      ]
+    },
+    {
+      "titleVi": "Dữ liệu, Rủi ro & Độ chính xác",
+      "titleEn": "Data, Risk & Accuracy",
+      "items": [
+        {
+          "term": "Data Handling & Usage Policy",
+          "termVi": "Xử lý dữ liệu & Chính sách sử dụng",
+          "summaryVi": "Giải đáp nơi dữ liệu được xử lý/lưu trữ, phối hợp đội tài khoản cung cấp văn bản cho pháp chế và nhấn mạnh con người vẫn kiểm duyệt đầu ra.",
+          "lessonSlug": "01-05-answer-questions-about-data-and-risk"
+        },
+        {
+          "term": "Accuracy & Competitive Positioning",
+          "termVi": "Độ chính xác & So sánh công cụ AI",
+          "summaryVi": "Thẳng thắn về trường hợp Claude có thể sai, cách tăng độ chính xác và đề xuất kiểm thử trực tiếp trên công việc thực tế của khách hàng.",
+          "lessonSlug": "01-07-answer-questions-about-accuracy-and-other-ai-tools"
+        }
+      ]
+    },
+    {
+      "titleVi": "Mở rộng & Đồng hành cùng Anthropic",
+      "titleEn": "Expansion & Co-Selling",
+      "items": [
+        {
+          "term": "Pillar 1 to Pillar 2 Expansion",
+          "termVi": "Mở rộng từ Trụ cột 1 sang Trụ cột 2",
+          "summaryVi": "Phát triển tài khoản từ hỗ trợ cá nhân (Pillar 1) sang tối ưu quy trình đội nhóm (Pillar 2) và đưa bảo mật, pháp lý, IT vào ngay từ đầu.",
+          "lessonSlug": "01-09-expand-within-the-customer"
+        },
+        {
+          "term": "Deal Referral vs. Services Registration",
+          "termVi": "Đăng ký cơ hội & Dịch vụ",
+          "summaryVi": "Thực hiện 5 bước kiểm tra trước khi mời Anthropic tham gia thương vụ, chọn đúng hình thức Deal Referral hoặc Services Registration.",
+          "lessonSlug": "01-11-sell-with-anthropic"
+        },
+        {
+          "term": "Partner Funding & Pricing Ownership",
+          "termVi": "Quỹ đối tác & Phân quyền báo giá",
+          "summaryVi": "Hiểu cơ chế partner funding và ranh giới nội dung đối tác được trao đổi so với phần định giá thuộc quyền của Anthropic.",
+          "lessonSlug": "01-11-sell-with-anthropic"
+        },
+        {
+          "term": "Consultative Co-Selling",
+          "termVi": "Bán hàng tư vấn phối hợp",
+          "summaryVi": "Tổng hợp kỹ năng định vị kỹ thuật, xử lý phản đối về rủi ro/độ chính xác và phối hợp nhịp nhàng với đội ngũ Anthropic.",
+          "lessonSlug": "01-13-bringing-it-all-together"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "courseSlug": "claude-code-in-action",
+  "academyCourseUrl": "https://academy.claude.com/courses/claude-code-in-action",
+  "fetchedAt": "2026-12-07T01:23:58.915Z",
+  "lessons": {
+    "05-01-course-quiz": {
+      "quizId": "3g4a6w7zelkuo",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/claude-code-in-action/course-quiz",
+      "passingPercentage": 75,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "1aaphns3d89ne",
+          "text": "You can describe exactly what \"done\" looks like for a task (all tests in a package pass, the type checker reports zero errors) better than you can list the steps to get there. Which approach fits best?",
+          "textVi": "Bạn có thể mô tả chính xác trạng thái \"hoàn thành\" của một tác vụ (toàn bộ test trong package đều pass, trình kiểm tra kiểu báo zero error) tốt hơn là liệt kê từng bước thực hiện. Cách tiếp cận nào phù hợp nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "amwb689dpeeg",
+              "text": "Use /goal to set a completion condition so Claude keeps working until a fast evaluator confirms it",
+              "textVi": "Dùng /goal để đặt điều kiện hoàn thành giúp Claude tiếp tục làm việc cho đến khi trình đánh giá xác nhận đạt yêu cầu"
+            },
+            {
+              "id": "3ud9rahil478e",
+              "text": "Use /compact with instructions so the summary keeps what matters",
+              "textVi": "Dùng /compact kèm hướng dẫn để bản tóm tắt giữ lại những điểm quan trọng"
+            },
+            {
+              "id": "2grk1qmbkc2ie",
+              "text": "Run the task in plan mode and read the plan",
+              "textVi": "Chạy tác vụ trong Plan Mode và đọc kế hoạch"
+            },
+            {
+              "id": "uo2ufcf44l31",
+              "text": "Use loop to re-run the prompt on a fixed interval",
+              "textVi": "Dùng loop để chạy lại prompt theo chu kỳ cố định"
+            }
+          ],
+          "correctOptionId": "amwb689dpeeg",
+          "explanationEn": "Lesson 1.1 introduces `/goal` for setting a verifiable completion condition so Claude keeps iterating until an evaluator confirms the condition is met.",
+          "explanationVi": "Bài 1.1 giới thiệu `/goal` để thiết lập điều kiện hoàn thành có thể kiểm chứng, giúp Claude tiếp tục lặp cho đến khi trình đánh giá xác nhận đạt điều kiện."
+        },
+        {
+          "id": "3icr2hmdr9uz5",
+          "text": "Your team has a hard rule: never push to main. Where should it live so Claude cannot skip it?",
+          "textVi": "Nhóm của bạn có một nguyên tắc cứng: không bao giờ push lên nhánh main. Nguyên tắc này nên đặt ở đâu để Claude không thể bỏ qua?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "21czeqema1mex",
+              "text": "In the local CLAUDE.md so it is scoped to you",
+              "textVi": "Trong tệp CLAUDE.md cục bộ để giới hạn phạm vi cho riêng bạn"
+            },
+            {
+              "id": "3tqmlo83lle1e",
+              "text": "In a skill's reference.md file",
+              "textVi": "Trong tệp reference.md của một Skill"
+            },
+            {
+              "id": "myym0yfw97f8",
+              "text": "In a pre-tool use hook that stops the push",
+              "textVi": "Trong một pre-tool use Hook để chặn lệnh push"
+            },
+            {
+              "id": "3f77xrd7ebsq2",
+              "text": "In the project CLAUDE.md as an \"IMPORTANT\" rule",
+              "textVi": "Trong tệp CLAUDE.md của dự án dưới dạng quy tắc \"IMPORTANT\""
+            }
+          ],
+          "correctOptionId": "myym0yfw97f8",
+          "explanationEn": "Lesson 2.1 explains that hard rules like 'never push to main' belong in a pre-tool use hook that deterministically blocks the action, rather than CLAUDE.md.",
+          "explanationVi": "Bài 2.1 giải thích rằng các nguyên tắc cứng như 'không bao giờ push lên main' phải đặt trong pre-tool use Hook để chặn hành động một cách tất định, thay vì chỉ viết trong CLAUDE.md."
+        },
+        {
+          "id": "y5gfq6ez6mmz",
+          "text": "You have typed the same multi-step procedure to Claude more than once, and it includes long reference material and a helper script. How should you package it?",
+          "textVi": "Bạn đã gõ lặp lại cùng một quy trình nhiều bước cho Claude nhiều lần, kèm theo tài liệu tham khảo dài và một script hỗ trợ. Bạn nên đóng gói nó như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "b7rym2h4gn0d",
+              "text": "Paste the whole procedure into CLAUDE.md so it always loads",
+              "textVi": "Dán toàn bộ quy trình vào CLAUDE.md để luôn được nạp"
+            },
+            {
+              "id": "ht7c8j44619a",
+              "text": "Put every step and the full reference inline in SKILL.md so nothing is missed",
+              "textVi": "Đưa mọi bước và toàn bộ tài liệu tham khảo trực tiếp vào SKILL.md để không bỏ sót"
+            },
+            {
+              "id": "222eif6xsh1x0",
+              "text": "Add it as an org-level managed policy",
+              "textVi": "Thêm nó dưới dạng chính sách quản lý cấp tổ chức"
+            },
+            {
+              "id": "qs874shx281s",
+              "text": "Make a skill, keep SKILL.md lean, and push depth into reference.md and scripts Claude runs when needed",
+              "textVi": "Tạo một Skill, giữ SKILL.md gọn nhẹ và đẩy phần chi tiết vào reference.md cùng các script để Claude chạy khi cần"
+            }
+          ],
+          "correctOptionId": "qs874shx281s",
+          "explanationEn": "Lesson 2.2 recommends packaging repeatable procedures as a skill, keeping `SKILL.md` concise while offloading detailed docs to `reference.md` and helper scripts.",
+          "explanationVi": "Bài 2.2 khuyến nghị đóng gói quy trình lặp lại thành Skill, giữ `SKILL.md` gọn nhẹ và đưa tài liệu chi tiết vào `reference.md` cùng các script hỗ trợ."
+        },
+        {
+          "id": "37effjueivlne",
+          "text": "You ask Claude in auto mode to refactor authentication and it writes broken authentication. What actually happens, and what should you add?",
+          "textVi": "Bạn yêu cầu Claude ở Auto mode thực hiện Refactor phần xác thực và nó viết ra mã xác thực bị lỗi. Điều gì thực sự xảy ra và bạn nên bổ sung gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2svwjd23xkgpp",
+              "text": "Plan mode would have caught it; switch to that mode",
+              "textVi": "Plan Mode lẽ ra đã phát hiện được; hãy chuyển sang chế độ đó"
+            },
+            {
+              "id": "3kordtpzce863",
+              "text": "The classifier waves it through because broken is not dangerous; pair auto mode with a stop hook that runs your tests",
+              "textVi": "Bộ phân loại cho qua vì mã lỗi không phải hành động nguy hiểm; hãy kết hợp Auto mode với một stop Hook chạy bộ test của bạn"
+            },
+            {
+              "id": "3tj7ujyne94xb",
+              "text": "The classifier blocks it because broken code is dangerous; nothing more needed",
+              "textVi": "Bộ phân loại chặn lại vì mã lỗi là nguy hiểm; không cần làm gì thêm"
+            },
+            {
+              "id": "3tmox6wsxrosr",
+              "text": "Bypass permissions would have caught it; switch to that mode",
+              "textVi": "Chế độ bỏ qua quyền (bypass permissions) sẽ phát hiện được; hãy chuyển sang chế độ đó"
+            }
+          ],
+          "correctOptionId": "3kordtpzce863",
+          "explanationEn": "Lessons 2.3 and 4.1 explain that Auto mode's classifier guards against dangerous actions rather than broken logic, so you should pair it with a stop hook that runs tests.",
+          "explanationVi": "Bài 2.3 và 4.1 giải thích rằng bộ phân loại của Auto mode chỉ chặn hành động nguy hiểm chứ không kiểm tra lỗi logic, nên cần kết hợp với stop Hook chạy test."
+        },
+        {
+          "id": "1ffjpcgg5l5bu",
+          "text": "You want a dependency audit to run every morning at 9am with no machine of yours staying on and no workflow file to maintain. Which tool fits?",
+          "textVi": "Bạn muốn chạy kiểm tra dependency mỗi sáng lúc 9 giờ mà không cần máy của bạn bật và không phải bảo trì tệp workflow. Công cụ nào phù hợp?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2afcnyknq1nf",
+              "text": "The Agent SDK embedded in your own application",
+              "textVi": "Agent SDK được nhúng trong ứng dụng riêng của bạn"
+            },
+            {
+              "id": "nkfnj713sqgu",
+              "text": "A headless -p run you trigger manually",
+              "textVi": "Chạy chế độ headless -p do bạn kích hoạt thủ công"
+            },
+            {
+              "id": "2e8sax6id0u2e",
+              "text": "A bypass-permissions session left running overnight",
+              "textVi": "Một phiên bypass-permissions để chạy qua đêm"
+            },
+            {
+              "id": "5a5ypx5z7msg",
+              "text": "A scheduled task that runs on Anthropic infrastructure on a cron trigger",
+              "textVi": "Một tác vụ định kỳ (scheduled task) chạy trên hạ tầng của Anthropic theo lịch cron"
+            }
+          ],
+          "correctOptionId": "5a5ypx5z7msg",
+          "explanationEn": "Lesson 3.1 highlights cloud scheduled tasks on Anthropic's managed infrastructure for recurring cron jobs without needing your own machine or CI workflow files.",
+          "explanationVi": "Bài 3.1 giới thiệu tác vụ định kỳ trên đám mây chạy trên hạ tầng quản lý của Anthropic cho các tác vụ cron định kỳ mà không cần máy cá nhân hay tệp workflow."
+        },
+        {
+          "id": "2h57z1scnerga",
+          "text": "Your team wants Claude to review every pull request with inline comments and nothing to build or host, and you do not need it to approve or block the PR. Which option fits?",
+          "textVi": "Nhóm của bạn muốn Claude đánh giá mọi Pull Request bằng bình luận trực tiếp trên dòng mã mà không cần tự xây dựng hay host, và không cần quyền phê duyệt hoặc chặn PR. Lựa chọn nào phù hợp?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2p8zhnzh10vfj",
+              "text": "A headless -p run triggered by a webhook you maintain",
+              "textVi": "Chạy headless -p được kích hoạt bởi webhook do bạn tự bảo trì"
+            },
+            {
+              "id": "1cda84c3iryzr",
+              "text": "Managed code review through the Claude GitHub app",
+              "textVi": "Đánh giá mã nguồn được quản lý (Managed code review) thông qua ứng dụng Claude GitHub"
+            },
+            {
+              "id": "p0cxc8op8mh6",
+              "text": "The /code-review --fix command run locally on each PR",
+              "textVi": "Lệnh /code-review --fix chạy cục bộ trên từng PR"
+            },
+            {
+              "id": "li0ectjsemxj",
+              "text": "The Claude Code GitHub action with a custom workflow",
+              "textVi": "Claude Code GitHub Action với một workflow tùy chỉnh"
+            }
+          ],
+          "correctOptionId": "1cda84c3iryzr",
+          "explanationEn": "Lesson 3.2 describes Managed Code Review via the Claude GitHub app as an Anthropic-hosted service that posts inline comments on PRs with nothing to build or host.",
+          "explanationVi": "Bài 3.2 mô tả Managed Code Review qua ứng dụng Claude GitHub là dịch vụ do Anthropic vận hành giúp bình luận trực tiếp trên PR mà không cần tự xây dựng hay lưu trữ."
+        },
+        {
+          "id": "1zmoq023ux1fu",
+          "text": "A job ran unattended in CI and reports success. What is the most reliable first move before you ship it?",
+          "textVi": "Một tác vụ chạy tự động trong CI và báo thành công. Bước đầu tiên đáng tin cậy nhất trước khi bạn phát hành (ship) là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1sjrlqzxdo6b2",
+              "text": "Read Claude's summary of the run and trust the passing claim",
+              "textVi": "Đọc bản tóm tắt của Claude và tin vào thông báo đã pass"
+            },
+            {
+              "id": "a79pfw29u57w",
+              "text": "Switch the run to bypass permissions and run it again",
+              "textVi": "Chuyển sang chế độ bypass permissions và chạy lại"
+            },
+            {
+              "id": "3pj2ybwzg8vyr",
+              "text": "Start from the diff itself and git diff, and confirm tests actually passed rather than were claimed",
+              "textVi": "Bắt đầu từ chính phần diff và git diff, đồng thời xác nhận các bài test thực sự đã pass chứ không chỉ dựa vào lời khẳng định"
+            },
+            {
+              "id": "3igepavldfc69",
+              "text": "Re-run the same prompt and compare summaries",
+              "textVi": "Chạy lại cùng prompt đó và so sánh các bản tóm tắt"
+            }
+          ],
+          "correctOptionId": "3pj2ybwzg8vyr",
+          "explanationEn": "Lesson 4.1 warns not to rely solely on Claude's summary—always inspect `git diff` directly and verify that tests actually passed.",
+          "explanationVi": "Bài 4.1 cảnh báo không nên chỉ dựa vào bản tóm tắt của Claude—hãy luôn kiểm tra trực tiếp `git diff` và xác nhận các bài test thực sự đã pass."
+        },
+        {
+          "id": "24lzcejt0m59g",
+          "text": "A community plugin gives you a skill you want. What should you do before enabling it?",
+          "textVi": "Một plugin cộng đồng có chứa Skill bạn muốn dùng. Bạn nên làm gì trước khi bật nó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1ns20cp84857g",
+              "text": "Install it if it passed automated review, since reviewed means trusted",
+              "textVi": "Cài đặt nếu nó đã qua kiểm duyệt tự động, vì đã kiểm duyệt nghĩa là đáng tin cậy"
+            },
+            {
+              "id": "1bqf9ef8ip98j",
+              "text": "Install it; plugins cannot change how Claude Code behaves by default",
+              "textVi": "Cài đặt ngay; plugin không thể thay đổi hành vi mặc định của Claude Code"
+            },
+            {
+              "id": "1tqnn7qw8gd1u",
+              "text": "Inspect every hook, agent, and MCP server it adds, because a plugin runs code with your privileges and its hooks fire on every matching call",
+              "textVi": "Kiểm tra kỹ mọi Hook, agent và MCP server mà nó thêm vào, vì plugin chạy mã với quyền hạn của bạn và các Hook sẽ kích hoạt ở mọi lệnh gọi khớp điều kiện"
+            },
+            {
+              "id": "17b3k2pc0ii54",
+              "text": "Rely on namespacing, since a plugin cannot ship a settings.json",
+              "textVi": "Tin tưởng vào cơ chế namespace, vì plugin không thể đi kèm settings.json"
+            }
+          ],
+          "correctOptionId": "1tqnn7qw8gd1u",
+          "explanationEn": "Lesson 4.2 advises auditing every hook, agent, and MCP server in third-party plugins before enabling them, since plugins execute with your user privileges.",
+          "explanationVi": "Bài 4.2 khuyên bạn kiểm tra kỹ mọi Hook, agent và MCP server trong plugin bên thứ ba trước khi bật, vì plugin thực thi mã với quyền hạn người dùng của bạn."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

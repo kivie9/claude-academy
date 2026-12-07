@@ -1,0 +1,329 @@
+{
+  "courseSlug": "deploying-claude-enterprise-with-confidence",
+  "academyCourseUrl": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
+  "fetchedAt": "2026-12-07T01:23:59.119Z",
+  "lessons": {
+    "07-03-course-quiz": {
+      "quizId": "5yy6qpbqn83zr",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/certificate-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 10,
+      "questions": [
+        {
+          "id": "bha40ypj6r73s",
+          "text": "Which situation most clearly points to running several organizations instead of one?",
+          "textVi": "Tình huống nào cho thấy rõ ràng nhất việc nên vận hành nhiều tổ chức thay vì một tổ chức duy nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "lqwtpvej21vqw",
+              "text": "Two business units, separate identity providers, no shared sign-in",
+              "textVi": "Hai đơn vị kinh doanh, dùng nhà cung cấp danh tính (IdP) riêng biệt và không dùng chung đăng nhập"
+            },
+            {
+              "id": "qko979ucgoemi",
+              "text": "One business unit needs stricter connector settings than the others",
+              "textVi": "Một đơn vị kinh doanh cần cài đặt connector chặt chẽ hơn các đơn vị khác"
+            },
+            {
+              "id": "yrg7ruadfvqqs",
+              "text": "Your engineering team needs Claude Code and other teams don’t",
+              "textVi": "Đội ngũ kỹ thuật cần Claude Code còn các nhóm khác thì không"
+            },
+            {
+              "id": "tgblsz0a2k3mo",
+              "text": "You want separate spend caps for each department",
+              "textVi": "Bạn muốn đặt hạn mức chi tiêu riêng cho từng phòng ban"
+            }
+          ],
+          "correctOptionId": "lqwtpvej21vqw",
+          "explanationEn": "Lesson 2.1 explains that separate identity providers with no shared sign-in point to separate organizations, whereas differing connector, surface, or spend needs can be handled by groups within one organization.",
+          "explanationVi": "Bài 2.1 giải thích rằng việc có các IdP riêng biệt và không dùng chung đăng nhập mới cần tách nhiều tổ chức, còn khác biệt về connector, sản phẩm hay hạn mức chi tiêu có thể xử lý bằng các nhóm trong cùng một tổ chức."
+        },
+        {
+          "id": "miyesqyms7pzw",
+          "text": "A member on a custom role is in two groups. One group’s role includes a connector; the other’s doesn’t. What does the member get?",
+          "textVi": "Một thành viên dùng vai trò tùy chỉnh (custom role) thuộc về hai nhóm. Vai trò của một nhóm có connector đó; nhóm kia thì không. Thành viên này nhận được gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1jhnlffg6cjd9",
+              "text": "The connector is blocked until an admin resolves the conflict",
+              "textVi": "Connector bị chặn cho đến khi quản trị viên giải quyết xung đột"
+            },
+            {
+              "id": "pvpn0stqkqhcd",
+              "text": "It depends on which group was added first",
+              "textVi": "Tùy thuộc vào nhóm nào được thêm vào trước"
+            },
+            {
+              "id": "j8l28vbc9iwsq",
+              "text": "The connector: a member’s permissions are the union of their groups",
+              "textVi": "Được dùng connector đó: quyền của thành viên là phép hợp (union) từ các nhóm của họ"
+            },
+            {
+              "id": "14yqvw0hxur3i",
+              "text": "No connector: the more restrictive group wins",
+              "textVi": "Không có connector: nhóm có quyền hạn chế hơn sẽ thắng"
+            }
+          ],
+          "correctOptionId": "j8l28vbc9iwsq",
+          "explanationEn": "Lesson 2.2 teaches the union rule: a member's effective permissions are the union of all groups they belong to, so the broader grant wins.",
+          "explanationVi": "Bài 2.2 nêu quy tắc hợp (union rule): quyền hiệu lực của một thành viên là phép hợp của tất cả các nhóm họ tham gia, nên quyền rộng hơn sẽ được áp dụng."
+        },
+        {
+          "id": "uvcxn18zbdvsd",
+          "text": "A member reports that a connector appears for them, but it isn’t working. Which gate is closed?",
+          "textVi": "Một thành viên báo rằng connector có hiển thị cho họ nhưng không hoạt động. Cổng kiểm soát (gate) nào đang đóng?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "i0g8bch4uubap",
+              "text": "The organization gate: the connector hasn’t been added to your organization",
+              "textVi": "Cổng tổ chức: connector chưa được thêm vào tổ chức của bạn"
+            },
+            {
+              "id": "xqcf4lygzv92n",
+              "text": "The role gate: the member’s group doesn’t have this connector",
+              "textVi": "Cổng vai trò: nhóm của thành viên không được cấp connector này"
+            },
+            {
+              "id": "memv4l5tzys3b",
+              "text": "The member gate: the member hasn’t connected their own account",
+              "textVi": "Cổng thành viên: thành viên đó chưa kết nối tài khoản cá nhân của họ"
+            },
+            {
+              "id": "0gffz4hyoul9r",
+              "text": "None: this is a problem on the connector’s own side",
+              "textVi": "Không có cổng nào đóng: đây là sự cố từ phía nhà cung cấp connector"
+            }
+          ],
+          "correctOptionId": "memv4l5tzys3b",
+          "explanationEn": "Lesson 3.2 explains that when a connector appears for a member (meaning the organization and role gates are open) but isn't usable yet, the member gate is closed because they haven't connected their own account.",
+          "explanationVi": "Bài 3.2 giải thích rằng khi connector đã hiển thị (tức cổng tổ chức và cổng vai trò đều mở) nhưng chưa dùng được, cổng thành viên đang đóng do họ chưa kết nối tài khoản cá nhân."
+        },
+        {
+          "id": "yzud3b88mwkag",
+          "text": "In an organization where anyone can build customizations for themselves but anything published organization-wide is reviewed first, which step is the gate?",
+          "textVi": "Trong một tổ chức nơi mọi người có thể tự tạo tùy biến cho riêng mình nhưng mọi thứ xuất bản toàn tổ chức đều phải được duyệt trước, bước nào là cổng kiểm soát?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "dcc8b0215jmt4",
+              "text": "Building: only a designated team may create customizations",
+              "textVi": "Xây dựng: chỉ một nhóm được chỉ định mới được tạo tùy biến"
+            },
+            {
+              "id": "ue7z9kyvjji2j",
+              "text": "Using your own customization: it must be reviewed before its author can run it",
+              "textVi": "Sử dụng tùy biến của chính mình: phải được duyệt trước khi tác giả chạy"
+            },
+            {
+              "id": "8mznu7uml1v0m",
+              "text": "Installing: members need approval to install anything shared",
+              "textVi": "Cài đặt: thành viên cần được phê duyệt để cài mọi thứ được chia sẻ"
+            },
+            {
+              "id": "v05pcxq60246u",
+              "text": "Publishing organization-wide: that promotion is what gets reviewed",
+              "textVi": "Xuất bản toàn tổ chức: bước đưa lên thư viện chung đó mới là nơi được kiểm duyệt"
+            }
+          ],
+          "correctOptionId": "v05pcxq60246u",
+          "explanationEn": "Lesson 4.1 notes that under a 'Requires review' publishing setting, members build freely for themselves while promotion to the organization-wide library is the reviewed gate.",
+          "explanationVi": "Bài 4.1 nêu rõ với chế độ xuất bản 'Requires review', thành viên có thể tự do tạo tùy biến cá nhân, còn bước đưa lên thư viện toàn tổ chức mới là cổng kiểm duyệt."
+        },
+        {
+          "id": "2ktbhjeol42t6",
+          "text": "A member has a per-member override of 100, their group’s cap is 40, and the organization ceiling has plenty of room. What is that member’s effective cap?",
+          "textVi": "Một thành viên có mức ghi đè cá nhân (per-member override) là 100, hạn mức nhóm là 40 và trần tổ chức vẫn còn dư nhiều. Hạn mức hiệu lực của thành viên đó là bao nhiêu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "asznecpgctbyf",
+              "text": "100: the per-member override wins outright",
+              "textVi": "100: mức ghi đè cá nhân luôn được ưu tiên áp dụng"
+            },
+            {
+              "id": "iyfv3ucc6ohgd",
+              "text": "140: the override and the group cap add together",
+              "textVi": "140: mức ghi đè và hạn mức nhóm cộng dồn lại"
+            },
+            {
+              "id": "zuazcyabqxwva",
+              "text": "40: the lowest number always applies",
+              "textVi": "40: con số thấp nhất luôn được áp dụng"
+            },
+            {
+              "id": "67hmzyu95yje5",
+              "text": "The organization ceiling, since it sits above everything",
+              "textVi": "Mức trần của tổ chức, vì nó nằm trên tất cả"
+            }
+          ],
+          "correctOptionId": "asznecpgctbyf",
+          "explanationEn": "Lesson 5.1 explains that a per-member override sets a specific member's limit individually (above or below their group cap), as long as it stays within the organization ceiling.",
+          "explanationVi": "Bài 5.1 giải thích rằng mức ghi đè cá nhân đặt giới hạn riêng cho từng thành viên (cao hơn hoặc thấp hơn hạn mức nhóm), miễn là không vượt quá trần của tổ chức."
+        },
+        {
+          "id": "l1mkrc6xjtwfm",
+          "text": "A group hits its cap in month two and requests an increase. Your monthly usage review shows most of that group’s spend is the most capable model running routine tasks. Which setting do you change first?",
+          "textVi": "Một nhóm chạm hạn mức vào tháng thứ hai và yêu cầu tăng hạn mức. Đánh giá sử dụng hàng tháng cho thấy phần lớn chi tiêu của nhóm đến từ việc chạy các tác vụ thường ngày trên model mạnh nhất. Bạn nên thay đổi thiết lập nào trước tiên?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "5b5f4j9kpy4jp",
+              "text": "The group’s cap: raise it so the work continues",
+              "textVi": "Hạn mức nhóm: tăng lên để công việc tiếp tục"
+            },
+            {
+              "id": "dqd8d9ei8znhh",
+              "text": "The role’s default model or effort level: move routine work off the expensive model",
+              "textVi": "Model mặc định hoặc mức effort của vai trò: chuyển các tác vụ thường ngày khỏi model đắt tiền"
+            },
+            {
+              "id": "0i4roer7crfx1",
+              "text": "Per-member overrides: add them for the group’s heaviest members so their work continues",
+              "textVi": "Ghi đè cá nhân: thêm cho những thành viên dùng nhiều nhất để họ tiếp tục làm việc"
+            },
+            {
+              "id": "aiv2s2tkyqzmr",
+              "text": "The review cadence: shorten it to weekly",
+              "textVi": "Chu kỳ rà soát: rút ngắn xuống hàng tuần"
+            }
+          ],
+          "correctOptionId": "dqd8d9ei8znhh",
+          "explanationEn": "Lesson 5.2 illustrates this exact scenario: rather than raising the spend cap, lower the role's default model or cap effort level so routine tasks don't consume the most expensive model.",
+          "explanationVi": "Bài 5.2 minh họa đúng tình huống này: thay vì tăng hạn mức chi tiêu, hãy hạ model mặc định hoặc giới hạn mức effort của vai trò để tác vụ thường ngày không tiêu tốn model đắt tiền."
+        },
+        {
+          "id": "bpjp6vkrwbe6x",
+          "text": "Why do you set up visibility before members get access rather than after?",
+          "textVi": "Tại sao bạn nên thiết lập khả năng giám sát (visibility) trước khi cấp quyền truy cập cho thành viên thay vì sau đó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "37ikiyyndd7yi",
+              "text": "The Compliance API must be on before any members can be provisioned",
+              "textVi": "Compliance API phải được bật trước khi có thể cấp phát bất kỳ thành viên nào"
+            },
+            {
+              "id": "ul21nfq6aktx2",
+              "text": "Activity from before recording was on can’t be reconstructed later",
+              "textVi": "Hoạt động diễn ra trước khi bật ghi nhận sẽ không thể khôi phục lại về sau"
+            },
+            {
+              "id": "7ix2b6dfdjodt",
+              "text": "Retention can’t be changed once members are working",
+              "textVi": "Thời gian lưu trữ (retention) không thể thay đổi một khi thành viên đã bắt đầu làm việc"
+            },
+            {
+              "id": "6spo0im2ipz6i",
+              "text": "Security review always requires it before sign-off",
+              "textVi": "Quy trình rà soát bảo mật luôn yêu cầu điều này trước khi ký duyệt"
+            }
+          ],
+          "correctOptionId": "ul21nfq6aktx2",
+          "explanationEn": "Module 6 emphasizes enabling visibility, audit logs, and Compliance API recording before members start working because prior activity cannot be reconstructed retroactively.",
+          "explanationVi": "Chương 6 nhấn mạnh cần bật khả năng giám sát, nhật ký kiểm toán và Compliance API trước khi thành viên làm việc vì các hoạt động trước thời điểm ghi nhận không thể khôi phục lại về sau."
+        },
+        {
+          "id": "o9ml68cqpg98w",
+          "text": "Four weeks after rollout, analytics show high total usage concentrated almost entirely in one group. What does that number tell you?",
+          "textVi": "Bốn tuần sau khi triển khai, dữ liệu phân tích cho thấy tổng mức sử dụng cao nhưng tập trung gần như hoàn toàn ở một nhóm. Con số đó cho bạn biết điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "oxt7potebuz5m",
+              "text": "The rollout is working overall, since total usage keeps climbing",
+              "textVi": "Nhìn chung việc triển khai đang hiệu quả vì tổng mức sử dụng vẫn tăng"
+            },
+            {
+              "id": "snmahj9ab1zja",
+              "text": "The other groups have an access problem, so fix their access before anything else",
+              "textVi": "Các nhóm khác đang gặp vấn đề truy cập, nên hãy sửa quyền truy cập của họ trước tiên"
+            },
+            {
+              "id": "pc5lkx3c83fby",
+              "text": "That group’s spend cap is set too high",
+              "textVi": "Hạn mức chi tiêu của nhóm đó đang đặt quá cao"
+            },
+            {
+              "id": "tszj8xcrdqwrt",
+              "text": "Adoption is concentrated in one group, not spread",
+              "textVi": "Mức độ đón nhận chỉ tập trung ở một nhóm chứ chưa lan tỏa"
+            }
+          ],
+          "correctOptionId": "tszj8xcrdqwrt",
+          "explanationEn": "Lesson 6.2 distinguishes breadth from total volume: high usage in one group signals concentrated rather than organization-wide adoption, prompting you to investigate access and awareness in other groups.",
+          "explanationVi": "Bài 6.2 phân biệt độ phủ (breadth) với tổng lượng dùng: mức dùng cao ở một nhóm cho thấy sự đón nhận đang tập trung cục bộ chứ chưa lan tỏa, từ đó cần kiểm tra quyền truy cập và nhận thức ở các nhóm khác."
+        },
+        {
+          "id": "kbkawqgj6cjz9",
+          "text": "Which of these can’t be reversed once it’s on?",
+          "textVi": "Thiết lập nào sau đây không thể đảo ngược một khi đã bật?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "z5bjhch15d25v",
+              "text": "Domain claiming",
+              "textVi": "Xác nhận quyền sở hữu tên miền (Domain claiming)"
+            },
+            {
+              "id": "kvakk25hwabn7",
+              "text": "A group’s connector permissions",
+              "textVi": "Quyền sử dụng connector của một nhóm"
+            },
+            {
+              "id": "4cf51z97yql46",
+              "text": "A custom role",
+              "textVi": "Một vai trò tùy chỉnh (custom role)"
+            },
+            {
+              "id": "p5fkc49wm9d6k",
+              "text": "Skill sharing",
+              "textVi": "Chia sẻ Skill"
+            }
+          ],
+          "correctOptionId": "z5bjhch15d25v",
+          "explanationEn": "Lessons 1.1 and 1.3 identify domain claiming as the one truly irreversible setting: once turned on, it cannot be turned off.",
+          "explanationVi": "Bài 1.1 và 1.3 xác định domain claiming là thiết lập thực sự không thể đảo ngược: một khi đã bật thì không thể tắt lại."
+        },
+        {
+          "id": "k3nagud8z9y4e",
+          "text": "Two groups ask for a specialized surface on day one. One group’s daily work clearly needs it; the other’s case is unclear. What do you do?",
+          "textVi": "Hai nhóm yêu cầu một sản phẩm chuyên biệt ngay từ ngày đầu. Công việc hàng ngày của một nhóm rõ ràng cần nó; trường hợp của nhóm còn lại chưa rõ ràng. Bạn nên làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "a1beohw0maf4l",
+              "text": "Grant both now, since a grant is easy to remove later",
+              "textVi": "Cấp cho cả hai ngay bây giờ, vì việc thu hồi quyền sau này rất dễ"
+            },
+            {
+              "id": "v76acq2rjiuux",
+              "text": "Grant neither until both cases are clear",
+              "textVi": "Không cấp cho nhóm nào cho đến khi cả hai trường hợp đều rõ ràng"
+            },
+            {
+              "id": "4sg0e6p0392fk",
+              "text": "Grant both, and set a review to remove the unused one after a month",
+              "textVi": "Cấp cho cả hai và đặt lịch rà soát để thu hồi nhóm không dùng sau một tháng"
+            },
+            {
+              "id": "d4bqbbn0elp7g",
+              "text": "Grant the clear case now; phase the other in when its work needs it",
+              "textVi": "Cấp ngay cho trường hợp rõ ràng; triển khai theo giai đoạn cho nhóm còn lại khi công việc thực sự cần"
+            }
+          ],
+          "correctOptionId": "d4bqbbn0elp7g",
+          "explanationEn": "Lesson 3.1 and 7.2 recommend phased rollouts: grant access to the group whose daily work clearly needs the surface now, and phase the other group in when its use case is clear.",
+          "explanationVi": "Bài 3.1 và 7.2 khuyến nghị triển khai theo giai đoạn: cấp quyền ngay cho nhóm có nhu cầu công việc hàng ngày rõ ràng, và mở rộng cho nhóm kia khi trường hợp sử dụng đã rõ."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

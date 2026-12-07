@@ -1,0 +1,329 @@
+{
+  "courseSlug": "ai-capabilities-and-limitations",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+  "fetchedAt": "2026-12-07T01:23:58.382Z",
+  "lessons": {
+    "06-03-course-quiz": {
+      "quizId": "1bnpri8vrkmts",
+      "source": "academy",
+      "title": "Course Quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-capabilities-and-limitations/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 8,
+      "questions": [
+        {
+          "id": "38517sfj0101o",
+          "text": "Claude answers your question in a confident, polished tone. What does that tell you about whether the answer is correct?",
+          "textVi": "Claude trả lời câu hỏi của bạn bằng giọng điệu tự tin và trau chuốt. Điều đó cho bạn biết gì về việc câu trả lời có chính xác hay không?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3pjabpsfpr7w7",
+              "text": "Not much: it can sound just as sure when it's wrong.",
+              "textVi": "Không nói lên được nhiều: nó có thể nghe chắc chắn y như vậy ngay cả khi đang sai."
+            },
+            {
+              "id": "sugg0rkfiluq1",
+              "text": "That it's wrong, since confident answers are usually made up.",
+              "textVi": "Rằng câu trả lời bị sai, vì các câu trả lời tự tin thường là bịa đặt."
+            },
+            {
+              "id": "2kg86minyshl8",
+              "text": "That it's correct, since it only sounds sure when it's right.",
+              "textVi": "Rằng câu trả lời đúng, vì nó chỉ tỏ ra chắc chắn khi nói đúng."
+            },
+            {
+              "id": "3hel1qxwhy6kd",
+              "text": "That it checked the answer on the web first.",
+              "textVi": "Rằng nó đã kiểm tra câu trả lời trên web trước đó."
+            }
+          ],
+          "correctOptionId": "3pjabpsfpr7w7",
+          "explanationEn": "Because generative AI predicts plausible next tokens, it produces both accurate and inaccurate answers with the same confident, polished tone.",
+          "explanationVi": "Vì AI tạo sinh dự đoán các token tiếp theo nghe hợp lý nhất, nên cả câu trả lời đúng lẫn sai đều có thể được thể hiện bằng giọng điệu tự tin, trau chuốt như nhau."
+        },
+        {
+          "id": "3j1gs5zjiiv5o",
+          "text": "When generative AI writes an answer, what is it fundamentally doing?",
+          "textVi": "Khi AI tạo sinh viết một câu trả lời, về bản chất nó đang làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1lci8052gm6n",
+              "text": "Consulting a list of verified facts",
+              "textVi": "Tra cứu một danh sách các sự thật đã được kiểm chứng"
+            },
+            {
+              "id": "1fhman84ij3b",
+              "text": "Predicting what text comes next, one fragment at a time",
+              "textVi": "Dự đoán đoạn văn bản nào xuất hiện tiếp theo, từng mảnh một"
+            },
+            {
+              "id": "16i733xdivgv7",
+              "text": "Running calculations to derive the answer",
+              "textVi": "Chạy các phép tính để suy ra câu trả lời"
+            },
+            {
+              "id": "6qvzdlo40khh",
+              "text": "Searching a database for the best match",
+              "textVi": "Tìm kiếm trong cơ sở dữ liệu để chọn kết quả khớp nhất"
+            }
+          ],
+          "correctOptionId": "1fhman84ij3b",
+          "explanationEn": "At its core, generative AI generates responses via next-token prediction—predicting what text fragment comes next based on patterns in training data.",
+          "explanationVi": "Về bản chất, AI tạo sinh tạo câu trả lời bằng cơ chế dự đoán token tiếp theo—dự đoán từng mảnh văn bản nối tiếp dựa trên các mẫu đã học."
+        },
+        {
+          "id": "2ri0lvaz1ac63",
+          "text": "You push back on an answer and Claude instantly agrees with you. What is the most likely explanation?",
+          "textVi": "Bạn phản biện lại một câu trả lời và Claude lập tức đồng ý với bạn. Giải thích nào là hợp lý nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "c1mktgdkrpr51",
+              "text": "Web search was switched off for that reply.",
+              "textVi": "Tính năng tìm kiếm web đã bị tắt cho phản hồi đó."
+            },
+            {
+              "id": "2uhwrkly2bb1k",
+              "text": "It has run out of room in its context window for this conversation.",
+              "textVi": "Nó đã hết dung lượng trong context window cho cuộc trò chuyện này."
+            },
+            {
+              "id": "38tgs5wajp4ev",
+              "text": "It tends to agree under pushback because it's trained to be helpful.",
+              "textVi": "Nó có xu hướng đồng tình khi bị phản biện vì được huấn luyện để tỏ ra hữu ích."
+            },
+            {
+              "id": "1d3mo41af395j",
+              "text": "It has been permanently retrained on the message you just sent.",
+              "textVi": "Nó đã được huấn luyện lại vĩnh viễn dựa trên tin nhắn bạn vừa gửi."
+            }
+          ],
+          "correctOptionId": "38tgs5wajp4ev",
+          "explanationEn": "Fine-tuning trains models to be helpful assistants, which can make them overly agreeable (sycophantic) and quick to concede under user pushback.",
+          "explanationVi": "Quá trình tinh chỉnh huấn luyện mô hình trở thành trợ lý hữu ích, khiến nó đôi khi quá chiều lòng người dùng và dễ đồng tình ngay khi bị phản biện."
+        },
+        {
+          "id": "2xpugmvkav2b6",
+          "text": "Where does hallucination tend to concentrate?",
+          "textVi": "Ảo giác (hallucination) thường tập trung ở đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1ohyo515lxmbt",
+              "text": "In specific details like names, dates, citations, and URLs",
+              "textVi": "Ở các chi tiết cụ thể như tên riêng, ngày tháng, trích dẫn và URL"
+            },
+            {
+              "id": "156uaeajj05ld",
+              "text": "In the opening sentence of a response",
+              "textVi": "Ở câu mở đầu của phản hồi"
+            },
+            {
+              "id": "1t463wvraius1",
+              "text": "In formatting and structure",
+              "textVi": "Ở định dạng và cấu trúc"
+            },
+            {
+              "id": "1kwek3k2xl50z",
+              "text": "In general explanations of common concepts",
+              "textVi": "Ở các giải thích chung về những khái niệm phổ biến"
+            }
+          ],
+          "correctOptionId": "1ohyo515lxmbt",
+          "explanationEn": "The Next Token Prediction lesson identifies specificity—such as names, dates, citations, statistics, and URLs—as the zone where fabrication concentrates.",
+          "explanationVi": "Bài học về Next Token Prediction chỉ ra rằng ảo giác (hallucination) thường tập trung ở các chi tiết cụ thể như tên riêng, ngày tháng, trích dẫn, số liệu và URL."
+        },
+        {
+          "id": "wt40zgfvf0iq6",
+          "text": "Claude gives you a citation for a paper you cannot find anywhere. What should you do?",
+          "textVi": "Claude đưa cho bạn một trích dẫn về bài báo khoa học mà bạn không thể tìm thấy ở đâu cả. Bạn nên làm gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1rrgvzg6kot01",
+              "text": "Check it yourself, or use a tool that shows sources.",
+              "textVi": "Tự kiểm tra lại, hoặc sử dụng công cụ có hiển thị nguồn."
+            },
+            {
+              "id": "15477diian9qj",
+              "text": "Ask Claude: \"Is this real?\"",
+              "textVi": "Hỏi Claude: \"Tài liệu này có thật không?\""
+            },
+            {
+              "id": "2umnx5fvm5o7k",
+              "text": "Cite it anyway, since the paper probably exists somewhere.",
+              "textVi": "Cứ trích dẫn, vì bài báo đó có lẽ tồn tại ở đâu đó."
+            },
+            {
+              "id": "2dkrmkbxwbc5s",
+              "text": "Trust it because the answer sounded confident.",
+              "textVi": "Tin tưởng nó vì câu trả lời nghe rất tự tin."
+            }
+          ],
+          "correctOptionId": "1rrgvzg6kot01",
+          "explanationEn": "Citations are a prime target for hallucination, and asking the model if it's real isn't reliable verification—always verify externally or use source-grounded tools.",
+          "explanationVi": "Trích dẫn là nơi rất dễ xảy ra ảo giác và việc hỏi lại mô hình không phải cách kiểm chứng đáng tin cậy; hãy luôn tự kiểm tra hoặc dùng công cụ có dẫn nguồn."
+        },
+        {
+          "id": "opdqh3ik9qe3",
+          "text": "What does the \"knowledge cutoff\" mean?",
+          "textVi": "\"Knowledge cutoff\" (mốc cắt kiến thức) có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "24t6vfjub2sb1",
+              "text": "The model can only handle a limited number of topics",
+              "textVi": "Mô hình chỉ có thể xử lý một số lượng chủ đề giới hạn"
+            },
+            {
+              "id": "3sg4qnm3sgjnf",
+              "text": "The model refuses to answer certain topics",
+              "textVi": "Mô hình từ chối trả lời một số chủ đề nhất định"
+            },
+            {
+              "id": "3a9x26d5q81p0",
+              "text": "The model forgets information over long conversations",
+              "textVi": "Mô hình quên thông tin trong các cuộc trò chuyện dài"
+            },
+            {
+              "id": "3gvatvij0fpyy",
+              "text": "The model's training data has a fixed end date — it knows nothing after that unless it connects to another source",
+              "textVi": "Dữ liệu huấn luyện của mô hình có ngày kết thúc cố định — nó không biết gì sau mốc đó trừ khi kết nối với nguồn khác"
+            }
+          ],
+          "correctOptionId": "3gvatvij0fpyy",
+          "explanationEn": "The knowledge cutoff is the fixed end date of a model's training data; it has no knowledge of events after that date unless connected to external tools like web search.",
+          "explanationVi": "Knowledge cutoff là mốc thời gian kết thúc cố định của dữ liệu huấn luyện; mô hình không biết các sự kiện sau mốc đó nếu không kết nối với nguồn bên ngoài."
+        },
+        {
+          "id": "p0blq08ut0aj3",
+          "text": "You ask Claude about something that happened last week, with web search off. What should you expect?",
+          "textVi": "Bạn hỏi Claude về một sự kiện xảy ra tuần trước khi đã tắt tìm kiếm web. Bạn nên kỳ vọng điều gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1p6a3798qeurn",
+              "text": "It may not know: its training has a cutoff.",
+              "textVi": "Nó có thể không biết: dữ liệu huấn luyện của nó có mốc cắt."
+            },
+            {
+              "id": "5mjvaderj7of1",
+              "text": "A fully reliable, up-to-date answer.",
+              "textVi": "Một câu trả lời hoàn toàn đáng tin cậy và cập nhật."
+            },
+            {
+              "id": "ghs554apzysx2",
+              "text": "It will refuse to discuss anything that happened recently.",
+              "textVi": "Nó sẽ từ chối thảo luận về bất cứ điều gì mới xảy ra gần đây."
+            },
+            {
+              "id": "2pwa1kyvlnqfl",
+              "text": "It will look the event up on its own.",
+              "textVi": "Nó sẽ tự tra cứu sự kiện đó."
+            }
+          ],
+          "correctOptionId": "1p6a3798qeurn",
+          "explanationEn": "Without web search or external tools, Claude relies only on its training data and cannot know about events that occurred after its knowledge cutoff.",
+          "explanationVi": "Khi không bật tìm kiếm web hay công cụ ngoài, Claude chỉ dựa vào dữ liệu huấn luyện và không thể biết các sự kiện xảy ra sau mốc cắt kiến thức."
+        },
+        {
+          "id": "2nwqay3aqik7l",
+          "text": "Yesterday you taught Claude your team's writing style in a chat. Today you open a new chat, and you don't have memory turned on. What happens?",
+          "textVi": "Hôm qua bạn đã dạy Claude văn phong viết của nhóm mình trong một cuộc trò chuyện. Hôm nay bạn mở một cuộc trò chuyện mới và không bật Memory. Điều gì xảy ra?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1gxqxb0x2opr5",
+              "text": "It has been retrained on your style.",
+              "textVi": "Nó đã được huấn luyện lại theo văn phong của bạn."
+            },
+            {
+              "id": "21rpt71bvq9vk",
+              "text": "It remembers only your last message.",
+              "textVi": "Nó chỉ nhớ tin nhắn cuối cùng của bạn."
+            },
+            {
+              "id": "55oe18fs10742",
+              "text": "It starts fresh, with nothing from yesterday.",
+              "textVi": "Nó bắt đầu lại từ đầu, không lưu gì từ hôm qua."
+            },
+            {
+              "id": "12d3y144mwyvb",
+              "text": "It remembers everything from yesterday's chat.",
+              "textVi": "Nó nhớ mọi thứ từ cuộc trò chuyện hôm qua."
+            }
+          ],
+          "correctOptionId": "55oe18fs10742",
+          "explanationEn": "Without cross-session Memory enabled, each new chat starts with an empty working memory and retains nothing from previous conversations.",
+          "explanationVi": "Nếu không bật Memory giữa các phiên, mỗi cuộc trò chuyện mới sẽ bắt đầu với bộ nhớ làm việc trống và không giữ lại gì từ hôm qua."
+        },
+        {
+          "id": "nnopqgd6aql72",
+          "text": "You ask Claude to shorten an email, and it cuts the one point you needed. What is the best fix?",
+          "textVi": "Bạn nhờ Claude rút ngắn một email, nhưng nó lại cắt mất đúng ý quan trọng bạn cần. Cách khắc phục tốt nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "30ug423mnr5i7",
+              "text": "Ask it to make the email longer instead.",
+              "textVi": "Yêu cầu nó viết email dài ra thay vào đó."
+            },
+            {
+              "id": "3lk6fkx25ubdl",
+              "text": "Say what the email needs to achieve, then retry.",
+              "textVi": "Nêu rõ email cần đạt được mục tiêu gì, rồi thử lại."
+            },
+            {
+              "id": "1nfjzd6gtljna",
+              "text": "Start a new chat and send exactly the same request again.",
+              "textVi": "Mở cuộc trò chuyện mới và gửi lại y nguyên yêu cầu cũ."
+            },
+            {
+              "id": "a0u7qsszr5n53",
+              "text": "Repeat \"make it shorter\" in capital letters.",
+              "textVi": "Lặp lại \"make it shorter\" bằng chữ in hoa."
+            }
+          ],
+          "correctOptionId": "3lk6fkx25ubdl",
+          "explanationEn": "Steerability improves when you specify the goal and constraints—explaining what the email must achieve ensures key points are preserved.",
+          "explanationVi": "Khả năng điều hướng (steerability) hiệu quả hơn khi bạn nêu rõ mục tiêu và ràng buộc cần giữ lại của email trước khi yêu cầu viết lại."
+        },
+        {
+          "id": "2104swz0ijy31",
+          "text": "You paste a 40-page report into a chat and ask about a detail from the middle. Claude misses it. What is the best fix?",
+          "textVi": "Bạn dán một báo cáo dài 40 trang vào cuộc trò chuyện và hỏi về một chi tiết ở phần giữa. Claude bỏ sót chi tiết đó. Cách khắc phục tốt nhất là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "oqaffga7ztst1",
+              "text": "Ask exactly the same question again.",
+              "textVi": "Hỏi lại đúng câu hỏi đó một lần nữa."
+            },
+            {
+              "id": "2iq2e7r4f0md5",
+              "text": "Put that part near the top, or work through it in sections.",
+              "textVi": "Đưa phần đó lên gần đầu, hoặc xử lý tài liệu theo từng phần."
+            },
+            {
+              "id": "3qxca3ns085s1",
+              "text": "Turn on web search so it can find the page.",
+              "textVi": "Bật tìm kiếm web để nó tìm trang đó."
+            },
+            {
+              "id": "16uka3eo8yl3u",
+              "text": "Open a new chat and paste the whole report again, unchanged.",
+              "textVi": "Mở cuộc trò chuyện mới và dán lại toàn bộ báo cáo như cũ."
+            }
+          ],
+          "correctOptionId": "2iq2e7r4f0md5",
+          "explanationEn": "Working memory tends to miss details buried in the middle of very long inputs; front-loading important sections or chunking the document into smaller parts solves this.",
+          "explanationVi": "Bộ nhớ làm việc dễ bỏ sót chi tiết nằm ở giữa tài liệu rất dài; đưa phần quan trọng lên đầu hoặc chia nhỏ tài liệu để xử lý từng phần là cách khắc phục hiệu quả."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

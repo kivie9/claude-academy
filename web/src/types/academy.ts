@@ -19,6 +19,48 @@ export interface AttachmentItem {
   filename: string;
 }
 
+export type QuizSource = 'academy' | 'partner' | 'generated_review';
+
+export interface QuizOption {
+  id: string;
+  text: string;
+  textVi: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  text: string;
+  textVi: string;
+  multipleAnswers?: boolean;
+  options: QuizOption[];
+  correctOptionId: string;
+  explanationEn: string;
+  explanationVi: string;
+}
+
+export interface QuizData {
+  quizId: string;
+  source: QuizSource;
+  title: string;
+  titleVi: string;
+  academyUrl?: string;
+  passingPercentage: number;
+  durationMinutes?: number;
+  questions: QuizQuestion[];
+}
+
+export interface QuizAttemptState {
+  bestScore: number;
+  totalQuestions: number;
+  bestPct: number;
+  passed: boolean;
+  attempts: number;
+  lastScore: number;
+  lastPct: number;
+  lastAnswers?: Record<string, string>;
+  lastAttemptAt: string;
+}
+
 export interface LessonData {
   index: number;
   globalIndex: number;
@@ -38,6 +80,7 @@ export interface LessonData {
   academyUpdatesVi?: string[];
   blocks: LessonBlock[];
   transcript: TranscriptItem[];
+  quiz?: QuizData;
 }
 
 export interface SectionData {
@@ -48,6 +91,66 @@ export interface SectionData {
   summaryVi: string;
   lessonCount: number;
   lessons: LessonData[];
+}
+
+export interface CourseThumbnail {
+  light: string;
+  dark: string;
+}
+
+export interface CoursePreviewImage {
+  url: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+export interface InsideCourseModule {
+  title: string;
+  titleVi: string;
+  sectionIndex: number | null;
+  lessonCountLabel: string;
+  description: string;
+  descriptionVi: string;
+  images: CoursePreviewImage[];
+}
+
+export interface CheatSheetItem {
+  term: string;
+  termVi?: string;
+  summaryVi: string;
+  lessonSlug?: string;
+  lessonTitle?: string;
+  lessonTitleVi?: string;
+  sectionIndex?: number;
+  lessonIndex?: number;
+}
+
+export interface CheatSheetGroup {
+  titleVi: string;
+  titleEn?: string;
+  items: CheatSheetItem[];
+}
+
+export interface CourseCheatSheet {
+  summaryVi: string;
+  highlights: string[];
+  totalItems: number;
+  groups: CheatSheetGroup[];
+}
+
+export interface CheatSheetIndexEntry {
+  courseId: string;
+  code: string;
+  title: string;
+  titleVi: string;
+  category: string;
+  isPartner: boolean;
+  isNewOnAcademy: boolean;
+  certifications: string[];
+  roles: string[];
+  totalLessons: number;
+  cheatSheet: CourseCheatSheet;
 }
 
 export interface CourseSummary {
@@ -64,6 +167,7 @@ export interface CourseSummary {
   certifications?: string[];
   roles?: string[];
   url: string;
+  thumbnail?: CourseThumbnail | null;
   stats: {
     price?: string;
     lectures?: number;
@@ -86,12 +190,22 @@ export interface CourseSummary {
   totalTranscripts: number;
   totalUpdates: number;
   preTranslatedLessons?: number;
+  quizCount?: number;
+  totalQuizQuestions?: number;
+  finalQuizLessonSlug?: string | null;
+  hasCourseQuiz?: boolean;
   firstLessonSlug: string;
   sectionTitles?: { index: number; title: string; titleVi?: string; lessonCount: number }[];
+  cheatSheetHighlights?: string[];
+  cheatSheetTerms?: string[];
+  cheatSheetCount?: number;
 }
 
 export interface CourseFull extends CourseSummary {
+  insideCourse?: InsideCourseModule[];
+  courseQuiz?: QuizData | null;
   sections: SectionData[];
+  cheatSheet?: CourseCheatSheet | null;
 }
 
 export interface TrackCourseRef {
@@ -159,6 +273,9 @@ export interface CatalogData {
   totalTranscripts: number;
   totalUpdates: number;
   totalPreTranslatedLessons?: number;
+  totalQuizzes?: number;
+  totalQuizQuestions?: number;
+  totalCheatSheetTerms?: number;
   roadmaps: RoadmapSpec[];
   certifications: CertificationSpec[];
   roles: RoleSpec[];
@@ -187,6 +304,7 @@ export interface SearchIndexItem {
   hasUpdates: boolean;
   isQuiz: boolean;
   isPartner?: boolean;
+  keywords?: string[];
 }
 
 export interface UpdatesIndexItem {
@@ -216,6 +334,7 @@ export interface LessonUserState {
   timeSpentSec?: number;
   lastVisitedAt?: string;
   updatedAt?: string;
+  quizResult?: QuizAttemptState;
 }
 
 export interface RecentLessonItem {

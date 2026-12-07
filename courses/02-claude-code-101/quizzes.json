@@ -1,0 +1,143 @@
+{
+  "courseSlug": "claude-code-101",
+  "academyCourseUrl": "https://academy.claude.com/courses/claude-code-101",
+  "fetchedAt": "2026-12-07T01:23:58.880Z",
+  "lessons": {
+    "05-01-course-quiz": {
+      "quizId": "1esmy5b0rtktr",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/claude-code-101/course-quiz",
+      "passingPercentage": 75,
+      "durationMinutes": 3,
+      "questions": [
+        {
+          "id": "1wnvclmb74wtr",
+          "text": "Claude Code works as an AI agent. What is an AI agent?",
+          "textVi": "Claude Code hoạt động như một tác tử AI (AI agent). Tác tử AI là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "25lymot3pyu5c",
+              "text": "A code editor with built-in autocomplete features",
+              "textVi": "Trình soạn thảo mã nguồn có tính năng tự động hoàn thành tích hợp sẵn"
+            },
+            {
+              "id": "2ohy2lphje861",
+              "text": "A chatbot that responds to questions in real time",
+              "textVi": "Một chatbot trả lời câu hỏi theo thời gian thực"
+            },
+            {
+              "id": "11pwucthr6539",
+              "text": "A cloud service that hosts your development projects",
+              "textVi": "Dịch vụ đám mây lưu trữ các dự án phát triển của bạn"
+            },
+            {
+              "id": "ish6bv0x5muk",
+              "text": "AI that takes action to complete goals",
+              "textVi": "AI có khả năng chủ động thực hiện hành động để hoàn thành mục tiêu"
+            }
+          ],
+          "correctOptionId": "ish6bv0x5muk",
+          "explanationEn": "Lesson 1.2 explains that an AI agent like Claude Code doesn't just answer questions—it takes action (editing files, running commands) and verifies results to complete goals.",
+          "explanationVi": "Bài 1.2 giải thích rằng một tác tử AI như Claude Code không chỉ trả lời câu hỏi mà còn chủ động thực hiện hành động (chỉnh sửa tệp, chạy lệnh) và kiểm chứng kết quả để hoàn thành mục tiêu."
+        },
+        {
+          "id": "3qxq59r5zlyux",
+          "text": "What happens when Claude Code reaches its context window limit?",
+          "textVi": "Điều gì xảy ra khi Claude Code chạm đến giới hạn context window?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2xlb808139jyo",
+              "text": "It switches to a smaller, faster model to save memory",
+              "textVi": "Nó chuyển sang một mô hình nhỏ hơn, nhanh hơn để tiết kiệm bộ nhớ"
+            },
+            {
+              "id": "20otkww5gfau",
+              "text": "It automatically compacts your conversation to free up space",
+              "textVi": "Nó tự động nén (compact) cuộc hội thoại để giải phóng không gian"
+            },
+            {
+              "id": "1d1m6hjc6e1es",
+              "text": "It stops working and asks you to restart the session",
+              "textVi": "Nó ngừng hoạt động và yêu cầu bạn khởi động lại phiên làm việc"
+            },
+            {
+              "id": "27uxoek4l6p3e",
+              "text": "It removes your oldest files to make room for new ones",
+              "textVi": "Nó xóa các tệp cũ nhất của bạn để nhường chỗ cho tệp mới"
+            }
+          ],
+          "correctOptionId": "20otkww5gfau",
+          "explanationEn": "Lesson 1.2 explains that once the context window limit is reached, Claude Code automatically compacts your conversation by removing or summarizing older content to free up space.",
+          "explanationVi": "Bài 1.2 giải thích rằng khi chạm giới hạn context window, Claude Code tự động nén cuộc hội thoại bằng cách lược bỏ hoặc tóm tắt nội dung cũ để giải phóng không gian."
+        },
+        {
+          "id": "yqiofefmj04n",
+          "text": "What is the recommended workflow for using Claude Code effectively?",
+          "textVi": "Quy trình làm việc (workflow) được khuyến nghị để sử dụng Claude Code hiệu quả là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "kmzzcdjj2kf6",
+              "text": "Explore → Plan → Code → Commit",
+              "textVi": "Explore → Plan → Code → Commit"
+            },
+            {
+              "id": "22sdwpy1mdbkf",
+              "text": "Write → Review → Merge → Ship",
+              "textVi": "Write → Review → Merge → Ship"
+            },
+            {
+              "id": "2s1l77xvm2rnl",
+              "text": "Prompt → Accept → Push → Repeat",
+              "textVi": "Prompt → Accept → Push → Repeat"
+            },
+            {
+              "id": "2qrddktbx8ul6",
+              "text": "Code → Test → Deploy → Monitor",
+              "textVi": "Code → Test → Deploy → Monitor"
+            }
+          ],
+          "correctOptionId": "kmzzcdjj2kf6",
+          "explanationEn": "Lesson 3.1 teaches the core recommended workflow: Explore → Plan → Code → Commit, rather than jumping straight into writing code.",
+          "explanationVi": "Bài 3.1 hướng dẫn quy trình cốt lõi được khuyến nghị: Explore → Plan → Code → Commit, thay vì nhảy thẳng vào viết mã."
+        },
+        {
+          "id": "65qengsplflq",
+          "text": "How does Claude Code use the CLAUDE.md file?",
+          "textVi": "Claude Code sử dụng tệp CLAUDE.md như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2gb4nq9hkr0uz",
+              "text": "It reads it once when you first create the project",
+              "textVi": "Nó chỉ đọc tệp này một lần khi bạn mới tạo dự án"
+            },
+            {
+              "id": "hid7jzs7974f",
+              "text": "It reads it automatically at the start of every session",
+              "textVi": "Nó tự động đọc tệp này vào đầu mỗi phiên làm việc"
+            },
+            {
+              "id": "s66puct2609y",
+              "text": "It only reads it when you explicitly ask it to",
+              "textVi": "Nó chỉ đọc khi bạn yêu cầu rõ ràng"
+            },
+            {
+              "id": "7vc24401vv9b",
+              "text": "It reads it only after you run the /init command",
+              "textVi": "Nó chỉ đọc sau khi bạn chạy lệnh /init"
+            }
+          ],
+          "correctOptionId": "hid7jzs7974f",
+          "explanationEn": "Lessons 3.3 and 4.1 explain that CLAUDE.md provides persistent project memory and is read automatically by Claude Code at the start of every session.",
+          "explanationVi": "Bài 3.3 và 4.1 giải thích rằng CLAUDE.md cung cấp bộ nhớ dự án bền vững và được Claude Code tự động đọc vào đầu mỗi phiên làm việc."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

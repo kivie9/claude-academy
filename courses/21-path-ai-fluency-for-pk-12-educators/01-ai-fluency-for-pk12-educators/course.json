@@ -9,7 +9,7 @@
   "stats": {
     "price": "FREE",
     "lectures": 9,
-    "video_hours": 1.0,
+    "video_hours": 1,
     "quizzes": 1,
     "certificate": true
   },
@@ -62,7 +62,24 @@
           "markdown_en": "*This course is the result of a partnership between Anthropic and Teach For America, drawing on research with pK–12 educators about their actual needs, concerns, and aspirations for AI adoption.*\n\n#### About Teach For America\n\n Teach For America is a leadership development organization for those who want to co-create a more just world alongside young people in their communities. Their mission is to find, develop, and support extraordinary leaders to transform education and expand opportunity for all children. With a network of over 72,000 alumni, Teach For America works to ensure every child has the foundation to learn, lead, and thrive.\n\n#### Course Development Process\n\n Teach For America played a central role in shaping this course by contributing real classroom examples, applying pedagogical expertise to ensure the material reflects how educators actually teach and learn, and piloting exercises directly with teachers to gather concrete feedback. This partnership reflects a shared commitment to expanding AI Fluency and empowering educators to use AI effectively, efficiently, ethically, and safely in their teaching practice.",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_images": [
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/00b06145da05d772f87c6c6c0100b4de5e047bf66e635909e7992547472f2f7e.png",
+              "alt": "Teach For America"
+            },
+            {
+              "after_block_index": 0,
+              "url": "https://academy.claude.com/assets/media/f883a97c31ec76e7d4e8a02fb1ee13afb8746f6284ca8ce439887447f0169936.png",
+              "alt": "Anthropic"
+            },
+            {
+              "after_block_index": 4,
+              "url": "https://academy.claude.com/assets/media/d85a6ae5e69e6e7164048a5978955edc032da820acfccba803b6a55f828dcc7f.jpg",
+              "alt": "Anthropic and Teach For America collaboration"
+            }
+          ]
         }
       ]
     },
@@ -72,7 +89,7 @@
       "folder": "sections/02-introduction-and-ai-fluency-framework",
       "title": "Introduction and AI Fluency framework",
       "title_vi": "",
-      "summary": "",
+      "summary": "Define AI Fluency and learn the four interconnected competencies—Delegation, Description, Discernment, and Diligence—that ground every productive AI collaboration as an educator. You'll articulate your values, goals, and constraints so every future AI interaction starts from the right context.",
       "summary_vi": "",
       "lesson_count": 3,
       "lessons": [
@@ -355,7 +372,7 @@
       "folder": "sections/05-putting-it-all-together",
       "title": "Putting it all together",
       "title_vi": "",
-      "summary": "",
+      "summary": "Bring all four dimensions of the 4D Framework together and apply it to a real task from your own work—then plan your next steps and earn your completion badge.",
       "summary_vi": "",
       "lesson_count": 1,
       "lessons": [
@@ -465,7 +482,101 @@
           "markdown_en": "AI Fluency for K-12 Educators\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    13 questions\n\n\n\n\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators/course-quiz"
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-imfe3sqb.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-hmyzns9m.png"
+  },
+  "inside_course": [
+    {
+      "title": "Introduction and AI Fluency framework",
+      "section_index": 2,
+      "lesson_count_label": "3 lessons",
+      "description": "Define AI Fluency and learn the four interconnected competencies—Delegation, Description, Discernment, and Diligence—that ground every productive AI collaboration as an educator. You'll articulate your values, goals, and constraints so every future AI interaction starts from the right context.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/46276614371a11859650d0aaa82cd39e2505a98e73dbb70b8aedaca9e2133e59.webp",
+          "alt": "A course for K-12 educators — built with the education community and Anthropic's research team",
+          "width": 2258,
+          "height": 1272
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/dd5fbbdcbd1f5dd1fd7860b1ad2cccbd3f93a4c131adaada33ffd5b256d763d9.webp",
+          "alt": "The 4D Framework — Delegation, Description, Discernment, Diligence",
+          "width": 2260,
+          "height": 1270
+        }
+      ]
+    },
+    {
+      "title": "How AI works",
+      "section_index": 3,
+      "lesson_count_label": "1 lesson",
+      "description": "Build a working mental model of what today's AI can and can't do reliably, and explore hands-on with an interactive next-token simulator so you understand why those limits matter for how you put it to work in teaching practice.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/82d61b31834c9da30dad3530793b4e6234193c27801750fc0c492bd201f27429.webp",
+          "alt": "Goals of fine-tuning — helpful, honest, harmless",
+          "width": 2258,
+          "height": 1272
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/4359c05e6ad7c9d2b419e80aee26b0140d6c67477a45fe5a47a444843ff733e5.webp",
+          "alt": "The AI context window — your prompts, AI responses, and any other info you've shared",
+          "width": 2256,
+          "height": 1266
+        }
+      ]
+    },
+    {
+      "title": "Using AI responsibly",
+      "section_index": 4,
+      "lesson_count_label": "3 lessons",
+      "description": "Apply the Description-Discernment loop to creating high quality outputs and the Delegation-Diligence loop to working ethically with AI—practicing context-rich prompting, critical evaluation, and responsible data handling on the kinds of tasks you face every day.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/6171aafee9c0058fa669e209dc50eb432a395b033071d120f27c48fcc189a812.webp",
+          "alt": "Drafting a reading passage with Claude — context-rich prompting in practice",
+          "width": 2252,
+          "height": 1264
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/0bf8fdfc9b1ee42d4c9cabd0089b91f80ac2aa94e10e7c775786b305ca91e2e2.webp",
+          "alt": "Course instructors share real classroom experiences",
+          "width": 2254,
+          "height": 1270
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/ed8c87ee8fbf686bed97b0416e2ba5d453ddff07331f42961e18f2098fcdcc76.webp",
+          "alt": "Pre-training values — cautious, confident, creative, willing to push back",
+          "width": 2254,
+          "height": 1270
+        }
+      ]
+    },
+    {
+      "title": "Putting it all together",
+      "section_index": 5,
+      "lesson_count_label": "1 lesson",
+      "description": "Bring all four dimensions of the 4D Framework together and apply it to a real task from your own work—then plan your next steps and earn your completion badge.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/54f4fbb8d23d06e38e04c844be0ea5f2d94df55c1eab792ed3f343ca39b14c2f.webp",
+          "alt": "What AI can handle — distill frameworks, generate activities, draft agendas",
+          "width": 2250,
+          "height": 1266
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/2e733b0c726abca8ca5df742e89e077b09660fd88527a270aded4bf7accb6a9b.webp",
+          "alt": "Delegation — what benefits from AI support, what needs you, privacy and security, and tool choice",
+          "width": 2254,
+          "height": 1268
         }
       ]
     }

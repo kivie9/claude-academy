@@ -279,9 +279,15 @@
           "markdown_en": "**\n\n## Loading...",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/claude-code-in-action/course-quiz"
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/claude-code-in-action",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-f1byetgm.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-cux4sb8w.png"
+  }
 }

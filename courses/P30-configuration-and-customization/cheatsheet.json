@@ -1,0 +1,84 @@
+{
+  "summaryVi": "Hướng dẫn cấu hình và tùy biến Claude Code theo tầng: phân cấp ưu tiên 4 phạm vi (Managed, Local, Project, User), viết CLAUDE.md hiệu quả, phân tách settings.json và xây dựng custom slash commands cùng output styles.",
+  "highlights": [
+    "4 Config Scopes",
+    "CLAUDE.md",
+    "settings.json vs local",
+    "Slash Commands",
+    "Output Styles"
+  ],
+  "groups": [
+    {
+      "titleVi": "Phân cấp Cấu hình & Tệp Cài đặt",
+      "titleEn": "Config Hierarchy & Settings",
+      "items": [
+        {
+          "term": "Configuration Hierarchy",
+          "termVi": "Hệ thống phân cấp cấu hình",
+          "summaryVi": "Claude đọc cấu hình từ 4 phạm vi theo thứ tự ưu tiên cố định: Managed (cao nhất, do IT áp đặt), Local, Project (chia sẻ qua git) và User.",
+          "lessonSlug": "01-01-configuration-hierarchy-and-precedence"
+        },
+        {
+          "term": "settings.json vs. settings.local.json",
+          "termVi": "Quy ước tệp cài đặt chung và cá nhân",
+          "summaryVi": "Đặt cài đặt dùng chung cho cả đội vào settings.json (commit lên git) và giữ ghi đè cá nhân chỉ chạy trên máy mình trong settings.local.json.",
+          "lessonSlug": "01-03-settings-json-vs-settings-local-json-conventions"
+        },
+        {
+          "term": "Permission Evaluation Order",
+          "termVi": "Thứ tự đánh giá quyền",
+          "summaryVi": "Quy tắc phân quyền trong cấu hình được kiểm tra theo thứ tự cố định: Deny trước, rồi đến Ask và cuối cùng là Allow.",
+          "lessonSlug": "01-03-settings-json-vs-settings-local-json-conventions"
+        }
+      ]
+    },
+    {
+      "titleVi": "Bộ nhớ Dự án với CLAUDE.md",
+      "titleEn": "Project Memory with CLAUDE.md",
+      "items": [
+        {
+          "term": "CLAUDE.md",
+          "termVi": "",
+          "summaryVi": "Tệp bộ nhớ bền vững của dự án giúp ghi lại ngữ cảnh, quy ước và lệnh kiểm thử cần thiết (nên giữ dưới 200 dòng) để không phải nhắc lại mỗi phiên.",
+          "lessonSlug": "01-02-claude-md-company-wide-vs-repo-specific-memory"
+        },
+        {
+          "term": "Memory Hierarchy & Monorepo",
+          "termVi": "Phân cấp bộ nhớ & Monorepo",
+          "summaryVi": "Năm phạm vi bộ nhớ được nạp từ rộng đến hẹp; trong monorepo, CLAUDE.md ở thư mục con bổ sung ngữ cảnh chuyên biệt mà không làm phình tệp gốc.",
+          "lessonSlug": "01-02-claude-md-company-wide-vs-repo-specific-memory"
+        },
+        {
+          "term": "/init",
+          "termVi": "",
+          "summaryVi": "Lệnh hỗ trợ khởi tạo nhanh tệp CLAUDE.md ban đầu từ cấu trúc mã nguồn hiện có của repository.",
+          "lessonSlug": "01-02-claude-md-company-wide-vs-repo-specific-memory"
+        }
+      ]
+    },
+    {
+      "titleVi": "Lệnh Tùy biến & Phong cách Đầu ra",
+      "titleEn": "Custom Commands & Output Styles",
+      "items": [
+        {
+          "term": "Custom Slash Commands",
+          "termVi": "Lệnh gạch chéo tùy biến",
+          "summaryVi": "Đóng gói các prompt lặp lại thành tệp Markdown có YAML frontmatter trong .claude/commands/ để cả đội gọi lại nhất quán.",
+          "lessonSlug": "01-04-custom-slash-commands"
+        },
+        {
+          "term": "$ARGUMENTS",
+          "termVi": "",
+          "summaryVi": "Biến giữ chỗ trong custom slash command cho phép truyền tham số động (như mã PR hoặc đường dẫn) ngay khi người dùng gọi lệnh.",
+          "lessonSlug": "01-04-custom-slash-commands"
+        },
+        {
+          "term": "Output Styles",
+          "termVi": "Phong cách đầu ra",
+          "summaryVi": "Nếu CLAUDE.md quy định những gì Claude biết thì Output styles định hình cách Claude giao tiếp theo từng giai đoạn kích hoạt (onboarding, rà soát bảo mật).",
+          "lessonSlug": "01-05-output-styles"
+        }
+      ]
+    }
+  ]
+}

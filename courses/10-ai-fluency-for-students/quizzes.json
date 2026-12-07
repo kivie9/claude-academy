@@ -1,0 +1,267 @@
+{
+  "courseSlug": "ai-fluency-for-students",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-students",
+  "fetchedAt": "2026-12-07T01:23:58.665Z",
+  "lessons": {
+    "03-02-certificate-of-completion": {
+      "quizId": "uxfu2m2bwqkd",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-students/certificate-of-completion",
+      "passingPercentage": 80,
+      "durationMinutes": 6,
+      "questions": [
+        {
+          "id": "2pmc1d5wk6kd9",
+          "text": "According to the AI Fluency Framework, what does AI Fluency mean?",
+          "textVi": "Theo Khung AI Fluency, AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "tl6s4ffxvev3",
+              "text": "The ability to work with AI effectively, efficiently, ethically, and safely",
+              "textVi": "Khả năng làm việc với AI một cách hiệu quả, năng suất, có đạo đức và an toàn"
+            },
+            {
+              "id": "1cfhl5cnwn5b",
+              "text": "Using AI to automate all possible tasks",
+              "textVi": "Sử dụng AI để tự động hóa mọi tác vụ có thể"
+            },
+            {
+              "id": "19wka0d3s0cwz",
+              "text": "Becoming a technical expert in AI development",
+              "textVi": "Trở thành chuyên gia kỹ thuật trong lĩnh vực phát triển AI"
+            },
+            {
+              "id": "3sizpbjpwyz8x",
+              "text": "Memorizing the best prompts for different AI tools",
+              "textVi": "Ghi nhớ các prompt tốt nhất cho các công cụ AI khác nhau"
+            }
+          ],
+          "correctOptionId": "tl6s4ffxvev3",
+          "explanationEn": "The AI Fluency Framework defines AI Fluency as the ability to collaborate with AI effectively, efficiently, ethically, and safely.",
+          "explanationVi": "Khung AI Fluency định nghĩa AI Fluency là khả năng cộng tác với AI một cách hiệu quả, năng suất, có đạo đức và an toàn."
+        },
+        {
+          "id": "29dw66qdcs0p6",
+          "text": "Which of the following is NOT one of the 4Ds in the AI Fluency Framework?",
+          "textVi": "Phương án nào sau đây KHÔNG phải là một trong 4D của Khung AI Fluency?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1prd4ltir3hau",
+              "text": "Delegation",
+              "textVi": "Delegation"
+            },
+            {
+              "id": "28mboey2fsxi2",
+              "text": "Discernment",
+              "textVi": "Discernment"
+            },
+            {
+              "id": "3pkkfrib6gr58",
+              "text": "Description",
+              "textVi": "Description"
+            },
+            {
+              "id": "zkglchlq53jj",
+              "text": "Documentation",
+              "textVi": "Documentation"
+            }
+          ],
+          "correctOptionId": "zkglchlq53jj",
+          "explanationEn": "The 4D Framework consists of Delegation, Description, Discernment, and Diligence—not Documentation.",
+          "explanationVi": "Khung 4D gồm Delegation, Description, Discernment và Diligence, không bao gồm Documentation."
+        },
+        {
+          "id": "22bb7x5r9n2i2",
+          "text": "Which approach best demonstrates using AI as a learning partner rather than a substitute?",
+          "textVi": "Cách tiếp cận nào thể hiện tốt nhất việc sử dụng AI như một đối tác học tập thay vì một công cụ làm thay?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "34yk1vc2qqavh",
+              "text": "Having AI explain the answer to every homework problem",
+              "textVi": "Nhờ AI giải thích đáp án cho mọi bài tập về nhà"
+            },
+            {
+              "id": "idxsivka5z3v",
+              "text": "Requesting AI act as a debate partner to challenge your arguments",
+              "textVi": "Yêu cầu AI đóng vai đối tác tranh luận để phản biện các lập luận của bạn"
+            },
+            {
+              "id": "8npkzm82rdub",
+              "text": "Asking AI to write your essay completely",
+              "textVi": "Nhờ AI viết hoàn toàn bài luận của bạn"
+            },
+            {
+              "id": "2f9mvo6t3o9j5",
+              "text": "Using AI to quickly finish assignments so you have more free time",
+              "textVi": "Dùng AI để hoàn thành nhanh bài tập nhằm có thêm thời gian rảnh"
+            }
+          ],
+          "correctOptionId": "idxsivka5z3v",
+          "explanationEn": "Using AI as a learning partner means actively engaging your critical thinking—such as asking AI to challenge your arguments—rather than taking shortcuts.",
+          "explanationVi": "Dùng AI làm đối tác học tập nghĩa là chủ động rèn tư duy phản biện, chẳng hạn như yêu cầu AI phản biện lập luận của bạn thay vì đi đường tắt."
+        },
+        {
+          "id": "3se5h8tf5zp43",
+          "text": "What's an effective way to verify you're actually learning when using AI?",
+          "textVi": "Đâu là cách hiệu quả để kiểm chứng bạn thực sự đang học khi sử dụng AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2qb1r4wdcw2sb",
+              "text": "Count how many AI conversations you've had",
+              "textVi": "Đếm số cuộc hội thoại bạn đã thực hiện với AI"
+            },
+            {
+              "id": "1zs1t4atev1og",
+              "text": "Check if AI gave you the correct answer",
+              "textVi": "Kiểm tra xem AI có đưa ra đáp án đúng hay không"
+            },
+            {
+              "id": "306pmaeqw7u9j",
+              "text": "See if you can explain the concept being learned to someone else",
+              "textVi": "Xem bạn có thể tự giải thích lại khái niệm đang học cho người khác hay không"
+            },
+            {
+              "id": "2f6hgwjzv46x3",
+              "text": "Compare AI's answer to the textbook",
+              "textVi": "So sánh câu trả lời của AI với sách giáo khoa"
+            }
+          ],
+          "correctOptionId": "306pmaeqw7u9j",
+          "explanationEn": "The course emphasizes maintaining the ability to explain concepts and stand behind all your work to verify genuine understanding.",
+          "explanationVi": "Khóa học nhấn mạnh việc duy trì khả năng tự giải thích lại kiến thức và chịu trách nhiệm với bài làm để kiểm chứng mức độ hiểu thực sự."
+        },
+        {
+          "id": "2jysp9kz1bo26",
+          "text": "What is this course's recommended approach for using AI in job application materials?",
+          "textVi": "Khóa học này khuyến nghị cách tiếp cận nào khi sử dụng AI cho hồ sơ ứng tuyển việc làm?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "h01u9nhrhbg5",
+              "text": "Let AI write everything to ensure perfect grammar",
+              "textVi": "Để AI viết toàn bộ để đảm bảo ngữ pháp hoàn hảo"
+            },
+            {
+              "id": "otfqj0nigefo",
+              "text": "Never use AI for any professional documents",
+              "textVi": "Không bao giờ sử dụng AI cho bất kỳ tài liệu nghề nghiệp nào"
+            },
+            {
+              "id": "1ynaw9qm8gu5h",
+              "text": "AI can brainstorm and draft, but you must authentically represent yourself",
+              "textVi": "AI có thể hỗ trợ lên ý tưởng và viết nháp, nhưng bạn phải thể hiện chân thực bản thân mình"
+            },
+            {
+              "id": "3o2ulvfk5u1yd",
+              "text": "Only use AI for cover letters, never resumes",
+              "textVi": "Chỉ dùng AI cho thư xin việc, tuyệt đối không dùng cho sơ yếu lý lịch"
+            }
+          ],
+          "correctOptionId": "1ynaw9qm8gu5h",
+          "explanationEn": "The course advises using AI to brainstorm and draft career materials while maintaining your unique voice and authentically representing your own experiences.",
+          "explanationVi": "Khóa học khuyên dùng AI để lên ý tưởng và phác thảo hồ sơ nghề nghiệp, nhưng vẫn phải giữ giọng văn riêng và phản ánh chân thực trải nghiệm của bạn."
+        },
+        {
+          "id": "3jzrly1azaqf1",
+          "text": "Why should you track and sometimes disclose your AI interactions in career contexts?",
+          "textVi": "Tại sao bạn nên theo dõi và đôi khi công khai các tương tác AI của mình trong bối cảnh nghề nghiệp?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1dhxwq8ro9gdp",
+              "text": "Transparency is an important part of AI Fluency which is itself becoming a valuable career skill",
+              "textVi": "Tính minh bạch là một phần quan trọng của AI Fluency, và bản thân nó đang trở thành kỹ năng nghề nghiệp giá trị"
+            },
+            {
+              "id": "6qzk1fiao4be",
+              "text": "It guarantees you'll get the job",
+              "textVi": "Điều đó đảm bảo bạn chắc chắn sẽ trúng tuyển"
+            },
+            {
+              "id": "106xx57vjeyu6",
+              "text": "It's legally required for all job applications",
+              "textVi": "Pháp luật bắt buộc phải làm vậy đối với mọi hồ sơ xin việc"
+            },
+            {
+              "id": "3sl9tcbi5z2ky",
+              "text": "Employers can always detect AI use anyway",
+              "textVi": "Nhà tuyển dụng dù sao cũng luôn phát hiện được việc sử dụng AI"
+            }
+          ],
+          "correctOptionId": "1dhxwq8ro9gdp",
+          "explanationEn": "Transparency commitments are core to Diligence and AI Fluency, demonstrating responsible AI collaboration as a valuable career skill.",
+          "explanationVi": "Cam kết minh bạch là cốt lõi của Diligence và AI Fluency, thể hiện khả năng cộng tác AI có trách nhiệm như một kỹ năng nghề nghiệp giá trị."
+        },
+        {
+          "id": "24tyc4vgw4f4i",
+          "text": "What does being \"the human in the loop\" mean?",
+          "textVi": "Làm \"human in the loop\" (con người trong vòng lặp) có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "z5z7t2alats0",
+              "text": "You need to understand AI's technical programming",
+              "textVi": "Bạn cần hiểu cách lập trình kỹ thuật của AI"
+            },
+            {
+              "id": "292ur0jclu8eq",
+              "text": "You make decisions, steer the ship, and take responsibility in AI interactions",
+              "textVi": "Bạn là người ra quyết định, định hướng và chịu trách nhiệm trong các tương tác với AI"
+            },
+            {
+              "id": "2e4l1egrwczy4",
+              "text": "You must manually review every AI output",
+              "textVi": "Bạn phải kiểm tra thủ công từng đầu ra của AI"
+            },
+            {
+              "id": "1jcnto6zy0l44",
+              "text": "You should avoid using AI for important tasks",
+              "textVi": "Bạn nên tránh dùng AI cho các nhiệm vụ quan trọng"
+            }
+          ],
+          "correctOptionId": "292ur0jclu8eq",
+          "explanationEn": "Being the human in the loop means you remain the decision-maker who steers AI interactions with judgment and takes responsibility for the results.",
+          "explanationVi": "Làm \"human in the loop\" nghĩa là bạn giữ vai trò người ra quyết định, định hướng tương tác với AI và chịu trách nhiệm cho kết quả cuối cùng."
+        },
+        {
+          "id": "uycu8p78oit6",
+          "text": "According to the lesson, what makes human contribution uniquely valuable when working with AI?",
+          "textVi": "Theo bài học, điều gì khiến đóng góp của con người trở nên giá trị một cách độc đáo khi làm việc với AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3o7mcsfxsheui",
+              "text": "Humans are always more accurate than AI",
+              "textVi": "Con người luôn chính xác hơn AI"
+            },
+            {
+              "id": "22s1gmxr5w6n7",
+              "text": "Humans work faster than AI systems",
+              "textVi": "Con người làm việc nhanh hơn các hệ thống AI"
+            },
+            {
+              "id": "t7j2daurcv3g",
+              "text": "Your specific insight, judgment, and care",
+              "textVi": "Sự thấu hiểu, khả năng phán đoán và sự tận tâm riêng của bạn"
+            },
+            {
+              "id": "3es5e6zwa3sg2",
+              "text": "Humans don't need any training or practice",
+              "textVi": "Con người không cần bất kỳ sự đào tạo hay thực hành nào"
+            }
+          ],
+          "correctOptionId": "t7j2daurcv3g",
+          "explanationEn": "The lesson emphasizes that your human insight, judgment, and care remain irreplaceable when collaborating with AI.",
+          "explanationVi": "Bài học nhấn mạnh rằng sự thấu hiểu, khả năng phán đoán và sự tận tâm của con người là những yếu tố không thể thay thế khi cộng tác với AI."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

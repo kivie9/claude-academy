@@ -1,0 +1,120 @@
+{
+  "summaryVi": "Khóa học toàn diện về Claude API từ gọi API cơ bản, đánh giá prompt, tool use, RAG đa chỉ mục đến MCP và kiến trúc workflow/agent.",
+  "highlights": [
+    "Claude API & Streaming",
+    "Prompt Evals",
+    "Tool Use & Caching",
+    "Hybrid RAG",
+    "MCP & Agents"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cơ bản về API & Dữ liệu có cấu trúc",
+      "titleEn": "API Basics & Structured Output",
+      "items": [
+        {
+          "term": "Multi-turn Conversations",
+          "termVi": "Hội thoại nhiều lượt",
+          "summaryVi": "API không lưu trạng thái nên ứng dụng cần tự quản lý và gửi kèm lịch sử messages qua mỗi lượt gọi.",
+          "lessonSlug": "03-04-multi-turn-conversations"
+        },
+        {
+          "term": "System Prompts & Temperature",
+          "termVi": "System prompt & Tham số Temperature",
+          "summaryVi": "Định hình vai trò, giọng văn bằng system prompt và kiểm soát độ sáng tạo hay ổn định qua temperature.",
+          "lessonSlug": "03-08-temperature"
+        },
+        {
+          "term": "Response Streaming",
+          "termVi": "Streaming phản hồi",
+          "summaryVi": "Nhận văn bản theo từng sự kiện (MessageStart, ContentBlockDelta, MessageStop) để giảm độ trễ hiển thị.",
+          "lessonSlug": "03-10-response-streaming"
+        },
+        {
+          "term": "Prefilling & Stop Sequences",
+          "termVi": "Điền trước & Chuỗi dừng",
+          "summaryVi": "Ép Claude trả về JSON hoặc code thuần không kèm lời giải thích bằng assistant prefilling và stop sequences.",
+          "lessonSlug": "03-11-structured-data"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đánh giá & Kỹ thuật Prompt",
+      "titleEn": "Prompt Evaluation & Engineering",
+      "items": [
+        {
+          "term": "Eval Pipeline & Graders",
+          "termVi": "Quy trình Eval & Bộ chấm điểm",
+          "summaryVi": "Đo lường chất lượng prompt trên tập test bằng Code graders, Model graders và Human graders.",
+          "lessonSlug": "04-05-model-based-grading"
+        },
+        {
+          "term": "XML Tags & Multi-shot Examples",
+          "termVi": "Thẻ XML & Ví dụ mẫu",
+          "summaryVi": "Phân tách dữ liệu đầu vào bằng thẻ XML và cung cấp cặp input/output mẫu để xử lý các trường hợp biên.",
+          "lessonSlug": "05-04-structure-with-xml-tags"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tool Use & Tính năng Claude",
+      "titleEn": "Tool Use & Claude Features",
+      "items": [
+        {
+          "term": "Tool Schemas & tool_result Loop",
+          "termVi": "Schema công cụ & Vòng lặp kết quả",
+          "summaryVi": "Mô tả hàm bằng JSON Schema; khi stop_reason là \"tool_use\", code thực thi hàm và gửi lại tool_result.",
+          "lessonSlug": "06-08-implementing-multiple-turns"
+        },
+        {
+          "term": "Text Editor & Web Search Tools",
+          "termVi": "Công cụ Text Editor & Web Search",
+          "summaryVi": "Hai công cụ tích hợp sẵn giúp Claude thao tác tệp và tìm kiếm thông tin thời gian thực trên web.",
+          "lessonSlug": "06-12-the-web-search-tool"
+        },
+        {
+          "term": "Extended Thinking & Citations",
+          "termVi": "Suy luận mở rộng & Trích dẫn",
+          "summaryVi": "Cho phép Claude suy luận từng bước trước khi trả lời và đính kèm trích dẫn chính xác từ tài liệu nguồn.",
+          "lessonSlug": "08-04-citations"
+        },
+        {
+          "term": "Prompt Caching & Files API",
+          "termVi": "Lưu đệm Prompt & Files API",
+          "summaryVi": "Đặt cache breakpoint (tồn tại 1 giờ) để tái sử dụng ngữ cảnh lớn và kết hợp Files API với Code Execution.",
+          "lessonSlug": "08-08-code-execution-and-the-files-api"
+        }
+      ]
+    },
+    {
+      "titleVi": "RAG, MCP & Kiến trúc Agent",
+      "titleEn": "RAG, MCP & Agent Architecture",
+      "items": [
+        {
+          "term": "Hybrid RAG (Vector + BM25 + RRF)",
+          "termVi": "RAG kết hợp đa chỉ mục",
+          "summaryVi": "Phối hợp tìm kiếm ngữ nghĩa (embeddings) và từ khóa (BM25), gộp hạng bằng Reciprocal Rank Fusion.",
+          "lessonSlug": "07-07-a-multi-index-rag-pipeline"
+        },
+        {
+          "term": "MCP Primitives",
+          "termVi": "Ba thành phần MCP",
+          "summaryVi": "Kiến trúc client-server của MCP gồm Tools (model kiểm soát), Resources (app kiểm soát) và Prompts (user kiểm soát).",
+          "lessonSlug": "09-11-mcp-review"
+        },
+        {
+          "term": "Workflow Patterns",
+          "termVi": "Các mẫu Workflow",
+          "summaryVi": "Xử lý bài toán xác định trước bằng Parallelization, Chaining, Routing hoặc Evaluator-Optimizer.",
+          "lessonSlug": "11-04-routing-workflows"
+        },
+        {
+          "term": "Workflows vs Agents",
+          "termVi": "Workflow so với Agent",
+          "summaryVi": "Dùng workflow khi biết rõ từng bước; dùng agent với bộ công cụ kết hợp khi đường đi chưa định trước.",
+          "lessonSlug": "11-07-workflows-vs-agents"
+        }
+      ]
+    }
+  ]
+}

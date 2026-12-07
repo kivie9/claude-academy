@@ -1,0 +1,95 @@
+{
+  "summaryVi": "Nắm vững nền tảng kỹ thuật và cách vận hành LLM: token, giới hạn context window, sampling và tính phi tất định, các dòng model và chế độ suy luận, chế độ prompt cùng lớp truy cập SDK/REST.",
+  "highlights": [
+    "Tokens & Context",
+    "Non-determinism",
+    "Reasoning Modes",
+    "SDK & Streaming"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cơ chế Vận hành LLM",
+      "titleEn": "How LLMs Behave",
+      "items": [
+        {
+          "term": "Tokens",
+          "termVi": "Đơn vị Token",
+          "summaryVi": "Đơn vị đo đầu vào, đầu ra và chi phí của Claude; toàn bộ prompt, lịch sử hội thoại và định nghĩa tool đều tính bằng token.",
+          "lessonSlug": "02-01-how-llms-behave-tokens-context-sampling-non-determinism"
+        },
+        {
+          "term": "Context Window",
+          "termVi": "Cửa sổ ngữ cảnh",
+          "summaryVi": "Ngân sách token cố định chứa toàn bộ request cùng lúc; việc quản lý lịch sử để không chạm trần là trách nhiệm của ứng dụng.",
+          "lessonSlug": "02-01-how-llms-behave-tokens-context-sampling-non-determinism"
+        },
+        {
+          "term": "Sampling & Non-determinism",
+          "termVi": "Lấy mẫu & Tính phi tất định",
+          "summaryVi": "Quá trình sampling khiến cùng một prompt có thể cho câu trả lời khác nhau, đòi hỏi kiểm thử và evals theo phân phối thay vì một lần chạy.",
+          "lessonSlug": "02-01-how-llms-behave-tokens-context-sampling-non-determinism"
+        }
+      ]
+    },
+    {
+      "titleVi": "Lựa chọn Model, Suy luận & Prompting",
+      "titleEn": "Models, Reasoning & Prompting Modes",
+      "items": [
+        {
+          "term": "Claude Model Family",
+          "termVi": "Các dòng model Claude",
+          "summaryVi": "Bốn phân khúc Fable, Opus, Sonnet và Haiku cân bằng giữa chi phí, độ trễ và năng lực; Sonnet là mặc định cân bằng cho đa số tác vụ production.",
+          "lessonSlug": "03-01-model-options-and-reasoning-modes"
+        },
+        {
+          "term": "Reasoning Modes",
+          "termVi": "Chế độ suy luận",
+          "summaryVi": "Thiết lập độc lập có thể kết hợp với lựa chọn model, điều chỉnh mức độ suy luận trước khi trả lời.",
+          "lessonSlug": "03-01-model-options-and-reasoning-modes"
+        },
+        {
+          "term": "Zero-shot, One-shot, Multi-shot",
+          "termVi": "Chế độ ví dụ trong prompt",
+          "summaryVi": "Phân biệt prompt không có ví dụ (zero-shot), có một ví dụ (one-shot) và nhiều ví dụ mẫu (multi-shot/few-shot) để định hình đầu ra.",
+          "lessonSlug": "04-01-prompting-modes-zero-shot-one-shot-multi-shot"
+        },
+        {
+          "term": "Cost & Quality Trade-off",
+          "termVi": "Đánh đổi chi phí & chất lượng",
+          "summaryVi": "Thêm ví dụ mẫu giúp tăng độ ổn định cấu trúc nhưng tăng token đầu vào, cần cân nhắc cùng cấp độ model đã chọn.",
+          "lessonSlug": "04-01-prompting-modes-zero-shot-one-shot-multi-shot"
+        }
+      ]
+    },
+    {
+      "titleVi": "Nền tảng Kỹ thuật Truy cập API",
+      "titleEn": "The Technical Substrate",
+      "items": [
+        {
+          "term": "SDK vs. REST API",
+          "termVi": "Dùng SDK hay REST trực tiếp",
+          "summaryVi": "Claude hoạt động qua HTTP REST API; các SDK chính thức (Python, TypeScript) là lớp tiện ích mỏng giúp xử lý xác thực và cấu trúc request.",
+          "lessonSlug": "05-01-the-technical-substrate-sdks-rest-streaming-async"
+        },
+        {
+          "term": "Synchronous & Streaming",
+          "termVi": "Đồng bộ & Streaming",
+          "summaryVi": "Gọi đồng bộ chờ toàn bộ phản hồi, còn streaming trả về từng phần theo thời gian thực để cải thiện trải nghiệm phản hồi dài.",
+          "lessonSlug": "05-01-the-technical-substrate-sdks-rest-streaming-async"
+        },
+        {
+          "term": "Async Patterns",
+          "termVi": "Mô thức bất đồng bộ",
+          "summaryVi": "Áp dụng xử lý bất đồng bộ cho các tác vụ khối lượng lớn không cần phản hồi tức thì.",
+          "lessonSlug": "05-01-the-technical-substrate-sdks-rest-streaming-async"
+        },
+        {
+          "term": "model_context_window_exceeded",
+          "termVi": "",
+          "summaryVi": "Giá trị stop reason trả về khi quá trình sinh chạm trần cửa sổ ngữ cảnh giữa chừng, khiến đầu ra bị cắt ngắn.",
+          "lessonSlug": "08-01-recap-five-takeaways"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "summaryVi": "Khóa học hướng dẫn đưa Claude Tag (beta) vào Slack workspace của đội ngũ: từ chọn đúng kênh làm việc, huấn luyện qua memory đến tự động hóa tác vụ định kỳ.",
+  "highlights": [
+    "Claude Tag (Slack)",
+    "DM vs Public/Private Channel",
+    "Memory & Instructions",
+    "Routines & Proactivity"
+  ],
+  "groups": [
+    {
+      "titleVi": "Không gian làm việc trên Slack",
+      "titleEn": "Where to Work with Claude Tag",
+      "items": [
+        {
+          "term": "Claude Tag",
+          "termVi": "",
+          "summaryVi": "Trợ lý Claude tích hợp trong Slack workspace, đọc ngữ cảnh kênh hiện có và phản hồi trong thread khi được @Claude.",
+          "lessonSlug": "01-01-tag-claude-to-see-what-you-can-do"
+        },
+        {
+          "term": "Claude in a DM",
+          "termVi": "Claude trong tin nhắn trực tiếp",
+          "summaryVi": "Không gian riêng tư nơi Claude chạy bằng connector cá nhân của bạn, phù hợp việc riêng hoặc thử nghiệm trước khi công khai.",
+          "lessonSlug": "01-02-claude-in-a-dm"
+        },
+        {
+          "term": "Public channel",
+          "termVi": "Kênh công khai",
+          "summaryVi": "Nơi làm việc cộng tác mặc định để cả nhóm dùng chung công cụ, xem và chỉnh sửa kết quả giúp Claude học cho mọi người.",
+          "lessonSlug": "01-03-claude-in-a-public-channel"
+        },
+        {
+          "term": "Private channel",
+          "termVi": "Kênh riêng tư",
+          "summaryVi": "Không gian giới hạn thành viên cho công việc nhạy cảm (nhân sự, tài chính, pháp lý), nơi memory chỉ lưu riêng trong kênh.",
+          "lessonSlug": "01-04-claude-in-a-private-channel"
+        }
+      ]
+    },
+    {
+      "titleVi": "Định hình & Tự động hóa",
+      "titleEn": "Shaping & Automation",
+      "items": [
+        {
+          "term": "Memory (Channel & Workspace notes)",
+          "termVi": "Bộ nhớ kênh & workspace",
+          "summaryVi": "Các ghi chú Claude tự lưu hoặc được nhắc lưu lại từ phản hồi để áp dụng nhất quán cho những lần làm việc sau.",
+          "lessonSlug": "02-01-refine-claude-s-work-through-memory-and-instructions"
+        },
+        {
+          "term": "Channel instructions",
+          "termVi": "Hướng dẫn cố định của kênh",
+          "summaryVi": "Quy tắc viết trong trang cài đặt kênh mà Claude luôn tuân thủ ở mọi thread trong kênh đó.",
+          "lessonSlug": "02-01-refine-claude-s-work-through-memory-and-instructions"
+        },
+        {
+          "term": "Untagged replies",
+          "termVi": "Phản hồi chủ động không cần tag",
+          "summaryVi": "Chế độ cho phép Claude liên tục theo dõi kênh và tự động trả lời khi nhận thấy câu hỏi hoặc việc mình đảm nhận.",
+          "lessonSlug": "02-02-proactivity-let-claude-reply-without-being-tagged"
+        },
+        {
+          "term": "Routines",
+          "termVi": "Tác vụ định kỳ",
+          "summaryVi": "Công việc lặp lại được lên lịch sẵn (báo cáo tuần, kiểm tra hằng ngày) để Claude tự chạy và đăng kết quả vào kênh.",
+          "lessonSlug": "02-03-put-recurring-work-on-a-schedule"
+        }
+      ]
+    },
+    {
+      "titleVi": "Giao việc & Thói quen đội ngũ",
+      "titleEn": "Task Delegation & Team Habits",
+      "items": [
+        {
+          "term": "Outcome thinking",
+          "termVi": "Tư duy theo kết quả đầu ra",
+          "summaryVi": "Cách viết yêu cầu nêu rõ mục tiêu, nguồn dữ liệu đầu vào, tiêu chí kiểm chứng và định dạng thay vì chỉ dẫn từng bước nhỏ.",
+          "lessonSlug": "03-01-write-a-request-claude-can-work-with"
+        },
+        {
+          "term": "Ongoing ownership",
+          "termVi": "Đảm nhận công việc liên tục",
+          "summaryVi": "Kết hợp connector, memory, phản hồi không cần tag và routines để nâng cấp Claude từ trả lời lẻ thành cộng sự chuyên trách.",
+          "lessonSlug": "04-01-expand-what-claude-owns"
+        }
+      ]
+    }
+  ]
+}

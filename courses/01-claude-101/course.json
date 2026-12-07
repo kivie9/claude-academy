@@ -12,13 +12,21 @@
   },
   "tagline": "Learn how to use Claude for everyday work tasks, understand core features, and explore resources for more advanced learning on other topics.",
   "tagline_vi": "",
-  "about": [],
+  "about": [
+    "Claude 101 is the starting point for anyone bringing Claude into their everyday work. You'll go from your first conversation and the basics of effective prompting through to projects, artifacts, and skills, then on to Connectors, Enterprise Search, and Research for working with your tools, your company's knowledge, and the web. Along the way you'll see how Chat, Cowork, and Code in the desktop app fit different kinds of tasks, and you'll finish with role-based use cases and a tour of Claude Code, Claude Tag, Claude Design, Claude for Microsoft 365, and Claude in Chrome."
+  ],
   "about_vi": [],
   "learning_objectives": [],
   "learning_objectives_vi": [],
-  "prerequisites": [],
+  "prerequisites": [
+    "A Claude account on any plan (Free, Pro, Max, Ultra, Team, or Enterprise)",
+    "No prior experience with Claude or other AI assistants needed",
+    "A few features covered here require a paid plan to try hands-on: Cowork and Research (Pro, Max, Ultra, Team, and Enterprise plans) and Enterprise Search (Team and Enterprise plans). On Team and Enterprise, your admin controls whether designs, decks, and documents are available. Each lesson notes where this applies."
+  ],
   "prerequisites_vi": [],
-  "audience": [],
+  "audience": [
+    "Anyone getting started with Claude at work. New users who want a guided path from first message to confident daily use, and existing users who want a structured tour of projects, artifacts, skills, Connectors, Enterprise Search, and Research."
+  ],
   "audience_vi": [],
   "total_sections": 5,
   "total_lessons": 14,
@@ -390,7 +398,7 @@
           "title": "Certificate of completion",
           "title_vi": "",
           "url": "https://anthropic.skilljar.com/claude-101/385349",
-          "is_quiz": false,
+          "is_quiz": true,
           "en_file": "sections/05-conclusion-andamp-certificate/02-certificate-of-completion.en.md",
           "bilingual_file": "sections/05-conclusion-andamp-certificate/02-certificate-of-completion.bilingual.md",
           "srt_file": null,
@@ -399,9 +407,15 @@
           "markdown_en": "**\n\n# You have passed!\n\n                **Your score:**\n\n                8 of 10 Correct (80%)\n\n            **Elapsed time:**\n\n            1 minute\n\n                    Show Answers\n\n            ** Take this again",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/claude-101/certificate-of-completion"
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/claude-101",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-o2csvx0g.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-no82k858.png"
+  }
 }

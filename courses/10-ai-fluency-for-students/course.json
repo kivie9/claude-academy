@@ -282,7 +282,7 @@
           "title": "Certificate of completion",
           "title_vi": "",
           "url": "https://anthropic.skilljar.com/ai-fluency-for-students/327232",
-          "is_quiz": false,
+          "is_quiz": true,
           "en_file": "sections/03-conclusion-andamp-certificate/02-certificate-of-completion.en.md",
           "bilingual_file": "sections/03-conclusion-andamp-certificate/02-certificate-of-completion.bilingual.md",
           "srt_file": null,
@@ -291,7 +291,93 @@
           "markdown_en": "**\n\n## Loading...",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-fluency-for-students/certificate-of-completion"
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/ai-fluency-for-students",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-j70m5k01.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-5r4pk711.png"
+  },
+  "inside_course": [
+    {
+      "title": "Introduction and AI Fluency Framework",
+      "section_index": 1,
+      "lesson_count_label": "2 lessons",
+      "description": "A summary of Delegation, Description, Discernment, and Diligence applied to student contexts",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/c45d5c636e0613b3da545a6167ffb06f19636105ca9cee25b1ce3e3536264fc9.webp",
+          "alt": "A person speaking on video beside questions on what to automate, picking AI tools, assessing accuracy and disclosing AI use.",
+          "width": 1940,
+          "height": 1090
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/328604a81248ac219dceb38ac5519ac33041f375d12473fc2b8b52516206f403.webp",
+          "alt": "Fluent AI use is effective, efficient, ethical and safe, beside a person speaking on video.",
+          "width": 1930,
+          "height": 1096
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/1e679c25eda1d71823efc0f70e38747253a5ae5a86d2824388b57d11a381beff.webp",
+          "alt": "Delegation, Description, Discernment and Diligence linked as four core competencies for AI Fluency, with a person on video.",
+          "width": 1948,
+          "height": 1094
+        }
+      ]
+    },
+    {
+      "title": "AI Fluency Framework applications for students",
+      "section_index": 2,
+      "lesson_count_label": "2 lessons",
+      "description": "Applying the 4D framework to learning and career planning.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/fc0d513b2ae9659c405f1fe9db4a23e008b947ba398ea296c4a939006c932a11.webp",
+          "alt": "Six career exploration applications such as industry research, skill gap identification and career coaching.",
+          "width": 3840,
+          "height": 2160
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/ef2c5d5f9db65b1e56ce53b5f549f631caffafc523c823ffa683fc2144c959cd.webp",
+          "alt": "Six learning applications, such as tips and pointers, guiding questions, feedback and asking AI to act as your student.",
+          "width": 3840,
+          "height": 2160
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/b60e3d59ae902006e6fc4719de2c9c70f3067b8136cc50ec6e67c0471673db4a.webp",
+          "alt": "Description has three kinds, performance for the role AI acts as, process for how it works, and product for the output form.",
+          "width": 1926,
+          "height": 1106
+        }
+      ]
+    },
+    {
+      "title": "Conclusion & badge",
+      "section_index": null,
+      "lesson_count_label": "2 lessons",
+      "description": "Developing personal commitments for responsible AI collaboration and maintaining agency.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/8519349a3e5d1f2be8222f8260226a316815ee66f2cdcb9bd5e32d8b925e291a.webp",
+          "alt": "Four questions on what kind of human in the loop to be, using AI in learning, disclosing AI help and keeping skills sharp.",
+          "width": 1940,
+          "height": 1096
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/1967b21af3a038bb33eb5fe969de65bd90c021ecc6e575aedbcd3bb758f8cb12.webp",
+          "alt": "You decide what to ask, AI responds, you evaluate response quality and loop back, then you make the final call.",
+          "width": 3840,
+          "height": 2160
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/8d868fbc40624657e82ace439e3aaf89792173eb42566d5ffbb1fb56f64133ce.webp",
+          "alt": "Human advantage, tiles for Talents, Experiences, Knowledge highlighted and Relationships, and a person speaking on video.",
+          "width": 1916,
+          "height": 1090
         }
       ]
     }

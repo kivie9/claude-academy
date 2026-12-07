@@ -1,0 +1,35 @@
+{
+  "summaryVi": "Bài đánh giá cuối cùng để đạt huy hiệu Claude Partner Badge: Claude Code, gồm 34 câu hỏi tình huống thực tế tổng hợp kiến thức từ cả 8 khóa học trong lộ trình.",
+  "highlights": [
+    "34 Scenario Questions",
+    "Single & Multi-select",
+    "Partner Specialization",
+    "Client Decision Making"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cấu trúc & Trọng tâm Đánh giá",
+      "titleEn": "Assessment Structure & Focus",
+      "items": [
+        {
+          "term": "Scenario-Based Assessment",
+          "termVi": "Đánh giá dựa trên tình huống",
+          "summaryVi": "Gồm 34 câu hỏi trắc nghiệm chọn một hoặc nhiều đáp án, bỏ qua học thuộc định nghĩa để kiểm tra quyết định thực tế với khách hàng.",
+          "lessonSlug": "01-01-claude-partner-badge-claude-code-assessment"
+        },
+        {
+          "term": "Eight-Course Synthesis",
+          "termVi": "Tổng hợp 8 khóa học",
+          "summaryVi": "Nội dung câu hỏi được rút trích từ toàn bộ 8 khóa học trong lộ trình Partner Specialization: Claude Code.",
+          "lessonSlug": "01-01-claude-partner-badge-claude-code-assessment"
+        },
+        {
+          "term": "Partner Specialization: Claude Code Badge",
+          "termVi": "Huy hiệu Chuyên môn Đối tác",
+          "summaryVi": "Cột mốc kiểm tra cuối cùng để đối tác hoàn tất chứng nhận năng lực triển khai Claude Code cho khách hàng.",
+          "lessonSlug": "01-01-claude-partner-badge-claude-code-assessment"
+        }
+      ]
+    }
+  ]
+}

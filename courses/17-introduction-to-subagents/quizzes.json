@@ -1,0 +1,201 @@
+{
+  "courseSlug": "introduction-to-subagents",
+  "academyCourseUrl": "https://anthropic.skilljar.com/introduction-to-subagents",
+  "lessons": {},
+  "courseQuiz": {
+    "quizId": "introduction-to-subagents-review-quiz",
+    "source": "generated_review",
+    "title": "Course Review Quiz: Introduction to Subagents",
+    "titleVi": "Bài ôn tập cuối khóa: Giới thiệu về Subagents",
+    "passingPercentage": 80,
+    "durationMinutes": 6,
+    "questions": [
+      {
+        "id": "17-review-q1",
+        "text": "How do Subagents help keep your main Claude Code conversation context clean during large codebase tasks?",
+        "textVi": "Subagent giúp giữ cho ngữ cảnh cuộc hội thoại chính trong Claude Code luôn gọn gàng như thế nào khi xử lý tác vụ codebase lớn?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "17-review-q1-a",
+            "text": "Each Subagent runs in its own isolated context window, keeps intermediate file reads and searches in a separate transcript, and returns only a concise summary",
+            "textVi": "Mỗi Subagent chạy trong một context window tách biệt riêng, giữ các thao tác đọc tệp và tìm kiếm trung gian ở bản ghi riêng, và chỉ trả về một bản tóm tắt súc tích"
+          },
+          {
+            "id": "17-review-q1-b",
+            "text": "Subagents permanently delete old messages from your main conversation whenever a tool call completes",
+            "textVi": "Subagent xóa vĩnh viễn các tin nhắn cũ khỏi cuộc hội thoại chính mỗi khi một tool call hoàn tất"
+          },
+          {
+            "id": "17-review-q1-c",
+            "text": "Subagents share the exact same context window as the main thread but automatically switch to Haiku to compress tokens",
+            "textVi": "Subagent dùng chung chính xác cùng một context window với luồng chính nhưng tự động chuyển sang Haiku để nén token"
+          },
+          {
+            "id": "17-review-q1-d",
+            "text": "Subagents stream every raw file read back into the main thread so you can inspect each intermediate step",
+            "textVi": "Subagent truyền toàn bộ nội dung tệp thô đã đọc về luồng chính để bạn kiểm tra từng bước trung gian"
+          }
+        ],
+        "correctOptionId": "17-review-q1-a",
+        "explanationEn": "Lesson 1 explains that a Subagent spins up a separate context window with its system prompt and task description, isolates all intermediate tool calls in a separate transcript, and returns only a summary to the main conversation.",
+        "explanationVi": "Bài 1 giải thích rằng Subagent mở một context window riêng với system prompt và mô tả tác vụ của nó, cô lập mọi tool call trung gian trong bản ghi riêng, và chỉ trả về bản tóm tắt cho cuộc hội thoại chính."
+      },
+      {
+        "id": "17-review-q2",
+        "text": "Which built-in Subagent in Claude Code is specifically designed for fast searching and navigation of codebases?",
+        "textVi": "Subagent tích hợp sẵn nào trong Claude Code được thiết kế riêng để tìm kiếm và điều hướng codebase nhanh chóng?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "17-review-q2-a",
+            "text": "Explore",
+            "textVi": "Explore"
+          },
+          {
+            "id": "17-review-q2-b",
+            "text": "Copywriter",
+            "textVi": "Copywriter"
+          },
+          {
+            "id": "17-review-q2-c",
+            "text": "TestRunner",
+            "textVi": "TestRunner"
+          },
+          {
+            "id": "17-review-q2-d",
+            "text": "Deployer",
+            "textVi": "Deployer"
+          }
+        ],
+        "correctOptionId": "17-review-q2-a",
+        "explanationEn": "Lesson 1 lists three built-in Subagents in Claude Code: General purpose subagent (multi-step exploration and action), Explore (fast searching and navigation), and Plan (research and analysis during Plan Mode).",
+        "explanationVi": "Bài 1 liệt kê ba Subagent tích hợp sẵn trong Claude Code: General purpose subagent (khám phá và hành động nhiều bước), Explore (tìm kiếm và điều hướng nhanh), và Plan (nghiên cứu, phân tích trong Plan Mode)."
+      },
+      {
+        "id": "17-review-q3",
+        "text": "Where do you store a project-level custom Subagent so it is shared with your team in the repository, and how do you encourage Claude to delegate to it automatically?",
+        "textVi": "Bạn lưu Subagent tùy chỉnh cấp dự án ở đâu để chia sẻ với cả nhóm qua repository, và làm thế nào để khuyến khích Claude tự động ủy quyền cho nó?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "17-review-q3-a",
+            "text": "Save it in `~/.claude/agents/` and set `model: inherit` in the frontmatter",
+            "textVi": "Lưu trong `~/.claude/agents/` và đặt `model: inherit` trong frontmatter"
+          },
+          {
+            "id": "17-review-q3-b",
+            "text": "Save it in `.claude/agents/` and include the word \"proactively\" (plus concrete example scenarios) in its `description` field",
+            "textVi": "Lưu trong `.claude/agents/` và thêm từ \"proactively\" (cùng các kịch bản ví dụ cụ thể) vào trường `description`"
+          },
+          {
+            "id": "17-review-q3-c",
+            "text": "Save it in `.claude/skills/` and add `auto-delegate: true` to `CLAUDE.md`",
+            "textVi": "Lưu trong `.claude/skills/` và thêm `auto-delegate: true` vào `CLAUDE.md`"
+          },
+          {
+            "id": "17-review-q3-d",
+            "text": "Save it in `/etc/claude-code/agents/` and assign it a distinct UI color",
+            "textVi": "Lưu trong `/etc/claude-code/agents/` và gán cho nó một màu giao diện riêng"
+          }
+        ],
+        "correctOptionId": "17-review-q3-b",
+        "explanationEn": "Lesson 2 states that `.claude/agents/` holds project-level Subagents (while `~/.claude/agents/` is user-level), and including \"proactively\" and example scenarios in `description` prompts Claude to delegate automatically.",
+        "explanationVi": "Bài 2 nêu rõ `.claude/agents/` lưu Subagent cấp dự án (còn `~/.claude/agents/` là cấp người dùng), và việc thêm từ \"proactively\" cùng các kịch bản ví dụ trong `description` giúp Claude tự động ủy quyền."
+      },
+      {
+        "id": "17-review-q4",
+        "text": "According to Lesson 3, what is the single most important improvement you can make to a Subagent's system prompt to keep it from running too long?",
+        "textVi": "Theo Bài 3, cải tiến quan trọng nhất bạn có thể thực hiện trong system prompt của Subagent để tránh việc nó chạy quá lâu là gì?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "17-review-q4-a",
+            "text": "Define a structured output format so the Subagent has clear sections to fill and natural stopping points",
+            "textVi": "Định nghĩa một định dạng đầu ra có cấu trúc để Subagent có các mục rõ ràng cần điền và điểm dừng tự nhiên"
+          },
+          {
+            "id": "17-review-q4-b",
+            "text": "Tell the Subagent in its prompt that it is a world-class expert in the programming language",
+            "textVi": "Ghi trong prompt rằng Subagent là chuyên gia hàng đầu thế giới về ngôn ngữ lập trình đó"
+          },
+          {
+            "id": "17-review-q4-c",
+            "text": "Grant the Subagent access to all Edit, Write, and Bash tools regardless of its role",
+            "textVi": "Cấp cho Subagent toàn quyền truy cập các công cụ Edit, Write và Bash bất kể vai trò của nó"
+          },
+          {
+            "id": "17-review-q4-d",
+            "text": "Leave the `description` field blank so the main agent does not write a long input prompt",
+            "textVi": "Để trống trường `description` để agent chính không viết prompt đầu vào quá dài"
+          }
+        ],
+        "correctOptionId": "17-review-q4-a",
+        "explanationEn": "Lesson 3 highlights defining an output format in the system prompt as the single most important improvement: it creates natural stopping points and prevents the Subagent from over-researching.",
+        "explanationVi": "Bài 3 nhấn mạnh việc định nghĩa định dạng đầu ra trong system prompt là cải tiến quan trọng nhất: nó tạo điểm dừng tự nhiên và ngăn Subagent tìm kiếm lan man quá lâu."
+      },
+      {
+        "id": "17-review-q5",
+        "text": "Why should a Subagent's output format include an \"Obstacles Encountered\" section, and how should its tool access be configured for a read-only code reviewer?",
+        "textVi": "Vì sao định dạng đầu ra của Subagent nên có mục \"Obstacles Encountered\", và quyền truy cập công cụ cho một code reviewer chỉ đọc nên cấu hình thế nào?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "17-review-q5-a",
+            "text": "To surface setup quirks or workarounds so the main thread doesn't rediscover them; a code reviewer needs `Read`, `Grep`, `Glob`, and `Bash` (for `git diff`), without `Edit` or `Write`",
+            "textVi": "Để báo cáo các lỗi môi trường hoặc cách xử lý tạm thời giúp luồng chính không phải tìm lại; code reviewer cần `Read`, `Grep`, `Glob` và `Bash` (cho `git diff`), không cần `Edit` hay `Write`"
+          },
+          {
+            "id": "17-review-q5-b",
+            "text": "To automatically retry failed commands in a loop; a code reviewer needs `Edit` and `Write` so it can fix bugs while reviewing",
+            "textVi": "Để tự động thử lại các lệnh lỗi theo vòng lặp; code reviewer cần `Edit` và `Write` để tự sửa lỗi ngay khi đang review"
+          },
+          {
+            "id": "17-review-q5-c",
+            "text": "To log metrics to an external MCP server; a code reviewer should have no tools at all",
+            "textVi": "Để ghi số liệu ra MCP server bên ngoài; code reviewer không nên có bất kỳ công cụ nào"
+          },
+          {
+            "id": "17-review-q5-d",
+            "text": "To suppress dependency errors from the summary; a code reviewer needs only `WebSearch`",
+            "textVi": "Để ẩn các lỗi phụ thuộc khỏi bản tóm tắt; code reviewer chỉ cần `WebSearch`"
+          }
+        ],
+        "correctOptionId": "17-review-q5-a",
+        "explanationEn": "Lesson 3 explains that an \"Obstacles Encountered\" section prevents the main thread from wasting tokens rediscovering workarounds, and a code reviewer benefits from `Bash` (for `git diff`) and read tools while omitting `Edit`/`Write`.",
+        "explanationVi": "Bài 3 giải thích mục \"Obstacles Encountered\" giúp luồng chính không tốn token tìm lại cách xử lý, còn code reviewer cần `Bash` (để chạy `git diff`) và các công cụ đọc mà không cần `Edit`/`Write`."
+      },
+      {
+        "id": "17-review-q6",
+        "text": "Which of the following is an anti-pattern where using a Subagent typically hurts rather than helps?",
+        "textVi": "Trường hợp nào sau đây là một anti-pattern (mẫu thiết kế phản tác dụng) mà việc dùng Subagent thường gây hại hơn là giúp ích?",
+        "multipleAnswers": false,
+        "options": [
+          {
+            "id": "17-review-q6-a",
+            "text": "Investigating where JWT validation happens across dozens of files in an unfamiliar codebase",
+            "textVi": "Tìm hiểu xem việc xác thực JWT diễn ra ở đâu qua hàng chục tệp trong một codebase lạ"
+          },
+          {
+            "id": "17-review-q6-b",
+            "text": "Reviewing recently written code in a fresh context so Claude evaluates it without creation bias",
+            "textVi": "Review đoạn mã vừa viết trong một ngữ cảnh mới để Claude đánh giá khách quan hơn"
+          },
+          {
+            "id": "17-review-q6-c",
+            "text": "Delegating test execution to a test runner Subagent when you need the full failure output to diagnose bugs",
+            "textVi": "Ủy quyền chạy kiểm thử cho một test runner Subagent khi bạn cần toàn bộ kết quả lỗi chi tiết để chẩn đoán"
+          },
+          {
+            "id": "17-review-q6-d",
+            "text": "Using a copywriting Subagent with a custom system prompt tailored for landing-page tone and voice",
+            "textVi": "Dùng một copywriting Subagent với system prompt tùy chỉnh riêng cho giọng văn trang đích (landing page)"
+          }
+        ],
+        "correctOptionId": "17-review-q6-c",
+        "explanationEn": "Lesson 4 identifies three Subagent anti-patterns: \"expert\" persona claims, sequential dependent bug-fixing pipelines, and test runner Subagents (which hide full failure output needed for debugging).",
+        "explanationVi": "Bài 4 chỉ ra ba anti-pattern khi dùng Subagent: gán vai \"chuyên gia\", chuỗi pipeline tuần tự phụ thuộc nhau để sửa lỗi, và test runner Subagent (vì nó che khuất đầu ra lỗi đầy đủ cần cho việc Debug)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học giúp chủ doanh nghiệp nhỏ và nhân sự ứng dụng Bộ khung 4D vào vận hành thực tế — từ nghiên cứu thị trường, bảo vệ dữ liệu, tự động hóa quy trình đến xây dựng chính sách sử dụng AI.",
+  "highlights": [
+    "4D Framework",
+    "Inner & Outer Loops",
+    "Data Hygiene",
+    "Automation Blueprint",
+    "Human in the Loop"
+  ],
+  "groups": [
+    {
+      "titleVi": "Bộ khung 4D & Cách AI hoạt động",
+      "titleEn": "4D Framework & How AI Works",
+      "items": [
+        {
+          "term": "4D Framework (Inner & Outer Loops)",
+          "termVi": "Bộ khung 4D (Vòng lặp trong & ngoài)",
+          "summaryVi": "Gồm 4 năng lực: Delegation và Diligence (vòng lặp ngoài về quyết định giao việc và trách nhiệm) cùng Description và Discernment (vòng lặp trong về mô tả và thẩm định).",
+          "lessonSlug": "01-02-the-4d-framework"
+        },
+        {
+          "term": "Generative AI Foundations",
+          "termVi": "Nền tảng AI tạo sinh",
+          "summaryVi": "Hiểu cách các mô hình ngôn ngữ lớn được huấn luyện qua 2 giai đoạn, các điểm mạnh hiện tại và giới hạn như ảo giác (hallucination) hay mốc cắt kiến thức.",
+          "lessonSlug": "02-01-ai-capabilities-and-limitations"
+        },
+        {
+          "term": "Next-Token Sampling",
+          "termVi": "Lấy mẫu dự đoán từ tiếp theo",
+          "summaryVi": "Trải nghiệm mô phỏng Markov dựa trên bảng tần suất và ma trận chuyển tiếp để hiểu bản chất thống kê của việc sinh văn bản ở quy mô lớn.",
+          "lessonSlug": "02-02-explore"
+        }
+      ]
+    },
+    {
+      "titleVi": "Ứng dụng thực tiễn & Minh bạch",
+      "titleEn": "Practical Loops & Transparency",
+      "items": [
+        {
+          "term": "Refining with Description-Discernment",
+          "termVi": "Tinh chỉnh nghiên cứu & phân tích",
+          "summaryVi": "Dùng Description giàu ngữ cảnh để theo dõi chính sách hoặc phân tích đối thủ cạnh tranh, kết hợp Discernment kiểm chứng tính chính xác trước khi hành động.",
+          "lessonSlug": "03-01-refining-with-ai"
+        },
+        {
+          "term": "Transparent AI Use & Data Hygiene",
+          "termVi": "Sử dụng AI minh bạch & Vệ sinh dữ liệu",
+          "summaryVi": "Chọn đúng công cụ, loại bỏ thông tin nhạy cảm không cần thiết, kiểm chứng kết quả phân tích trên dữ liệu đã biết và minh bạch với khách hàng.",
+          "lessonSlug": "04-01-transparent-ai-use"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tự động hóa & Chính sách doanh nghiệp",
+      "titleEn": "Workflow Automation & AI Policy",
+      "items": [
+        {
+          "term": "Product, Process, Performance",
+          "termVi": "Mô tả 3P cho tự động hóa",
+          "summaryVi": "Rà soát công việc lặp lại theo 3 mức tự động hóa và viết mô tả rõ ràng về Product (Sản phẩm), Process (Quy trình) và Performance (Hiệu suất) khi triển khai AI.",
+          "lessonSlug": "05-01-tying-it-all-together"
+        },
+        {
+          "term": "Creation, Deployment & Transparency Diligence",
+          "termVi": "Ba tầng cẩn trọng khi tự động hóa",
+          "summaryVi": "Lập kế hoạch Diligence xuyên suốt từ khâu tạo lập, triển khai vận hành đến minh bạch hóa quy trình kinh doanh có sự hỗ trợ của AI.",
+          "lessonSlug": "05-01-tying-it-all-together"
+        },
+        {
+          "term": "Human in the Loop & AI Use Policy",
+          "termVi": "Con người làm chủ & Chính sách AI",
+          "summaryVi": "Soạn thảo chính sách AI xác định việc giao cho AI, việc con người giữ lại và cơ chế chịu trách nhiệm để tránh lệ thuộc và giữ kết nối con người.",
+          "lessonSlug": "05-02-human-in-the-loop"
+        }
+      ]
+    }
+  ]
+}

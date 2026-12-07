@@ -1,0 +1,329 @@
+{
+  "courseSlug": "claude-101",
+  "academyCourseUrl": "https://academy.claude.com/courses/claude-101",
+  "fetchedAt": "2026-12-07T01:23:58.846Z",
+  "lessons": {
+    "05-02-certificate-of-completion": {
+      "quizId": "1pkr42t8u63xx",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/claude-101/certificate-of-completion",
+      "passingPercentage": 80,
+      "durationMinutes": 8,
+      "questions": [
+        {
+          "id": "1obuvs8kgkkal",
+          "text": "Which of the following best describes Claude's capabilities?",
+          "textVi": "Phương án nào sau đây mô tả đúng nhất khả năng của Claude?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2fg8m4zfo0izy",
+              "text": "Claude is a voice assistant for smart home devices",
+              "textVi": "Claude là trợ lý giọng nói cho các thiết bị nhà thông minh"
+            },
+            {
+              "id": "3vjinroagq9ev",
+              "text": "Claude is a chatbot designed primarily for customer service",
+              "textVi": "Claude là chatbot được thiết kế chủ yếu cho dịch vụ khách hàng"
+            },
+            {
+              "id": "1pk5jpclt0m0c",
+              "text": "Claude is an AI assistant that can help with writing, research, coding, problem-solving, and more",
+              "textVi": "Claude là trợ lý AI có thể hỗ trợ viết lách, nghiên cứu, lập trình, giải quyết vấn đề và nhiều tác vụ khác"
+            },
+            {
+              "id": "1u2eyhz8f65oi",
+              "text": "Claude is a search engine that retrieves information from the web",
+              "textVi": "Claude là công cụ tìm kiếm truy xuất thông tin từ web"
+            }
+          ],
+          "correctOptionId": "1pk5jpclt0m0c",
+          "explanationEn": "Claude is a versatile AI assistant built by Anthropic to collaborate on writing, research, coding, analysis, and problem-solving.",
+          "explanationVi": "Claude là trợ lý AI đa năng do Anthropic phát triển để cộng tác trong viết lách, nghiên cứu, lập trình, phân tích và giải quyết vấn đề."
+        },
+        {
+          "id": "2tmorvvy8lr56",
+          "text": "Which three elements make up an effective prompt?",
+          "textVi": "Ba yếu tố nào tạo nên một prompt hiệu quả?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "wqyji4xuee5y",
+              "text": "Subject, verb, and object",
+              "textVi": "Chủ ngữ, động từ và tân ngữ"
+            },
+            {
+              "id": "3ougmdlsr9w8a",
+              "text": "Introduction, body, and conclusion",
+              "textVi": "Mở bài, thân bài và kết luận"
+            },
+            {
+              "id": "2exmjf1higyk8",
+              "text": "Setting the stage, defining the task, and specifying rules",
+              "textVi": "Thiết lập bối cảnh, xác định tác vụ và quy định nguyên tắc"
+            },
+            {
+              "id": "3cqy1mgob011",
+              "text": "Question, answer, and follow-up",
+              "textVi": "Câu hỏi, câu trả lời và câu hỏi nối tiếp"
+            }
+          ],
+          "correctOptionId": "2exmjf1higyk8",
+          "explanationEn": "Lesson 1.2 teaches that an effective prompt combines setting the stage (role and context), defining the task, and specifying rules (style, tone, and constraints).",
+          "explanationVi": "Bài 1.2 hướng dẫn rằng một prompt hiệu quả kết hợp thiết lập bối cảnh (vai trò và ngữ cảnh), xác định tác vụ và quy định nguyên tắc (phong cách, giọng điệu và ràng buộc)."
+        },
+        {
+          "id": "q882rcrlmj5f",
+          "text": "If Claude's response is too generic, what should you try?",
+          "textVi": "Nếu phản hồi của Claude quá chung chung, bạn nên thử cách nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3s57qnolzl4pw",
+              "text": "Add more details about your audience, role, or constraints",
+              "textVi": "Bổ sung thêm chi tiết về đối tượng người đọc, vai trò hoặc các ràng buộc"
+            },
+            {
+              "id": "2z40quitgd1c5",
+              "text": "Start a new conversation and ask the same question",
+              "textVi": "Bắt đầu cuộc trò chuyện mới và hỏi lại câu hỏi tương tự"
+            },
+            {
+              "id": "dqajlt47th8d",
+              "text": "Ask Claude to search the web for better answers",
+              "textVi": "Yêu cầu Claude tìm kiếm trên web để có câu trả lời tốt hơn"
+            },
+            {
+              "id": "8t8codfdganl",
+              "text": "Switch to a different AI model",
+              "textVi": "Chuyển sang một mô hình AI khác"
+            }
+          ],
+          "correctOptionId": "3s57qnolzl4pw",
+          "explanationEn": "Lesson 1.3 recommends adding details about your audience, role, or constraints when Claude's output feels too generic due to insufficient context.",
+          "explanationVi": "Bài 1.3 khuyến nghị bổ sung chi tiết về đối tượng, vai trò hoặc ràng buộc khi phản hồi của Claude quá chung chung do thiếu ngữ cảnh."
+        },
+        {
+          "id": "1tbw66hrzhwxa",
+          "text": "What happens when your project knowledge base approaches context limits?",
+          "textVi": "Điều gì xảy ra khi kho kiến thức của Project tiến gần đến giới hạn ngữ cảnh?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1ef2ni82x9vy1",
+              "text": "You must create a new project to continue",
+              "textVi": "Bạn phải tạo một Project mới để tiếp tục"
+            },
+            {
+              "id": "u66703ro9kw0",
+              "text": "Older files are automatically deleted to make room",
+              "textVi": "Các tệp cũ hơn tự động bị xóa để giải phóng dung lượng"
+            },
+            {
+              "id": "19yrvy5s8t7s6",
+              "text": "Claude stops accepting new file uploads",
+              "textVi": "Claude ngừng cho phép tải lên tệp mới"
+            },
+            {
+              "id": "2i5xs09v1or8g",
+              "text": "Claude searches your project knowledge and retrieves only what's relevant, expanding capacity by up to 10x",
+              "textVi": "Claude tìm kiếm trong kho kiến thức của Project và chỉ truy xuất phần liên quan, giúp mở rộng sức chứa lên đến 10 lần"
+            }
+          ],
+          "correctOptionId": "2i5xs09v1or8g",
+          "explanationEn": "Lesson 2.1 explains that when project knowledge approaches context limits, Claude enables RAG to search and retrieve only relevant excerpts, expanding capacity by up to 10x.",
+          "explanationVi": "Bài 2.1 giải thích rằng khi kiến thức của Project tiệm cận giới hạn ngữ cảnh, Claude bật RAG để chỉ tìm và truy xuất phần liên quan, mở rộng sức chứa lên đến 10 lần."
+        },
+        {
+          "id": "1bwxt5i1396h7",
+          "text": "How does sharing an artifact with colleagues work?",
+          "textVi": "Việc chia sẻ một Artifact với đồng nghiệp hoạt động như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3k393b5h0utf7",
+              "text": "Every artifact is public as soon as you create it",
+              "textVi": "Mọi Artifact đều công khai ngay khi bạn tạo ra"
+            },
+            {
+              "id": "3t38rao7paoj",
+              "text": "You choose what each person can do—view, comment, or edit",
+              "textVi": "Bạn chọn quyền cho từng người—xem, bình luận hoặc chỉnh sửa"
+            },
+            {
+              "id": "1gxt7y12nhb2",
+              "text": "You can only share an artifact by downloading it and emailing the file",
+              "textVi": "Bạn chỉ có thể chia sẻ Artifact bằng cách tải xuống và gửi tệp qua email"
+            },
+            {
+              "id": "k1etqax6a5hr",
+              "text": "Everyone you share with gets full edit access—there's no view-only option",
+              "textVi": "Mọi người được chia sẻ đều có toàn quyền chỉnh sửa—không có tùy chọn chỉ xem"
+            }
+          ],
+          "correctOptionId": "3t38rao7paoj",
+          "explanationEn": "Lesson 2.2 notes that when sharing Artifacts with colleagues, you can add people by name or email and choose their permission level—view, comment, or edit.",
+          "explanationVi": "Bài 2.2 nêu rõ khi chia sẻ Artifacts với đồng nghiệp, bạn có thể thêm người theo tên hoặc email và chọn mức quyền—xem, bình luận hoặc chỉnh sửa."
+        },
+        {
+          "id": "3sas8po1cenuw",
+          "text": "What is the primary difference between projects and skills?",
+          "textVi": "Sự khác biệt chính giữa Projects và Skills là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1x2yuo738uoyh",
+              "text": "Projects store knowledge, skills perform tasks",
+              "textVi": "Projects lưu trữ kiến thức, còn Skills thực hiện tác vụ"
+            },
+            {
+              "id": "157j1ikja0pqp",
+              "text": "Projects are for teams, skills are for individuals",
+              "textVi": "Projects dành cho nhóm, còn Skills dành cho cá nhân"
+            },
+            {
+              "id": "305je2jr2z6eh",
+              "text": "Projects are free, skills require a paid plan",
+              "textVi": "Projects miễn phí, còn Skills yêu cầu gói trả phí"
+            },
+            {
+              "id": "3gavxa92yh83j",
+              "text": "Projects work offline, skills require internet",
+              "textVi": "Projects hoạt động ngoại tuyến, còn Skills cần kết nối internet"
+            }
+          ],
+          "correctOptionId": "1x2yuo738uoyh",
+          "explanationEn": "Lesson 2.3 summarizes the distinction simply: projects store knowledge (reference materials and context), while skills perform tasks.",
+          "explanationVi": "Bài 2.3 tóm tắt sự khác biệt một cách đơn giản: Projects lưu trữ kiến thức (tài liệu tham khảo và ngữ cảnh), còn Skills thực hiện tác vụ."
+        },
+        {
+          "id": "2qhnvw32bcctz",
+          "text": "What data can Claude access through connectors?",
+          "textVi": "Claude có thể truy cập những dữ liệu nào thông qua các connector?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1t5njzjozws92",
+              "text": "All data in the connected service",
+              "textVi": "Tất cả dữ liệu trong dịch vụ được kết nối"
+            },
+            {
+              "id": "1lk7dka9x8z0t",
+              "text": "Only data created in the last 30 days",
+              "textVi": "Chỉ dữ liệu được tạo trong 30 ngày gần nhất"
+            },
+            {
+              "id": "1886y3wj15fkr",
+              "text": "Only docs that have been individually shared with Anthropic",
+              "textVi": "Chỉ các tài liệu đã được chia sẻ riêng lẻ với Anthropic"
+            },
+            {
+              "id": "3vitlsigeklto",
+              "text": "Only data you have permission to access",
+              "textVi": "Chỉ những dữ liệu mà bạn có quyền truy cập"
+            }
+          ],
+          "correctOptionId": "3vitlsigeklto",
+          "explanationEn": "Lesson 3.2 emphasizes that connectors respect your existing access controls and only surface data you already have permission to access.",
+          "explanationVi": "Bài 3.2 nhấn mạnh rằng các connector tuân thủ quyền truy cập hiện có của bạn và chỉ hiển thị dữ liệu bạn đã được cấp quyền."
+        },
+        {
+          "id": "3591889ypbsw",
+          "text": "Who needs to complete the initial setup before team members can use Enterprise Search?",
+          "textVi": "Ai cần hoàn tất thiết lập ban đầu trước khi thành viên nhóm có thể sử dụng Enterprise Search?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2sjmn8a2duzoo",
+              "text": "Each individual user",
+              "textVi": "Từng người dùng cá nhân"
+            },
+            {
+              "id": "31uza2zqvrf5l",
+              "text": "Anthropic support team",
+              "textVi": "Đội ngũ hỗ trợ của Anthropic"
+            },
+            {
+              "id": "brji01ootbfz",
+              "text": "An organization Owner (admin)",
+              "textVi": "Owner (quản trị viên) của tổ chức"
+            },
+            {
+              "id": "2gx7hjb52gcxt",
+              "text": "The IT security team",
+              "textVi": "Đội ngũ bảo mật CNTT"
+            }
+          ],
+          "correctOptionId": "brji01ootbfz",
+          "explanationEn": "Lesson 3.2 states that while Enterprise Search is enabled by default for Team and Enterprise orgs, an organization Owner must complete the initial setup first.",
+          "explanationVi": "Bài 3.2 nêu rõ dù Enterprise Search được bật mặc định cho tổ chức Team và Enterprise, Owner của tổ chức phải hoàn tất thiết lập ban đầu trước."
+        },
+        {
+          "id": "185lapyywujzm",
+          "text": "Which of the following tasks is a good candidate for Research?",
+          "textVi": "Tác vụ nào sau đây là ứng viên phù hợp cho tính năng Research?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2qa60t8flik40",
+              "text": "Conducting comprehensive market analysis",
+              "textVi": "Thực hiện phân tích thị trường toàn diện"
+            },
+            {
+              "id": "3rzswk0dwplk3",
+              "text": "Redlining legal documents",
+              "textVi": "Chỉnh sửa chi tiết (redline) tài liệu pháp lý"
+            },
+            {
+              "id": "1asq5mri77fa9",
+              "text": "Reformatting a PDF file",
+              "textVi": "Định dạng lại tệp PDF"
+            },
+            {
+              "id": "3mxpuxuxbt6tp",
+              "text": "Brainstorming product codenames",
+              "textVi": "Động não đặt tên mã sản phẩm"
+            }
+          ],
+          "correctOptionId": "2qa60t8flik40",
+          "explanationEn": "Lesson 3.3 lists market analysis and competitive research as ideal use cases for Research, which synthesizes multiple sources into cited reports.",
+          "explanationVi": "Bài 3.3 liệt kê phân tích thị trường và nghiên cứu đối thủ là trường hợp sử dụng lý tưởng cho Research, giúp tổng hợp nhiều nguồn thành báo cáo có trích dẫn."
+        },
+        {
+          "id": "h4akytbtuolp",
+          "text": "Which Claude product is best suited for navigating an unfamiliar codebase and automating development tasks?",
+          "textVi": "Sản phẩm Claude nào phù hợp nhất để điều hướng một Codebase chưa quen thuộc và tự động hóa các tác vụ phát triển?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "xtrzbm9b8u5u",
+              "text": "Claude in Chrome",
+              "textVi": "Claude in Chrome"
+            },
+            {
+              "id": "404kfma2921a",
+              "text": "Claude for Excel",
+              "textVi": "Claude for Excel"
+            },
+            {
+              "id": "318qzov0g1cnf",
+              "text": "Claude Code",
+              "textVi": "Claude Code"
+            },
+            {
+              "id": "15dhcan7czcsm",
+              "text": "Claude Tag",
+              "textVi": "Claude Tag"
+            }
+          ],
+          "correctOptionId": "318qzov0g1cnf",
+          "explanationEn": "Lesson 4.2 highlights Claude Code as the right tool for navigating unfamiliar codebases, fixing errors, and automating development tasks.",
+          "explanationVi": "Bài 4.2 nhấn mạnh Claude Code là công cụ phù hợp để điều hướng Codebase chưa quen thuộc, sửa lỗi và tự động hóa tác vụ phát triển."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

@@ -1,0 +1,41 @@
+{
+  "summaryVi": "Tập 06 giới thiệu đội ngũ Partner Success mới của Anthropic, tham quan Partner Portal phiên bản làm mới, cùng các cập nhật về Claude Marketplace, hợp tác Salesforce và đào tạo đối tác.",
+  "highlights": [
+    "Partner Success team",
+    "Revamped Partner Portal",
+    "Claude Marketplace",
+    "Salesforce partnership"
+  ],
+  "groups": [
+    {
+      "titleVi": "Đội ngũ, Cổng thông tin & Hệ sinh thái",
+      "titleEn": "Partner Success, Portal & Ecosystem",
+      "items": [
+        {
+          "term": "Partner Success team",
+          "termVi": "Đội ngũ Partner Success",
+          "summaryVi": "Giới thiệu đội ngũ Partner Success mới của Anthropic hỗ trợ đồng hành cùng các đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-06"
+        },
+        {
+          "term": "Revamped Partner Portal",
+          "termVi": "Partner Portal phiên bản mới",
+          "summaryVi": "Tham quan Cổng thông tin Đối tác (Partner Portal) phiên bản làm mới đã chính thức đi vào hoạt động.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-06"
+        },
+        {
+          "term": "Claude Marketplace",
+          "termVi": "",
+          "summaryVi": "Cập nhật mới nhất về Claude Marketplace dành cho hệ sinh thái đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-06"
+        },
+        {
+          "term": "Salesforce partnership & training",
+          "termVi": "Hợp tác Salesforce & đào tạo",
+          "summaryVi": "Thông tin cập nhật về quan hệ đối tác với Salesforce cùng các nội dung mới trong chương trình đào tạo đối tác.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-06"
+        }
+      ]
+    }
+  ]
+}

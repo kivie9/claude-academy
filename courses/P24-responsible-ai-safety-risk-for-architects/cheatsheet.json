@@ -1,0 +1,96 @@
+{
+  "summaryVi": "Hướng dẫn kiến trúc sư thiết kế ngăn xếp an toàn toàn diện cho hệ thống Claude: phân định ranh giới giữa huấn luyện model và chính sách ứng dụng, đặt rào chắn thực thi, kiểm soát công bằng/minh bạch và điều phối con người rà soát.",
+  "highlights": [
+    "Safety Stack",
+    "Alignment vs Policy",
+    "Guardrails & Fail-Closed",
+    "Fairness & Logging",
+    "Review Routing"
+  ],
+  "groups": [
+    {
+      "titleVi": "Ranh giới Căn chỉnh & Ngăn xếp An toàn",
+      "titleEn": "Alignment & Safety Stack",
+      "items": [
+        {
+          "term": "The Safety Stack",
+          "termVi": "Ngăn xếp an toàn",
+          "summaryVi": "An toàn là chuỗi nhiều lớp kiểm soát dọc theo đường đi yêu cầu, trong đó lớp sau phải bù đắp cho điểm mù của lớp trước.",
+          "lessonSlug": "01-01-the-safety-stack-who-owns-each-layer-and-what-happens-when-one-fails"
+        },
+        {
+          "term": "Trained Behavior vs. Application Policy",
+          "termVi": "Hành vi huấn luyện vs. Chính sách ứng dụng",
+          "summaryVi": "Huấn luyện model ngăn tác hại phổ quát nhưng không biết chính sách miền nghiệp vụ, quy tắc dữ liệu hay phân quyền riêng của đối tác.",
+          "lessonSlug": "02-01-what-the-model-s-training-enforces-versus-what-you-own"
+        },
+        {
+          "term": "Anthropic Constitution",
+          "termVi": "Hiến pháp huấn luyện Claude",
+          "summaryVi": "Tập giá trị và hành vi nền tảng mà Claude được huấn luyện theo, tách biệt với các kiểm soát suy luận ở system prompt và tầng ứng dụng.",
+          "lessonSlug": "02-01-what-the-model-s-training-enforces-versus-what-you-own"
+        }
+      ]
+    },
+    {
+      "titleVi": "Rủi ro LLM & Rào chắn Thực thi",
+      "titleEn": "LLM Risks & Runtime Guardrails",
+      "items": [
+        {
+          "term": "LLM Risk Categories",
+          "termVi": "Các nhóm rủi ro hệ thống LLM",
+          "summaryVi": "Đánh giá hệ thống theo 5 nhóm rủi ro lặp lại: prompt injection trực tiếp/gián tiếp, cạn kiệt ngân sách token, lạm dụng tool và lộ lọt dữ liệu.",
+          "lessonSlug": "03-01-risks-limitations-and-failure-modes-of-llm-systems"
+        },
+        {
+          "term": "Guarded Request Path",
+          "termVi": "Đường dẫn yêu cầu có rào chắn",
+          "summaryVi": "Chuỗi ba điểm kiểm soát gồm sàng lọc đầu vào (input screening), cấp phép gọi công cụ (tool-call authorization) và sàng lọc đầu ra (output screening).",
+          "lessonSlug": "03-03-placing-screening-and-authorization-so-the-system-degrades-safely"
+        },
+        {
+          "term": "Fail Open vs. Fail Closed",
+          "termVi": "",
+          "summaryVi": "Quyết định trước hành vi khi bộ sàng lọc lỗi hoặc quá tải: chặn yêu cầu (fail closed) cho tác vụ rủi ro cao thay vì cho đi qua âm thầm (fail open).",
+          "lessonSlug": "03-03-placing-screening-and-authorization-so-the-system-degrades-safely"
+        }
+      ]
+    },
+    {
+      "titleVi": "Công bằng & Minh bạch",
+      "titleEn": "Fairness & Transparency",
+      "items": [
+        {
+          "term": "Sources of Unequal Outcomes",
+          "termVi": "Điểm xâm nhập kết quả bất bình đẳng",
+          "summaryVi": "Kết quả thiên lệch xuất phát từ kho dữ liệu truy xuất (retrieval corpus), cách đóng khung prompt, ví dụ few-shot và logic điều phối phía sau.",
+          "lessonSlug": "04-01-where-unequal-outcomes-enter-and-what-the-system-must-explain"
+        },
+        {
+          "term": "Decision Logging",
+          "termVi": "Ghi nhật ký quyết định",
+          "summaryVi": "Lưu vết đầy đủ đầu vào, đường đi xử lý và đầu ra của từng quyết định tự động để giải trình được với người dùng bị ảnh hưởng hoặc cơ quan quản lý.",
+          "lessonSlug": "04-01-where-unequal-outcomes-enter-and-what-the-system-must-explain"
+        }
+      ]
+    },
+    {
+      "titleVi": "Điều phối Rà soát & Tuân thủ",
+      "titleEn": "Human Review & Compliance",
+      "items": [
+        {
+          "term": "Stakes-Based Review Routing",
+          "termVi": "Điều phối rà soát theo mức độ rủi ro",
+          "summaryVi": "Chỉ chuyển sang con người duyệt các ca rủi ro cao, khó đảo ngược và độ tin cậy thấp, tránh đẩy mọi thứ qua duyệt gây quá tải.",
+          "lessonSlug": "05-01-routing-decisions-to-people-by-stakes-not-by-volume"
+        },
+        {
+          "term": "Compliance Control Register",
+          "termVi": "Sổ đăng ký kiểm soát tuân thủ",
+          "summaryVi": "Bảng ánh xạ từng yêu cầu tuân thủ với lớp kiểm soát kỹ thuật tương ứng, người chịu trách nhiệm và phương án xử lý khi kiểm soát lỗi.",
+          "lessonSlug": "01-01-the-safety-stack-who-owns-each-layer-and-what-happens-when-one-fails"
+        }
+      ]
+    }
+  ]
+}

@@ -1,57 +1,19 @@
 import type { LessonBlock } from '../types/academy';
+import type {
+  ParsedBlockItem,
+  ParsedLessonContent,
+  ParsedLessonSection,
+  RoadmapItem,
+  SectionKind,
+} from './lessonSectionTypes';
 
-export type SectionKind =
-  | 'objectives'
-  | 'roadmap'
-  | 'lead'
-  | 'takeaways'
-  | 'reflection'
-  | 'whats-next'
-  | 'standard';
-
-export type ParsedBlockItem =
-  | { kind: 'block'; block: LessonBlock; promptBadge?: boolean }
-  | { kind: 'embed-youtube'; id: string; youtubeId: string; block: LessonBlock }
-  | {
-      kind: 'embed-interactive';
-      id: string;
-      titleEn: string;
-      titleVi: string;
-      url: string;
-      block: LessonBlock;
-    }
-  | { kind: 'pro-tip'; id: string; titleBlock: LessonBlock; bodyBlock: LessonBlock }
-  | {
-      kind: 'open-in-claude';
-      id: string;
-      labelEn: string;
-      labelVi: string;
-      url: string;
-      block: LessonBlock;
-    };
-
-export interface RoadmapItem {
-  index: number;
-  titleBlock: LessonBlock;
-  descBlock: LessonBlock;
-}
-
-export interface ParsedLessonSection {
-  id: string;
-  kind: SectionKind;
-  headingBlock?: LessonBlock;
-  titleEn?: string;
-  titleVi?: string;
-  subtitleBlock?: LessonBlock;
-  items: ParsedBlockItem[];
-  roadmapItems?: RoadmapItem[];
-}
-
-export interface ParsedLessonContent {
-  estimatedTime: { en: string; vi: string } | null;
-  sections: ParsedLessonSection[];
-  tocItems: { id: string; titleEn: string; titleVi: string; kind: SectionKind }[];
-}
+export type {
+  ParsedBlockItem,
+  ParsedLessonContent,
+  ParsedLessonSection,
+  RoadmapItem,
+  SectionKind,
+} from './lessonSectionTypes';
 
 const HEADING_RE = /^#{2,4}\s+(.+)$/;
 const HEADING_HASHES_RE = /^#{1,6}\s+/;
@@ -87,6 +49,12 @@ const TOC_SECTION_KINDS = new Set<SectionKind>([
   'whats-next',
 ]);
 
+interface RawSection {
+  headingBlock?: LessonBlock;
+  kind: SectionKind;
+  blocks: LessonBlock[];
+}
+
 function stripHeadingHashes(md: string): string {
   return md.replace(HEADING_HASHES_RE, '').trim();
 }
@@ -119,7 +87,7 @@ function isRoadmapTitleCandidate(block: LessonBlock | undefined): boolean {
   if (!block || block.type !== 'prose') return false;
   const t = block.en.trim();
   if (!t || ARROW_RE.test(t)) return false;
-  if (t.startsWith('-') || t.startsWith('*') || t.startsWith('[Embedded:')) return false;
+  if (t.startsWith('-') || t.startsWith('*') || t.startsWith('[Embedded:') || t.startsWith('![')) return false;
   if (t.length > MAX_ROADMAP_TITLE_LENGTH) return false;
   if (SENTENCE_END_RE.test(t)) return false;
   return true;
@@ -132,18 +100,12 @@ function groupInlineBlocks(blocks: LessonBlock[]): ParsedBlockItem[] {
     const enTrim = b.en.trim();
     const viTrim = (b.vi || '').trim();
 
-    // 1. Embedded links (YouTube iframe or Interactive Exercise)
     const embedMatch = EMBED_LINK_RE.exec(enTrim);
     if (embedMatch) {
       const url = embedMatch[2];
       const ytMatch = YOUTUBE_EMBED_RE.exec(url);
       if (ytMatch) {
-        items.push({
-          kind: 'embed-youtube',
-          id: b.id,
-          youtubeId: ytMatch[1],
-          block: b,
-        });
+        items.push({ kind: 'embed-youtube', id: b.id, youtubeId: ytMatch[1], block: b });
       } else {
         const viMatch = EMBED_LINK_RE.exec(viTrim);
         items.push({
@@ -158,24 +120,17 @@ function groupInlineBlocks(blocks: LessonBlock[]): ParsedBlockItem[] {
       continue;
     }
 
-    // 2. Pro-tip / Pro tip + following prose block
     if (
       b.type === 'prose' &&
       PRO_TIP_RE.test(enTrim) &&
       i + 1 < blocks.length &&
       blocks[i + 1].type === 'prose'
     ) {
-      items.push({
-        kind: 'pro-tip',
-        id: b.id,
-        titleBlock: b,
-        bodyBlock: blocks[i + 1],
-      });
+      items.push({ kind: 'pro-tip', id: b.id, titleBlock: b, bodyBlock: blocks[i + 1] });
       i++;
       continue;
     }
 
-    // 3. [Open in Claude](https://claude.ai/new...)
     const openMatch = OPEN_CLAUDE_RE.exec(enTrim);
     if (b.type === 'prose' && openMatch) {
       const viOpenMatch = OPEN_CLAUDE_RE.exec(viTrim);
@@ -190,7 +145,6 @@ function groupInlineBlocks(blocks: LessonBlock[]): ParsedBlockItem[] {
       continue;
     }
 
-    // 4. Scraped `Prompt**...**` prefix cleanup
     if (b.type === 'prose' && PROMPT_BLOCK_RE.test(enTrim)) {
       const cleanedBlock: LessonBlock = {
         ...b,
@@ -209,6 +163,89 @@ function groupInlineBlocks(blocks: LessonBlock[]): ParsedBlockItem[] {
 function isBulletBlock(b: LessonBlock): boolean {
   const t = b.en.trim();
   return t.startsWith('- ') || t.startsWith('* ') || ORDERED_BULLET_RE.test(t);
+}
+
+function extractRoadmapSection(
+  raw: RawSection,
+  roadmapIdx: number,
+  nextId: () => string
+): ParsedLessonSection[] | null {
+  const beforeBlocks = raw.blocks.slice(0, roadmapIdx);
+  const afterMarker = raw.blocks.slice(roadmapIdx + 1);
+
+  let cursor = 0;
+  let subtitleBlock: LessonBlock | undefined;
+  while (cursor < afterMarker.length && ARROW_RE.test(afterMarker[cursor].en.trim())) {
+    cursor++;
+  }
+
+  if (
+    cursor + 2 < afterMarker.length &&
+    afterMarker[cursor].type === 'prose' &&
+    SENTENCE_END_RE.test(afterMarker[cursor].en.trim()) &&
+    isRoadmapTitleCandidate(afterMarker[cursor + 1]) &&
+    afterMarker[cursor + 2]?.type === 'prose'
+  ) {
+    subtitleBlock = afterMarker[cursor];
+    cursor++;
+  }
+
+  const roadmapItems: RoadmapItem[] = [];
+  while (cursor < afterMarker.length) {
+    if (ARROW_RE.test(afterMarker[cursor].en.trim())) {
+      cursor++;
+      continue;
+    }
+    const titleCand = afterMarker[cursor];
+    const descCand = afterMarker[cursor + 1];
+    if (isRoadmapTitleCandidate(titleCand) && descCand && descCand.type === 'prose') {
+      roadmapItems.push({
+        index: roadmapItems.length + 1,
+        titleBlock: titleCand,
+        descBlock: descCand,
+      });
+      cursor += 2;
+    } else {
+      break;
+    }
+  }
+
+  if (roadmapItems.length === 0) return null;
+
+  const out: ParsedLessonSection[] = [];
+  if (raw.headingBlock || beforeBlocks.length > 0) {
+    const { titleEn, titleVi } = extractSectionTitles(raw.headingBlock);
+    out.push({
+      id: nextId(),
+      kind: raw.kind,
+      headingBlock: raw.headingBlock,
+      titleEn,
+      titleVi,
+      items: groupInlineBlocks(beforeBlocks),
+    });
+  }
+
+  const markerBlock = raw.blocks[roadmapIdx];
+  out.push({
+    id: nextId(),
+    kind: 'roadmap',
+    headingBlock: markerBlock,
+    titleEn: markerBlock.en.trim(),
+    titleVi: (markerBlock.vi || markerBlock.en).trim(),
+    subtitleBlock,
+    items: [],
+    roadmapItems,
+  });
+
+  const trailingBlocks = afterMarker.slice(cursor);
+  if (trailingBlocks.length > 0) {
+    out.push({
+      id: nextId(),
+      kind: 'lead',
+      items: groupInlineBlocks(trailingBlocks),
+    });
+  }
+  return out;
 }
 
 export function parseLessonSections(blocks: LessonBlock[]): ParsedLessonContent {
@@ -235,23 +272,13 @@ export function parseLessonSections(blocks: LessonBlock[]): ParsedLessonContent 
     filteredBlocks.push(b);
   }
 
-  interface RawSection {
-    headingBlock?: LessonBlock;
-    kind: SectionKind;
-    blocks: LessonBlock[];
-  }
-
   const rawSections: RawSection[] = [];
   let current: RawSection | null = null;
 
   for (const b of filteredBlocks) {
     if (b.type === 'heading' && HEADING_RE.test(b.en.trim())) {
       const hText = stripHeadingHashes(b.en);
-      current = {
-        headingBlock: b,
-        kind: classifyHeading(hText),
-        blocks: [],
-      };
+      current = { headingBlock: b, kind: classifyHeading(hText), blocks: [] };
       rawSections.push(current);
     } else {
       if (!current) {
@@ -270,81 +297,10 @@ export function parseLessonSections(blocks: LessonBlock[]): ParsedLessonContent 
     const roadmapIdx = raw.blocks.findIndex(
       (b) => b.type === 'prose' && ROADMAP_MARKER_RE.test(b.en.trim())
     );
-
     if (roadmapIdx !== -1) {
-      const beforeBlocks = raw.blocks.slice(0, roadmapIdx);
-      const afterMarker = raw.blocks.slice(roadmapIdx + 1);
-
-      if (raw.headingBlock || beforeBlocks.length > 0) {
-        const { titleEn, titleVi } = extractSectionTitles(raw.headingBlock);
-        finalSections.push({
-          id: nextId(),
-          kind: raw.kind,
-          headingBlock: raw.headingBlock,
-          titleEn,
-          titleVi,
-          items: groupInlineBlocks(beforeBlocks),
-        });
-      }
-
-      let cursor = 0;
-      let subtitleBlock: LessonBlock | undefined;
-      while (cursor < afterMarker.length && ARROW_RE.test(afterMarker[cursor].en.trim())) {
-        cursor++;
-      }
-
-      if (
-        cursor + 2 < afterMarker.length &&
-        afterMarker[cursor].type === 'prose' &&
-        SENTENCE_END_RE.test(afterMarker[cursor].en.trim()) &&
-        isRoadmapTitleCandidate(afterMarker[cursor + 1]) &&
-        afterMarker[cursor + 2]?.type === 'prose'
-      ) {
-        subtitleBlock = afterMarker[cursor];
-        cursor++;
-      }
-
-      const roadmapItems: RoadmapItem[] = [];
-      while (cursor < afterMarker.length) {
-        if (ARROW_RE.test(afterMarker[cursor].en.trim())) {
-          cursor++;
-          continue;
-        }
-        const titleCand = afterMarker[cursor];
-        const descCand = afterMarker[cursor + 1];
-        if (isRoadmapTitleCandidate(titleCand) && descCand && descCand.type === 'prose') {
-          roadmapItems.push({
-            index: roadmapItems.length + 1,
-            titleBlock: titleCand,
-            descBlock: descCand,
-          });
-          cursor += 2;
-        } else {
-          break;
-        }
-      }
-
-      if (roadmapItems.length > 0) {
-        const markerBlock = raw.blocks[roadmapIdx];
-        finalSections.push({
-          id: nextId(),
-          kind: 'roadmap',
-          headingBlock: markerBlock,
-          titleEn: markerBlock.en.trim(),
-          titleVi: (markerBlock.vi || markerBlock.en).trim(),
-          subtitleBlock,
-          items: [],
-          roadmapItems,
-        });
-
-        const trailingBlocks = afterMarker.slice(cursor);
-        if (trailingBlocks.length > 0) {
-          finalSections.push({
-            id: nextId(),
-            kind: 'lead',
-            items: groupInlineBlocks(trailingBlocks),
-          });
-        }
+      const extracted = extractRoadmapSection(raw, roadmapIdx, nextId);
+      if (extracted) {
+        finalSections.push(...extracted);
         continue;
       }
     }
@@ -352,13 +308,9 @@ export function parseLessonSections(blocks: LessonBlock[]): ParsedLessonContent 
     if (raw.kind === 'objectives' && raw.blocks.length > 0) {
       let lastBulletIdx = -1;
       for (let i = 0; i < raw.blocks.length; i++) {
-        if (isBulletBlock(raw.blocks[i])) {
-          lastBulletIdx = i;
-        }
+        if (isBulletBlock(raw.blocks[i])) lastBulletIdx = i;
       }
       if (lastBulletIdx !== -1 && lastBulletIdx < raw.blocks.length - 1) {
-        const objBlocks = raw.blocks.slice(0, lastBulletIdx + 1);
-        const leadBlocks = raw.blocks.slice(lastBulletIdx + 1);
         const { titleEn, titleVi } = extractSectionTitles(raw.headingBlock);
         finalSections.push({
           id: nextId(),
@@ -366,12 +318,12 @@ export function parseLessonSections(blocks: LessonBlock[]): ParsedLessonContent 
           headingBlock: raw.headingBlock,
           titleEn,
           titleVi,
-          items: groupInlineBlocks(objBlocks),
+          items: groupInlineBlocks(raw.blocks.slice(0, lastBulletIdx + 1)),
         });
         finalSections.push({
           id: nextId(),
           kind: 'lead',
-          items: groupInlineBlocks(leadBlocks),
+          items: groupInlineBlocks(raw.blocks.slice(lastBulletIdx + 1)),
         });
         continue;
       }

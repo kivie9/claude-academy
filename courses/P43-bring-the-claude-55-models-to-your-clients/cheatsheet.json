@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học hướng dẫn quy trình đánh giá, sửa lỗi tương thích, xây dựng eval và chuyển đổi từng giai đoạn bản dựng của khách hàng lên các mô hình Claude 5.5.",
+  "highlights": [
+    "Claude 5.5",
+    "Model retirement",
+    "Eval & Grader",
+    "Effort tuning",
+    "Staged rollout"
+  ],
+  "groups": [
+    {
+      "titleVi": "Lựa chọn mô hình & Kế hoạch ngừng hỗ trợ",
+      "titleEn": "Model Selection & Retirement Planning",
+      "items": [
+        {
+          "term": "Claude Opus 5.5 & Sonnet 5.5",
+          "termVi": "",
+          "summaryVi": "Thế hệ mô hình 5.5 giúp giảm chi phí vận hành (Opus 5.5 ước tính rẻ hơn 40% so với Opus 5 ở thiết lập mặc định) cho từng bước xử lý.",
+          "lessonSlug": "01-01-pick-a-claude-5-5-model-and-effort-for-each-step"
+        },
+        {
+          "term": "Claude Sonnet 4.5 retirement",
+          "termVi": "Ngừng hỗ trợ Claude Sonnet 4.5",
+          "summaryVi": "Claude Sonnet 4.5 ngừng hoạt động trên Claude API vào 30/11/2026; cần rà soát mọi chương trình đang gọi mô hình này để lên lịch chuyển đổi.",
+          "lessonSlug": "01-02-find-every-program-that-calls-a-retiring-model"
+        }
+      ]
+    },
+    {
+      "titleVi": "Sửa lỗi cấu hình & Xử lý thay đổi ngầm",
+      "titleEn": "Request Fixes & Silent Behavior Changes",
+      "items": [
+        {
+          "term": "Rejected request settings",
+          "termVi": "Cài đặt yêu cầu bị từ chối",
+          "summaryVi": "Các tham số cũ khiến mô hình 5.5 trả về lỗi khi gọi API; cần phát hiện và khắc phục trước khi chạy bộ đánh giá (eval).",
+          "lessonSlug": "01-03-fix-the-request-settings-that-return-errors"
+        },
+        {
+          "term": "Thinking runs by default",
+          "termVi": "Thinking bật mặc định",
+          "summaryVi": "Thay đổi không báo lỗi nhưng làm thay đổi cấu trúc hoặc độ dài phản hồi (ví dụ ngắt giữa câu), đòi hỏi cập nhật code đọc kết quả.",
+          "lessonSlug": "01-04-replies-that-change-without-an-error"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đánh giá (Eval), Tinh chỉnh & Triển khai",
+      "titleEn": "Evals, Effort Tuning & Rollout",
+      "items": [
+        {
+          "term": "Golden answer & Grader",
+          "termVi": "Đáp án chuẩn & Bộ chấm điểm",
+          "summaryVi": "Xây dựng bộ eval từ câu hỏi thực tế của khách hàng kèm đáp án chuẩn và grader kiểm tra đạt/không đạt trước khi thử cấu hình mới.",
+          "lessonSlug": "01-05-build-an-eval-from-the-clientand-x27-s-questions"
+        },
+        {
+          "term": "Quality & latency bar",
+          "termVi": "Ngưỡng chất lượng & độ trễ",
+          "summaryVi": "Đo tỷ lệ đạt (pass count) và thời gian phản hồi từ bản dựng hiện tại để thống nhất với khách hàng mức chuẩn tối thiểu phải vượt qua.",
+          "lessonSlug": "01-06-set-the-bar-a-new-setup-has-to-clear"
+        },
+        {
+          "term": "Tune effort before model change",
+          "termVi": "Tinh chỉnh effort trước khi đổi mô hình",
+          "summaryVi": "Thử nghiệm các mức effort trước rồi mới nâng cấp mô hình nhằm chọn cấu hình rẻ nhất vẫn đạt ngưỡng chất lượng và độ trễ đã cam kết.",
+          "lessonSlug": "01-07-tune-effort-before-you-change-models"
+        },
+        {
+          "term": "Staged rollout & Rollback",
+          "termVi": "Triển khai theo giai đoạn & Hoàn tác",
+          "summaryVi": "Chuyển đổi production từng bước kèm phương án rollback đã kiểm thử và hồ sơ change request rõ ràng cho người bảo trợ phía khách hàng.",
+          "lessonSlug": "01-08-switch-production-in-stages"
+        }
+      ]
+    }
+  ]
+}

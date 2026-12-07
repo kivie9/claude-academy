@@ -1,0 +1,96 @@
+{
+  "summaryVi": "Khóa học hướng dẫn thiết lập lớp bảo mật và quản trị trước ngày khởi động cho Claude Code, từ chính sách managed-settings.json, phân quyền, sandbox đến SSO/SCIM, lưu giữ dữ liệu và tuân thủ SOC 2, HIPAA.",
+  "highlights": [
+    "managed-settings.json",
+    "Permission & Sandbox",
+    "SSO / SCIM",
+    "ZDR & BAA",
+    "SOC 2 Type II & HIPAA"
+  ],
+  "groups": [
+    {
+      "titleVi": "Chính sách & Kiểm soát Thực thi",
+      "titleEn": "Policy & Execution Controls",
+      "items": [
+        {
+          "term": "managed-settings.json",
+          "termVi": "",
+          "summaryVi": "Tệp chính sách cấp cao nhất do IT triển khai qua MDM, Group Policy hoặc admin console; không cài đặt người dùng hay dự án nào có thể ghi đè.",
+          "lessonSlug": "01-01-managed-settings-json-forced-login-allow-and-deny-mcp-hooks-restrictions"
+        },
+        {
+          "term": "Managed CLAUDE.md",
+          "termVi": "",
+          "summaryVi": "Tệp chỉ dẫn cấp tổ chức giúp thiết lập quy tắc và ngữ cảnh chuẩn hóa cho mọi phiên làm việc Claude Code.",
+          "lessonSlug": "01-01-managed-settings-json-forced-login-allow-and-deny-mcp-hooks-restrictions"
+        },
+        {
+          "term": "requiredMinimumVersion",
+          "termVi": "Phiên bản tối thiểu bắt buộc",
+          "summaryVi": "Thiết lập trong managed-settings.json giúp ghim phiên bản tối thiểu của Claude Code trước khi người dùng sử dụng.",
+          "lessonSlug": "01-01-managed-settings-json-forced-login-allow-and-deny-mcp-hooks-restrictions"
+        },
+        {
+          "term": "Allow / Ask / Deny",
+          "termVi": "Cho phép / Hỏi / Từ chối",
+          "summaryVi": "Cơ chế phân loại thao tác của Claude Code: tự động chạy tác vụ an toàn, hỏi phê duyệt với hành động rủi ro và chặn thao tác cấm.",
+          "lessonSlug": "01-02-permission-system-and-operation-gating"
+        },
+        {
+          "term": "Sandboxed Bash Execution",
+          "termVi": "Thực thi Bash trong Sandbox",
+          "summaryVi": "Cô lập tiến trình bash bằng ranh giới hệ thống tệp (filesystem boundaries) và quy tắc kết nối mạng ra ngoài (network egress) để vận hành tự chủ an toàn.",
+          "lessonSlug": "01-03-sandboxed-bash-execution-and-filesystem-scoping"
+        }
+      ]
+    },
+    {
+      "titleVi": "Định danh & Kiểm soát Mạng",
+      "titleEn": "Identity & Network Access",
+      "items": [
+        {
+          "term": "SSO (SAML 2.0 / OIDC)",
+          "termVi": "Đăng nhập một lần",
+          "summaryVi": "Định tuyến toàn bộ người dùng qua nhà cung cấp định danh của doanh nghiệp (như Okta), kết hợp domain capture để quản trị tập trung.",
+          "lessonSlug": "01-04-sso-saml-oidc-scim-and-ip-allowlisting"
+        },
+        {
+          "term": "SCIM / JIT Provisioning",
+          "termVi": "Cấp phát tài khoản tự động",
+          "summaryVi": "SCIM là mặc định cho môi trường production để đồng bộ vòng đời tài khoản; JIT hỗ trợ khởi tạo nhanh và cấp thủ công chỉ dùng cho pilot.",
+          "lessonSlug": "01-04-sso-saml-oidc-scim-and-ip-allowlisting"
+        },
+        {
+          "term": "IP Allowlisting & Tenant Restrictions",
+          "termVi": "Danh sách IP & Giới hạn Tenant",
+          "summaryVi": "IP allowlisting kiểm soát ai được truy cập Claude, còn tenant restrictions quy định tổ chức Claude nào người dùng được phép kết nối.",
+          "lessonSlug": "01-04-sso-saml-oidc-scim-and-ip-allowlisting"
+        }
+      ]
+    },
+    {
+      "titleVi": "Dữ liệu, Lưu giữ & Tuân thủ",
+      "titleEn": "Data Retention & Compliance",
+      "items": [
+        {
+          "term": "No-training Commitment",
+          "termVi": "Cam kết không huấn luyện",
+          "summaryVi": "Chính sách mặc định cho doanh nghiệp đảm bảo dữ liệu khách hàng không được dùng để huấn luyện mô hình.",
+          "lessonSlug": "01-05-zdr-custom-retention-data-usage-policy"
+        },
+        {
+          "term": "ZDR & Custom Retention",
+          "termVi": "Không lưu giữ dữ liệu & Lưu giữ tùy chỉnh",
+          "summaryVi": "Ba cơ chế kiểm soát dữ liệu riêng biệt: no-training, custom retention và ZDR; cần phân biệt rõ để tư vấn đúng nhu cầu và lộ trình BAA.",
+          "lessonSlug": "01-05-zdr-custom-retention-data-usage-policy"
+        },
+        {
+          "term": "SOC 2 Type II & HIPAA (BAA)",
+          "termVi": "Tuân thủ SOC 2 Type II & HIPAA",
+          "summaryVi": "Anthropic cung cấp nền tảng tuân thủ (SOC 2 Type II, BAA + ZDR cho HIPAA), còn khách hàng cấu hình các kiểm soát bổ sung qua audit logs và Compliance API.",
+          "lessonSlug": "01-06-soc-2-type-ii-hipaa-and-client-controls"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "courseSlug": "introduction-to-evals",
+  "academyCourseUrl": "https://academy.claude.com/courses/introduction-to-evals",
+  "fetchedAt": "2026-12-07T01:23:59.233Z",
+  "lessons": {
+    "03-01-course-quiz": {
+      "quizId": "enk7nc35is92",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/introduction-to-evals/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 12,
+      "questions": [
+        {
+          "id": "r5qxrmlockl5",
+          "text": "Your prompt sorts a software company's support tickets by urgency. You set an accuracy floor first, then ran three models on the same cases. The middle and largest models clear the floor, and the smallest misses it. Cost per completed task is lowest on the smallest and rises with size. Which model do you ship?",
+          "textVi": "Prompt của bạn phân loại phiếu hỗ trợ của một công ty phần mềm theo mức độ khẩn cấp. Bạn đặt ngưỡng độ chính xác tối thiểu (accuracy floor) trước, rồi chạy thử ba model trên cùng các tình huống. Model cỡ trung và lớn nhất đạt ngưỡng, còn model nhỏ nhất không đạt. Chi phí trên mỗi tác vụ hoàn thành thấp nhất ở model nhỏ nhất và tăng theo kích thước. Bạn nên đưa model nào lên Production?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "tmigg2z3axcj",
+              "text": "The smallest model, because cost per completed task already counts the answers it gets wrong",
+              "textVi": "Model nhỏ nhất, vì chi phí trên mỗi tác vụ hoàn thành đã tính cả các câu trả lời sai"
+            },
+            {
+              "id": "negk04ttlza2",
+              "text": "The middle model, because it costs less per completed task than the other model that passes",
+              "textVi": "Model cỡ trung, vì nó có chi phí trên mỗi tác vụ hoàn thành thấp hơn model còn lại đạt ngưỡng"
+            },
+            {
+              "id": "jxr7ddj02qca",
+              "text": "The smallest model, because you can lower the accuracy floor to the score it reached on your cases",
+              "textVi": "Model nhỏ nhất, vì bạn có thể hạ ngưỡng độ chính xác xuống mức điểm nó đạt được"
+            },
+            {
+              "id": "p7aj87abn9sf",
+              "text": "The largest model, because it scored the highest accuracy of the three on your cases",
+              "textVi": "Model lớn nhất, vì nó đạt độ chính xác cao nhất trong ba model"
+            }
+          ],
+          "correctOptionId": "negk04ttlza2",
+          "explanationEn": "Lesson 1.1 teaches dropping any model that scores below your accuracy floor, then picking the passing model with the lowest cost per completed task—here, the middle model.",
+          "explanationVi": "Bài 1.1 hướng dẫn loại bỏ mọi model dưới ngưỡng độ chính xác tối thiểu, sau đó chọn model đạt ngưỡng có chi phí trên mỗi tác vụ hoàn thành thấp nhất—tức là model cỡ trung."
+        },
+        {
+          "id": "vjm0m4oaxlcl",
+          "text": "Your prompt summarizes a sales team's recorded calls. Your app sends each call's transcript to Claude as one Messages API request. You ran the same cases on an older model and a newer one. You've added up the tokens from the older run. Now you want to know what the newer run cost. Where do the newer run's token counts come from?",
+          "textVi": "Prompt của bạn tóm tắt các cuộc gọi ghi âm của nhóm bán hàng. Ứng dụng gửi bản chép lời mỗi cuộc gọi tới Claude qua một yêu cầu Messages API. Bạn chạy cùng bộ tình huống trên một model cũ và một model mới hơn, đã cộng tổng Token của lượt chạy cũ và nay muốn tính chi phí lượt chạy mới. Số liệu Token của lượt chạy mới lấy từ đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "lykxzwjwp2y7",
+              "text": "The older run's token counts, reused as they are for the same cases",
+              "textVi": "Số lượng Token của lượt chạy cũ, dùng lại nguyên trạng cho cùng bộ tình huống"
+            },
+            {
+              "id": "e6v8mweikoc8",
+              "text": "The older run's token counts, with 30 percent added for the newer model",
+              "textVi": "Số lượng Token của lượt chạy cũ, cộng thêm 30 phần trăm cho model mới hơn"
+            },
+            {
+              "id": "b0os3h40ztnb",
+              "text": "An estimate worked out from the length in characters of each prompt and answer",
+              "textVi": "Ước lượng dựa trên độ dài ký tự của từng prompt và câu trả lời"
+            },
+            {
+              "id": "dvujltz390gw",
+              "text": "The usage block in each response from the newer model's run",
+              "textVi": "Khối usage trong từng phản hồi từ lượt chạy của model mới hơn"
+            }
+          ],
+          "correctOptionId": "dvujltz390gw",
+          "explanationEn": "Lesson 1.1 emphasizes reading exact input and output token counts directly from each response's `usage` block for every model run rather than reusing old counts or estimating from character length.",
+          "explanationVi": "Bài 1.1 nhấn mạnh cần đọc số Token đầu vào và đầu ra chính xác trực tiếp từ khối `usage` trong từng phản hồi của mỗi lần chạy model, thay vì dùng lại số cũ hay ước lượng theo ký tự."
+        },
+        {
+          "id": "wwf5upyg1hz5",
+          "text": "Your prompt reads product reviews for an online store. For each review it returns two fields. One is a category picked from five fixed names. The other is a one-sentence reason. You rerun your eval after every prompt change, often several times a day. How do you grade the two fields on every run?",
+          "textVi": "Prompt của bạn đọc đánh giá sản phẩm cho một cửa hàng trực tuyến và trả về hai trường: một danh mục chọn từ năm tên cố định, và một câu lý do ngắn. Bạn chạy lại Evals sau mỗi lần sửa prompt, thường vài lần mỗi ngày. Bạn nên chấm điểm hai trường này như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "gsn0v2zzfxg4",
+              "text": "Code checks the category by exact match, and an LLM judge grades the reason",
+              "textVi": "Mã nguồn kiểm tra danh mục bằng khớp chính xác (exact match), còn LLM judge chấm điểm câu lý do"
+            },
+            {
+              "id": "bvp9f45ktvbg",
+              "text": "An LLM judge grades both fields, the category and the reason, on every run",
+              "textVi": "LLM judge chấm điểm cả hai trường, cả danh mục lẫn câu lý do, ở mỗi lần chạy"
+            },
+            {
+              "id": "o1jmj8y2z3sc",
+              "text": "Code checks both fields, the category and the reason, by exact match on every run",
+              "textVi": "Mã nguồn kiểm tra cả hai trường bằng khớp chính xác ở mỗi lần chạy"
+            },
+            {
+              "id": "fhbukerx1flx",
+              "text": "An LLM judge grades the category, and code checks the reason by exact match",
+              "textVi": "LLM judge chấm danh mục, còn mã nguồn kiểm tra câu lý do bằng khớp chính xác"
+            }
+          ],
+          "correctOptionId": "gsn0v2zzfxg4",
+          "explanationEn": "Lesson 1.2 pairs code graders (exact match) for fixed-value fields like categories with an LLM judge for open-ended text fields like a one-sentence reason.",
+          "explanationVi": "Bài 1.2 kết hợp trình chấm bằng mã (khớp chính xác) cho trường có giá trị cố định như danh mục, và LLM judge cho văn bản tự do như câu giải thích lý do."
+        },
+        {
+          "id": "l8m77f64q5bx",
+          "text": "Your prompt pulls order details from a furniture shop's customer emails. You're building a small set of cases from real emails. You want the score to show how the prompt does on real mail. About one email in ten is a long forwarded chain, which is harder to read. How many cases should be forwarded chains?",
+          "textVi": "Prompt của bạn trích xuất chi tiết đơn hàng từ email khách hàng của một cửa hàng nội thất. Bạn đang xây dựng bộ tình huống thử nghiệm từ email thực tế và muốn điểm số phản ánh đúng hiệu năng ngoài thực tế. Khoảng một phần mười email là chuỗi chuyển tiếp (forwarded chain) dài, khó đọc hơn. Nên có bao nhiêu tình huống là chuỗi chuyển tiếp?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "jd3kk8n4kk10",
+              "text": "About half, because the hard emails are the ones that teach you the most",
+              "textVi": "Khoảng một nửa, vì những email khó giúp bạn học được nhiều nhất"
+            },
+            {
+              "id": "agz7nr3ven85",
+              "text": "None, because a person should check each forwarded chain by hand, away from the scored cases",
+              "textVi": "Không có cái nào, vì con người nên tự kiểm tra thủ công tách khỏi bộ chấm điểm"
+            },
+            {
+              "id": "o1dvzg26zgtn",
+              "text": "About one in ten, because that is their share of the emails the shop receives",
+              "textVi": "Khoảng một phần mười, vì đó là tỷ lệ thực tế của loại email này mà cửa hàng nhận được"
+            },
+            {
+              "id": "p2qfi8beu8zp",
+              "text": "None for now, because the ordinary emails should pass before you add harder ones",
+              "textVi": "Chưa đưa vào lúc này, vì các email thông thường cần đạt trước khi thêm email khó"
+            }
+          ],
+          "correctOptionId": "o1dvzg26zgtn",
+          "explanationEn": "Lesson 1.2 stresses building a representative eval set that reflects real production traffic—matching the real-world ~1-in-10 share of forwarded chains so the overall score stays realistic.",
+          "explanationVi": "Bài 1.2 nhấn mạnh cần xây dựng bộ Evals có tính đại diện phản ánh đúng lưu lượng thực tế—giữ tỷ lệ khoảng 1/10 chuỗi chuyển tiếp như ngoài đời thực để điểm số phản ánh đúng hiệu năng."
+        },
+        {
+          "id": "qqtp1rbcxrkg",
+          "text": "Your prompt answers staff questions from a company's HR handbook. An LLM judge reads the handbook page and the answer, then returns correct or incorrect. Some pages are too vague to show whether an answer is right. On those pages, the judge's verdict changes between runs. What do you change in the judge?",
+          "textVi": "Prompt của bạn trả lời câu hỏi nhân sự dựa trên sổ tay công ty. Một LLM judge đọc trang sổ tay và câu trả lời rồi trả về correct hoặc incorrect. Một số trang quá mơ hồ không đủ xác định câu trả lời đúng hay sai, khiến phán quyết của judge thay đổi qua các lần chạy. Bạn nên thay đổi gì ở judge?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "jlb4inzifkht",
+              "text": "Tell the judge to mark the answer incorrect whenever the page is vague",
+              "textVi": "Bảo judge đánh dấu incorrect bất cứ khi nào trang sổ tay mơ hồ"
+            },
+            {
+              "id": "buoap75m1ay8",
+              "text": "Run the judge three times on each answer and keep its most common verdict",
+              "textVi": "Chạy judge ba lần cho mỗi câu trả lời và lấy phán quyết xuất hiện nhiều nhất"
+            },
+            {
+              "id": "o67xyzd1dtja",
+              "text": "Add a third verdict, unknown, for when the page can't settle the answer",
+              "textVi": "Thêm phán quyết thứ ba là unknown cho trường hợp trang tài liệu không đủ xác định câu trả lời"
+            },
+            {
+              "id": "nxjzi1pe5aeo",
+              "text": "Swap the judge for the model that wrote the answers in the first place",
+              "textVi": "Đổi judge sang chính model đã viết câu trả lời ban đầu"
+            }
+          ],
+          "correctOptionId": "o67xyzd1dtja",
+          "explanationEn": "Lesson 1.2 highlights adding `unknown` as a third verdict (`correct`, `incorrect`, `unknown`) so the judge doesn't guess inconsistently when source evidence is ambiguous.",
+          "explanationVi": "Bài 1.2 nhấn mạnh việc thêm phán quyết thứ ba là `unknown` (bên cạnh `correct` và `incorrect`) để judge không phải đoán bừa thiếu nhất quán khi tài liệu gốc mơ hồ."
+        },
+        {
+          "id": "wx0y655846q9",
+          "text": "Your prompt writes a one-line summary of each tenant's message for a property manager. You wrote an LLM judge with a rubric to grade those summaries. On a first run, every verdict came with an explanation that read well. What do you do before you rely on the judge's scores?",
+          "textVi": "Prompt của bạn viết một dòng tóm tắt tin nhắn của người thuê nhà cho quản lý bất động sản. Bạn viết một LLM judge kèm tiêu chí chấm điểm (rubric). Ở lần chạy đầu, mọi phán quyết đều có giải thích nghe rất hợp lý. Bạn cần làm gì trước khi tin tưởng vào điểm số của judge?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "de1vlq2yfd96",
+              "text": "Have a second LLM judge grade the same summaries and compare the two",
+              "textVi": "Cho một LLM judge thứ hai chấm cùng các bản tóm tắt và so sánh hai bên"
+            },
+            {
+              "id": "zbs1opz02nfi",
+              "text": "Run the judge twice on the same summaries and check that the verdicts match",
+              "textVi": "Chạy judge hai lần trên cùng các bản tóm tắt và kiểm tra xem phán quyết có khớp nhau không"
+            },
+            {
+              "id": "hcll9pnplv98",
+              "text": "Read the explanations closely, and trust the scores if they hold up",
+              "textVi": "Đọc kỹ các giải thích và tin tưởng điểm số nếu thấy hợp lý"
+            },
+            {
+              "id": "z0ck8vhzvra1",
+              "text": "Grade some summaries yourself and see where you and the judge disagree",
+              "textVi": "Tự mình chấm một số bản tóm tắt và xem bạn với judge bất đồng ở đâu"
+            }
+          ],
+          "correctOptionId": "z0ck8vhzvra1",
+          "explanationEn": "Lesson 1.2 explains that you must calibrate an LLM judge against human judgment—grade a sample yourself and refine the rubric wherever you and the judge disagree.",
+          "explanationVi": "Bài 1.2 giải thích rằng bạn phải hiệu chỉnh LLM judge theo đánh giá của con người—tự chấm một mẫu và tinh chỉnh rubric ở những điểm bạn và judge bất đồng."
+        },
+        {
+          "id": "m17eaexwysw7",
+          "text": "Your prompt pulls the renewal date out of supplier contracts for a purchasing team. It tells the model to return the renewal date. On the smallest model, it scores below your floor. Nearly every failure is a contract with no renewal date, where the model gave a date anyway. What do you try first?",
+          "textVi": "Prompt của bạn trích xuất ngày gia hạn từ hợp đồng nhà cung cấp. Nó yêu cầu model trả về ngày gia hạn. Trên model nhỏ nhất, điểm số dưới ngưỡng tối thiểu và hầu hết lỗi là ở các hợp đồng không có ngày gia hạn nhưng model vẫn tự bịa ra một ngày. Bạn nên thử gì trước tiên?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "xr69kem35pri",
+              "text": "Say in the prompt what to return for a missing date, then rerun the cases",
+              "textVi": "Nêu rõ trong prompt cần trả về gì khi thiếu ngày gia hạn, rồi chạy lại các tình huống"
+            },
+            {
+              "id": "jdk7k1t3iw87",
+              "text": "Switch to a larger model for the prompt, then rerun the cases",
+              "textVi": "Chuyển sang model lớn hơn cho prompt đó rồi chạy lại các tình huống"
+            },
+            {
+              "id": "npj3ofxmsdi8",
+              "text": "Take every contract with no renewal date out of your cases, then rerun the rest",
+              "textVi": "Loại bỏ mọi hợp đồng không có ngày gia hạn khỏi bộ tình huống rồi chạy lại phần còn lại"
+            },
+            {
+              "id": "ccpgkwkogwu7",
+              "text": "Add a second request that checks each date the model returns, then rerun the cases",
+              "textVi": "Thêm một yêu cầu thứ hai kiểm tra từng ngày model trả về rồi chạy lại"
+            }
+          ],
+          "correctOptionId": "xr69kem35pri",
+          "explanationEn": "Lesson 1.3 teaches iterating the prompt before upgrading the model: when failures share a clear pattern like missing fields, explicitly instruct the prompt what to return (e.g., `null`) and re-eval.",
+          "explanationVi": "Bài 1.3 hướng dẫn tối ưu prompt trước khi nâng cấp model: khi các lỗi có chung mẫu hình như thiếu dữ liệu, hãy chỉ rõ trong prompt cách trả về (ví dụ `null`) rồi chạy lại eval."
+        },
+        {
+          "id": "khquds7zcqqm",
+          "text": "Your prompt matches bank payments to open invoices for a bookkeeping firm. The smallest model scores below your floor. You read the failures and changed the prompt three times. The first change raised the score, and the next two didn't move it. A higher effort level didn't move it either. It's still below the floor. What do you do next?",
+          "textVi": "Prompt của bạn đối chiếu thanh toán ngân hàng với hóa đơn mở cho công ty kế toán. Model nhỏ nhất đạt điểm dưới ngưỡng. Bạn đã đọc lỗi và sửa prompt ba lần: lần đầu điểm tăng, hai lần sau không đổi; tăng mức effort cũng không cải thiện và vẫn dưới ngưỡng. Bạn làm gì tiếp theo?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "fgwdh3oigqym",
+              "text": "Add more cases to the set and rerun them on the smallest model",
+              "textVi": "Thêm tình huống vào bộ test và chạy lại trên model nhỏ nhất"
+            },
+            {
+              "id": "gdvpkn13uge7",
+              "text": "Run the same cases with your latest prompt on the next larger model",
+              "textVi": "Chạy cùng bộ tình huống với prompt mới nhất trên model lớn hơn tiếp theo"
+            },
+            {
+              "id": "ia0zosy63wx4",
+              "text": "Keep rewriting the prompt until the smallest model clears the floor",
+              "textVi": "Tiếp tục viết lại prompt cho đến khi model nhỏ nhất vượt qua ngưỡng"
+            },
+            {
+              "id": "amf6bk57qt2l",
+              "text": "Rerun the same prompt a few more times and keep the best score",
+              "textVi": "Chạy lại cùng prompt đó thêm vài lần và giữ lấy điểm cao nhất"
+            }
+          ],
+          "correctOptionId": "gdvpkn13uge7",
+          "explanationEn": "Lesson 1.3 explains that once prompt iterations and higher effort plateau below the accuracy floor on the smallest model, it is time to test the next larger model on the same cases.",
+          "explanationVi": "Bài 1.3 giải thích rằng khi việc tinh chỉnh prompt và tăng mức effort đã bão hòa mà vẫn dưới ngưỡng độ chính xác trên model nhỏ nhất, đã đến lúc thử nghiệm model lớn hơn tiếp theo trên cùng bộ tình huống."
+        },
+        {
+          "id": "p3bf0lb51ufw",
+          "text": "Your prompt drafts replies to customer reviews for a hotel chain. Your CI runs a small eval on every pull request and fails the check when the score is low. Last week a teammate merged a prompt edit while that check was failing. Bad replies went out. What do you change to stop that?",
+          "textVi": "Prompt của bạn soạn phản hồi đánh giá khách hàng cho chuỗi khách sạn. CI chạy một eval nhỏ trên mỗi Pull Request và báo lỗi khi điểm thấp. Tuần trước một đồng đội vẫn gộp (merge) bản sửa prompt dù kiểm tra đó đang báo lỗi, khiến phản hồi kém lọt ra ngoài. Bạn cần thay đổi gì để ngăn chặn việc này?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "zsr091adgulv",
+              "text": "Run the full suite on every pull request instead of the small eval",
+              "textVi": "Chạy toàn bộ bộ test (full suite) trên mỗi Pull Request thay vì eval nhỏ"
+            },
+            {
+              "id": "wbq8cwot372b",
+              "text": "Require a teammate's approval on every pull request that edits a prompt",
+              "textVi": "Yêu cầu sự phê duyệt của đồng đội cho mọi Pull Request sửa prompt"
+            },
+            {
+              "id": "sspbjf6qt9zj",
+              "text": "Raise the score the eval must reach before its check passes",
+              "textVi": "Nâng mức điểm tối thiểu mà eval phải đạt để kiểm tra thành công"
+            },
+            {
+              "id": "j10tp3479kek",
+              "text": "Make the eval a required check for the main branch",
+              "textVi": "Biến eval thành bước kiểm tra bắt buộc (required check) cho nhánh main"
+            }
+          ],
+          "correctOptionId": "j10tp3479kek",
+          "explanationEn": "Lesson 2.1 recommends turning on a branch protection rule that makes the smoke eval a required check so a pull request cannot be merged while the eval is failing.",
+          "explanationVi": "Bài 2.1 khuyến nghị bật quy tắc bảo vệ nhánh biến smoke eval thành required check để không thể merge Pull Request khi eval đang thất bại."
+        },
+        {
+          "id": "n7hbbyh75u3c",
+          "text": "Your prompt tags news articles by topic for a media company. A 12-case eval runs on every pull request, and its author waits for the result. A 600-case eval runs every night. Which of the two evals, if any, do you send through the Batch API?",
+          "textVi": "Prompt của bạn gắn thẻ chủ đề bài báo cho một công ty truyền thông. Một eval 12 tình huống chạy trên mỗi Pull Request khi tác giả đang chờ kết quả. Một eval 600 tình huống chạy hàng đêm. Bạn nên gửi eval nào (nếu có) qua Batch API?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ejyjzgic5vte",
+              "text": "Both evals, since the Batch API halves the price either way",
+              "textVi": "Cả hai eval, vì Batch API giảm một nửa chi phí trong cả hai trường hợp"
+            },
+            {
+              "id": "n14h93bwsve6",
+              "text": "Neither eval, since your scores should come from the same path production uses",
+              "textVi": "Không gửi eval nào, vì điểm số phải đến từ cùng luồng xử lý như Production"
+            },
+            {
+              "id": "dn2u8dx1ea7q",
+              "text": "Only the pull request eval, since a small batch comes back fast",
+              "textVi": "Chỉ eval trên Pull Request, vì batch nhỏ trả kết quả nhanh"
+            },
+            {
+              "id": "mzrs3m89k4ix",
+              "text": "Only the nightly eval, since its results can come back hours later",
+              "textVi": "Chỉ eval hàng đêm, vì kết quả của nó có thể trả về sau vài giờ"
+            }
+          ],
+          "correctOptionId": "mzrs3m89k4ix",
+          "explanationEn": "Lessons 1.1 and 2.1 recommend the Batch API (50% cheaper, asynchronous) for large nightly suites where nobody is waiting synchronously, while keeping PR smoke evals fast and synchronous.",
+          "explanationVi": "Bài 1.1 và 2.1 khuyến nghị dùng Batch API (rẻ hơn 50%, xử lý bất đồng bộ) cho các bộ eval lớn chạy hàng đêm khi không ai chờ kết quả tức thì, còn eval nhỏ trên PR giữ chạy đồng bộ để phản hồi nhanh."
+        },
+        {
+          "id": "chtmr7zi59oa",
+          "text": "Your prompt routes a phone carrier's support chats to the right team. Nobody has touched the prompt or the model in months. The eval passes on every pull request. Since the carrier launched a new plan, staff say more chats land with the wrong team. What do you add to catch a drop like this?",
+          "textVi": "Prompt của bạn điều hướng chat hỗ trợ của nhà mạng đến đúng bộ phận. Nhiều tháng nay không ai sửa prompt hay đổi model và eval vẫn pass trên mọi Pull Request. Kể từ khi nhà mạng ra mắt gói cước mới, nhân viên phản ánh nhiều cuộc chat bị chuyển nhầm nhóm hơn. Bạn cần bổ sung gì để phát hiện sự suy giảm như vậy?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "umrmubi6xxr2",
+              "text": "Each night, have an LLM judge grade some of that day's real chats",
+              "textVi": "Mỗi đêm, cho một LLM judge chấm điểm một mẫu các cuộc chat thực tế trong ngày"
+            },
+            {
+              "id": "e9lgkhk1bow4",
+              "text": "Move every chat to a larger model and keep the same prompt",
+              "textVi": "Chuyển mọi cuộc chat sang model lớn hơn và giữ nguyên prompt"
+            },
+            {
+              "id": "imd7j0arh87z",
+              "text": "Raise the passing score on the eval that runs on every pull request",
+              "textVi": "Nâng mức điểm đạt trên eval chạy ở mỗi Pull Request"
+            },
+            {
+              "id": "o9mg7nccwc0j",
+              "text": "Each night, rerun the full suite of your existing cases against the prompt",
+              "textVi": "Mỗi đêm, chạy lại toàn bộ bộ tình huống hiện có với prompt đó"
+            }
+          ],
+          "correctOptionId": "umrmubi6xxr2",
+          "explanationEn": "Lesson 2.1 explains that static test suites miss production drift when real-world inputs change; sampling 1–5% of live traffic nightly and grading it with an LLM judge catches drift early.",
+          "explanationVi": "Bài 2.1 giải thích rằng bộ test tĩnh không phát hiện được sự trôi dạt dữ liệu (drift) khi đầu vào thực tế thay đổi; lấy mẫu 1–5% lưu lượng thực tế hàng đêm và chấm bằng LLM judge giúp phát hiện sớm."
+        },
+        {
+          "id": "ynr69jb57cav",
+          "text": "Your prompt pulls the ingredient list out of recipes that users submit to a meal-planning app. Last week it gave real users six wrong answers, and you've read them. All six recipes are written as one long paragraph. Your full suite has no cases like that. What do you do with the six recipes?",
+          "textVi": "Prompt của bạn trích xuất danh sách nguyên liệu từ công thức nấu ăn do người dùng gửi lên ứng dụng lập thực đơn. Tuần trước nó trả về sáu kết quả sai và bạn đã đọc lại: cả sáu công thức đều viết thành một đoạn văn dài, dạng mà bộ suite đầy đủ chưa hề có. Bạn nên làm gì với sáu công thức đó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "xyf4lbcpbd0a",
+              "text": "Add all six to the suite, with whatever the model returns on a rerun as the expected answer",
+              "textVi": "Thêm cả sáu vào suite và lấy kết quả model trả về khi chạy lại làm đáp án kỳ vọng"
+            },
+            {
+              "id": "m1fgxcox9s8l",
+              "text": "Paste all six into the prompt as examples and leave the suite as it is",
+              "textVi": "Dán cả sáu vào prompt làm ví dụ và giữ nguyên bộ suite"
+            },
+            {
+              "id": "woze916hld3v",
+              "text": "Swap them in for six older cases so the suite stays the same size",
+              "textVi": "Thay thế chúng cho sáu tình huống cũ để giữ nguyên kích thước bộ suite"
+            },
+            {
+              "id": "a770vmqhejke",
+              "text": "Write the expected answer for each one and add all six to the suite",
+              "textVi": "Viết đáp án kỳ vọng chuẩn cho từng trường hợp và thêm cả sáu vào bộ suite"
+            }
+          ],
+          "correctOptionId": "a770vmqhejke",
+          "explanationEn": "Lesson 2.1 teaches growing your eval suite from real production failures by writing human-verified expected answers for those failure cases and adding them to the suite.",
+          "explanationVi": "Bài 2.1 hướng dẫn mở rộng bộ Evals từ các lỗi thực tế trên Production bằng cách tự viết đáp án kỳ vọng chuẩn cho các tình huống lỗi đó và thêm chúng vào bộ suite."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

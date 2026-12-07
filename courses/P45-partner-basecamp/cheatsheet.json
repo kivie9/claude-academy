@@ -1,0 +1,90 @@
+{
+  "summaryVi": "Chương trình đào tạo đối tác kéo dài 2 ngày tổng hợp khung tư vấn thương mại, nền tảng kỹ thuật Claude Developer Platform, bằng chứng triển khai thực tế và kịch bản trao đổi với khách hàng.",
+  "highlights": [
+    "Context engineering",
+    "Evals",
+    "Claude Developer Platform",
+    "MCP",
+    "Client Playbook"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nguyên lý tư vấn & Triển khai AI",
+      "titleEn": "AI Implementation & Advisory Principles",
+      "items": [
+        {
+          "term": "Implementation vs. model failure",
+          "termVi": "Lỗi triển khai vs. lỗi mô hình",
+          "summaryVi": "Phân tách vấn đề thành lỗi phạm vi (scoping), lỗi hành vi mô hình (prompt, context, tool) và lỗi chọn tier mô hình trước khi đổi mô hình.",
+          "lessonSlug": "02-02-what-you-now-know-that-clients-need-to-hear"
+        },
+        {
+          "term": "Evals are the product",
+          "termVi": "Eval là cốt lõi sản phẩm",
+          "summaryVi": "Không thể triển khai nếu không đo lường; quy trình đánh giá gồm Input, Model, Output, Grader và Score.",
+          "lessonSlug": "02-02-what-you-now-know-that-clients-need-to-hear"
+        },
+        {
+          "term": "Context engineering",
+          "termVi": "Kỹ thuật thiết kế ngữ cảnh",
+          "summaryVi": "Quyết định thiết kế cấp độ đầu tiên nhằm cung cấp đúng ngữ cảnh, công cụ và cấu trúc cho mô hình hoạt động ổn định.",
+          "lessonSlug": "02-02-what-you-now-know-that-clients-need-to-hear"
+        },
+        {
+          "term": "Adoption blockers",
+          "termVi": "Rào cản triển khai doanh nghiệp",
+          "summaryVi": "Ba điểm nghẽn chính: quy trình bảo mật/phân quyền chưa theo kịp, bật AI nhưng thiếu đào tạo và thiếu đồng thuận giữa lãnh đạo với đội ngũ.",
+          "lessonSlug": "02-03-the-adoption-reality-what-s-actually-blocking-your-clients"
+        }
+      ]
+    },
+    {
+      "titleVi": "Nền tảng Claude & Bằng chứng cạnh tranh",
+      "titleEn": "Claude Platform & Proof Points",
+      "items": [
+        {
+          "term": "Adaptive Thinking",
+          "termVi": "Suy luận thích ứng",
+          "summaryVi": "Khả năng điều chỉnh độ sâu suy luận theo độ phức tạp tác vụ: truy vấn đơn giản giữ gọn nhẹ, bài toán khó dùng độ sâu tối đa.",
+          "lessonSlug": "02-04-where-claude-wins-evidence-to-cite"
+        },
+        {
+          "term": "SWE-bench Verified & TTFT",
+          "termVi": "Chỉ số SWE-bench & độ trễ TTFT",
+          "summaryVi": "Đạt 87.6% SWE-bench Verified và thời gian tới token đầu tiên dưới 4 giây ở độ sâu thinking tối đa trên Opus 4.7.",
+          "lessonSlug": "02-04-where-claude-wins-evidence-to-cite"
+        },
+        {
+          "term": "Messages, Batch & Admin API",
+          "termVi": "",
+          "summaryVi": "Bộ API cốt lõi của Claude Developer Platform cùng Files & Token Counting giúp xây dựng, xử lý hàng loạt và quản trị hệ thống.",
+          "lessonSlug": "02-04-where-claude-wins-evidence-to-cite"
+        },
+        {
+          "term": "Agent SDK, MCP & Skills API",
+          "termVi": "",
+          "summaryVi": "Hệ sinh thái công cụ gồm Client SDKs, Agent SDK, Model Context Protocol (MCP), MCP Connector & Remote Servers, Skills API và Console.",
+          "lessonSlug": "02-04-where-claude-wins-evidence-to-cite"
+        }
+      ]
+    },
+    {
+      "titleVi": "Cẩm nang trao đổi & Tài liệu khách hàng",
+      "titleEn": "Client Playbook & Research",
+      "items": [
+        {
+          "term": "Solution Path Decision Framework",
+          "termVi": "Khung quyết định hướng giải pháp",
+          "summaryVi": "Phân loại bài toán thành 3 nhóm: không nên dùng AI, dùng Claude trong quy trình sẵn có, hoặc xây dựng agent tùy chỉnh.",
+          "lessonSlug": "02-05-client-playbook-six-conversations-to-start-this-week"
+        },
+        {
+          "term": "Anthropic Economic Index",
+          "termVi": "",
+          "summaryVi": "Nghiên cứu thực nghiệm về đường cong học tập và mức độ đa dạng hóa khi ứng dụng AI, dùng làm tài liệu gửi CTO hoặc lãnh đạo nhân sự.",
+          "lessonSlug": "02-06-go-deeper"
+        }
+      ]
+    }
+  ]
+}

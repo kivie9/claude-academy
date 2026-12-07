@@ -1,0 +1,59 @@
+{
+  "summaryVi": "Khóa học hướng dẫn neo kiến thức bằng công cụ tìm kiếm web tin cậy và tích hợp Claude Code tự động, an toàn vào quy trình CI/CD.",
+  "highlights": [
+    "Web Search Tool",
+    "Dynamic Filtering",
+    "CI/CD Integration",
+    "Sandboxing & MCP"
+  ],
+  "groups": [
+    {
+      "titleVi": "Neo kiến thức & Tìm kiếm Web",
+      "titleEn": "Knowledge Grounding & Web Search",
+      "items": [
+        {
+          "term": "Web Search Tool",
+          "termVi": "Công cụ tìm kiếm web",
+          "summaryVi": "Thêm vào danh sách `tools` của yêu cầu để Claude chủ động tra cứu thông tin web và trích dẫn nguồn trong khi xử lý tác vụ.",
+          "lessonSlug": "01-01-web-search-answers-from-the-sites-you-trust"
+        },
+        {
+          "term": "Dynamic Filtering",
+          "termVi": "Lọc động kết quả tìm kiếm",
+          "summaryVi": "Chỉ giữ lại các phần liên quan của kết quả tìm kiếm web, giúp giảm lượng token tiêu thụ trên các yêu cầu tra cứu nhiều.",
+          "lessonSlug": "01-01-web-search-answers-from-the-sites-you-trust"
+        },
+        {
+          "term": "Trusted Sites Scoping",
+          "termVi": "Giới hạn trang web tin cậy",
+          "summaryVi": "Chỉ định rõ danh sách các trang web Claude được phép sử dụng khi tìm kiếm và ghép các khối `text` để lấy toàn bộ câu trả lời kèm nguồn.",
+          "lessonSlug": "01-01-web-search-answers-from-the-sites-you-trust"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tích hợp CI/CD & Quản trị",
+      "titleEn": "CI/CD Integration & Governance",
+      "items": [
+        {
+          "term": "Non-interactive CI/CD",
+          "termVi": "Chạy CI/CD không tương tác",
+          "summaryVi": "Chạy Claude Code không tương tác trong pipeline CI/CD để tự động phân loại test chập chờn, viết changelog hoặc tìm nguyên nhân lỗi build.",
+          "lessonSlug": "01-02-ci-cd-integration-and-deployment"
+        },
+        {
+          "term": "Sandboxing & MCP Deployment",
+          "termVi": "Thực thi sandbox & tích hợp MCP",
+          "summaryVi": "Cách ly môi trường thực thi cho agent chạy dài, mở quyền triển khai qua MCP và diễn tập trước kịch bản rollback.",
+          "lessonSlug": "01-02-ci-cd-integration-and-deployment"
+        },
+        {
+          "term": "Per-environment Permission Tiers",
+          "termVi": "Phân tầng quyền theo môi trường",
+          "summaryVi": "Thiết lập bảo vệ nhánh (branch protection), hook triển khai production và mức quyền riêng biệt cho từng môi trường.",
+          "lessonSlug": "01-02-ci-cd-integration-and-deployment"
+        }
+      ]
+    }
+  ]
+}

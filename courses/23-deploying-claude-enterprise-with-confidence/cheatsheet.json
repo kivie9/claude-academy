@@ -1,0 +1,101 @@
+{
+  "summaryVi": "Khóa học hướng dẫn quản trị viên triển khai Claude Enterprise thông qua 5 quyết định cốt lõi theo thứ tự phụ thuộc: Cấu trúc, Truy cập, Quản trị, Chi phí và Giám sát.",
+  "highlights": [
+    "Claude Enterprise",
+    "5 quyết định triển khai",
+    "RBAC & Connectors",
+    "Compliance & OpenTelemetry"
+  ],
+  "groups": [
+    {
+      "titleVi": "Năm Quyết định Cốt lõi",
+      "titleEn": "The Five Rollout Decisions",
+      "items": [
+        {
+          "term": "Structure & Identity",
+          "termVi": "Cấu trúc & Định danh",
+          "summaryVi": "Quyết định mô hình một hay nhiều tổ chức, xác thực tên miền và cách phân nhóm người dùng ngay từ đầu.",
+          "lessonSlug": "02-01-one-organization-or-many"
+        },
+        {
+          "term": "Access",
+          "termVi": "Quyền truy cập",
+          "summaryVi": "Cấp quyền sử dụng từng surface (Chat, Cowork, Claude Code), mô hình mặc định và các connector cho từng nhóm.",
+          "lessonSlug": "03-01-surfaces-each-group-gets"
+        },
+        {
+          "term": "Governance",
+          "termVi": "Quản trị tùy chỉnh",
+          "summaryVi": "Thiết lập quy tắc tạo, chia sẻ và xuất bản các tùy chỉnh như Skills, plugins, Projects và hướng dẫn tổ chức.",
+          "lessonSlug": "04-01-governing-customizations"
+        },
+        {
+          "term": "Spend",
+          "termVi": "Chi phí & Hạn mức",
+          "summaryVi": "Thiết lập hạn mức chi tiêu theo 3 cấp, chu kỳ rà soát và quy trình phê duyệt khi có yêu cầu tăng ngân sách.",
+          "lessonSlug": "05-01-spend-caps"
+        },
+        {
+          "term": "Visibility",
+          "termVi": "Giám sát & Đo lường",
+          "summaryVi": "Cấu hình lưu trữ dữ liệu, theo dõi nội dung tuân thủ, giám sát vận hành và đo lường tín hiệu áp dụng.",
+          "lessonSlug": "06-01-visibility-what-you-can-measure"
+        }
+      ]
+    },
+    {
+      "titleVi": "Cấu trúc, Phân quyền & Kết nối",
+      "titleEn": "Structure, RBAC & Connectors",
+      "items": [
+        {
+          "term": "RBAC (Members, Groups, Roles)",
+          "termVi": "Phân quyền theo vai trò",
+          "summaryVi": "Cơ chế gắn quyền năng lực, mô hình và connector vào Group thông qua Role thay vì gán lẻ cho từng thành viên.",
+          "lessonSlug": "02-02-your-groups"
+        },
+        {
+          "term": "Product Surfaces",
+          "termVi": "Các bề mặt sản phẩm",
+          "summaryVi": "Các môi trường làm việc với Claude (Chat, Cowork, Claude Code) được bật theo mức trần tổ chức và vai trò nhóm.",
+          "lessonSlug": "03-01-surfaces-each-group-gets"
+        },
+        {
+          "term": "Three Connector Gates",
+          "termVi": "Ba cổng kiểm soát Connector",
+          "summaryVi": "Ba lớp kiểm soát quyền dùng connector ở cấp Tổ chức, Vai trò và Thành viên, phân tách rõ quyền đọc và ghi.",
+          "lessonSlug": "03-02-connectors"
+        },
+        {
+          "term": "Enterprise-managed authorization (EMA)",
+          "termVi": "Ủy quyền tập trung cấp doanh nghiệp",
+          "summaryVi": "Cơ chế cho phép quản trị viên cấp phát quyền truy cập connector một cách tập trung cho toàn tổ chức.",
+          "lessonSlug": "03-02-connectors"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kiểm soát Chi phí & Giám sát",
+      "titleEn": "Spend Control & Visibility",
+      "items": [
+        {
+          "term": "Spend caps",
+          "termVi": "Hạn mức chi tiêu",
+          "summaryVi": "Cơ chế giới hạn mức tiêu thụ ở cấp tổ chức, nhóm hoặc ghi đè từng thành viên để kiểm soát ngân sách.",
+          "lessonSlug": "05-01-spend-caps"
+        },
+        {
+          "term": "Compliance API",
+          "termVi": "API Tuân thủ",
+          "summaryVi": "Giao diện ghi nhận nội dung hội thoại phục vụ kiểm toán tuân thủ, bổ sung cho audit log vốn chỉ chứa metadata.",
+          "lessonSlug": "06-01-visibility-what-you-can-measure"
+        },
+        {
+          "term": "OpenTelemetry",
+          "termVi": "Chuẩn quan trắc OpenTelemetry",
+          "summaryVi": "Kênh xuất dữ liệu vận hành của các surface về hệ thống observability nội bộ của doanh nghiệp.",
+          "lessonSlug": "06-01-visibility-what-you-can-measure"
+        }
+      ]
+    }
+  ]
+}

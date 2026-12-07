@@ -1,0 +1,71 @@
+{
+  "summaryVi": "Khóa học giúp đội ngũ chuyển dịch từ AI đơn lẻ (single-player) sang đội ngũ con người – agent cộng tác (multiplayer) với quy trình và mức độ sẵn sàng rõ ràng.",
+  "highlights": [
+    "Multiplayer AI",
+    "Human-agent teams",
+    "Credentials, Memory, Context",
+    "Organizational checklist"
+  ],
+  "groups": [
+    {
+      "titleVi": "Chuyển sang Multiplayer AI",
+      "titleEn": "The Shift to Multiplayer AI",
+      "items": [
+        {
+          "term": "Single-player vs Multiplayer AI",
+          "termVi": "AI đơn lẻ vs AI cộng tác",
+          "summaryVi": "Chuyển từ việc mỗi cá nhân dùng AI riêng rẽ sang mô hình con người và agent làm việc chung trong một không gian thống nhất.",
+          "lessonSlug": "01-01-why-multiplayer-ai-matters"
+        },
+        {
+          "term": "Own credentials",
+          "termVi": "Định danh và quyền hạn riêng",
+          "summaryVi": "Khác với công cụ truyền thống, multiplayer agent có danh tính và thông tin xác thực riêng để hoạt động như một thành viên trong nhóm.",
+          "lessonSlug": "02-01-how-is-a-multiplayer-agent-different-from-traditional-ai-tools"
+        },
+        {
+          "term": "Memory & Shared context",
+          "termVi": "Bộ nhớ và ngữ cảnh dùng chung",
+          "summaryVi": "Agent duy trì trí nhớ dài hạn và chia sẻ ngữ cảnh xuyên suốt các thành viên hoặc với các agent khác để cùng hướng tới mục tiêu chung.",
+          "lessonSlug": "02-01-how-is-a-multiplayer-agent-different-from-traditional-ai-tools"
+        },
+        {
+          "term": "North star",
+          "termVi": "Mục tiêu kim chỉ nam",
+          "summaryVi": "Thiết lập mục tiêu rõ ràng cho toàn đội để agent hiểu ưu tiên chung và chủ động đề xuất hoặc thực hiện công việc phù hợp.",
+          "lessonSlug": "02-02-what-a-strong-human-agent-team-looks-like"
+        }
+      ]
+    },
+    {
+      "titleVi": "Sẵn sàng Tổ chức & Triển khai",
+      "titleEn": "Organizational Readiness & Getting Started",
+      "items": [
+        {
+          "term": "Open and searchable",
+          "termVi": "Công khai và tìm kiếm được",
+          "summaryVi": "Làm việc trên không gian mở có thể tra cứu giúp agent tiếp nhận đủ ngữ cảnh rộng thay vì bị cô lập trong tin nhắn riêng.",
+          "lessonSlug": "03-01-organizational-checklist"
+        },
+        {
+          "term": "Clear owners, agents included",
+          "termVi": "Phân công chủ sở hữu rõ ràng",
+          "summaryVi": "Lập bảng phân vai (roster) xác định rạch ròi đầu việc nào thuộc về con người, đầu việc nào giao cho agent và ai chịu trách nhiệm.",
+          "lessonSlug": "03-01-organizational-checklist"
+        },
+        {
+          "term": "A check before a person sees the work",
+          "termVi": "Kiểm tra trước khi đến tay người xem",
+          "summaryVi": "Xây dựng các bước kiểm chứng mà agent có thể tự chạy trước khi bàn giao kết quả cho đồng nghiệp hoặc khách hàng.",
+          "lessonSlug": "03-01-organizational-checklist"
+        },
+        {
+          "term": "Weekly retro",
+          "termVi": "Tổng kết cải tiến hằng tuần",
+          "summaryVi": "Bắt đầu nhỏ với 3–5 người và 1 agent cho một việc cụ thể, mở rộng niềm tin từng bước và rà soát quy trình qua retro hằng tuần.",
+          "lessonSlug": "03-02-some-practical-ways-to-get-started"
+        }
+      ]
+    }
+  ]
+}

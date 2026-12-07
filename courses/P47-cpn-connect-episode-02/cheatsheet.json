@@ -1,0 +1,34 @@
+{
+  "summaryVi": "Phiên bản đặc biệt ra mắt chương trình Claude Partner Network, gồm chia sẻ chiến lược từ Paul Smith, giới thiệu chương trình từ Karl và hướng dẫn trực tiếp cổng thông tin đối tác.",
+  "highlights": [
+    "Claude Partner Network",
+    "Program launch",
+    "Partner Portal walkthrough"
+  ],
+  "groups": [
+    {
+      "titleVi": "Ra mắt Claude Partner Network",
+      "titleEn": "Claude Partner Network Launch",
+      "items": [
+        {
+          "term": "Why partners & why now",
+          "termVi": "Lý do cần đối tác và thời điểm hiện tại",
+          "summaryVi": "Phần chia sẻ của Paul Smith về vai trò chiến lược của hệ sinh thái đối tác và lý do ra mắt chương trình ở thời điểm hiện tại.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-02"
+        },
+        {
+          "term": "Claude Partner Network program",
+          "termVi": "Chương trình Claude Partner Network",
+          "summaryVi": "Tổng quan về cấu trúc và nội dung chương trình Claude Partner Network do Karl trình bày.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-02"
+        },
+        {
+          "term": "Partner portal walkthrough",
+          "termVi": "Hướng dẫn cổng thông tin đối tác",
+          "summaryVi": "Phiên hướng dẫn trực tiếp cách sử dụng cổng thông tin vận hành chương trình Claude Partner Network cho toàn đội ngũ.",
+          "lessonSlug": "01-01-claude-partner-network-connect-episode-02"
+        }
+      ]
+    }
+  ]
+}

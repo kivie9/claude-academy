@@ -1,0 +1,83 @@
+{
+  "summaryVi": "Học cách chẩn đoán có hệ thống khi đầu ra của Claude chưa đạt: truy vết 4 nhóm nguyên nhân gốc rễ, xây vòng lặp phản hồi và chuyển giải pháp tạm thời thành tối ưu hóa bền vững.",
+  "highlights": [
+    "Root-Cause Diagnosis",
+    "Feedback Loops",
+    "Workflow Optimization",
+    "Promote the Fix"
+  ],
+  "groups": [
+    {
+      "titleVi": "Chẩn đoán Nguyên nhân Gốc rễ",
+      "titleEn": "Root-Cause Diagnosis",
+      "items": [
+        {
+          "term": "Under-specification",
+          "termVi": "Thiếu đặc tả yêu cầu",
+          "summaryVi": "Prompt thiếu tiêu chí, ràng buộc hoặc định dạng rõ ràng khiến bản tóm tắt bỏ sót các điểm trọng tâm.",
+          "lessonSlug": "01-01-diagnosing-underperforming-prompts-and-outputs"
+        },
+        {
+          "term": "Context Overload",
+          "termVi": "Quá tải ngữ cảnh",
+          "summaryVi": "Quá nhiều thông tin dư thừa hoặc nhiễu trong cửa sổ ngữ cảnh khiến Claude quên tuân thủ định dạng ở nửa sau câu trả lời.",
+          "lessonSlug": "01-01-diagnosing-underperforming-prompts-and-outputs"
+        },
+        {
+          "term": "Wrong Feature or Model",
+          "termVi": "Chọn sai tính năng hoặc model",
+          "summaryVi": "Dùng sai chế độ (ví dụ tính toán bằng văn xuôi thay vì thực thi mã) dẫn đến các con số sai lệch tinh vi.",
+          "lessonSlug": "01-01-diagnosing-underperforming-prompts-and-outputs"
+        },
+        {
+          "term": "Stale Configuration",
+          "termVi": "Cấu hình lỗi thời",
+          "summaryVi": "Quy trình tháng trước chạy tốt nhưng tháng này lệch chuẩn do tài liệu trong kho tri thức hoặc chỉ dẫn đã cũ.",
+          "lessonSlug": "01-01-diagnosing-underperforming-prompts-and-outputs"
+        }
+      ]
+    },
+    {
+      "titleVi": "Điều chỉnh từ Phản hồi",
+      "titleEn": "Adjusting from Feedback",
+      "items": [
+        {
+          "term": "Feedback Loops",
+          "termVi": "Vòng lặp phản hồi",
+          "summaryVi": "Xem mỗi đầu ra chưa đạt là dữ liệu chẩn đoán, chuyển nhận xét thành điều chỉnh cụ thể thay vì sửa tay lặp lại mỗi lần.",
+          "lessonSlug": "02-01-adjusting-approach-from-feedback-and-results"
+        },
+        {
+          "term": "Promote the Fix",
+          "termVi": "Chuẩn hóa giải pháp lâu dài",
+          "summaryVi": "Lưu lại điều chỉnh hiệu quả thành chỉ dẫn thường trực, Skill hoặc cập nhật Project để chất lượng giữ ổn định ở các lần sau.",
+          "lessonSlug": "02-01-adjusting-approach-from-feedback-and-results"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tối ưu hóa Quy trình",
+      "titleEn": "Workflow Optimization",
+      "items": [
+        {
+          "term": "Repetition, Correction & Variance",
+          "termVi": "Lặp lại, Sửa lỗi & Biến động",
+          "summaryVi": "Ba dấu hiệu ma sát trong quy trình: phải dán lại ngữ cảnh mỗi phiên, sửa đi sửa lại cùng một lỗi và kết quả thiếu ổn định.",
+          "lessonSlug": "03-01-optimizing-workflows-for-efficiency-and-effectiveness"
+        },
+        {
+          "term": "Consolidate and Promote",
+          "termVi": "Hợp nhất và chuẩn hóa",
+          "summaryVi": "Gom các bước thủ công lặp lại thành cấu hình dùng chung giúp cả đội ngũ chạy nhanh và đồng nhất hơn.",
+          "lessonSlug": "03-01-optimizing-workflows-for-efficiency-and-effectiveness"
+        },
+        {
+          "term": "Measure the Improvement",
+          "termVi": "Đo lường mức cải thiện",
+          "summaryVi": "Theo dõi kết quả trước và sau tối ưu để xác nhận thay đổi thực sự giảm công sức chỉnh sửa và tăng độ tin cậy.",
+          "lessonSlug": "03-01-optimizing-workflows-for-efficiency-and-effectiveness"
+        }
+      ]
+    }
+  ]
+}

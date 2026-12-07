@@ -1,0 +1,34 @@
+{
+  "summaryVi": "Bài giới thiệu ngắn trong chuỗi Model Briefings dành cho đối tác, tóm tắt những điểm mới của mô hình Claude Opus 4.8.",
+  "highlights": [
+    "Claude Opus 4.8",
+    "Model Briefings",
+    "Partner Academy"
+  ],
+  "groups": [
+    {
+      "titleVi": "Tổng quan bản cập nhật Opus 4.8",
+      "titleEn": "Opus 4.8 Briefing Overview",
+      "items": [
+        {
+          "term": "Claude Opus 4.8",
+          "termVi": "",
+          "summaryVi": "Mô hình được giới thiệu trong bản cập nhật này nhằm giúp đối tác nắm bắt các điểm mới trên Opus 4.8.",
+          "lessonSlug": "01-01-what-s-new-with-opus-4-8"
+        },
+        {
+          "term": "Model Briefings",
+          "termVi": "Bản tin cập nhật mô hình",
+          "summaryVi": "Chuyên mục thuộc Partner Academy cung cấp thông tin ngắn gọn về các thay đổi và năng lực mới của mô hình Claude.",
+          "lessonSlug": "01-01-what-s-new-with-opus-4-8"
+        },
+        {
+          "term": "What's New with Opus 4.8",
+          "termVi": "Có gì mới với Opus 4.8",
+          "summaryVi": "Nội dung bài học duy nhất trong khóa, tập trung giới thiệu những cập nhật chính xoay quanh Opus 4.8.",
+          "lessonSlug": "01-01-what-s-new-with-opus-4-8"
+        }
+      ]
+    }
+  ]
+}

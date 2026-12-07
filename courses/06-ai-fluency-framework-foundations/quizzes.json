@@ -1,0 +1,329 @@
+{
+  "courseSlug": "ai-fluency-framework-foundations",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+  "fetchedAt": "2026-12-07T01:23:58.703Z",
+  "lessons": {
+    "10-02-certificate-of-completion": {
+      "quizId": "2dqdx3diltrnq",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-framework-foundations/certificate-of-completion",
+      "passingPercentage": 80,
+      "durationMinutes": 8,
+      "questions": [
+        {
+          "id": "3158y3baqwgyq",
+          "text": "According to the AI Fluency Framework, what does AI Fluency mean?",
+          "textVi": "Theo Khung AI Fluency, AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "20t77mcprtsje",
+              "text": "The ability to work with AI effectively, efficiently, ethically, and safely",
+              "textVi": "Khả năng làm việc với AI một cách hiệu quả, năng suất, có đạo đức và an toàn"
+            },
+            {
+              "id": "2ofceh0e1x06r",
+              "text": "Using AI to automate all possible tasks",
+              "textVi": "Sử dụng AI để tự động hóa mọi tác vụ có thể"
+            },
+            {
+              "id": "26mvgafspjmc8",
+              "text": "Memorizing the best prompts for different AI tools",
+              "textVi": "Ghi nhớ các prompt tốt nhất cho các công cụ AI khác nhau"
+            },
+            {
+              "id": "lsfbkw97vqpl",
+              "text": "Becoming a technical expert in AI development",
+              "textVi": "Trở thành chuyên gia kỹ thuật trong lĩnh vực phát triển AI"
+            }
+          ],
+          "correctOptionId": "20t77mcprtsje",
+          "explanationEn": "The AI Fluency Framework defines AI Fluency as the ability to collaborate with AI effectively, efficiently, ethically, and safely across changing tools.",
+          "explanationVi": "Khung AI Fluency định nghĩa AI Fluency là khả năng cộng tác với AI một cách hiệu quả, năng suất, có đạo đức và an toàn."
+        },
+        {
+          "id": "2ydy58t0lo2k9",
+          "text": "The four core competencies in the AI Fluency Framework are known as \"The 4 Ds.\" Which of the following lists all four correctly?",
+          "textVi": "Bốn năng lực cốt lõi trong Khung AI Fluency được gọi là \"The 4 Ds\". Phương án nào sau đây liệt kê đúng cả bốn năng lực?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "23rqcgx7wo2gl",
+              "text": "Direction, Description, Decision-making, Diligence",
+              "textVi": "Direction, Description, Decision-making, Diligence"
+            },
+            {
+              "id": "1cg74w5ynduh3",
+              "text": "Data, Delegation, Discernment, Documentation",
+              "textVi": "Data, Delegation, Discernment, Documentation"
+            },
+            {
+              "id": "wthapdh1jhmj",
+              "text": "Delegation, Description, Discernment, Diligence",
+              "textVi": "Delegation, Description, Discernment, Diligence"
+            },
+            {
+              "id": "3uxua9cnpcvwn",
+              "text": "Design, Description, Development, Deployment",
+              "textVi": "Design, Description, Development, Deployment"
+            }
+          ],
+          "correctOptionId": "wthapdh1jhmj",
+          "explanationEn": "The 4D competencies of the AI Fluency Framework are Delegation, Description, Discernment, and Diligence.",
+          "explanationVi": "Bốn năng lực 4D của Khung AI Fluency gồm Delegation (Ủy quyền), Description (Mô tả), Discernment (Đánh giá) và Diligence (Thẩm định kỹ lưỡng)."
+        },
+        {
+          "id": "2w6i2jlo3l1vs",
+          "text": "Which competency focuses primarily on deciding what work should be done by AI versus what should be handled by humans?",
+          "textVi": "Năng lực nào tập trung chủ yếu vào việc quyết định công việc nào nên do AI thực hiện và công việc nào nên do con người đảm nhiệm?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1xg1jcsqn3mmv",
+              "text": "Delegation",
+              "textVi": "Delegation"
+            },
+            {
+              "id": "20ejm6onk7t0y",
+              "text": "Description",
+              "textVi": "Description"
+            },
+            {
+              "id": "2s17bdeja0ma4",
+              "text": "Discernment",
+              "textVi": "Discernment"
+            },
+            {
+              "id": "3frjd1jvcsmj5",
+              "text": "Diligence",
+              "textVi": "Diligence"
+            }
+          ],
+          "correctOptionId": "1xg1jcsqn3mmv",
+          "explanationEn": "Delegation focuses on deciding what work to do yourself, what to delegate to AI, and how to distribute tasks between humans and AI.",
+          "explanationVi": "Delegation tập trung vào việc quyết định phần việc nào bạn tự làm, phần nào giao cho AI và cách phân bổ nhiệm vụ giữa con người với AI."
+        },
+        {
+          "id": "vuk9j9f7e6dc",
+          "text": "According to the framework, what is the primary focus of the Diligence competency?",
+          "textVi": "Theo khung năng lực này, trọng tâm chính của năng lực Diligence là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3mibtfvwy6813",
+              "text": "Responsible AI use, transparency, and accountability",
+              "textVi": "Sử dụng AI có trách nhiệm, minh bạch và có trách nhiệm giải trình"
+            },
+            {
+              "id": "2846mmazht1v8",
+              "text": "Writing better prompts for AI systems",
+              "textVi": "Viết prompt tốt hơn cho các hệ thống AI"
+            },
+            {
+              "id": "hvgey8w85i61",
+              "text": "Evaluating the quality of AI outputs",
+              "textVi": "Đánh giá chất lượng đầu ra của AI"
+            },
+            {
+              "id": "oyxqk8u5190s",
+              "text": "Making AI work faster and more efficiently",
+              "textVi": "Giúp AI hoạt động nhanh hơn và hiệu quả hơn"
+            }
+          ],
+          "correctOptionId": "3mibtfvwy6813",
+          "explanationEn": "Diligence addresses the ethical and safety aspects of AI collaboration, emphasizing responsible use, transparency, and accountability.",
+          "explanationVi": "Diligence giải quyết khía cạnh đạo đức và an toàn khi cộng tác với AI, nhấn mạnh việc sử dụng có trách nhiệm, minh bạch và trách nhiệm giải trình."
+        },
+        {
+          "id": "1j2ohop14mmgy",
+          "text": "Which of the following best describes \"Problem Awareness\" within the Delegation competency?",
+          "textVi": "Phương án nào sau đây mô tả đúng nhất về \"Problem Awareness\" trong năng lực Delegation?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ogocmnxcc6",
+              "text": "Understanding which AI platform to use",
+              "textVi": "Hiểu nên sử dụng nền tảng AI nào"
+            },
+            {
+              "id": "1j18ney83ce5m",
+              "text": "Clearly defining your goals and understanding what work is needed before involving AI",
+              "textVi": "Xác định rõ mục tiêu của bạn và hiểu rõ công việc cần làm trước khi đưa AI vào"
+            },
+            {
+              "id": "1rgrr57pu13jk",
+              "text": "Knowing how to write effective prompts",
+              "textVi": "Biết cách viết prompt hiệu quả"
+            },
+            {
+              "id": "1i51lqkwf5rwv",
+              "text": "Evaluating the quality of AI outputs",
+              "textVi": "Đánh giá chất lượng đầu ra của AI"
+            }
+          ],
+          "correctOptionId": "1j18ney83ce5m",
+          "explanationEn": "Problem Awareness is the first component of Delegation, focused on clearly defining your goals and understanding the work required before involving AI.",
+          "explanationVi": "Problem Awareness (Nhận thức vấn đề) là thành phần đầu tiên của Delegation, tập trung vào việc xác định rõ mục tiêu và công việc cần làm trước khi dùng AI."
+        },
+        {
+          "id": "23j5nx3kok00s",
+          "text": "Which competency focuses on communicating clearly with AI systems about what you want, how you want it done, and how you want to interact?",
+          "textVi": "Năng lực nào tập trung vào việc giao tiếp rõ ràng với hệ thống AI về điều bạn muốn, cách bạn muốn thực hiện và cách bạn muốn tương tác?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1xp3bkthzwpgx",
+              "text": "Discernment",
+              "textVi": "Discernment"
+            },
+            {
+              "id": "2af7wdsuwhiqv",
+              "text": "Diligence",
+              "textVi": "Diligence"
+            },
+            {
+              "id": "1gacbcildbmij",
+              "text": "Delegation",
+              "textVi": "Delegation"
+            },
+            {
+              "id": "1kthlqc65i6cy",
+              "text": "Description",
+              "textVi": "Description"
+            }
+          ],
+          "correctOptionId": "1kthlqc65i6cy",
+          "explanationEn": "Description is the competency of communicating effectively with AI systems about your desired product, process, and interaction style.",
+          "explanationVi": "Description là năng lực giao tiếp hiệu quả với hệ thống AI về sản phẩm mong muốn, quy trình thực hiện và cách thức tương tác."
+        },
+        {
+          "id": "11nfpab6axpz6",
+          "text": "Which of the following best describes \"Product Description\" within the Description competency?",
+          "textVi": "Phương án nào sau đây mô tả đúng nhất về \"Product Description\" trong năng lực Description?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "22902kqstinr1",
+              "text": "Evaluating whether AI outputs meet your requirements",
+              "textVi": "Đánh giá xem đầu ra của AI có đáp ứng yêu cầu của bạn hay không"
+            },
+            {
+              "id": "3vhlgjtqw4np7",
+              "text": "Clearly defining what you want the AI to create or provide",
+              "textVi": "Xác định rõ những gì bạn muốn AI tạo ra hoặc cung cấp"
+            },
+            {
+              "id": "z4qxu8wczbxv",
+              "text": "Explaining which AI platform to use for a task",
+              "textVi": "Giải thích nên dùng nền tảng AI nào cho một tác vụ"
+            },
+            {
+              "id": "3ti06cv09dvvb",
+              "text": "Taking responsibility for AI-generated content accuracy",
+              "textVi": "Chịu trách nhiệm về độ chính xác của nội dung do AI tạo ra"
+            }
+          ],
+          "correctOptionId": "3vhlgjtqw4np7",
+          "explanationEn": "Product Description specifies the exact outputs you need from AI, including format, style, length, and level of detail.",
+          "explanationVi": "Product Description xác định rõ đầu ra cụ thể bạn cần từ AI, bao gồm định dạng, văn phong, độ dài và mức độ chi tiết."
+        },
+        {
+          "id": "7v1nirq8x27h",
+          "text": "Which competency involves critically evaluating AI outputs, processes, and behaviors to ensure quality and appropriateness?",
+          "textVi": "Năng lực nào liên quan đến việc đánh giá phản biện các đầu ra, quy trình và hành vi của AI để đảm bảo chất lượng và sự phù hợp?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3lolbdnfkx549",
+              "text": "Discernment",
+              "textVi": "Discernment"
+            },
+            {
+              "id": "jaihbjewjrnl",
+              "text": "Description",
+              "textVi": "Description"
+            },
+            {
+              "id": "39oth04mgzj3h",
+              "text": "Diligence",
+              "textVi": "Diligence"
+            },
+            {
+              "id": "33vq08fw3dliz",
+              "text": "Delegation",
+              "textVi": "Delegation"
+            }
+          ],
+          "correctOptionId": "3lolbdnfkx549",
+          "explanationEn": "Discernment involves critically evaluating AI outputs (Product), problem-solving approaches (Process), and interaction behaviors (Performance).",
+          "explanationVi": "Discernment là năng lực đánh giá phản biện đối với đầu ra, quy trình giải quyết vấn đề và hành vi tương tác của AI."
+        },
+        {
+          "id": "1ywmpnih3zh6y",
+          "text": "Which of the following best describes \"Process Discernment\" within the Discernment competency?",
+          "textVi": "Phương án nào sau đây mô tả đúng nhất về \"Process Discernment\" trong năng lực Discernment?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1mxe9o45aqhx7",
+              "text": "Deciding which AI system to use for a task",
+              "textVi": "Quyết định sử dụng hệ thống AI nào cho một tác vụ"
+            },
+            {
+              "id": "3kry5zxe3ykt",
+              "text": "Ensuring transparency about AI involvement in your work",
+              "textVi": "Đảm bảo tính minh bạch về sự tham gia của AI trong công việc của bạn"
+            },
+            {
+              "id": "29t9s105nbcb1",
+              "text": "Judging the final quality of AI-generated content",
+              "textVi": "Đánh giá chất lượng cuối cùng của nội dung do AI tạo ra"
+            },
+            {
+              "id": "2e7pulfbyxm34",
+              "text": "Assessing whether the AI's reasoning process and problem solving approach is effective",
+              "textVi": "Đánh giá xem quy trình suy luận và cách tiếp cận giải quyết vấn đề của AI có hiệu quả hay không"
+            }
+          ],
+          "correctOptionId": "2e7pulfbyxm34",
+          "explanationEn": "Process Discernment assesses how the AI approached the task—evaluating whether its reasoning process and problem-solving strategy are effective.",
+          "explanationVi": "Process Discernment đánh giá cách AI tiếp cận nhiệm vụ, tức là xem quy trình suy luận và chiến lược giải quyết vấn đề của AI có hiệu quả hay không."
+        },
+        {
+          "id": "6yzhdiha3f00",
+          "text": "Which of the following best describes \"Transparency Diligence\" within the Diligence competency?",
+          "textVi": "Phương án nào sau đây mô tả đúng nhất về \"Transparency Diligence\" trong năng lực Diligence?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "329mo7dxkup46",
+              "text": "Being open and honest about AI's role in your work with those who need to know",
+              "textVi": "Cởi mở và trung thực về vai trò của AI trong công việc của bạn với những người cần biết"
+            },
+            {
+              "id": "hqm3x8h5ukt0",
+              "text": "Making AI work as fast as possible",
+              "textVi": "Giúp AI hoạt động nhanh nhất có thể"
+            },
+            {
+              "id": "2n2z34qne4eo5",
+              "text": "Ensuring AI outputs are technically accurate",
+              "textVi": "Đảm bảo đầu ra của AI chính xác về mặt kỹ thuật"
+            },
+            {
+              "id": "19l9l6fe9ikn8",
+              "text": "Choosing the most advanced AI system available",
+              "textVi": "Lựa chọn hệ thống AI tiên tiến nhất hiện có"
+            }
+          ],
+          "correctOptionId": "329mo7dxkup46",
+          "explanationEn": "Transparency Diligence means being open and honest about AI's role in your work with stakeholders who need to know.",
+          "explanationVi": "Transparency Diligence có nghĩa là cởi mở và trung thực về vai trò của AI trong công việc của bạn với những bên liên quan cần biết."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

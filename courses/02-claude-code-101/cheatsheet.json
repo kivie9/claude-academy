@@ -1,0 +1,102 @@
+{
+  "summaryVi": "Khóa học hướng dẫn lập trình viên sử dụng Claude Code hiệu quả từ nguyên lý agentic loop đến quản lý ngữ cảnh, CLAUDE.md, Subagents, MCP và Hooks.",
+  "highlights": [
+    "Agentic Loop",
+    "Plan Mode",
+    "CLAUDE.md",
+    "Subagents & MCP",
+    "Hooks"
+  ],
+  "groups": [
+    {
+      "titleVi": "Cơ chế & Chế độ vận hành",
+      "titleEn": "Core Mechanics & Modes",
+      "items": [
+        {
+          "term": "Agentic Loop",
+          "termVi": "Vòng lặp tác vụ tự chủ",
+          "summaryVi": "Chu trình Claude đọc ngữ cảnh, gọi công cụ sửa file hoặc chạy lệnh terminal rồi quan sát kết quả để bước tiếp.",
+          "lessonSlug": "01-02-how-claude-code-works"
+        },
+        {
+          "term": "Permission Modes",
+          "termVi": "Chế độ phân quyền",
+          "summaryVi": "Dùng Shift + Tab chuyển đổi giữa Manual, Auto-accept, Auto và Plan mode để kiểm soát mức độ tự chủ.",
+          "lessonSlug": "02-02-your-first-prompt"
+        },
+        {
+          "term": "Plan Mode",
+          "termVi": "Chế độ lập kế hoạch",
+          "summaryVi": "Chế độ chỉ đọc file và chạy lệnh khám phá mà không sửa mã nguồn, giúp thống nhất kế hoạch trước khi code.",
+          "lessonSlug": "02-02-your-first-prompt"
+        },
+        {
+          "term": "Explore → Plan → Code → Commit",
+          "termVi": "Quy trình 4 bước",
+          "summaryVi": "Quy trình chuẩn: khám phá codebase, lập kế hoạch, viết code kèm test và commit thay đổi.",
+          "lessonSlug": "03-01-the-explore-plan-code-commit-workflow"
+        }
+      ]
+    },
+    {
+      "titleVi": "Quản lý ngữ cảnh & Đánh giá",
+      "titleEn": "Context & Code Review",
+      "items": [
+        {
+          "term": "Context Window",
+          "termVi": "Cửa sổ ngữ cảnh",
+          "summaryVi": "Bộ nhớ làm việc hữu hạn chứa mọi prompt, nội dung file đã đọc và kết quả công cụ trong phiên.",
+          "lessonSlug": "03-02-context-management"
+        },
+        {
+          "term": "/compact",
+          "termVi": "",
+          "summaryVi": "Lệnh nén lịch sử hội thoại thành bản tóm tắt ngắn gọn nhằm giải phóng dung lượng context window.",
+          "lessonSlug": "03-02-context-management"
+        },
+        {
+          "term": "/clear",
+          "termVi": "",
+          "summaryVi": "Lệnh xóa sạch ngữ cảnh hội thoại hiện tại khi bắt đầu một nhiệm vụ hoàn toàn mới.",
+          "lessonSlug": "03-02-context-management"
+        },
+        {
+          "term": "Code Review",
+          "termVi": "Đánh giá thay đổi",
+          "summaryVi": "Tự kiểm tra diff, phát hiện thay đổi ngoài ý muốn hoặc test yếu và dùng subagent phản biện độc lập.",
+          "lessonSlug": "03-03-code-review"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tùy biến & Mở rộng",
+      "titleEn": "Customization & Extensions",
+      "items": [
+        {
+          "term": "CLAUDE.md",
+          "termVi": "",
+          "summaryVi": "File bộ nhớ bền vững ở cấp dự án hoặc người dùng lưu lệnh build, quy chuẩn code và tài liệu tham chiếu.",
+          "lessonSlug": "04-01-the-claude-md-file"
+        },
+        {
+          "term": "Subagents",
+          "termVi": "Tác tử phụ",
+          "summaryVi": "Ủy thác tác vụ cho các agent chạy song song trong context window riêng biệt để tránh tràn bộ nhớ chính.",
+          "lessonSlug": "04-02-subagents"
+        },
+        {
+          "term": "MCP",
+          "termVi": "",
+          "summaryVi": "Giao thức chuẩn mở kết nối Claude Code với server HTTP/Stdio bên ngoài như database hay repo công cụ.",
+          "lessonSlug": "04-04-mcp"
+        },
+        {
+          "term": "Hooks",
+          "termVi": "",
+          "summaryVi": "Lệnh chạy tất định tại các điểm PreToolUse, PostToolUse, Stop để tự động format hoặc chặn hành động qua exit code 2.",
+          "lessonSlug": "04-05-hooks"
+        }
+      ]
+    }
+  ]
+}

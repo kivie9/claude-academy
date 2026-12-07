@@ -1,0 +1,72 @@
+{
+  "summaryVi": "Khóa học hướng dẫn cách sử dụng, tạo mới và thiết kế subagent trong Claude Code để cô lập ngữ cảnh, ủy quyền tác vụ chuyên biệt và giữ cuộc hội thoại chính luôn gọn gàng.",
+  "highlights": [
+    "Isolated Context",
+    "Explore & Plan",
+    "YAML Frontmatter",
+    "Tool Restrictions",
+    "Decision Rule"
+  ],
+  "groups": [
+    {
+      "titleVi": "Tổng quan & Tạo mới Subagent",
+      "titleEn": "Subagent Overview & Creation",
+      "items": [
+        {
+          "term": "Subagents",
+          "termVi": "Trợ lý con cô lập ngữ cảnh",
+          "summaryVi": "Trợ lý chuyên biệt chạy trong cửa sổ ngữ cảnh riêng để thực hiện đọc tệp, tìm kiếm, gọi tool rồi chỉ trả về bản tóm tắt, tránh làm nhiễu luồng hội thoại chính.",
+          "lessonSlug": "01-01-what-are-subagents"
+        },
+        {
+          "term": "Built-in Subagents",
+          "termVi": "Các subagent tích hợp sẵn",
+          "summaryVi": "Claude Code tích hợp sẵn các subagent như General purpose, Explore (tìm hiểu mã nguồn) và Plan (lập kế hoạch).",
+          "lessonSlug": "01-01-what-are-subagents"
+        },
+        {
+          "term": "Subagent Config File",
+          "termVi": "Tệp cấu hình YAML frontmatter",
+          "summaryVi": "Tạo ở cấp Project hoặc User dưới dạng tệp markdown có YAML frontmatter gồm các trường name, description, tools, model (Haiku/Sonnet/Opus/Inherit) và color.",
+          "lessonSlug": "01-02-creating-a-subagent"
+        },
+        {
+          "term": "Proactive Invocation",
+          "termVi": "Kích hoạt chủ động",
+          "summaryVi": "Mô tả rõ trong trường description (ví dụ dùng từ \"proactively\") giúp tác nhân chính tự động biết khi nào nên ủy quyền cho custom subagent.",
+          "lessonSlug": "01-02-creating-a-subagent"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thiết kế & Sử dụng hiệu quả",
+      "titleEn": "Designing & Using Effectively",
+      "items": [
+        {
+          "term": "Specific Descriptions",
+          "termVi": "Mô tả cụ thể định hướng prompt",
+          "summaryVi": "Tác nhân chính chỉ nhìn thấy name và description của subagent, nên description cần đủ chi tiết để định hình đúng yêu cầu đầu vào gửi cho subagent.",
+          "lessonSlug": "01-03-designing-effective-subagents"
+        },
+        {
+          "term": "Structured Output & Obstacles",
+          "termVi": "Đầu ra chuẩn hóa & Báo cáo trở ngại",
+          "summaryVi": "Quy định rõ định dạng kết quả trả về và yêu cầu subagent báo cáo các trở ngại gặp phải để tác nhân chính dễ dàng xử lý tiếp.",
+          "lessonSlug": "01-03-designing-effective-subagents"
+        },
+        {
+          "term": "Limited Tool Access",
+          "termVi": "Giới hạn quyền công cụ",
+          "summaryVi": "Chỉ cấp các công cụ cần thiết cho từng vai trò (ví dụ chỉ cấp quyền đọc cho research subagent hoặc code reviewer) để tránh sửa đổi ngoài ý muốn.",
+          "lessonSlug": "01-03-designing-effective-subagents"
+        },
+        {
+          "term": "When Subagents Shine vs. Hurt",
+          "termVi": "Quy tắc chọn dùng Subagent",
+          "summaryVi": "Rất hiệu quả cho nghiên cứu, review code hoặc system prompt riêng; không nên dùng cho pipeline tuần tự hay test runner khi luồng chính cần thấy các bước trung gian.",
+          "lessonSlug": "01-04-using-subagents-effectively"
+        }
+      ]
+    }
+  ]
+}

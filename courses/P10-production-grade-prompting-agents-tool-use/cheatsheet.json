@@ -1,0 +1,119 @@
+{
+  "summaryVi": "Xây dựng tích hợp Claude chuẩn production: thiết kế prompt và structured outputs, bật Extended Thinking đúng chỗ, định nghĩa tool schema, xử lý streaming an toàn, quản lý context, agent loop, memory và batch multimodal.",
+  "highlights": [
+    "Structured Outputs",
+    "Tool Schemas",
+    "Streaming Safety",
+    "Agent Loop & Memory"
+  ],
+  "groups": [
+    {
+      "titleVi": "Prompting & Extended Thinking",
+      "titleEn": "Prompting Craft & Extended Thinking",
+      "items": [
+        {
+          "term": "System Prompts, XML & Few-shot",
+          "termVi": "System Prompt, thẻ XML & Few-shot",
+          "summaryVi": "Bốn kỹ thuật cốt lõi gồm system prompt, thẻ XML, ví dụ few-shot và ràng buộc đầu ra giúp định hình kết quả ổn định trên dữ liệu thực.",
+          "lessonSlug": "02-01-system-prompts-xml-few-shot-and-output-constraints"
+        },
+        {
+          "term": "Structured Outputs",
+          "termVi": "Đầu ra JSON có cấu trúc",
+          "summaryVi": "Ép phản hồi cuối cùng tuân thủ JSON schema ở tầng API; lưu ý không kết hợp với message prefilling và schema đúng không đồng nghĩa logic đúng.",
+          "lessonSlug": "02-01-system-prompts-xml-few-shot-and-output-constraints"
+        },
+        {
+          "term": "Extended Thinking",
+          "termVi": "Suy luận mở rộng",
+          "summaryVi": "Cho phép model suy luận từng bước trước khi trả lời; chỉ nên bật cho bài toán lập kế hoạch phức tạp, tránh dùng cho phân loại hàng loạt.",
+          "lessonSlug": "03-01-extended-thinking-turning-reasoning-on-calibrating-effort-and-reading-it-back-co"
+        },
+        {
+          "term": "Thinking Block Carry-Back Rule",
+          "termVi": "Quy tắc giữ nguyên thinking block",
+          "summaryVi": "Trong hội thoại nhiều lượt hoặc tool-use có bật suy luận, các thinking block phải được gửi trả lại API nguyên vẹn không chỉnh sửa.",
+          "lessonSlug": "03-01-extended-thinking-turning-reasoning-on-calibrating-effort-and-reading-it-back-co"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tool Use & Xử lý Streaming",
+      "titleEn": "Tool Schemas & Streaming Responses",
+      "items": [
+        {
+          "term": "Tool Schema (name, description, input_schema)",
+          "termVi": "Cấu trúc Tool Schema",
+          "summaryVi": "Claude chọn công cụ dựa trên name, description và input_schema; mô tả chồng chéo hoặc mơ hồ là nguyên nhân chính khiến gọi nhầm tool.",
+          "lessonSlug": "04-01-tool-schemas-claude-selects-correctly-definition-loop-and-calling-patterns"
+        },
+        {
+          "term": "tool_result",
+          "termVi": "",
+          "summaryVi": "Khối kết quả trả về từ ứng dụng sau khi chạy tool; bắt buộc luôn gửi trong message có role là user.",
+          "lessonSlug": "04-03-checkpoint-3-spot-and-fix-the-schema-bug"
+        },
+        {
+          "term": "Stream State & stop_reason",
+          "termVi": "Quản lý trạng thái Stream",
+          "summaryVi": "Không hành động trên block chưa hoàn tất và phải kiểm tra stop_reason từ message_delta để tránh lưu tool_use dở dang vào lịch sử.",
+          "lessonSlug": "05-01-streaming-responses-and-handling-partial-output-without-corrupting-state"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kỹ thuật Ngữ cảnh & Agent Production",
+      "titleEn": "Context Engineering & Agent Construction",
+      "items": [
+        {
+          "term": "Prompt Caching & Token Counting",
+          "termVi": "Prompt Caching & Đếm Token",
+          "summaryVi": "Hai đòn bẩy kiểm soát chi phí và ngân sách ngữ cảnh khi kết quả tool làm phình kích thước phiên đa lượt trên production.",
+          "lessonSlug": "06-01-model-selection-and-keeping-multi-turn-sessions-in-budget"
+        },
+        {
+          "term": "Compaction & Subagent Handoffs",
+          "termVi": "Nén ngữ cảnh & Chuyển giao Subagent",
+          "summaryVi": "Tóm tắt lịch sử có chọn lọc (compaction) hoặc tách tác vụ dài sang subagent để tránh chạm trần context window.",
+          "lessonSlug": "06-01-model-selection-and-keeping-multi-turn-sessions-in-budget"
+        },
+        {
+          "term": "Agent Wiring Paths (Messages API, Agent SDK, Managed Agents)",
+          "termVi": "Các đường nối Agent Loop",
+          "summaryVi": "Lựa chọn ai vận hành vòng lặp agent: tự viết trên Messages API, dùng Claude Agent SDK hoặc dùng Claude Managed Agents.",
+          "lessonSlug": "07-01-building-a-production-agent-the-loop-wiring-paths-orchestration-and-human-in-the"
+        },
+        {
+          "term": "Human-in-the-loop (HITL)",
+          "termVi": "Điểm kiểm soát của con người",
+          "summaryVi": "Chèn cổng xác nhận của con người ngay trong vòng lặp agent trước các hành động có rủi ro cao hoặc không thể hoàn tác.",
+          "lessonSlug": "07-01-building-a-production-agent-the-loop-wiring-paths-orchestration-and-human-in-the"
+        },
+        {
+          "term": "Memory Scope & Skills",
+          "termVi": "Phạm vi bộ nhớ & Skills",
+          "summaryVi": "Chọn đúng phạm vi lưu trạng thái qua nhiều phiên (trong ngữ cảnh hay lưu ngoài DB) và tải Skills theo nhu cầu để tránh phình cửa sổ.",
+          "lessonSlug": "08-01-choosing-the-right-scope-for-state-that-survives-sessions"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đa phương thức & Xử lý Lô",
+      "titleEn": "Multimodal & Batch Ingestion",
+      "items": [
+        {
+          "term": "Images & PDFs (Inline base64, URL, Files API, Document Block)",
+          "termVi": "Ảnh & PDF đầu vào",
+          "summaryVi": "Tính chi phí token ảnh trước khi gửi và chọn đúng cách truyền (base64, URL, Files API hoặc document block cho PDF).",
+          "lessonSlug": "10-01-images-pdfs-and-high-volume-processing"
+        },
+        {
+          "term": "Message Batches API",
+          "termVi": "API xử lý lô bất đồng bộ",
+          "summaryVi": "Gửi hàng nghìn yêu cầu trong một batch bất đồng bộ để tránh lỗi rate limit khi chạy tác vụ khối lượng lớn.",
+          "lessonSlug": "10-01-images-pdfs-and-high-volume-processing"
+        }
+      ]
+    }
+  ]
+}

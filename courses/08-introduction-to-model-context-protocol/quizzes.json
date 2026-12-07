@@ -1,0 +1,236 @@
+{
+  "courseSlug": "introduction-to-model-context-protocol",
+  "academyCourseUrl": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+  "fetchedAt": "2026-12-07T01:23:59.271Z",
+  "lessons": {
+    "04-01-final-assessment-on-mcp": {
+      "quizId": "i21u9dt0azxu",
+      "source": "academy",
+      "title": "Final assessment on MCP",
+      "titleVi": "Đánh giá cuối khóa về MCP",
+      "academyUrl": "https://academy.claude.com/courses/introduction-to-model-context-protocol/final-assessment-on-mcp",
+      "passingPercentage": 70,
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "386rtap2ohqgw",
+          "text": "You're building an MCP client to connect your application to an MCP server. What are the two main components you need?",
+          "textVi": "Bạn đang xây dựng một MCP client để kết nối ứng dụng của mình với một MCP server. Hai thành phần chính bạn cần là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1hhh8h1a5v1q4",
+              "text": "An MCP Client class and a Client Session",
+              "textVi": "Một lớp MCP Client và một Client Session"
+            },
+            {
+              "id": "2l3skk8hburup",
+              "text": "A database and a web server",
+              "textVi": "Một cơ sở dữ liệu và một web server"
+            },
+            {
+              "id": "bjzkevf4nwb1",
+              "text": "A REST API and a GraphQL endpoint",
+              "textVi": "Một REST API và một GraphQL endpoint"
+            },
+            {
+              "id": "g1mpma7oueok",
+              "text": "A frontend and a backend",
+              "textVi": "Một frontend và một backend"
+            }
+          ],
+          "correctOptionId": "1hhh8h1a5v1q4",
+          "explanationEn": "An MCP client implementation consists of a custom MCP Client wrapper class and an underlying ClientSession from the MCP SDK that manages the connection and message exchange.",
+          "explanationVi": "Một MCP client gồm lớp bao MCP Client tùy chỉnh và một ClientSession từ MCP SDK để quản lý kết nối và trao đổi thông điệp."
+        },
+        {
+          "id": "3uew0r6o6ti53",
+          "text": "Your MCP client needs to find out what tools are available from an MCP server. What message type should it send?",
+          "textVi": "MCP client của bạn cần tìm hiểu những tool nào khả dụng từ một MCP server. Nó nên gửi loại thông điệp nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "n8g5vmpb0b9c",
+              "text": "ToolDiscoveryRequest",
+              "textVi": "ToolDiscoveryRequest"
+            },
+            {
+              "id": "prqywc72xnke",
+              "text": "GetToolsMessage",
+              "textVi": "GetToolsMessage"
+            },
+            {
+              "id": "1zocdgiuufqd",
+              "text": "CallToolRequest",
+              "textVi": "CallToolRequest"
+            },
+            {
+              "id": "snouxr7oizb8",
+              "text": "ListToolsRequest",
+              "textVi": "ListToolsRequest"
+            }
+          ],
+          "correctOptionId": "snouxr7oizb8",
+          "explanationEn": "The MCP client sends a ListToolsRequest to discover available tools, and the server responds with a ListToolsResult.",
+          "explanationVi": "MCP client gửi ListToolsRequest để khám phá các tool khả dụng, và server phản hồi bằng ListToolsResult."
+        },
+        {
+          "id": "14vtajbh8885c",
+          "text": "You've built an MCP server and want to test if your tools work correctly before connecting to a full application. What's the easiest way to do this?",
+          "textVi": "Bạn đã xây dựng một MCP server và muốn kiểm tra xem các tool của mình có hoạt động đúng không trước khi kết nối vào ứng dụng hoàn chỉnh. Cách dễ nhất để làm điều này là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3anbqjf68slgi",
+              "text": "Connect directly to Claude first",
+              "textVi": "Kết nối trực tiếp với Claude trước"
+            },
+            {
+              "id": "lkq649gg7ly3",
+              "text": "Test everything manually in the terminal",
+              "textVi": "Kiểm tra thủ công mọi thứ trong Terminal"
+            },
+            {
+              "id": "10poqxlvi8fwg",
+              "text": "Use the built-in MCP Inspector with `mcp dev mcp_server.py`",
+              "textVi": "Sử dụng MCP Inspector tích hợp sẵn với lệnh `mcp dev mcp_server.py`"
+            },
+            {
+              "id": "3pie0kmc9jul",
+              "text": "Write separate test scripts for each tool",
+              "textVi": "Viết các script kiểm thử riêng cho từng tool"
+            }
+          ],
+          "correctOptionId": "10poqxlvi8fwg",
+          "explanationEn": "The built-in MCP Inspector (`mcp dev mcp_server.py`) launches a local web UI where you can interactively inspect and test tools, resources, and prompts.",
+          "explanationVi": "MCP Inspector tích hợp sẵn (`mcp dev mcp_server.py`) khởi chạy giao diện web cục bộ để bạn kiểm tra và thử nghiệm trực tiếp các tool, resource và prompt."
+        },
+        {
+          "id": "300488i9alqu8",
+          "text": "You're building a chat app where users ask Claude about their GitHub data. Without MCP, what's the main problem you'd face?",
+          "textVi": "Bạn đang xây dựng một ứng dụng chat nơi người dùng hỏi Claude về dữ liệu GitHub của họ. Nếu không có MCP, vấn đề chính bạn sẽ gặp phải là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "g3zmls79dd2x",
+              "text": "Users can't ask questions about repositories",
+              "textVi": "Người dùng không thể đặt câu hỏi về các repository"
+            },
+            {
+              "id": "ltge911p5szm",
+              "text": "GitHub doesn't allow API access",
+              "textVi": "GitHub không cho phép truy cập API"
+            },
+            {
+              "id": "acxdgng3hl67",
+              "text": "You'd have to write and maintain all the GitHub tool code yourself",
+              "textVi": "Bạn sẽ phải tự viết và bảo trì toàn bộ mã nguồn tool GitHub"
+            },
+            {
+              "id": "1jvhj83o9st0d",
+              "text": "Claude can't understand GitHub data",
+              "textVi": "Claude không thể hiểu dữ liệu GitHub"
+            }
+          ],
+          "correctOptionId": "acxdgng3hl67",
+          "explanationEn": "Without MCP, you must manually author, wire up, and maintain every tool schema and integration function for external services like GitHub yourself.",
+          "explanationVi": "Nếu không có MCP, bạn phải tự viết, kết nối và bảo trì toàn bộ schema tool cũng như hàm tích hợp cho các dịch vụ ngoài như GitHub."
+        },
+        {
+          "id": "l5cdj1t6ixkz",
+          "text": "You're deciding how to implement a new feature in your MCP server. Users should be able to click a button to trigger a \"summarize document\" workflow. Which MCP primitive should you use?",
+          "textVi": "Bạn đang quyết định cách triển khai một tính năng mới trong MCP server của mình. Người dùng cần có thể nhấn một nút để kích hoạt quy trình \"tóm tắt tài liệu\". Bạn nên dùng thành phần cơ bản (primitive) nào của MCP?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "17gzb0ijse08a",
+              "text": "Functions - because it involves processing",
+              "textVi": "Functions - vì nó liên quan đến việc xử lý"
+            },
+            {
+              "id": "3qc7d6cb3zuq5",
+              "text": "Tools - because the AI needs new capabilities",
+              "textVi": "Tools - vì AI cần các khả năng mới"
+            },
+            {
+              "id": "1fy80g29liln1",
+              "text": "Resources - because you need to fetch document data",
+              "textVi": "Resources - vì bạn cần lấy dữ liệu tài liệu"
+            },
+            {
+              "id": "21e058ka6e7fi",
+              "text": "Prompts - because users control when to start the workflow",
+              "textVi": "Prompts - vì người dùng kiểm soát thời điểm bắt đầu workflow"
+            }
+          ],
+          "correctOptionId": "21e058ka6e7fi",
+          "explanationEn": "In MCP, Prompts are user-controlled primitives triggered by user actions such as button clicks or slash commands to start predefined workflows.",
+          "explanationVi": "Trong MCP, Prompts là thành phần do người dùng kiểm soát, được kích hoạt qua thao tác như nhấn nút hoặc slash command để chạy các workflow định sẵn."
+        },
+        {
+          "id": "q22fwktj8ob1",
+          "text": "You're using the Python MCP SDK to create a tool that reads files. What's the easiest way to define this tool?",
+          "textVi": "Bạn đang sử dụng Python MCP SDK để tạo một tool đọc file. Cách dễ nhất để định nghĩa tool này là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "212253sh1vx54",
+              "text": "Write JSON schemas manually",
+              "textVi": "Viết JSON schema thủ công"
+            },
+            {
+              "id": "33r44imdc5liw",
+              "text": "Create a separate configuration file",
+              "textVi": "Tạo một file cấu hình riêng"
+            },
+            {
+              "id": "310sl34zdsgvf",
+              "text": "Use the @mcp.tool() decorator on a Python function",
+              "textVi": "Sử dụng decorator @mcp.tool() trên một hàm Python"
+            },
+            {
+              "id": "2bdfcd0itm4bc",
+              "text": "Send HTTP requests to register the tool",
+              "textVi": "Gửi các HTTP request để đăng ký tool"
+            }
+          ],
+          "correctOptionId": "310sl34zdsgvf",
+          "explanationEn": "The Python MCP SDK provides the `@mcp.tool()` decorator, which automatically generates the tool definition and schema from the Python function's type hints and docstring.",
+          "explanationVi": "Python MCP SDK cung cấp decorator `@mcp.tool()`, tự động tạo định nghĩa và schema của tool từ type hint và docstring của hàm Python."
+        },
+        {
+          "id": "gf1bxtj0es45",
+          "text": "You want to create a resource that fetches different documents based on their ID, like docs://documents/report.pdf. What type of resource should you use?",
+          "textVi": "Bạn muốn tạo một resource lấy các tài liệu khác nhau dựa trên ID của chúng, chẳng hạn như docs://documents/report.pdf. Bạn nên sử dụng loại resource nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2rnqe2s2pbdju",
+              "text": "A tool instead of a resource",
+              "textVi": "Dùng một tool thay vì resource"
+            },
+            {
+              "id": "29rhf5pevedc0",
+              "text": "A database query resource",
+              "textVi": "Một resource truy vấn cơ sở dữ liệu"
+            },
+            {
+              "id": "2rht3d2j9gi4x",
+              "text": "A templated resource with parameters in the URI",
+              "textVi": "Một templated resource có tham số trong URI"
+            },
+            {
+              "id": "3fvwqccp8l77j",
+              "text": "A direct resource with a static URI",
+              "textVi": "Một direct resource với URI tĩnh"
+            }
+          ],
+          "correctOptionId": "2rht3d2j9gi4x",
+          "explanationEn": "Templated resources include parameters in their URIs (such as `docs://documents/{doc_id}`), which the MCP SDK parses and passes to your handler function.",
+          "explanationVi": "Templated resource chứa tham số ngay trong URI (như `docs://documents/{doc_id}`), được MCP SDK phân tích và truyền vào hàm xử lý của bạn."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

@@ -36,7 +36,7 @@
       "folder": "sections/01-get-started-with-claude-tag",
       "title": "Get started with Claude Tag",
       "title_vi": "",
-      "summary": "",
+      "summary": "What Claude Tag is, the main places you can work with it (a DM, a public channel, a private channel), and how to choose between them",
       "summary_vi": "",
       "lesson_count": 5,
       "lessons": [
@@ -133,7 +133,7 @@
       "folder": "sections/02-shape-how-claude-works-in-your-channels",
       "title": "Shape how Claude works in your channels",
       "title_vi": "",
-      "summary": "",
+      "summary": "How Claude remembers your corrections, how to give a channel its own rules and job, and how to have Claude reply or repeat tasks without being tagged",
       "summary_vi": "",
       "lesson_count": 3,
       "lessons": [
@@ -196,7 +196,7 @@
       "folder": "sections/03-run-one-task-well",
       "title": "Run one task well",
       "title_vi": "",
-      "summary": "",
+      "summary": "One task from start to finish: choose it, write the request, let Claude work, and review the result",
       "summary_vi": "",
       "lesson_count": 1,
       "lessons": [
@@ -225,7 +225,7 @@
       "folder": "sections/04-expand-claude-s-ownership-to-larger-tasks-and-ongoing-work",
       "title": "Expand Claude's ownership to larger tasks and ongoing work",
       "title_vi": "",
-      "summary": "",
+      "summary": "How to hand Claude something to look after over time, and a checklist to review how your team works with it",
       "summary_vi": "",
       "lesson_count": 2,
       "lessons": [
@@ -290,9 +290,45 @@
           "markdown_en": "",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-claude-tag/course-quiz"
         }
       ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/introduction-to-claude-tag",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-o28vjjo6.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-l8qozo4m.png"
+  },
+  "inside_course": [
+    {
+      "title": "Get started with Claude Tag",
+      "section_index": 1,
+      "lesson_count_label": "5 lessons",
+      "description": "What Claude Tag is, the main places you can work with it (a DM, a public channel, a private channel), and how to choose between them",
+      "images": []
+    },
+    {
+      "title": "Shape how Claude works in your channels",
+      "section_index": 2,
+      "lesson_count_label": "3 lessons",
+      "description": "How Claude remembers your corrections, how to give a channel its own rules and job, and how to have Claude reply or repeat tasks without being tagged",
+      "images": []
+    },
+    {
+      "title": "Run one task well",
+      "section_index": 3,
+      "lesson_count_label": "1 lesson",
+      "description": "One task from start to finish: choose it, write the request, let Claude work, and review the result",
+      "images": []
+    },
+    {
+      "title": "Expand Claude's ownership to larger tasks and ongoing work",
+      "section_index": 4,
+      "lesson_count_label": "2 lessons",
+      "description": "How to hand Claude something to look after over time, and a checklist to review how your team works with it",
+      "images": []
     }
   ]
 }

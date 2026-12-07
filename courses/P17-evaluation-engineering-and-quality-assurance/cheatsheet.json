@@ -1,0 +1,59 @@
+{
+  "summaryVi": "Khóa học hướng dẫn vận hành eval liên tục trong CI như cổng kiểm soát chất lượng và thiết kế định nghĩa công cụ để Claude chọn chính xác.",
+  "highlights": [
+    "Continuous Evals in CI",
+    "Live Eval Suite",
+    "Tool Descriptions",
+    "Tool Consolidation"
+  ],
+  "groups": [
+    {
+      "titleVi": "Eval Liên tục trong CI",
+      "titleEn": "Continuous Evals in CI",
+      "items": [
+        {
+          "term": "Continuous Evals (Stage 4: Test)",
+          "termVi": "Eval liên tục trong CI",
+          "summaryVi": "Bộ eval chạy tự động mỗi khi cấu hình agent, prompt hoặc model thay đổi để đảm bảo hệ thống vẫn đạt chuẩn trước khi phát hành.",
+          "lessonSlug": "01-01-continuous-evals-in-ci"
+        },
+        {
+          "term": "Live Eval Suite",
+          "termVi": "Bộ eval cập nhật liên tục",
+          "summaryVi": "Tập ca kiểm thử sống động: loại bỏ hoặc nâng cấp các ca đã bão hòa khi model mạnh hơn và bổ sung ca mới từ giám sát thực tế.",
+          "lessonSlug": "01-01-continuous-evals-in-ci"
+        },
+        {
+          "term": "check.sh <eval.json> <result.json>",
+          "termVi": "",
+          "summaryVi": "Lệnh kiểm tra đối chiếu kết quả chạy thực tế với bộ tiêu chuẩn eval ngay tại thư mục gốc của checkout trong pipeline CI.",
+          "lessonSlug": "01-01-continuous-evals-in-ci"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thiết kế Công cụ & Đo lường",
+      "titleEn": "Tool Design & Measurement",
+      "items": [
+        {
+          "term": "Detailed Tool Description",
+          "termVi": "Mô tả công cụ chi tiết",
+          "summaryVi": "Trong bốn thành phần Claude nhìn thấy của một công cụ, phần mô tả (description) đóng vai trò quyết định nhất giúp chọn đúng tool.",
+          "lessonSlug": "01-02-creating-tools-that-claude-picks"
+        },
+        {
+          "term": "Combine Overlapping Tools",
+          "termVi": "Gộp các công cụ chồng chéo",
+          "summaryVi": "Hợp nhất các công cụ có chức năng trùng lặp thành một công cụ rõ ràng hơn để giảm nhầm lẫn khi Claude lựa chọn.",
+          "lessonSlug": "01-02-creating-tools-that-claude-picks"
+        },
+        {
+          "term": "Before/After Eval Measurement",
+          "termVi": "Đo lường trước/sau bằng eval",
+          "summaryVi": "Chạy lại cùng một tập câu hỏi chuẩn (ví dụ 30 câu hỏi) trước và sau khi sửa định nghĩa công cụ, chỉ sửa đúng phần gây lỗi.",
+          "lessonSlug": "01-02-creating-tools-that-claude-picks"
+        }
+      ]
+    }
+  ]
+}

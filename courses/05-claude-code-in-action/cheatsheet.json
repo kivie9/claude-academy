@@ -1,0 +1,102 @@
+{
+  "summaryVi": "Khóa học nâng cao giúp vận hành các phiên Claude Code dài hạn và tự động hóa đáng tin cậy qua điều hướng, CLAUDE.md, hooks, headless mode và kiểm chứng.",
+  "highlights": [
+    "Long Sessions",
+    "Worktrees",
+    "Permission Modes",
+    "Hooks & Headless",
+    "Diff Verification"
+  ],
+  "groups": [
+    {
+      "titleVi": "Điều hướng phiên dài",
+      "titleEn": "Steering Long Sessions",
+      "items": [
+        {
+          "term": "Plan Mode",
+          "termVi": "Chế độ lập kế hoạch",
+          "summaryVi": "Giới hạn phạm vi công việc bằng Plan Mode trước khi sửa code để giảm chỉnh sửa sai hướng về sau.",
+          "lessonSlug": "01-01-steering-long-sessions"
+        },
+        {
+          "term": "Directed Compaction",
+          "termVi": "Nén ngữ cảnh có định hướng",
+          "summaryVi": "Dùng tùy chọn Summarize from here / up to here để bản tóm tắt giữ lại đúng thông tin quan trọng.",
+          "lessonSlug": "01-01-steering-long-sessions"
+        },
+        {
+          "term": "Rewind Menu",
+          "termVi": "Menu tua lại",
+          "summaryVi": "Khôi phục độc lập code, hội thoại hoặc cả hai khi cần sửa hướng đi giữa phiên làm việc dài.",
+          "lessonSlug": "01-01-steering-long-sessions"
+        },
+        {
+          "term": "Worktrees",
+          "termVi": "Cây làm việc song song",
+          "summaryVi": "Chạy nhiều agent Claude Code song song an toàn trên các nhánh tách biệt mà không xung đột tệp.",
+          "lessonSlug": "01-01-steering-long-sessions"
+        }
+      ]
+    },
+    {
+      "titleVi": "Cấu hình & Kiểm soát",
+      "titleEn": "Configuration & Controls",
+      "items": [
+        {
+          "term": "Lean CLAUDE.md",
+          "termVi": "CLAUDE.md tinh gọn",
+          "summaryVi": "Giữ file gọn, tách bằng import, viết quy tắc cụ thể kiểm chứng được và nêu rõ giải pháp thay thế.",
+          "lessonSlug": "02-01-a-claude-md-that-follows"
+        },
+        {
+          "term": "Verification Skills",
+          "termVi": "Skill kiểm chứng",
+          "summaryVi": "Đóng gói quy trình tự kiểm tra chất lượng đầu ra thành skill đầu tiên để Claude luôn tự xác minh.",
+          "lessonSlug": "02-02-verification-skills"
+        },
+        {
+          "term": "Six Permission Modes",
+          "termVi": "Sáu chế độ phân quyền",
+          "summaryVi": "Chọn đúng chế độ: Manual, Accept edits, Plan, Auto, Don't ask hoặc Bypass permissions theo mức độ tin cậy.",
+          "lessonSlug": "02-03-permission-modes"
+        },
+        {
+          "term": "Deterministic Hooks",
+          "termVi": "Hooks tất định",
+          "summaryVi": "Chạy lệnh đảm bảo không thể bỏ qua tại PreToolUse, PostToolUse, PreCompact, Stop với quyết định JSON hoặc exit code 2.",
+          "lessonSlug": "02-04-hooks"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tự động hóa & Xác minh",
+      "titleEn": "Automation & Verification",
+      "items": [
+        {
+          "term": "Cloud Scheduled Tasks",
+          "termVi": "Tác vụ định kỳ trên cloud",
+          "summaryVi": "Lưu prompt chạy định kỳ tối đa theo giờ trên hạ tầng Anthropic mà không cần tự dựng máy chủ.",
+          "lessonSlug": "03-01-scheduled-tasks-and-headless"
+        },
+        {
+          "term": "Headless Mode (-p / --bare)",
+          "termVi": "Chế độ Headless",
+          "summaryVi": "Chạy Claude Code qua script hoặc CI với cờ -p, --bare, xuất dữ liệu có cấu trúc hoặc nhúng Agent SDK.",
+          "lessonSlug": "03-01-scheduled-tasks-and-headless"
+        },
+        {
+          "term": "GitHub Actions & Code Review",
+          "termVi": "Tự động hóa trên PR",
+          "summaryVi": "Bật dịch vụ Code Review có sẵn hoặc cấu hình GitHub Action phản hồi @claude và chạy theo lịch.",
+          "lessonSlug": "03-02-github-actions-and-code-review"
+        },
+        {
+          "term": "Diff-First Verification",
+          "termVi": "Xác minh từ Diff",
+          "summaryVi": "Kiểm tra trực tiếp git diff thay vì chỉ đọc tóm tắt, biến test thành cổng chặn và xin đánh giá độc lập.",
+          "lessonSlug": "04-01-trust-it-verifying-unsupervised-runs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "summaryVi": "Hướng dẫn kiến trúc sư giúp đội ngũ tiếp nhận và vận hành hệ thống Claude bền vững: thiết lập cấu hình dùng chung, phân phối Skills, nâng chuẩn quy trình lập trình viên và xây dựng năng lực tự xử lý sự cố.",
+  "highlights": [
+    "Team Setup & Skills",
+    "Champion Rollout",
+    "Verification Checklist",
+    "Runbook & Escalation"
+  ],
+  "groups": [
+    {
+      "titleVi": "Thiết lập Môi trường & Phân phối Đội ngũ",
+      "titleEn": "Team Setup & Distribution",
+      "items": [
+        {
+          "term": "Shared Team Baseline",
+          "termVi": "Cấu hình nền tảng dùng chung",
+          "summaryVi": "Thiết lập đồng bộ môi trường, giới hạn model, ngân sách chi tiêu và quyền cập nhật/thu hồi tập trung trước khi mở rộng toàn đội.",
+          "lessonSlug": "01-02-configuring-claude-tooling-and-environments-for-teams"
+        },
+        {
+          "term": "Skills Distribution Mechanisms",
+          "termVi": "Cơ chế phân phối Skills",
+          "summaryVi": "Chọn đúng kênh phân phối: Org-provisioned Skill cho toàn tổ chức, Plugin có phiên bản/rollback cho nhóm mục tiêu, Project Skill cho một đội hoặc API Skill.",
+          "lessonSlug": "01-03-checkpoint-design-the-team-distribution-strategy"
+        },
+        {
+          "term": "Champion-Per-Department Rollout",
+          "termVi": "Triển khai qua hạt nhân từng phòng ban",
+          "summaryVi": "Kích hoạt một người tiên phong (champion) ở mỗi phòng ban để chứng minh quy trình hiệu quả rồi mới nhân rộng theo từng đợt.",
+          "lessonSlug": "01-08-glossary"
+        }
+      ]
+    },
+    {
+      "titleVi": "Quy trình Lập trình viên & Xác minh",
+      "titleEn": "Developer Workflows & Verification",
+      "items": [
+        {
+          "term": "Workflow Integration",
+          "termVi": "Tích hợp vào quy trình sẵn có",
+          "summaryVi": "Đưa hỗ trợ của Claude vào thẳng quy trình làm việc hiện hữu của lập trình viên để tránh tình trạng áp dụng rời rạc hoặc chỉ dừng ở chat cơ bản.",
+          "lessonSlug": "01-04-improving-developer-workflows-with-ai-tooling"
+        },
+        {
+          "term": "Verification Checklist",
+          "termVi": "Danh mục kiểm tra xác minh mã AI",
+          "summaryVi": "Bắt buộc mã do AI tạo phải vượt qua 4 tiêu chí trước production: tính đúng đắn (Correctness), bảo mật (Security), khả năng bảo trì và người duyệt hiểu rõ.",
+          "lessonSlug": "01-05-exercise-define-the-verification-checklist"
+        },
+        {
+          "term": "Diligence in AI-Assisted Work",
+          "termVi": "Tính cẩn trọng trong công việc có AI",
+          "summaryVi": "Giữ kỷ luật kiểm chứng đầu ra để tăng tốc độ quy trình mà không làm giảm tiêu chuẩn chất lượng hay tạo ra các bản merge không ai giải thích được.",
+          "lessonSlug": "01-09-recap-four-things-that-hold-across-everything-here"
+        }
+      ]
+    },
+    {
+      "titleVi": "Hỗ trợ Vận hành & Tự chủ",
+      "titleEn": "Operational Support & Self-Sufficiency",
+      "items": [
+        {
+          "term": "Support as Translation",
+          "termVi": "Hỗ trợ vận hành là chuyển ngữ nguyên nhân",
+          "summaryVi": "Kết nối triệu chứng đội ngũ quan sát thấy với nguyên nhân gốc rễ, đồng thời nâng năng lực để đội tự xử lý ở các lần sau thay vì chỉ chữa cháy.",
+          "lessonSlug": "01-06-supporting-debugging-and-operational-issue-resolution"
+        },
+        {
+          "term": "Runbook",
+          "termVi": "Sổ tay xử lý sự cố",
+          "summaryVi": "Tài liệu ghi lại các luồng triệu chứng – nguyên nhân – hành động đã biết giúp đội vận hành tự khắc phục lỗi lặp lại.",
+          "lessonSlug": "01-08-glossary"
+        },
+        {
+          "term": "Escalation Path",
+          "termVi": "Lộ trình leo thang xử lý",
+          "summaryVi": "Định nghĩa rõ ai phụ trách phần việc nào và ngưỡng nào thì sự cố vận hành cần chuyển lên cấp ngoài đội ngũ.",
+          "lessonSlug": "01-08-glossary"
+        }
+      ]
+    }
+  ]
+}

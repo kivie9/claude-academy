@@ -1,0 +1,78 @@
+{
+  "summaryVi": "Khóa học giải thích cách Opus 4.7 phát hiện các lỗ hổng ẩn nhiều năm trong mã production, so sánh với mô hình Mythos, hướng dẫn xây dựng custom harness bằng Python và nguyên tắc quản trị an toàn.",
+  "highlights": [
+    "Opus 4.7",
+    "Opus 4.7 vs Mythos",
+    "5-Step Methodology",
+    "Custom Python Harness",
+    "Human-in-the-Loop"
+  ],
+  "groups": [
+    {
+      "titleVi": "Phương pháp luận & So sánh Mô hình",
+      "titleEn": "Discovery Methodology & Model Comparison",
+      "items": [
+        {
+          "term": "Traditional Scanners & Fuzzers Ceiling",
+          "termVi": "Giới hạn của công cụ truyền thống",
+          "summaryVi": "Các scanner và fuzzer truyền thống vẫn hữu ích nhưng chạm giới hạn khi cần đọc hiểu sâu ngữ cảnh để tìm lỗ hổng phức tạp.",
+          "lessonSlug": "01-01-the-cyber-security-moment"
+        },
+        {
+          "term": "Intent-Based Code Reading",
+          "termVi": "Đọc mã nguồn theo ngữ cảnh",
+          "summaryVi": "AI đọc hiểu mã nguồn trong ngữ cảnh thay vì khớp chữ ký cố định, giúp tìm ra lỗ hổng tồn tại nhiều năm mà công cụ cũ bỏ sót.",
+          "lessonSlug": "01-01-the-cyber-security-moment"
+        },
+        {
+          "term": "Five-Step Sandboxed Loop",
+          "termVi": "Quy trình 5 bước trong Sandbox",
+          "summaryVi": "Đưa mô hình vào container sandbox kèm bài toán bảo mật có cấu trúc, đọc mã và ghi báo cáo; thêm một dòng gợi ý mỗi tệp để quét song song.",
+          "lessonSlug": "01-02-how-ai-finds-vulnerabilities"
+        },
+        {
+          "term": "Opus 4.7 vs. Mythos (90 vs. 97)",
+          "termVi": "So sánh Opus 4.7 và Mythos",
+          "summaryVi": "Opus 4.7 (90 điểm) tương đương Mythos (97 điểm) ở khả năng tìm lỗi; Mythos vượt trội ở khả năng tự khai thác nên không được phát hành.",
+          "lessonSlug": "01-03-opus-4-7-vs-mythos"
+        },
+        {
+          "term": "Patching Volume Challenge",
+          "termVi": "Thách thức khối lượng bản vá",
+          "summaryVi": "Cả Opus 4.7 lẫn Mythos đều phát hiện nhiều lỗ hổng hơn khả năng vá kịp của đa số khách hàng, đòi hỏi quy trình phân loại ưu tiên.",
+          "lessonSlug": "01-03-opus-4-7-vs-mythos"
+        }
+      ]
+    },
+    {
+      "titleVi": "Giải pháp Tùy chỉnh & Quản trị An toàn",
+      "titleEn": "Custom Harness & Governance",
+      "items": [
+        {
+          "term": "30-Line Python Custom Harness",
+          "termVi": "Harness Python tùy chỉnh 30 dòng",
+          "summaryVi": "Mẫu mã 4 phần (Configure, Prompt Template, Target List, Execution) giúp đội bảo mật tự chạy quét lỗ hổng song song trên nhiều tệp/thư mục.",
+          "lessonSlug": "01-04-building-custom-solutions"
+        },
+        {
+          "term": "Four Engagement Levers",
+          "termVi": "4 đòn bẩy tùy biến dự án",
+          "summaryVi": "Điều chỉnh cấu hình, mẫu prompt, danh sách mục tiêu và cách thực thi cho phù hợp từng loại codebase như web app hay hệ thống.",
+          "lessonSlug": "01-04-building-custom-solutions"
+        },
+        {
+          "term": "Autonomous Exploitation Red Line",
+          "termVi": "Giới hạn khai thác tự động",
+          "summaryVi": "Anthropic đặt ranh giới an toàn bằng cách giữ lại khả năng tự động khai thác của Mythos, ưu tiên nguyên tắc an toàn lên hàng đầu.",
+          "lessonSlug": "01-05-governance-and-next-steps"
+        },
+        {
+          "term": "Opus 4.7 + Human Reviewer",
+          "termVi": "Opus 4.7 kết hợp chuyên gia duyệt",
+          "summaryVi": "Mô hình triển khai chuẩn mực cho doanh nghiệp: sử dụng Opus 4.7 (hoặc Claude Security) để phát hiện, kết hợp con người kiểm duyệt và vá lỗi.",
+          "lessonSlug": "01-05-governance-and-next-steps"
+        }
+      ]
+    }
+  ]
+}

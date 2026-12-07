@@ -358,9 +358,15 @@
           "markdown_en": "**\n\n## Loading...",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/claude-platform-101/claude-platform-101-quiz"
         }
       ]
     }
-  ]
+  ],
+  "academy_url": "https://academy.claude.com/courses/claude-platform-101",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-l85piyo4.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-itkqw1mx.png"
+  }
 }

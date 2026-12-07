@@ -1,0 +1,102 @@
+{
+  "summaryVi": "Khóa học nền tảng cho lập trình viên xây dựng ứng dụng trên Claude Platform từ Messages API, agent loop, tool use, extended thinking đến Managed Agents.",
+  "highlights": [
+    "Messages API",
+    "Agent Loop",
+    "Tool Use & MCP",
+    "Context Management",
+    "Managed Agents"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng API & Mô hình",
+      "titleEn": "API & Model Selection",
+      "items": [
+        {
+          "term": "messages.create",
+          "termVi": "",
+          "summaryVi": "Phương thức gọi Messages API với các tham số cốt lõi: model, max_tokens, system và mảng messages.",
+          "lessonSlug": "01-02-your-first-api-call"
+        },
+        {
+          "term": "Model Tiers (Haiku / Sonnet / Opus / Fable)",
+          "termVi": "Các phân khúc mô hình",
+          "summaryVi": "Lựa chọn mô hình theo bài toán cân bằng chất lượng và chi phí, kết hợp đánh giá đơn giản.",
+          "lessonSlug": "01-03-choosing-the-right-model"
+        },
+        {
+          "term": "Extended & Adaptive Thinking",
+          "termVi": "Suy luận mở rộng & thích ứng",
+          "summaryVi": "Cho phép Claude suy luận từng bước qua thinking blocks và điều chỉnh effort cho bài toán phức tạp.",
+          "lessonSlug": "02-03-what-is-thinking"
+        }
+      ]
+    },
+    {
+      "titleVi": "Agent Loop & Công cụ",
+      "titleEn": "Agent Loop & Tools",
+      "items": [
+        {
+          "term": "Agent Loop",
+          "termVi": "Vòng lặp tác tử",
+          "summaryVi": "Vòng lặp gửi messages và kiểm tra stop_reason để gọi công cụ liên hoàn cho đến khi hoàn thành.",
+          "lessonSlug": "02-01-the-agent-loop-explained"
+        },
+        {
+          "term": "Tool Use (stop_reason: \"tool_use\")",
+          "termVi": "Sử dụng công cụ",
+          "summaryVi": "Khai báo JSON schema (name, description, input schema) để Claude yêu cầu và code của bạn thực thi.",
+          "lessonSlug": "02-02-what-is-tool-use"
+        },
+        {
+          "term": "Built-in Server Tools",
+          "termVi": "Công cụ máy chủ tích hợp",
+          "summaryVi": "Web search, Web fetch và Code execution chạy trực tiếp trên hạ tầng Anthropic không cần tự viết agent loop.",
+          "lessonSlug": "03-01-built-in-tools"
+        },
+        {
+          "term": "Skills (SKILL.md)",
+          "termVi": "",
+          "summaryVi": "Đóng gói quy trình hướng dẫn vào SKILL.md, upload một lần và đính kèm vào lời gọi messages.create.",
+          "lessonSlug": "03-02-skills"
+        },
+        {
+          "term": "MCP",
+          "termVi": "",
+          "summaryVi": "Kết nối chuẩn hóa tới server công cụ bên ngoài mà không phải tự bảo trì mã tích hợp thủ công.",
+          "lessonSlug": "03-03-mcp"
+        }
+      ]
+    },
+    {
+      "titleVi": "Quản lý ngữ cảnh & Managed Agents",
+      "titleEn": "Context & Managed Agents",
+      "items": [
+        {
+          "term": "Context Management Patterns",
+          "termVi": "Mẫu quản lý ngữ cảnh",
+          "summaryVi": "Bốn kỹ thuật: just-in-time context, server-side compaction, prompt caching và memory tool.",
+          "lessonSlug": "03-04-context-management"
+        },
+        {
+          "term": "Prompt Caching",
+          "termVi": "Lưu đệm prompt",
+          "summaryVi": "Tái sử dụng phần ngữ cảnh lặp lại giữa các lượt gọi để giảm chi phí và độ trễ.",
+          "lessonSlug": "03-04-context-management"
+        },
+        {
+          "term": "Claude Managed Agents",
+          "termVi": "",
+          "summaryVi": "Bộ API vận hành agent loop trong container sandbox cô lập có sẵn filesystem, bash và web search.",
+          "lessonSlug": "04-01-what-are-managed-agents"
+        },
+        {
+          "term": "Agent / Environment / Session / Events",
+          "termVi": "Bốn thành phần Managed Agent",
+          "summaryVi": "Khởi tạo Agent, Environment, Session và đọc luồng Events để chạy tác vụ dài hạn ổn định.",
+          "lessonSlug": "04-02-building-your-first-managed-agent"
+        }
+      ]
+    }
+  ]
+}

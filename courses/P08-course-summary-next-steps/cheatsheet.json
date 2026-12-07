@@ -1,0 +1,71 @@
+{
+  "summaryVi": "Tổng kết toàn bộ lộ trình Associate Foundations: kết nối 7 kỹ năng vận hành Claude cùng 3 năng lực AI Fluency (Description, Discernment, Diligence) để chuẩn bị cho kỳ thi chứng chỉ.",
+  "highlights": [
+    "7 Core Skills",
+    "AI Fluency Framework",
+    "Associate Certification",
+    "Operational Discipline"
+  ],
+  "groups": [
+    {
+      "titleVi": "7 Kỹ năng Vận hành Claude",
+      "titleEn": "Seven Connected Operational Skills",
+      "items": [
+        {
+          "term": "Product & Model Selection",
+          "termVi": "Chọn sản phẩm & model",
+          "summaryVi": "Chọn đúng điểm truy cập, dòng model và tính năng phù hợp trước khi bắt đầu một tác vụ.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        },
+        {
+          "term": "Prompting & Output Evaluation",
+          "termVi": "Viết prompt & đánh giá đầu ra",
+          "summaryVi": "Xây dựng prompt có cấu trúc theo loại tác vụ và thẩm định độ chính xác, tính đầy đủ của kết quả trả về.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        },
+        {
+          "term": "Workflow Integration & Configuration",
+          "termVi": "Tích hợp quy trình & cấu hình",
+          "summaryVi": "Phân định bước ủy quyền cho Claude và cấu hình Project, chỉ dẫn, tri thức để vận hành lặp lại nhất quán.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        },
+        {
+          "term": "Governance & Troubleshooting",
+          "termVi": "Quản trị & xử lý sự cố",
+          "summaryVi": "Áp dụng ranh giới dữ liệu an toàn, kiểm soát rủi ro và chẩn đoán nguyên nhân khi đầu ra giảm chất lượng.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        }
+      ]
+    },
+    {
+      "titleVi": "Khung AI Fluency & Chứng chỉ",
+      "titleEn": "AI Fluency & Certification Path",
+      "items": [
+        {
+          "term": "Description",
+          "termVi": "Năng lực Mô tả",
+          "summaryVi": "Sợi chỉ xuyên suốt giúp truyền đạt rõ bối cảnh, mục tiêu và ràng buộc để dẫn dắt Claude tạo đầu ra chất lượng.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        },
+        {
+          "term": "Discernment",
+          "termVi": "Năng lực Thẩm định",
+          "summaryVi": "Đánh giá phản biện kết quả của Claude đối chiếu với yêu cầu, tài liệu nguồn và chuẩn mực chuyên môn.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        },
+        {
+          "term": "Diligence",
+          "termVi": "Năng lực Mẫn cán",
+          "summaryVi": "Giữ kỷ luật rà soát của con người ở các ngưỡng rủi ro cao, đảm bảo minh bạch và trách nhiệm giải trình.",
+          "lessonSlug": "01-01-course-summary-and-next-steps"
+        },
+        {
+          "term": "Claude Certified Associate Foundations",
+          "termVi": "Kỳ thi chứng chỉ Associate Foundations",
+          "summaryVi": "Kỳ thi đánh giá khả năng kết hợp cả 7 kỹ năng: biết khi nào ủy quyền, khi nào thẩm định và khi nào cần con người can thiệp.",
+          "lessonSlug": "02-01-congrats-you-ve-successfully-completed-this-module"
+        }
+      ]
+    }
+  ]
+}

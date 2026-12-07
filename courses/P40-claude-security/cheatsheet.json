@@ -1,0 +1,77 @@
+{
+  "summaryVi": "Khóa học giới thiệu Claude Security — công cụ AI rà quét mã nguồn như chuyên gia bảo mật, tự xác thực phát hiện để loại bỏ cảnh báo giả và chuyển thẳng phát hiện thành bản vá PR qua Claude Code.",
+  "highlights": [
+    "Claude Security",
+    "Adversarial Verification",
+    "claude.ai/security",
+    "Finding to PR"
+  ],
+  "groups": [
+    {
+      "titleVi": "Kiến trúc & Định vị Sản phẩm",
+      "titleEn": "Product Architecture & Positioning",
+      "items": [
+        {
+          "term": "Researcher-Style Code Reasoning",
+          "termVi": "Suy luận mã nguồn như chuyên gia",
+          "summaryVi": "Đọc hiểu chuỗi gọi hàm thay vì chỉ khớp mẫu regex/SAST truyền thống, bổ trợ cho hệ thống bảo mật hiện có của khách hàng.",
+          "lessonSlug": "01-01-what-is-claude-security"
+        },
+        {
+          "term": "Adversarial Verification Step",
+          "termVi": "Bước xác thực phản biện",
+          "summaryVi": "Một nhóm agent riêng biệt cố gắng bác bỏ từng phát hiện trước khi hiển thị, giúp đội bảo mật chỉ tập trung vào lỗi thực sự cần sửa.",
+          "lessonSlug": "01-01-what-is-claude-security"
+        },
+        {
+          "term": "90% Catch Rate",
+          "termVi": "Tỷ lệ phát hiện 90%",
+          "summaryVi": "Claude Security đạt tỷ lệ bắt lỗi 90%, tương đương thực tế với Mythos cho đa số nhu cầu của khách hàng.",
+          "lessonSlug": "01-01-what-is-claude-security"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thiết lập Quét, Đọc Báo cáo & Vá lỗi",
+      "titleEn": "Scanning, Triage & Remediation",
+      "items": [
+        {
+          "term": "claude.ai/security & GitHub App",
+          "termVi": "Thiết lập quét qua GitHub App",
+          "summaryVi": "Mở tab Security tại claude.ai/security, cài đặt Anthropic GitHub app và chọn đúng repository cần kiểm tra.",
+          "lessonSlug": "01-02-setting-up-your-first-scan"
+        },
+        {
+          "term": "Narrow Scope & Standard Depth",
+          "termVi": "Phạm vi hẹp & Mức Standard",
+          "summaryVi": "Khuyến nghị khoanh vùng phạm vi hẹp cho lượt quét đầu và dùng cấu hình mặc định Opus 4.7 ở mức Standard để tối ưu chi phí.",
+          "lessonSlug": "01-02-setting-up-your-first-scan"
+        },
+        {
+          "term": "Live Agent Narration",
+          "termVi": "Agent tường thuật trực tiếp",
+          "summaryVi": "Trong lúc quét mã, agent mô tả từng bước lập luận theo thời gian thực, tạo điểm nhấn trực quan khi demo cho khách hàng.",
+          "lessonSlug": "01-02-setting-up-your-first-scan"
+        },
+        {
+          "term": "Finding Case File",
+          "termVi": "Hồ sơ chi tiết phát hiện",
+          "summaryVi": "Mỗi phát hiện cung cấp tóm tắt chiến lược, cơ chế lỗi, lợi ích kẻ tấn công thu được, cách tái hiện, mức độ nghiêm trọng và độ tin cậy.",
+          "lessonSlug": "01-03-reading-your-findings"
+        },
+        {
+          "term": "One-Click Claude Code PR",
+          "termVi": "Tạo bản vá PR bằng một cú nhấp",
+          "summaryVi": "Chuyển phát hiện sang phiên Claude Code đã có sẵn ngữ cảnh để soạn bản vá và mở GitHub PR tự động.",
+          "lessonSlug": "01-04-from-finding-to-fix"
+        },
+        {
+          "term": "Human Review & Merge",
+          "termVi": "Con người duyệt & Merge",
+          "summaryVi": "Claude Code tạo sẵn bản vá để tăng tốc xử lý, nhưng đội ngũ kỹ sư của khách hàng luôn là bên kiểm tra diff và quyết định merge.",
+          "lessonSlug": "01-04-from-finding-to-fix"
+        }
+      ]
+    }
+  ]
+}

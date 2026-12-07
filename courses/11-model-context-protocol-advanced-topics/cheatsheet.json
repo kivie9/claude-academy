@@ -1,0 +1,84 @@
+{
+  "summaryVi": "Khóa học đi sâu vào các tính năng nâng cao của Model Context Protocol (MCP) như sampling, thông báo log/tiến độ, phân quyền roots và các cơ chế transport từ stdio đến StreamableHTTP.",
+  "highlights": [
+    "MCP Sampling",
+    "Log & Progress",
+    "Roots Permissions",
+    "Stdio & StreamableHTTP",
+    "Stateless HTTP"
+  ],
+  "groups": [
+    {
+      "titleVi": "Tính năng MCP cốt lõi",
+      "titleEn": "Core MCP Features",
+      "items": [
+        {
+          "term": "Sampling",
+          "termVi": "Lấy mẫu / Yêu cầu LLM từ server",
+          "summaryVi": "Cho phép MCP server yêu cầu client gọi mô hình ngôn ngữ (như Claude) thay mình, giúp giảm tải xử lý và chuyển chi phí tạo văn bản về phía client.",
+          "lessonSlug": "02-01-sampling"
+        },
+        {
+          "term": "Log & Progress Notifications",
+          "termVi": "Thông báo log và tiến độ",
+          "summaryVi": "Giúp tool dài hạn gửi nhật ký (ctx.info) và tiến độ xử lý qua Context về client, cải thiện trải nghiệm người dùng trên CLI, Web hoặc Desktop.",
+          "lessonSlug": "02-03-log-and-progress-notifications"
+        },
+        {
+          "term": "Context",
+          "termVi": "Đối tượng ngữ cảnh trong tool",
+          "summaryVi": "Tham số được truyền vào hàm tool của FastMCP để phát thông báo log và cập nhật tiến độ về cho MCP client thông qua các callback.",
+          "lessonSlug": "02-04-notifications-walkthrough"
+        },
+        {
+          "term": "Roots",
+          "termVi": "Thư mục gốc được cấp quyền",
+          "summaryVi": "Cơ chế phân quyền cho phép MCP server truy cập các tệp và thư mục cụ thể trên máy cục bộ do người dùng chỉ định, tăng tính bảo mật và giới hạn phạm vi.",
+          "lessonSlug": "02-05-roots"
+        }
+      ]
+    },
+    {
+      "titleVi": "Thông điệp và Transport",
+      "titleEn": "Messages and Transports",
+      "items": [
+        {
+          "term": "JSON Message Types",
+          "termVi": "Các loại thông điệp JSON",
+          "summaryVi": "Giao tiếp MCP dùng JSON với hai nhóm chính: Request-Result (gọi tool, đọc resource) và Notification (tiến độ, log, thay đổi danh sách tool).",
+          "lessonSlug": "03-01-json-message-types"
+        },
+        {
+          "term": "Stdio Transport",
+          "termVi": "Kênh truyền Standard I/O",
+          "summaryVi": "Kênh giao tiếp phổ biến khi phát triển cục bộ, trao đổi chuỗi thông điệp JSON qua luồng nhập/xuất chuẩn giữa client và server trên cùng một máy.",
+          "lessonSlug": "03-02-the-stdio-transport"
+        },
+        {
+          "term": "Initialize Handshake",
+          "termVi": "Bắt tay khởi tạo kết nối",
+          "summaryVi": "Trình tự kết nối MCP gồm 3 bước: Initialize Request từ client, Initialize Result từ server và Initialized Notification xác nhận sẵn sàng.",
+          "lessonSlug": "03-02-the-stdio-transport"
+        },
+        {
+          "term": "StreamableHTTP Transport",
+          "termVi": "Kênh truyền HTTP có luồng",
+          "summaryVi": "Cho phép MCP client kết nối tới server từ xa qua HTTP, sử dụng kết nối SSE kép (Primary và Tool-Specific) để hỗ trợ yêu cầu từ server và thông báo.",
+          "lessonSlug": "03-04-streamablehttp-in-depth"
+        },
+        {
+          "term": "stateless_http",
+          "termVi": "Cờ HTTP không trạng thái",
+          "summaryVi": "Cấu hình giúp MCP server mở rộng quy mô lớn mà không cần lưu session ID hay bước khởi tạo client, nhưng sẽ tắt các tính năng server-to-client như sampling.",
+          "lessonSlug": "03-05-state-and-the-streamablehttp-transport"
+        },
+        {
+          "term": "json_response",
+          "termVi": "Cờ phản hồi JSON thuần",
+          "summaryVi": "Tùy chọn cấu hình trên server StreamableHTTP để trả về phản hồi JSON trực tiếp thay vì duy trì luồng SSE, phù hợp cho các tác vụ đơn giản khi triển khai production.",
+          "lessonSlug": "03-05-state-and-the-streamablehttp-transport"
+        }
+      ]
+    }
+  ]
+}

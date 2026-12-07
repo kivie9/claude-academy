@@ -1,0 +1,72 @@
+{
+  "summaryVi": "Khóa học giúp các builder (kỹ sư, product, designer) áp dụng Bộ khung 4D xuyên suốt quy trình từ xác định vấn đề, viết đặc tả và kiểm thử đến đánh giá code, UX và bàn giao sản phẩm.",
+  "highlights": [
+    "Builder Brief",
+    "Acceptance Tests",
+    "Description Chain",
+    "Code & UX Discernment",
+    "Full Ownership"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng & Ủy quyền cho Builder",
+      "titleEn": "Foundations & Builder Delegation",
+      "items": [
+        {
+          "term": "Builder Brief",
+          "termVi": "Bản tóm tắt ngữ cảnh cho Builder",
+          "summaryVi": "Tài liệu tái sử dụng cung cấp giá trị, ràng buộc và ngữ cảnh dự án cho AI, giúp builder giữ quyền làm chủ toàn bộ hành trình từ vấn đề đến sản phẩm.",
+          "lessonSlug": "01-01-welcome-to-ai-fluency-for-builders"
+        },
+        {
+          "term": "4D Inner & Outer Loops",
+          "termVi": "Vòng lặp trong và ngoài của 4D",
+          "summaryVi": "Áp dụng bốn năng lực Delegation, Description, Discernment, Diligence một cách linh hoạt thay vì tuần tự cứng nhắc vào công việc xây dựng sản phẩm.",
+          "lessonSlug": "01-02-the-4d-framework"
+        },
+        {
+          "term": "Delegation & Acceptance Tests",
+          "termVi": "Ủy quyền thực thi & Kiểm thử chấp nhận",
+          "summaryVi": "Ủy quyền phần triển khai cho AI nhưng giữ lại quyền phán đoán; viết acceptance tests để định nghĩa tiêu chuẩn hoàn thành trước khi viết dòng code nào.",
+          "lessonSlug": "03-01-delegation-and-the-builder-s-toolkit"
+        },
+        {
+          "term": "Automation, Augmentation, Agency",
+          "termVi": "Ba chế độ hợp tác AI",
+          "summaryVi": "Phân định rõ khi lập kế hoạch ủy quyền giữa tự động hóa hoàn toàn (Automation), tăng cường năng lực (Augmentation) và giữ quyền tự chủ (Agency).",
+          "lessonSlug": "03-01-delegation-and-the-builder-s-toolkit"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đặc tả, Đánh giá Code/UX & Bàn giao",
+      "titleEn": "Description, Discernment & Shipping",
+      "items": [
+        {
+          "term": "Description Chain",
+          "termVi": "Chuỗi mô tả từ nhu cầu đến code",
+          "summaryVi": "Chuyển hóa nhu cầu người dùng thành PRD, đặc tả kỹ thuật, bài test và prompt; kiểm thử (tests) là hình thức mô tả chính xác nhất cho AI.",
+          "lessonSlug": "03-02-description-and-building-great-things"
+        },
+        {
+          "term": "Five Lenses of Code Discernment",
+          "termVi": "5 lăng kính đánh giá sản phẩm AI",
+          "summaryVi": "Đánh giá code AI tạo ra qua 5 góc độ: tính đúng đắn (correctness), chất lượng (quality), độ phù hợp (fit), trải nghiệm (experience) và trách nhiệm (responsibility).",
+          "lessonSlug": "04-01-discernment-for-code"
+        },
+        {
+          "term": "UX Discernment Principles",
+          "termVi": "Nguyên tắc đánh giá trải nghiệm UX",
+          "summaryVi": "Phản biện giao diện AI tạo ra dựa trên 4 tiêu chí cụ thể: Clarity & Mental Model, Information Hierarchy, Accessibility và Feedback & Error Handling.",
+          "lessonSlug": "04-02-discernment-for-user-experience"
+        },
+        {
+          "term": "Diligence & Full Ownership",
+          "termVi": "Trách nhiệm toàn diện khi bàn giao",
+          "summaryVi": "Bạn chịu trách nhiệm về kết quả cuối cùng chứ không chỉ đầu ra của AI; thiết lập vòng phản hồi sau phát hành và quyết định ship, fix hay stop.",
+          "lessonSlug": "05-01-stand-behind-what-you-build"
+        }
+      ]
+    }
+  ]
+}

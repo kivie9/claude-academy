@@ -424,7 +424,95 @@
           "markdown_en": "Quiz on Claude Cowork\n\n\n\n\n\n\n\n      Open in Claude\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLoading...",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-claude-cowork/quiz-on-claude-cowork"
+        }
+      ]
+    }
+  ],
+  "academy_url": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+  "thumbnail": {
+    "light": "https://academy.claude.com/assets/v1/thumbnail.light-bsbmftgf.png",
+    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-bez8cadc.png"
+  },
+  "inside_course": [
+    {
+      "title": "Meet Claude Cowork",
+      "section_index": 1,
+      "lesson_count_label": "4 lessons",
+      "description": "What Cowork is, how to set it up, and your first end-to-end task: describe it, watch Claude plan and execute, and steer along the way.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/8362a817933634d1a36d928946079f82455b7e1f477aaec8fe475825dc204817.webp",
+          "alt": "Connectors interactive: toggle which tools Cowork can reach for a task",
+          "width": 1592,
+          "height": 1470
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/0623affc658a83d8dd78cce6e45a39b27b77befa711a27f6d91adaf2f9822b5d.webp",
+          "alt": "Anatomy of a Cowork task: a prompt that names sources and ends in a real deliverable",
+          "width": 1592,
+          "height": 806
+        }
+      ]
+    },
+    {
+      "title": "Make Claude Cowork yours",
+      "section_index": 2,
+      "lesson_count_label": "4 lessons",
+      "description": "Give Claude standing context with global instructions and projects, then build skills and install plugins so Claude knows your vocabulary, your steps, and the outputs you expect.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/4d978ebe4d7eb96a8bcb38a0f81de5ccd21ee67246adcdcc48d7cdcf9549971e.webp",
+          "alt": "Inside a skill: a folder with SKILL.md, references, and assets",
+          "width": 1592,
+          "height": 940
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/84db631dff38349bb4b55e9de4115179225c07b49a15129805828558c8793cdc.webp",
+          "alt": "Two plugin shapes: a function's toolkit and an end-to-end pipeline",
+          "width": 1592,
+          "height": 1320
+        }
+      ]
+    },
+    {
+      "title": "Use Claude wherever you work",
+      "section_index": 3,
+      "lesson_count_label": "2 lessons",
+      "description": "Drive web apps with Claude in Chrome, and work inside Word, Excel, PowerPoint, and Outlook with the Claude add-ins for each.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/45b3a4c4fb4a66b0945fabd10e879c506462200231f7078dda7cab2d8b906063.webp",
+          "alt": "Claude in Chrome reading a customer-health dashboard from a Cowork prompt",
+          "width": 1592,
+          "height": 1386
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/5c96ffb6ab2e5de18744a40703b822ed8ad2b794a1257ca4c3cd07d1c968ee5f.webp",
+          "alt": "Claude in Chrome filters the dashboard, then Cowork takes over to build the deliverable",
+          "width": 1592,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "title": "Sharing and safety in Claude Cowork",
+      "section_index": 4,
+      "lesson_count_label": "4 lessons",
+      "description": "Work safely by reviewing plans and outputs, validate skills before you rely on them, and share plugins and workflows with your team.",
+      "images": [
+        {
+          "url": "https://academy.claude.com/assets/media/c776a2d7bea1859d4413a3ce05781d059819fabcb009f64f66d77ef368a95684.webp",
+          "alt": "Spot the risk: review a Cowork task for hazards before it runs",
+          "width": 1592,
+          "height": 1410
+        },
+        {
+          "url": "https://academy.claude.com/assets/media/e91d6384c45559af314664c67d6982d284bd5325e30bcd22e9c1c05119b2ae46.webp",
+          "alt": "Distribution paths: how to share a plugin with your team based on your org setup",
+          "width": 1592,
+          "height": 1430
         }
       ]
     }

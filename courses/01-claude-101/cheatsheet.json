@@ -1,0 +1,96 @@
+{
+  "summaryVi": "Khóa học nhập môn giúp làm quen với Claude từ cách viết prompt hiệu quả đến tổ chức công việc bằng Projects, Artifacts, Skills và kết nối công cụ.",
+  "highlights": [
+    "Prompting",
+    "Projects & Artifacts",
+    "Skills & Connectors",
+    "Enterprise Search",
+    "Research"
+  ],
+  "groups": [
+    {
+      "titleVi": "Nền tảng & Giao tiếp",
+      "titleEn": "Foundations & Prompting",
+      "items": [
+        {
+          "term": "Stage / Task / Rules",
+          "termVi": "Bối cảnh / Nhiệm vụ / Quy tắc",
+          "summaryVi": "Công thức viết prompt hiệu quả gồm đặt bối cảnh, xác định rõ nhiệm vụ và nêu quy tắc đầu ra.",
+          "lessonSlug": "01-02-your-first-conversation-with-claude"
+        },
+        {
+          "term": "4D Framework",
+          "termVi": "Bộ khung 4D",
+          "summaryVi": "Khung năng lực AI Fluency gồm Delegation, Description, Discernment và Diligence để cộng tác hiệu quả.",
+          "lessonSlug": "01-03-getting-better-results"
+        },
+        {
+          "term": "Simple Evals",
+          "termVi": "Đánh giá đơn giản",
+          "summaryVi": "Thu thập ví dụ thực tế và tạo test prompt để đo lường hiệu quả của Claude trong quy trình riêng.",
+          "lessonSlug": "01-03-getting-better-results"
+        },
+        {
+          "term": "Desktop App (Chat / Cowork / Code)",
+          "termVi": "Ứng dụng Desktop",
+          "summaryVi": "Ba chế độ làm việc trên máy tính: Chat từng lượt, Cowork giao trọn tác vụ và Claude Code lập trình.",
+          "lessonSlug": "01-04-how-you-ll-work-with-claude-on-your-desktop"
+        }
+      ]
+    },
+    {
+      "titleVi": "Tổ chức công việc & Sáng tạo",
+      "titleEn": "Organizing Work & Creation",
+      "items": [
+        {
+          "term": "Projects",
+          "termVi": "Không gian dự án",
+          "summaryVi": "Không gian làm việc độc lập chứa tài liệu tri thức và hướng dẫn cố định để cộng tác nhất quán.",
+          "lessonSlug": "02-01-introduction-to-projects"
+        },
+        {
+          "term": "Artifacts",
+          "termVi": "Sản phẩm tạo ra",
+          "summaryVi": "Đầu ra trực quan như tài liệu, slide, thiết kế hoặc prototype có thể chỉnh sửa và chia sẻ trực tiếp.",
+          "lessonSlug": "02-02-creating-with-artifacts"
+        },
+        {
+          "term": "Skills",
+          "termVi": "Gói kỹ năng",
+          "summaryVi": "Thư mục chứa hướng dẫn và script giúp Claude thực hiện lặp lại các tác vụ chuyên biệt một cách đồng nhất.",
+          "lessonSlug": "02-03-working-with-skills"
+        }
+      ]
+    },
+    {
+      "titleVi": "Kết nối & Hệ sinh thái",
+      "titleEn": "Connectors & Ecosystem",
+      "items": [
+        {
+          "term": "Connectors (MCP)",
+          "termVi": "Trình kết nối công cụ",
+          "summaryVi": "Kết nối Claude với Asana, Linear, Jira, Slack, Gmail hay Google Drive dựa trên giao thức MCP.",
+          "lessonSlug": "03-01-connecting-your-tools"
+        },
+        {
+          "term": "Enterprise Search",
+          "termVi": "Tìm kiếm doanh nghiệp",
+          "summaryVi": "Tìm kiếm và tổng hợp thông tin từ dữ liệu nội bộ công ty trên gói Team và Enterprise với phân quyền an toàn.",
+          "lessonSlug": "03-02-enterprise-search"
+        },
+        {
+          "term": "Research",
+          "termVi": "Nghiên cứu chuyên sâu",
+          "summaryVi": "Chế độ tự lập kế hoạch, tìm kiếm đa nguồn và tổng hợp báo cáo kèm trích dẫn chi tiết.",
+          "lessonSlug": "03-03-research-for-deep-dives"
+        },
+        {
+          "term": "Claude for M365 & Chrome",
+          "termVi": "Claude trên M365 & Chrome",
+          "summaryVi": "Các công cụ chuyên biệt đưa Claude vào Excel, PowerPoint, Word, Outlook, Slack và trình duyệt Chrome.",
+          "lessonSlug": "04-02-other-ways-to-work-with-claude"
+        }
+      ]
+    }
+  ]
+}

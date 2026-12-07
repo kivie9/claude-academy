@@ -1,0 +1,102 @@
+{
+  "summaryVi": "Hướng dẫn mở rộng Claude Code cho doanh nghiệp: kết nối hệ thống ngoài qua MCP và relay, quản trị allowlist, đóng gói chuyên môn bằng Skills, tự động hóa kiểm soát với hooks, điều phối subagents và phát hành plugin có phiên bản.",
+  "highlights": [
+    "MCP & Allowlist",
+    "Remote MCP Relay",
+    "Skills & SKILL.md",
+    "Hooks & Subagents",
+    "Plugin Versioning"
+  ],
+  "groups": [
+    {
+      "titleVi": "Tích hợp Hệ thống qua MCP",
+      "titleEn": "MCP Servers & Governance",
+      "items": [
+        {
+          "term": "MCP Servers",
+          "termVi": "",
+          "summaryVi": "Kết nối Claude Code với hệ thống ticket (Jira, Linear), nhật ký lỗi (Sentry, Datadog) và API nội bộ thông qua tools, resources và prompts.",
+          "lessonSlug": "01-01-mcp-servers-ticketing-error-logs-internal-systems"
+        },
+        {
+          "term": "MCP Allowlist",
+          "termVi": "Danh sách MCP được phê duyệt",
+          "summaryVi": "Thiết lập danh sách MCP server hợp lệ trong managed-settings.json trước ngày khởi động, kết hợp kiểm soát egress và phân quyền OAuth.",
+          "lessonSlug": "01-02-approved-server-governance-and-the-mcp-allowlist"
+        },
+        {
+          "term": "Remote MCP Relay",
+          "termVi": "Pattern chuyển tiếp MCP từ xa",
+          "summaryVi": "Dùng relay để bắc cầu tới hệ thống nội bộ đã được allowlist nhưng không thể truy cập trực tiếp từ máy người dùng.",
+          "lessonSlug": "01-03-mcp-tunnel-bridging-local-development"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đóng gói Chuyên môn với Skills",
+      "titleEn": "Skills & Authoring",
+      "items": [
+        {
+          "term": "Skill Anatomy (SKILL.md)",
+          "termVi": "Cấu trúc một Skill",
+          "summaryVi": "Mỗi Skill gồm một thư mục chứa tệp cốt lõi SKILL.md và các tệp tham chiếu đi kèm để đóng gói chuẩn mực nghiệp vụ của khách hàng.",
+          "lessonSlug": "01-04-skills-packaging-reusable-task-expertise"
+        },
+        {
+          "term": "Progressive Disclosure",
+          "termVi": "Nạp ngữ cảnh lũy tiến",
+          "summaryVi": "Claude chỉ nạp nội dung chi tiết của Skill khi nhận thấy nó liên quan trực tiếp đến tác vụ hiện tại, tránh làm phình context window.",
+          "lessonSlug": "01-04-skills-packaging-reusable-task-expertise"
+        },
+        {
+          "term": "Description as Trigger",
+          "termVi": "Description làm bộ kích hoạt",
+          "summaryVi": "Trường description quyết định việc Claude có tự động gọi Skill hay không; cần viết rõ điều kiện kích hoạt và kiểm thử thực tế.",
+          "lessonSlug": "01-05-authoring-effective-skills"
+        }
+      ]
+    },
+    {
+      "titleVi": "Hooks & Điều phối Subagent",
+      "titleEn": "Hooks & Subagents",
+      "items": [
+        {
+          "term": "Lifecycle Hooks",
+          "termVi": "Hooks theo vòng đời hệ thống",
+          "summaryVi": "Bộ kích hoạt cấp hệ thống (như PostToolUse trên Bash) chạy lệnh shell tự động để ghi log hoặc chặn chỉnh sửa thư mục nhạy cảm.",
+          "lessonSlug": "01-06-hooks-pre-task-post-edit-on-failure-on-completion"
+        },
+        {
+          "term": "Hook Exit Codes (0 / 1 / 2)",
+          "termVi": "Mã thoát của Hook",
+          "summaryVi": "Hooks dùng mã thoát chuẩn (Exit 0, Exit 1, Exit 2) để báo kết quả hoặc cưỡng chế chặn hành động ở tầng hệ thống thay vì chỉ nhắc trong prompt.",
+          "lessonSlug": "01-06-hooks-pre-task-post-edit-on-failure-on-completion"
+        },
+        {
+          "term": "Subagents vs. Parallel Instances",
+          "termVi": "Subagent so với chạy song song",
+          "summaryVi": "Subagent tách ngữ cảnh để xử lý các phần việc (như kiểm toán bảo mật 3 agent) rồi trả kết quả về, khác với các phiên song song độc lập tự ship code.",
+          "lessonSlug": "01-07-subagents-and-parallel-orchestration"
+        }
+      ]
+    },
+    {
+      "titleVi": "Đóng gói & Bàn giao Plugin",
+      "titleEn": "Plugin Packaging & Versioning",
+      "items": [
+        {
+          "term": "Plugin Bundle",
+          "termVi": "Gói Plugin hoàn chỉnh",
+          "summaryVi": "Đóng gói Skills, hooks, cấu hình MCP và subagents thành một đơn vị cài đặt thống nhất cho nhóm hoặc marketplace doanh nghiệp.",
+          "lessonSlug": "01-08-plugin-marketplaces-and-dependency-versioning"
+        },
+        {
+          "term": "Plugin & MCP Pinning",
+          "termVi": "Cố định phiên bản Plugin & MCP",
+          "summaryVi": "Ghim phiên bản MCP server, đánh phiên bản plugin và lập tài liệu bàn giao để Center of Excellence (CoE) của khách hàng duy trì ổn định sau Ngày 30.",
+          "lessonSlug": "01-08-plugin-marketplaces-and-dependency-versioning"
+        }
+      ]
+    }
+  ]
+}

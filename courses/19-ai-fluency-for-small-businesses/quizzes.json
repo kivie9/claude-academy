@@ -1,0 +1,236 @@
+{
+  "courseSlug": "ai-fluency-for-small-businesses",
+  "academyCourseUrl": "https://academy.claude.com/courses/ai-fluency-for-small-businesses",
+  "fetchedAt": "2026-12-07T01:23:58.625Z",
+  "lessons": {
+    "06-02-course-quiz": {
+      "quizId": "2tqg2us1xnize",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/ai-fluency-for-small-businesses/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 5,
+      "questions": [
+        {
+          "id": "l3sfhza0gnc9",
+          "text": "What does AI Fluency mean?",
+          "textVi": "AI Fluency có nghĩa là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "2ivuh4u08jcqp",
+              "text": "The ability to code AI systems from scratch",
+              "textVi": "Khả năng lập trình hệ thống AI từ đầu"
+            },
+            {
+              "id": "1tj4i8r1hakfz",
+              "text": "The ability to use AI in ways that are efficient, effective, ethical, and safe",
+              "textVi": "Khả năng sử dụng AI một cách năng suất, hiệu quả, có đạo đức và an toàn"
+            },
+            {
+              "id": "17by5tdhs1m8e",
+              "text": "The ability to replace manual tasks with AI tools",
+              "textVi": "Khả năng thay thế các công việc thủ công bằng công cụ AI"
+            },
+            {
+              "id": "3gdk7a8085yqc",
+              "text": "The ability to use every AI tool on the market",
+              "textVi": "Khả năng sử dụng mọi công cụ AI trên thị trường"
+            }
+          ],
+          "correctOptionId": "1tj4i8r1hakfz",
+          "explanationEn": "AI Fluency is the ability to collaborate with AI in ways that are efficient, effective, ethical, and safe.",
+          "explanationVi": "AI Fluency là khả năng cộng tác với AI một cách năng suất, hiệu quả, có đạo đức và an toàn."
+        },
+        {
+          "id": "3ydhd8q12dg1",
+          "text": "What are the four competencies in the 4D Framework?",
+          "textVi": "Bốn năng lực trong Khung 4D là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "bcvv0p2mnxqw",
+              "text": "Delegation, Description, Discernment, Diligence",
+              "textVi": "Delegation, Description, Discernment, Diligence"
+            },
+            {
+              "id": "1o9j62hyheerd",
+              "text": "Discovery, Development, Deployment, Debugging",
+              "textVi": "Discovery, Development, Deployment, Debugging"
+            },
+            {
+              "id": "1ia8tfzt6u4i",
+              "text": "Direction, Detail, Decision, Determination",
+              "textVi": "Direction, Detail, Decision, Determination"
+            },
+            {
+              "id": "3mzs1lya6i31t",
+              "text": "Data, Design, Delivery, Documentation",
+              "textVi": "Data, Design, Delivery, Documentation"
+            }
+          ],
+          "correctOptionId": "bcvv0p2mnxqw",
+          "explanationEn": "The four competencies in the 4D Framework are Delegation, Description, Discernment, and Diligence.",
+          "explanationVi": "Bốn năng lực trong Khung 4D gồm Delegation, Description, Discernment và Diligence."
+        },
+        {
+          "id": "higka69hnz8w",
+          "text": "Which loop helps you make thoughtful, responsible choices about when and how to use AI?",
+          "textVi": "Vòng lặp nào giúp bạn đưa ra những lựa chọn chín chắn và có trách nhiệm về việc khi nào và làm thế nào để sử dụng AI?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "42lhmhzdc6ew",
+              "text": "The Input-Output loop",
+              "textVi": "Vòng lặp Input-Output"
+            },
+            {
+              "id": "2hwejrfzwdo4u",
+              "text": "The Feedback-Iteration loop",
+              "textVi": "Vòng lặp Feedback-Iteration"
+            },
+            {
+              "id": "2a7ifpi2l4tf8",
+              "text": "The Description-Discernment loop",
+              "textVi": "Vòng lặp Description-Discernment"
+            },
+            {
+              "id": "2uaa05yareexv",
+              "text": "The Delegation-Diligence loop",
+              "textVi": "Vòng lặp Delegation-Diligence"
+            }
+          ],
+          "correctOptionId": "2uaa05yareexv",
+          "explanationEn": "The Delegation-Diligence loop guides thoughtful, responsible choices about when, whether, and how to use AI.",
+          "explanationVi": "Vòng lặp Delegation-Diligence định hướng các lựa chọn chín chắn và có trách nhiệm về việc khi nào và sử dụng AI như thế nào."
+        },
+        {
+          "id": "33025bbnmw3x",
+          "text": "When deciding whether to use AI for a task, what question should guide your decision?",
+          "textVi": "Khi quyết định có nên dùng AI cho một tác vụ hay không, câu hỏi nào nên dẫn dắt quyết định của bạn?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "x6b862crdg4c",
+              "text": "\"Should AI do this?\"",
+              "textVi": "\"AI có nên làm việc này không?\""
+            },
+            {
+              "id": "1188potzbx9qi",
+              "text": "\"Will this save the most time?\"",
+              "textVi": "\"Việc này có tiết kiệm nhiều thời gian nhất không?\""
+            },
+            {
+              "id": "1jt70fbtek0f7",
+              "text": "\"Is this the newest AI feature available?\"",
+              "textVi": "\"Đây có phải tính năng AI mới nhất hiện có không?\""
+            },
+            {
+              "id": "2nac37rh96d5g",
+              "text": "\"Can AI do this?\"",
+              "textVi": "\"AI có thể làm việc này không?\""
+            }
+          ],
+          "correctOptionId": "x6b862crdg4c",
+          "explanationEn": "Task Delegation means asking \"Should AI do this?\"—not just \"Can AI do this?\"—so that judgment calls and sensitive interactions stay human.",
+          "explanationVi": "Task Delegation đòi hỏi phải đặt câu hỏi \"AI có nên làm việc này không?\" chứ không chỉ \"AI có làm được không?\", để giữ lại cho con người các quyết định phán đoán và tình huống nhạy cảm."
+        },
+        {
+          "id": "hgttvk5bht73",
+          "text": "What is the best approach when AI generates a draft for your business?",
+          "textVi": "Cách tiếp cận tốt nhất khi AI tạo ra bản nháp cho doanh nghiệp của bạn là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "1baad8jv4840z",
+              "text": "Use it exactly as written to save time",
+              "textVi": "Sử dụng nguyên văn như đã viết để tiết kiệm thời gian"
+            },
+            {
+              "id": "1lrlrfujoa6wv",
+              "text": "Assume all facts and figures are accurate",
+              "textVi": "Mặc định mọi dữ kiện và số liệu đều chính xác"
+            },
+            {
+              "id": "2bgsbs4cxxgsb",
+              "text": "Apply Discernment — verify accuracy and make sure it reflects your voice and business",
+              "textVi": "Áp dụng Discernment — kiểm chứng độ chính xác và đảm bảo nội dung phản ánh đúng giọng văn và doanh nghiệp của bạn"
+            },
+            {
+              "id": "3x2mlhsgdaax",
+              "text": "Never use AI-generated content in customer-facing materials",
+              "textVi": "Không bao giờ dùng nội dung do AI tạo ra trong tài liệu hướng tới khách hàng"
+            }
+          ],
+          "correctOptionId": "2bgsbs4cxxgsb",
+          "explanationEn": "Applying Discernment ensures you verify facts and refine AI drafts so they align with your brand voice and business standards.",
+          "explanationVi": "Áp dụng Discernment giúp bạn kiểm chứng thông tin và tinh chỉnh bản nháp của AI để phản ánh đúng giọng văn thương hiệu và chuẩn mực doanh nghiệp."
+        },
+        {
+          "id": "2zxkenu9kbafk",
+          "text": "Before sharing business data with an AI tool, what should you do first?",
+          "textVi": "Trước khi chia sẻ dữ liệu kinh doanh với một công cụ AI, bạn nên làm gì trước tiên?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "248d82lp9m2ki",
+              "text": "Confirm you are using a paid AI tool",
+              "textVi": "Xác nhận bạn đang dùng công cụ AI trả phí"
+            },
+            {
+              "id": "ebr66hmx2odz",
+              "text": "Export the data to a spreadsheet first",
+              "textVi": "Xuất dữ liệu ra bảng tính trước"
+            },
+            {
+              "id": "q1rjdh5zmp91",
+              "text": "Make sure the file is under 10MB",
+              "textVi": "Đảm bảo tệp có dung lượng dưới 10MB"
+            },
+            {
+              "id": "j001fd8qd3hp",
+              "text": "Remove or anonymize sensitive information like customer names and payment details",
+              "textVi": "Loại bỏ hoặc ẩn danh thông tin nhạy cảm như tên khách hàng và chi tiết thanh toán"
+            }
+          ],
+          "correctOptionId": "j001fd8qd3hp",
+          "explanationEn": "Practicing data hygiene means removing or anonymizing sensitive details like customer names and payment data before sharing business information with AI.",
+          "explanationVi": "Thực hành vệ sinh dữ liệu nghĩa là loại bỏ hoặc ẩn danh các thông tin nhạy cảm như tên khách hàng và chi tiết thanh toán trước khi đưa vào công cụ AI."
+        },
+        {
+          "id": "c8czqdnupr9v",
+          "text": "What is the main purpose of an AI use policy for your business?",
+          "textVi": "Mục đích chính của chính sách sử dụng AI cho doanh nghiệp của bạn là gì?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "3vsuuwnu0cmdn",
+              "text": "To create a shared agreement about what AI is used for, what stays human, and how your team stays accountable",
+              "textVi": "Tạo ra một thỏa thuận chung về việc AI được dùng cho việc gì, phần nào do con người đảm nhiệm và cách đội ngũ duy trì trách nhiệm giải trình"
+            },
+            {
+              "id": "1frn3gbs0xili",
+              "text": "To document every AI interaction for legal purposes",
+              "textVi": "Ghi chép lại mọi tương tác AI cho mục đích pháp lý"
+            },
+            {
+              "id": "1xkwok65jua6x",
+              "text": "To prevent employees from using AI tools without permission",
+              "textVi": "Ngăn nhân viên sử dụng công cụ AI khi chưa được phép"
+            },
+            {
+              "id": "3voz36hm7c9wk",
+              "text": "To satisfy government regulations on technology use",
+              "textVi": "Đáp ứng các quy định của chính phủ về sử dụng công nghệ"
+            }
+          ],
+          "correctOptionId": "3vsuuwnu0cmdn",
+          "explanationEn": "An organizational AI use policy creates a shared team agreement on where AI helps, what stays human, and how the team remains accountable.",
+          "explanationVi": "Chính sách sử dụng AI tạo ra thỏa thuận chung trong đội ngũ về phạm vi dùng AI, phần việc do con người giữ và cách duy trì trách nhiệm giải trình."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}

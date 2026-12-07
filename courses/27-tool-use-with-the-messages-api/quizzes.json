@@ -1,0 +1,391 @@
+{
+  "courseSlug": "tool-use-with-the-messages-api",
+  "academyCourseUrl": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
+  "fetchedAt": "2026-12-07T01:23:59.502Z",
+  "lessons": {
+    "05-01-course-quiz": {
+      "quizId": "23u2n07wmd6g",
+      "source": "academy",
+      "title": "Course quiz",
+      "titleVi": "Bài kiểm tra khóa học",
+      "academyUrl": "https://academy.claude.com/courses/tool-use-with-the-messages-api/course-quiz",
+      "passingPercentage": 80,
+      "durationMinutes": 12,
+      "questions": [
+        {
+          "id": "xfjp8sho06d5",
+          "text": "You're building a chat assistant for a clinic's front desk. Claude has two tools: find_appointments gets a patient's upcoming visits from the scheduling system, and find_prescriptions gets their current prescriptions from the pharmacy system. Each description is one line about what its tool returns. In testing, Claude often calls find_appointments when patients ask about a prescription. What should you change first?",
+          "textVi": "Bạn đang xây dựng trợ lý chat cho quầy lễ tân phòng khám. Claude có hai tool: find_appointments lấy lịch hẹn sắp tới từ hệ thống đặt lịch, và find_prescriptions lấy đơn thuốc hiện tại từ hệ thống nhà thuốc. Mỗi mô tả hiện chỉ dài một dòng nêu tool trả về gì. Khi thử nghiệm, Claude thường gọi find_appointments khi bệnh nhân hỏi về đơn thuốc. Bạn nên thay đổi điều gì trước tiên?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ph9fk7d393n7",
+              "text": "Turn on strict: true for both tools, find_appointments as well as find_prescriptions.",
+              "textVi": "Bật strict: true cho cả hai tool find_appointments và find_prescriptions."
+            },
+            {
+              "id": "p17jm7steo99",
+              "text": "Rewrite each description to say when to call its tool and when to call the other.",
+              "textVi": "Viết lại mô tả của từng tool để nêu rõ khi nào nên gọi tool này và khi nào nên gọi tool kia."
+            },
+            {
+              "id": "qx5260st11gg",
+              "text": "Merge the two tools into a single tool, with one description and a parameter for record type.",
+              "textVi": "Gộp hai tool thành một tool duy nhất với một mô tả và một tham số cho loại hồ sơ."
+            },
+            {
+              "id": "ccevz2fco47d",
+              "text": "Give both tools new names that begin with the system each one draws on.",
+              "textVi": "Đặt lại tên cho cả hai tool bắt đầu bằng tên hệ thống mà mỗi tool truy vấn."
+            }
+          ],
+          "correctOptionId": "p17jm7steo99",
+          "explanationEn": "Lesson 1.1 and 5.2 explain that when Claude picks the wrong tool, the first fix is improving the tool descriptions to clearly state when to call each tool and when to use the other instead.",
+          "explanationVi": "Bài 1.1 và 5.2 giải thích rằng khi Claude chọn nhầm tool, bước sửa đầu tiên là viết lại mô tả tool để nêu rõ khi nào nên gọi tool này và khi nào dùng tool kia."
+        },
+        {
+          "id": "l4fj37ke3wf9",
+          "text": "You're building an assistant that books flights for travelers. Claude's one tool, search_flights, takes an origin, a destination, and a departure_date. You run an eval of 40 test requests, and Claude picks search_flights every time. The only failures are 6 calls that write departure_date in words, like November 6, where your code needs 2026-11-06. What should you try first?",
+          "textVi": "Bạn đang xây dựng trợ lý đặt vé máy bay. Tool duy nhất của Claude là search_flights nhận origin, destination và departure_date. Bạn chạy eval trên 40 yêu cầu thử nghiệm và Claude đều chọn đúng search_flights. Lỗi duy nhất là 6 lần gọi ghi departure_date bằng chữ (như November 6) trong khi mã của bạn cần 2026-11-06. Bạn nên thử cách nào trước tiên?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "wptlf7s7xq9g",
+              "text": "Rewrite the name, the description, the examples, and the schema of search_flights at once, then run the eval again.",
+              "textVi": "Viết lại đồng loạt tên, mô tả, ví dụ và schema của search_flights rồi chạy lại eval."
+            },
+            {
+              "id": "nh89m6vdnnki",
+              "text": "Change only the search_flights description, where it says when to use the tool, then run the eval again.",
+              "textVi": "Chỉ sửa phần mô tả của search_flights chỗ nói về khi nào dùng tool, rồi chạy lại eval."
+            },
+            {
+              "id": "ps4cy9bhkzsh",
+              "text": "Leave search_flights as it is and switch to a stronger model, then run the eval again.",
+              "textVi": "Giữ nguyên search_flights và chuyển sang model mạnh hơn, rồi chạy lại eval."
+            },
+            {
+              "id": "ktes5r9nvrne",
+              "text": "Change only the departure_date parameter, adding the date format it must follow, then run the eval again.",
+              "textVi": "Chỉ sửa tham số departure_date, bổ sung định dạng ngày bắt buộc, rồi chạy lại eval."
+            }
+          ],
+          "correctOptionId": "ktes5r9nvrne",
+          "explanationEn": "Lesson 1.1 teaches isolating one change at a time when iterating on tool evals: since only `departure_date` formatting failed, update that parameter's description/format first and re-run the eval.",
+          "explanationVi": "Bài 1.1 hướng dẫn chỉ thay đổi từng phần một khi tối ưu theo eval: vì chỉ định dạng `departure_date` bị sai, hãy bổ sung định dạng ngày cho tham số đó trước rồi chạy lại eval."
+        },
+        {
+          "id": "rubs6d5f21pf",
+          "text": "You're building a support assistant for an online shop. Claude's one tool, issue_refund, has a hand-typed input schema, and your backend validates its calls with a Zod schema. Last week the order number format changed in the Zod schema alone, but Claude still writes order numbers in the old format, which the backend rejects. How do you keep both schemas the same from now on?",
+          "textVi": "Bạn đang xây dựng trợ lý hỗ trợ cho một cửa hàng trực tuyến. Tool issue_refund có input schema viết tay, còn backend kiểm tra lệnh gọi bằng Zod schema. Tuần trước định dạng mã đơn hàng chỉ được đổi trong Zod schema, khiến Claude vẫn viết theo định dạng cũ và bị backend từ chối. Làm thế nào để giữ cả hai schema luôn đồng nhất từ nay về sau?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "m20rvxsnzbg1",
+              "text": "Generate the input schema for issue_refund from the Zod schema, so any later change appears in both.",
+              "textVi": "Sinh input schema cho issue_refund trực tiếp từ Zod schema, để mọi thay đổi sau này tự động cập nhật ở cả hai nơi."
+            },
+            {
+              "id": "o2zlrhsyv5ln",
+              "text": "Send Claude an error result for every rejected call, so it switches to the new format.",
+              "textVi": "Gửi kết quả lỗi cho Claude mỗi khi lệnh gọi bị từ chối để nó tự chuyển sang định dạng mới."
+            },
+            {
+              "id": "t3ymb6qt6n0o",
+              "text": "Set strict: true on issue_refund, so the backend stops rejecting calls in the old format.",
+              "textVi": "Đặt strict: true cho issue_refund để backend ngừng từ chối các lệnh gọi theo định dạng cũ."
+            },
+            {
+              "id": "qn8ag321xijp",
+              "text": "Adopt a team rule of updating the tool's input schema by hand after each Zod change, so the two match.",
+              "textVi": "Đặt quy ước nhóm là sửa tay input schema của tool sau mỗi lần đổi Zod schema để hai bên khớp nhau."
+            }
+          ],
+          "correctOptionId": "m20rvxsnzbg1",
+          "explanationEn": "Lesson 1.2 recommends generating your tool's JSON schema directly from the same source of truth your backend validator uses (such as Zod or Pydantic) so they never drift apart.",
+          "explanationVi": "Bài 1.2 khuyến nghị sinh JSON schema của tool trực tiếp từ cùng một nguồn chuẩn với trình kiểm tra backend (như Zod hoặc Pydantic) để tránh lệch cấu trúc về sau."
+        },
+        {
+          "id": "k9kiy1nmcq8q",
+          "text": "You're building an assistant that books tables for a restaurant's guests. Claude has one tool, book_table, whose schema defines party_size as an integer. In roughly one call in ten, Claude sends party_size as the string \"4\" in place of the number 4, so your booking code rejects it. What change enforces book_table's schema, so the input Claude writes matches it?",
+          "textVi": "Bạn đang xây dựng trợ lý đặt bàn nhà hàng. Tool book_table có schema định nghĩa party_size là số nguyên (integer). Khoảng một phần mười số lần gọi, Claude gửi party_size dạng chuỗi \"4\" thay vì số 4 nên mã đặt bàn từ chối. Thay đổi nào giúp cưỡng chế schema của book_table để đầu vào Claude tạo ra luôn khớp?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ioajbnt6t51f",
+              "text": "Set strict: true on book_table and additionalProperties: false in its schema.",
+              "textVi": "Đặt strict: true trên book_table và additionalProperties: false trong schema của nó."
+            },
+            {
+              "id": "mse1p6ddjlkw",
+              "text": "Give book_table input_examples in which every party_size is a number.",
+              "textVi": "Cung cấp input_examples cho book_table trong đó mọi party_size đều là số."
+            },
+            {
+              "id": "zfgpzkh1k9c8",
+              "text": "Answer each rejected call with is_error: true in its tool_result.",
+              "textVi": "Trả lời mỗi lệnh gọi bị từ chối với is_error: true trong tool_result."
+            },
+            {
+              "id": "cxby4grcwoao",
+              "text": "Add a line to the system prompt saying party_size has to be a whole number.",
+              "textVi": "Thêm một dòng vào system prompt quy định party_size phải là số nguyên."
+            }
+          ],
+          "correctOptionId": "ioajbnt6t51f",
+          "explanationEn": "Lesson 1.2 shows that setting `strict: true` on the tool (with `additionalProperties: false` in the schema) constrains sampling to the schema grammar so Claude cannot emit a string where an integer is required.",
+          "explanationVi": "Bài 1.2 cho thấy đặt `strict: true` trên tool (kèm `additionalProperties: false` trong schema) sẽ ràng buộc quá trình sinh đầu ra theo ngữ pháp schema, khiến Claude không thể xuất chuỗi thay cho số nguyên."
+        },
+        {
+          "id": "rcfxcurow6ez",
+          "text": "You're building an assistant that takes sign-ups for a workshop. Claude's tool, add_attendee, checks how many seats are left, then adds the person if there's room. Claude sends one response with three add_attendee calls, and two seats are left. How should your loop run them and return the results?",
+          "textVi": "Bạn đang xây dựng trợ lý đăng ký hội thảo. Tool add_attendee kiểm tra số chỗ còn lại rồi thêm người tham dự nếu còn chỗ. Claude gửi một phản hồi chứa ba lệnh gọi add_attendee khi chỉ còn hai chỗ. Vòng lặp của bạn nên chạy chúng và trả kết quả như thế nào?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ywmu31orv7kn",
+              "text": "One after another, then all three results together in a single user message.",
+              "textVi": "Chạy tuần tự từng lệnh một, sau đó gửi cả ba kết quả cùng lúc trong một user message duy nhất."
+            },
+            {
+              "id": "zfbe7wfgezhd",
+              "text": "All at the same time, then each result sent in a separate user message.",
+              "textVi": "Chạy đồng thời tất cả, sau đó gửi từng kết quả trong các user message riêng biệt."
+            },
+            {
+              "id": "uzq5k71qsxjg",
+              "text": "One after another, then each result sent in a separate user message.",
+              "textVi": "Chạy tuần tự từng lệnh một, sau đó gửi từng kết quả trong các user message riêng biệt."
+            },
+            {
+              "id": "ro1r43dr5a3d",
+              "text": "All at the same time, then all three results together in a single user message.",
+              "textVi": "Chạy đồng thời tất cả, sau đó gửi cả ba kết quả cùng lúc trong một user message duy nhất."
+            }
+          ],
+          "correctOptionId": "ywmu31orv7kn",
+          "explanationEn": "Lesson 2.1 explains that calls mutating shared state (like seat counts) should run sequentially so the third call sees two seats taken, and all three `tool_result` blocks must be returned together in a single user message.",
+          "explanationVi": "Bài 2.1 giải thích rằng các lệnh gọi thay đổi trạng thái dùng chung (như số chỗ còn lại) cần chạy tuần tự để lệnh thứ ba biết đã hết chỗ, và cả ba `tool_result` phải được trả về cùng nhau trong một user message duy nhất."
+        },
+        {
+          "id": "li0475o2cutf",
+          "text": "You're building a shopping assistant for a store that sells to customers abroad. You've written three tools for Claude: one looks up an item's price, one finds its shipping cost, and one gets the exchange rate. In one response, Claude calls all three, and only the exchange rate call times out. What should your loop send back to Claude?",
+          "textVi": "Bạn đang xây dựng trợ lý mua sắm cho cửa hàng bán ra nước ngoài với ba tool: tra giá sản phẩm, tính phí vận chuyển và lấy tỷ giá. Trong một phản hồi, Claude gọi cả ba và chỉ lệnh gọi lấy tỷ giá bị quá thời gian (timeout). Vòng lặp của bạn nên gửi gì lại cho Claude?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "a9xblm1aj5l6",
+              "text": "The price and shipping results right away, and the exchange rate result once a retry works.",
+              "textVi": "Gửi ngay kết quả giá và phí vận chuyển, rồi gửi kết quả tỷ giá sau khi thử lại thành công."
+            },
+            {
+              "id": "iuqvb4fzgt6u",
+              "text": "The three results, with is_error: true set on the price and shipping results too.",
+              "textVi": "Gửi cả ba kết quả, đặt is_error: true cho cả kết quả giá và phí vận chuyển."
+            },
+            {
+              "id": "hpa1bq2vwf2x",
+              "text": "The three results, with the exchange rate result alone holding the error and is_error: true.",
+              "textVi": "Gửi cả ba kết quả, trong đó chỉ riêng kết quả tỷ giá chứa thông báo lỗi và is_error: true."
+            },
+            {
+              "id": "aagl1wy2t855",
+              "text": "The three results, with an empty result standing in for the failed exchange rate call.",
+              "textVi": "Gửi cả ba kết quả, dùng một kết quả rỗng thay cho lệnh gọi tỷ giá bị lỗi."
+            }
+          ],
+          "correctOptionId": "hpa1bq2vwf2x",
+          "explanationEn": "Lesson 2.1 requires returning a `tool_result` for every `tool_use` in the same message; only the failed call should include the error message and `is_error: true`.",
+          "explanationVi": "Bài 2.1 yêu cầu trả về đủ một `tool_result` cho mỗi `tool_use` trong cùng một tin nhắn; chỉ lệnh gọi bị lỗi mới mang thông báo lỗi và `is_error: true`."
+        },
+        {
+          "id": "jozsvnkl1nxo",
+          "text": "You're building a chat app that streams Claude's responses to your users. Claude's tool save_report receives an entire report as input, so the input takes several seconds to arrive, with nothing new on screen. During that wait, you want a status line that names the tool Claude picked. Which event should prompt your code to fill in that line?",
+          "textVi": "Bạn đang xây dựng ứng dụng chat truyền phát (stream) phản hồi của Claude. Tool save_report nhận cả một báo cáo dài làm đầu vào nên mất vài giây để tải xong mà màn hình chưa có gì mới. Trong lúc chờ, bạn muốn hiện dòng trạng thái nêu tên tool Claude đã chọn. Sự kiện nào nên kích hoạt mã của bạn hiển thị dòng đó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "m8tqjw7kq1ju",
+              "text": "The event that closes the content block for save_report.",
+              "textVi": "Sự kiện đóng content block của save_report."
+            },
+            {
+              "id": "jkw65p3zn73v",
+              "text": "The event that starts the content block for save_report.",
+              "textVi": "Sự kiện bắt đầu content block của save_report."
+            },
+            {
+              "id": "g05a7l17j1d3",
+              "text": "The event that carries the first piece of save_report's input.",
+              "textVi": "Sự kiện mang mảnh dữ liệu đầu vào đầu tiên của save_report."
+            },
+            {
+              "id": "zijdxvpp0thv",
+              "text": "The final event of the stream, after the whole response has arrived.",
+              "textVi": "Sự kiện cuối cùng của stream, sau khi toàn bộ phản hồi đã đến."
+            }
+          ],
+          "correctOptionId": "jkw65p3zn73v",
+          "explanationEn": "Lesson 2.2 explains that a tool call begins with `content_block_start`, which already contains the tool's `name` even before any input JSON chunks arrive.",
+          "explanationVi": "Bài 2.2 giải thích rằng một Tool call bắt đầu bằng sự kiện `content_block_start`, trong đó đã có sẵn tên tool ngay trước khi các mảnh JSON đầu vào được truyền tới."
+        },
+        {
+          "id": "dnxbsm5mzv1w",
+          "text": "You're building a chat assistant that books repairs for a heating company. Your loop sent each request with create and ran the tool calls in the response. Now it sends each request through the SDK's streaming helper, so users see progress. Where should your loop now get the tool calls and their inputs?",
+          "textVi": "Bạn đang xây dựng trợ lý chat đặt lịch sửa chữa cho công ty sưởi ấm. Trước đây vòng lặp gửi yêu cầu bằng `create` và chạy các Tool call trong phản hồi. Nay nó gửi qua trình hỗ trợ streaming của SDK để người dùng thấy tiến trình. Vòng lặp của bạn nên lấy các Tool call và đầu vào của chúng từ đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "i0ihq3jqthxa",
+              "text": "The first event the helper hands over for each tool call, which already holds the tool's whole input.",
+              "textVi": "Sự kiện đầu tiên mà trình hỗ trợ trả về cho mỗi Tool call, vốn đã chứa toàn bộ đầu vào của tool."
+            },
+            {
+              "id": "ms1xk97vfwrw",
+              "text": "A second request sent with create once the helper's stream ends, which returns the same tool calls again.",
+              "textVi": "Một yêu cầu thứ hai gửi bằng create sau khi stream kết thúc để nhận lại các Tool call tương tự."
+            },
+            {
+              "id": "xtpwp9alvc5c",
+              "text": "The finished response the helper returns once the stream ends, which is the same kind of object create returned.",
+              "textVi": "Phản hồi hoàn chỉnh mà trình hỗ trợ trả về khi stream kết thúc, vốn có cùng kiểu đối tượng như create trả về."
+            },
+            {
+              "id": "0h1z06uyn22x",
+              "text": "The messages list your loop passed to the helper, which it fills in with Claude's tool calls as they arrive.",
+              "textVi": "Danh sách messages bạn truyền vào trình hỗ trợ, nơi nó tự động điền các Tool call khi chúng tới."
+            }
+          ],
+          "correctOptionId": "xtpwp9alvc5c",
+          "explanationEn": "Lesson 2.2 notes that the SDK's `messages.stream` helper buffers the chunks for you and returns a final parsed `Message` object—the same shape as `create`—with complete tool calls and inputs.",
+          "explanationVi": "Bài 2.2 nêu rõ trình hỗ trợ `messages.stream` của SDK tự động gom các mảnh dữ liệu và trả về đối tượng `Message` hoàn chỉnh sau khi stream kết thúc—giống hệt cấu trúc của `create`."
+        },
+        {
+          "id": "exor9znwrq0c",
+          "text": "You're building an assistant that does market research. When Claude calls one of your own tools, your loop runs its handler and returns a tool_result. Now you add the web search and code execution tools to your tools list, so Claude can look up today's prices and average them. What does your loop need to do when Claude calls web search or code execution?",
+          "textVi": "Bạn đang xây dựng trợ lý nghiên cứu thị trường. Khi Claude gọi tool của riêng bạn, vòng lặp chạy handler và trả về tool_result. Nay bạn thêm web search và code execution vào danh sách tools để Claude tra giá hôm nay và tính trung bình. Vòng lặp của bạn cần làm gì khi Claude gọi web search hoặc code execution?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "kb2hxp9rwq2t",
+              "text": "Run the code execution calls in your own container, and leave the searches to Anthropic's side.",
+              "textVi": "Chạy các lệnh code execution trong container của bạn, và để phần tìm kiếm cho phía Anthropic."
+            },
+            {
+              "id": "ey4h7cdpjy8w",
+              "text": "Run each of their calls through a handler you write, and send back a tool_result.",
+              "textVi": "Chạy từng lệnh gọi đó qua handler do bạn viết và gửi lại tool_result."
+            },
+            {
+              "id": "p1oemvbvkjyo",
+              "text": "Send back a tool_result marked is_error: true whenever one of their calls fails.",
+              "textVi": "Gửi lại tool_result đánh dấu is_error: true bất cứ khi nào một trong các lệnh gọi đó thất bại."
+            },
+            {
+              "id": "nns5m622g3pa",
+              "text": "Run nothing and send back no tool_result for them, then read their results in Claude's response.",
+              "textVi": "Không chạy gì và không gửi tool_result cho chúng, sau đó đọc kết quả ngay trong phản hồi của Claude."
+            }
+          ],
+          "correctOptionId": "nns5m622g3pa",
+          "explanationEn": "Lessons 3.1 and 3.2 explain that web search and code execution are server tools executed on Anthropic's infrastructure—your loop doesn't write handlers or send `tool_result` blocks for them.",
+          "explanationVi": "Bài 3.1 và 3.2 giải thích rằng web search và code execution là server tool chạy trên hạ tầng của Anthropic—vòng lặp của bạn không cần viết handler hay gửi `tool_result` cho chúng."
+        },
+        {
+          "id": "c3sv4a49hr3c",
+          "text": "You're building an assistant for an insurer whose claims program is old, with no API and only a window of buttons. You've put that program on a sandboxed desktop inside a container and given Claude the computer use tool. Claude then replies with a tool call to click the program's Export button. Who performs that click?",
+          "textVi": "Bạn đang xây dựng trợ lý cho công ty bảo hiểm có phần mềm bồi thường cũ không có API, chỉ có cửa sổ giao diện với các nút bấm. Bạn đặt phần mềm đó lên desktop trong container sandbox và cấp cho Claude tool computer use. Claude trả về một Tool call yêu cầu nhấp nút Export. Ai là bên thực hiện cú nhấp chuột đó?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "ms9jw64revzk",
+              "text": "Your code clicks Export on the sandboxed desktop and returns the result to Claude.",
+              "textVi": "Mã nguồn của bạn thực hiện nhấp Export trên desktop sandbox và trả kết quả lại cho Claude."
+            },
+            {
+              "id": "rno1qyno0j29",
+              "text": "Your code approves the click, and the API then carries it out on the sandboxed desktop.",
+              "textVi": "Mã nguồn của bạn phê duyệt cú nhấp, rồi API thực hiện nó trên desktop sandbox."
+            },
+            {
+              "id": "k9rob6jhgtcp",
+              "text": "The API clicks Export on the sandboxed desktop and puts the result straight into Claude's response.",
+              "textVi": "API tự nhấp Export trên desktop sandbox và đưa kết quả thẳng vào phản hồi của Claude."
+            },
+            {
+              "id": "gym19bxzcb7v",
+              "text": "Claude clicks Export on the sandboxed desktop directly, over its own connection.",
+              "textVi": "Claude tự nhấp Export trực tiếp trên desktop sandbox qua kết nối riêng của nó."
+            }
+          ],
+          "correctOptionId": "ms9jw64revzk",
+          "explanationEn": "Lesson 3.3 explains that computer use is a client-side tool: Claude specifies the click or keystroke, and your code executes that action on the sandboxed desktop and returns the screenshot/result.",
+          "explanationVi": "Bài 3.3 giải thích rằng computer use là client-side tool: Claude chỉ định thao tác nhấp chuột hoặc gõ phím, còn mã nguồn của bạn thực thi hành động đó trên desktop sandbox và trả ảnh chụp màn hình/kết quả về."
+        },
+        {
+          "id": "s27vmix4eqc9",
+          "text": "You're building an assistant that includes the same 40 tool definitions in every request. The input_tokens figure you print after each request reads about 31,000. Then you enable prompt caching on those definitions, and the printed figure falls to about 2,000. How big is each request now, compared with before, and where did the missing tokens go?",
+          "textVi": "Bạn đang xây dựng trợ lý gửi kèm cùng 40 định nghĩa tool trong mỗi yêu cầu. Giá trị input_tokens bạn in ra sau mỗi lần gọi là khoảng 31.000. Sau đó bạn bật Prompt Caching cho các định nghĩa đó thì con số in ra giảm xuống còn khoảng 2.000. Kích thước mỗi yêu cầu hiện tại so với trước đây ra sao, và số Token kia đã đi đâu?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "qp88717skop3",
+              "text": "Smaller than before, with Claude now loading only the tool definitions each request needs.",
+              "textVi": "Nhỏ hơn trước, vì Claude giờ chỉ nạp các định nghĩa tool mà mỗi yêu cầu cần."
+            },
+            {
+              "id": "skkhhtz44srv",
+              "text": "The same size as before, with the cached tokens left unreported, so you have to estimate them.",
+              "textVi": "Vẫn cùng kích thước như trước, nhưng các Token được cache không được báo cáo nên bạn phải tự ước lượng."
+            },
+            {
+              "id": "rspvyamas01t",
+              "text": "The same size as before, with the cached tokens shown in the response's two cache counts.",
+              "textVi": "Vẫn cùng kích thước như trước, nhưng các Token được cache được báo cáo trong hai bộ đếm cache của phản hồi."
+            },
+            {
+              "id": "a406ho2m7nyk",
+              "text": "Smaller than before, with the tool definitions now held outside the context window.",
+              "textVi": "Nhỏ hơn trước, vì các định nghĩa tool giờ được lưu bên ngoài context window."
+            }
+          ],
+          "correctOptionId": "rspvyamas01t",
+          "explanationEn": "Lesson 4.1 notes that with prompt caching enabled, the request's true total size is unchanged—`input_tokens` simply excludes the cached prefix, which is reported in `cache_read_input_tokens` and `cache_creation_input_tokens`.",
+          "explanationVi": "Bài 4.1 nêu rõ khi bật Prompt Caching, tổng kích thước yêu cầu vẫn giữ nguyên—`input_tokens` chỉ không tính phần tiền tố đã cache, vốn được báo cáo riêng trong `cache_read_input_tokens` và `cache_creation_input_tokens`."
+        },
+        {
+          "id": "e5esh0929lbu",
+          "text": "You're building an assistant for a retailer's 60 shops. Claude has list_shops and get_shop_sales, which reports one shop's monthly sales and target. Claude calls get_shop_sales 60 times in one response and correctly names the 5 shops that missed last month's target. input_tokens reads about 900 on the first request and about 52,000 on the one carrying the results. Which change cuts the 52,000 most?",
+          "textVi": "Bạn đang xây dựng trợ lý cho chuỗi bán lẻ gồm 60 cửa hàng. Claude có hai tool list_shops và get_shop_sales (báo cáo doanh số và mục tiêu tháng của một cửa hàng). Claude gọi get_shop_sales 60 lần trong một phản hồi và nêu đúng 5 cửa hàng không đạt mục tiêu. input_tokens ở yêu cầu đầu là khoảng 900 và tăng lên khoảng 52.000 ở yêu cầu mang kết quả về. Thay đổi nào giảm con số 52.000 nhiều nhất?",
+          "multipleAnswers": false,
+          "options": [
+            {
+              "id": "w27r4q1v5zzn",
+              "text": "Clear older tool results out of the conversation, letting each request stay small as the whole conversation grows.",
+              "textVi": "Xóa các kết quả tool cũ khỏi cuộc hội thoại để mỗi yêu cầu giữ kích thước nhỏ khi hội thoại dài ra."
+            },
+            {
+              "id": "lzm8yfzkl4cp",
+              "text": "Add the tool search tool, letting Claude search for get_shop_sales and list_shops before it calls them.",
+              "textVi": "Thêm tool tìm kiếm công cụ để Claude tìm get_shop_sales và list_shops trước khi gọi."
+            },
+            {
+              "id": "jet7zj56bamh",
+              "text": "Turn on prompt caching, letting the API reuse the tool definitions for list_shops and get_shop_sales each time.",
+              "textVi": "Bật Prompt Caching để API tái sử dụng định nghĩa của list_shops và get_shop_sales mỗi lần gọi."
+            },
+            {
+              "id": "ace2awbwwd34",
+              "text": "Use programmatic tool calling, letting Claude write a script for the get_shop_sales calls and see only what that script prints.",
+              "textVi": "Dùng programmatic tool calling, cho phép Claude viết script gọi get_shop_sales trong vòng lặp và chỉ xem kết quả cuối mà script in ra."
+            }
+          ],
+          "correctOptionId": "ace2awbwwd34",
+          "explanationEn": "Lesson 4.1 shows that programmatic tool calling lets Claude loop over all 60 `get_shop_sales` calls inside the code execution sandbox so intermediate results never enter the context window—only the filtered final output does.",
+          "explanationVi": "Bài 4.1 cho thấy programmatic tool calling cho phép Claude lặp qua cả 60 lệnh gọi `get_shop_sales` trong sandbox thực thi mã, nhờ đó dữ liệu trung gian không đi vào context window mà chỉ phần kết quả lọc cuối cùng được gửi tới mô hình."
+        }
+      ]
+    }
+  },
+  "courseQuiz": null
+}
