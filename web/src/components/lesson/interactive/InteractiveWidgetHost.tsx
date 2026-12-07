@@ -5,6 +5,37 @@ import {
   ResearchOrNot,
   ThinkingPartnerSorter,
 } from './claude101/Claude101Widgets';
+import {
+  TagCapabilityList,
+  TagCapabilityListChannel,
+  TagMessageAnatomy,
+  TagWhatChanges,
+} from './claudetag/ClaudeTagLesson1Widgets';
+import {
+  TagChannelAtWork,
+  TagDmUseCases,
+  TagMessageBuilderBrief,
+  TagMessageBuilderFetch,
+  TagMessageBuilderJob,
+  TagYourConnectors,
+} from './claudetag/ClaudeTagDmPublicWidgets';
+import { TagPlaceTheWork, TagWhereToAsk } from './claudetag/ClaudeTagPlaceWidgets';
+import {
+  TagMemoryInAction,
+  TagRoutineParts,
+  TagTellClaude,
+  TagTuneJob,
+  TagTwoChannels,
+  TagWhatClaudeCanUse,
+} from './claudetag/ClaudeTagChannelShapeWidgets';
+import {
+  TagBriefDiagnose,
+  TagConfigurePage,
+  TagHabitChecklist,
+  TagOwnershipFleet,
+  TagOwnershipSpan,
+  TagRedirectRunning,
+} from './claudetag/ClaudeTagOwnershipWidgets';
 import { ReviewOutput, SummaryOrDiff, TriageFindings } from './code101/CodeReviewWidgets';
 import {
   BetterResultsFourWays,
@@ -73,6 +104,31 @@ const REGISTRY: Record<string, React.FC<{ readingMode: ReadingMode }>> = {
   ThinkingPartnerSorter,
   ConnectorReachBuilder,
   ResearchOrNot,
+  // 24-introduction-to-claude-tag (21)
+  TagWhatChanges,
+  TagMessageAnatomy,
+  TagCapabilityList,
+  TagCapabilityListChannel,
+  TagDmUseCases,
+  TagMessageBuilderBrief,
+  TagMessageBuilderFetch,
+  TagMessageBuilderJob,
+  TagChannelAtWork,
+  TagYourConnectors,
+  TagWhereToAsk,
+  TagPlaceTheWork,
+  TagWhatClaudeCanUse,
+  TagMemoryInAction,
+  TagTellClaude,
+  TagTwoChannels,
+  TagTuneJob,
+  TagRoutineParts,
+  TagBriefDiagnose,
+  TagRedirectRunning,
+  TagConfigurePage,
+  TagOwnershipFleet,
+  TagOwnershipSpan,
+  TagHabitChecklist,
 };
 
 const InteractiveWidgetHost: React.FC<InteractiveWidgetHostProps> = ({
