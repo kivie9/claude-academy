@@ -595,7 +595,7 @@
         "b-27": "Khi đã có tập dữ liệu, chúng ta sẽ lưu nó vào tệp để có thể dễ dàng tải lại sau này trong quá trình đánh giá:",
         "b-29": "Lệnh này tạo một tệp `dataset.json` trong cùng thư mục với notebook của bạn, chứa danh sách các tác vụ sẵn sàng cho việc đánh giá prompt.",
         "b-30": "Với nền tảng này, bạn đã có một phương pháp bài bản để tạo dữ liệu kiểm thử nhằm đánh giá mức độ hiệu quả của prompt qua các loại tác vụ lập trình liên quan đến AWS khác nhau.",
-        "b-32": "- [001_prompt_evals.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287739) *(tải từ trang bài học)*"
+        "b-32": "- [001_prompt_evals.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/generating-test-datasets) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy bắt đầu xây dựng quy trình eval prompt tùy chỉnh của riêng chúng ta. Chúng ta sẽ viết một prompt, rồi viết thêm mã nguồn để đánh giá xem nó hoạt động tốt đến đâu. Trước tiên, hãy tập trung vào việc tạo prompt. Mục tiêu của prompt là giúp người dùng viết mã chuyên biệt cho các trường hợp sử dụng AWS. Chúng ta sẽ cho phép người dùng nhập vào một tác vụ nào đó mà họ cần hỗ trợ. Sau đó, chúng ta sẽ phản hồi bằng một trong ba loại đầu ra: mã Python, cấu hình JSON, hoặc một biểu thức chính quy (regular expression) thuần túy. Đó là ba đầu ra khả dĩ của chúng ta. Vì vậy, chúng ta cần đảm bảo rằng bất cứ khi nào người dùng yêu cầu hoàn thành một tác vụ, chúng ta đều trả về kết quả theo đúng một trong ba định dạng cụ thể này mà không kèm theo bất kỳ giải thích, tiêu đề, phần chân hay thứ gì tương tự. Đó là mục tiêu tổng thể. Bước đầu tiên tất nhiên là viết ra một bản nháp prompt. Tôi đã chuẩn bị sẵn phần đó ở phía bên phải đây. Tôi có phiên bản V1 của prompt, trong đó chỉ đơn giản yêu cầu cung cấp giải pháp cho tác vụ sau, rồi chúng ta sẽ chèn tác vụ của người dùng vào đó. Bước thứ hai",
@@ -740,7 +740,7 @@
         "b-24": "Cách này gán trọng số ngang nhau cho cả chất lượng nội dung lẫn độ chính xác về mặt kỹ thuật. Bạn có thể điều chỉnh các trọng số này tùy theo yếu tố nào quan trọng hơn cho trường hợp sử dụng cụ thể của mình.",
         "b-25": "## Kiểm thử phần triển khai của bạn",
         "b-26": "Sau khi đã triển khai phần chấm điểm bằng code, hãy chạy đánh giá để lấy điểm chuẩn ban đầu (baseline score). Bản thân con số này không mang nghĩa tốt hay xấu — điều quan trọng là bạn có thể cải thiện được nó bằng cách tinh chỉnh prompt hay không. Điều này cung cấp cho bạn một thước đo định lượng để theo dõi tiến độ tối ưu prompt (prompt engineering), thay vì chỉ dựa vào đánh giá chủ quan.",
-        "b-28": "- [001_prompt_evals_fns.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287737) *(tải từ trang bài học)*"
+        "b-28": "- [001_prompt_evals_fns.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/code-based-grading) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-6": "Chúng ta chưa biết kết quả trả về sẽ là Python, JSON hay Regex. Vì vậy, có một mẹo nhỏ, một cách xử lý khéo ở đây là chúng ta chỉ cần điền `code` vào; cách này sẽ pre-fill tin nhắn của assistant và báo cho Claude biết rằng bạn sẽ đặt một đoạn code vào bên trong đây mà không cần phải chỉ định cụ thể đó là Python, JSON hay Regex. Sau đó, tôi sẽ thêm stop sequence đóng bằng các dấu backtick như thế này. Cuối cùng, chúng ta cần gộp điểm từ model grader và code grader lại với nhau. Để làm vậy, quay lại đây, tôi sẽ cuộn xuống một lần nữa để tìm hàm run test case. Đây là nơi chúng ta chạy model grader, và ngay bên dưới nó, tôi sẽ thiết lập syntax grader hay code grader — bạn muốn gọi thế nào cũng được. Vậy nên tôi sẽ gán syntax score bằng kết quả của grade syntax.",
@@ -759,7 +759,7 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [001_prompt_evals_complete.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287738) *(tải từ trang bài học)*"
+        "b-1": "- [001_prompt_evals_complete.ipynb](https://academy.claude.com/courses/building-with-the-claude-api) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy cùng thử làm một bài tập để cải thiện quy trình đánh giá prompt (prompt evaluation) của chúng ta. Nhiệm vụ mình giao cho bạn như sau: mình muốn cải thiện model grader (bộ chấm điểm bằng mô hình) một chút bằng cách cung cấp cho nó thêm ngữ cảnh về việc một giải pháp tốt thực sự trông như thế nào. Thoạt nhìn, điều này có vẻ hơi thử thách, nhưng thực tế bạn chỉ cần thực hiện hai bước để bổ sung phần ngữ cảnh này. Ở bước một, mình khuyến khích bạn quay lại prompt dùng để tạo dataset của chúng ta. Bên trong prompt đó, hãy thử yêu cầu mô hình đưa thêm một số tiêu chí giải pháp (solution criteria) vào trong mọi test case. Lý tưởng nhất là các test case được xuất ra giờ đây sẽ có thêm một key cho tiêu chí giải pháp, trông giống như những gì bạn thấy ở đây. Nó có thể mô tả một giải pháp tốt trông sẽ như thế nào — chẳng hạn như một giải pháp tốt cần bao gồm đặc điểm này, đặc điểm kia và đặc điểm nọ. Khi đã có phần tiêu chí giải pháp bổ sung này, chúng ta có thể chèn nó vào prompt chấm điểm bằng mô hình (grade by model). Bạn hãy tìm vị trí hiện tại trong prompt nơi chúng ta đưa vào giải pháp cần đánh giá, rồi thêm ngay sau đó phần",
@@ -815,8 +815,8 @@
         "b-30": "## Các bước tiếp theo",
         "b-31": "Khi đã thiết lập xong mốc cơ sở, bạn đã sẵn sàng bắt đầu áp dụng các kỹ thuật prompt engineering cụ thể. Mỗi kỹ thuật bạn học đều sẽ mang lại sự cải thiện đo lường được trong điểm đánh giá, dần biến prompt cơ bản thành một công cụ đáng tin cậy và hiệu quả cao.",
         "b-32": "Hãy nhớ rằng prompt engineering là một quá trình lặp đi lặp lại. Bí quyết là mỗi lần chỉ thực hiện một thay đổi, đánh giá tác động của nó và phát triển tiếp trên những gì hiệu quả. Cách tiếp cận có hệ thống này đảm bảo bạn hiểu rõ kỹ thuật nào mang lại giá trị cao nhất cho trường hợp sử dụng cụ thể của mình.",
-        "b-34": "- [001_prompting.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287745) *(tải từ trang bài học)*",
-        "b-35": "- [002_prompting_completed.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287745) *(tải từ trang bài học)*"
+        "b-34": "- [001_prompting.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/prompt-engineering) *(tải từ trang bài học)*",
+        "b-35": "- [002_prompting_completed.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/prompt-engineering) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-4": "Chúng ta có thể thực hiện nhiều API call cùng một lúc. Lợi ích của việc này là nó sẽ tăng tốc đáng kể quá trình eval cũng như quá trình tạo tập dữ liệu (dataset). Tuy nhiên, bạn cần lưu ý rằng tùy thuộc vào hạn mức dịch vụ (service quota) của mình, bạn có thể nhanh chóng gặp phải các lỗi rate limit. Vì vậy, nếu bạn gặp bất kỳ lỗi rate limit nào khi thực hành module này, tôi đặc biệt khuyến khích bạn giảm giá trị ngay tại đây xuống mức mặc định là 1, tức là hoàn toàn không chạy đồng thời (concurrency). Cá nhân tôi có mức rate limit rất cao, nên tôi sẽ tăng mức concurrency này lên hẳn 50. Rất có thể bạn sẽ không dùng được mức 50 đâu, nên đừng thử 50 nhé. Tôi khuyên bạn nên bắt đầu với mức 3.",
@@ -1116,7 +1116,7 @@
         "b-19": "Bước kiểm tra tính hợp lệ đảm bảo Claude không thể truyền vào một chuỗi rỗng cho định dạng ngày. Dù lỗi cụ thể này ít khi xảy ra, nó minh họa cho mẫu thiết kế kiểm tra đầu vào và cung cấp thông báo lỗi hữu ích để Claude có thể học hỏi từ đó.",
         "b-20": "## Các bước tiếp theo",
         "b-21": "Tạo hàm mới chỉ là bước đầu tiên. Tiếp theo, bạn sẽ cần viết một JSON schema để mô tả hàm đó cho Claude, sau đó tích hợp nó vào hệ thống chat của bạn. Cách tiếp cận bằng tool function này mang lại cho Claude những khả năng mạnh mẽ, đồng thời giữ cho mã nguồn của bạn gọn gàng và dễ bảo trì.",
-        "b-23": "- [001_tools.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287756) *(tải từ trang bài học)*"
+        "b-23": "- [001_tools.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/tool-functions) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "Rất tiếc là chúng ta không thể dễ dàng kiểm tra chính xác cấu trúc để đảm bảo giá trị này là một bộ định dạng chuỗi thời gian hợp lệ. Nhưng ít nhất, chúng ta có thể kiểm tra để chắc chắn rằng mình không truyền vào một chuỗi rỗng. Vì vậy, mình có thể thêm một bước kiểm tra nhỏ ở đây với điều kiện if not date format. Và nếu không vượt qua bước kiểm tra đó, mình có thể raise một value error với thông báo đại loại như \"date format cannot be empty\" (định dạng ngày không được để trống). Như vậy, giờ đây nếu mình thử gọi get current date time với một chuỗi rỗng, mình sẽ nhận được thông báo lỗi cho biết \"date format cannot be empty\". Thành thật mà nói, khả năng Claude mắc lỗi truyền vào chuỗi rỗng ở đây khá thấp, nhưng ít nhất trong trường hợp hi hữu điều đó xảy ra, chúng ta vẫn cung cấp được một tín hiệu phản hồi cho Claude và hướng dẫn cho nó cách khắc phục lỗi. Nó có thể thử gọi lại get current date time và đảm bảo truyền vào một định dạng ngày không rỗng.",
@@ -1289,7 +1289,7 @@
         "b-30": "- Trả về message đầy đủ - Bạn nhận được các đối tượng message hoàn chỉnh thay vì chỉ văn bản, giúp giữ nguyên toàn bộ các block",
         "b-31": "- Tiện ích trích xuất văn bản - Cách đơn giản để lấy phần văn bản dễ đọc từ các message phức tạp",
         "b-32": "Khi đã có những nền tảng này, bạn đã sẵn sàng triển khai vòng lặp hội thoại tự động xử lý nhiều tool call, tạo ra trải nghiệm liền mạch để Claude có thể sử dụng bao nhiêu tool tùy ý nhằm trả lời câu hỏi của người dùng.",
-        "b-34": "- [001_tools_007.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287750) *(tải từ trang bài học)*"
+        "b-34": "- [001_tools_007.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/multi-turn-conversations-with-tools) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "mà chúng ta nhận lại. Vậy nếu tôi chạy đoạn này, ta sẽ thấy mình nhận được một message quen thuộc như thế này. Bên trong có thuộc tính content chứa cả một text block và một tool use block. Giờ để thêm nó vào lịch sử tin nhắn dưới dạng assistant message một cách thật dễ dàng, tôi sẽ gọi add assistant message với messages, rồi truyền toàn bộ response đó vào—toàn bộ message tôi vừa nhận lại. Tôi sẽ gọi hàm đó rồi in messages ra ở cell tiếp theo bên dưới. Và thế là xong. Toàn bộ lịch sử tin nhắn đã được xây dựng dần lên. Một cách khác để chạy là truyền response.content vào như thế này. Cách này cũng hoạt động tốt tương tự. Nếu tôi làm vậy rồi in messages ra, tôi vẫn nhận được kết quả đúng. Và tất nhiên, nếu muốn, tôi cũng luôn có thể truyền vào đây một chuỗi văn bản thuần túy, rồi in messages ra. Ta sẽ thấy đúng vậy, lịch sử phản hồi vẫn được tích lũy bình thường. Như vậy giờ đây chúng ta đã có hai hàm trợ giúp linh hoạt hơn nhiều là add user message và add assistant message. Bạn có thể truyền vào một chuỗi thuần túy, một danh sách các block, hoặc cả một",
@@ -1334,7 +1334,7 @@
         "b-28": "- Gửi kết quả thực thi tool trở lại dưới dạng tin nhắn người dùng",
         "b-29": "- Lặp lại cho đến khi Claude đưa ra câu trả lời cuối cùng",
         "b-30": "Điều này tạo nên một trải nghiệm liền mạch, nơi Claude có thể sử dụng nhiều tool xuyên suốt nhiều lượt hội thoại để trả lời trọn vẹn các yêu cầu phức tạp của người dùng. Lịch sử hội thoại duy trì đầy đủ ngữ cảnh, cho phép Claude kế thừa kết quả từ các tool trước đó để đưa ra phản hồi toàn diện.",
-        "b-32": "- [001_tools_008.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287758) *(tải từ trang bài học)*"
+        "b-32": "- [001_tools_008.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/implementing-multiple-turns) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Sau khi đã hoàn tất phần tái cấu trúc đó, chúng ta sẽ bắt đầu triển khai một hàm tương tự như hàm run conversation này. Thực tế, phần triển khai thật của chúng ta sẽ trông gần như giống hệt những gì bạn thấy ở phía bên phải đây. Hãy nhớ rằng mục tiêu cốt lõi của hàm này là liên tục gọi Claude cho đến khi Claude không còn yêu cầu sử dụng tool nữa. Khi Claude không còn yêu cầu dùng tool, đó là dấu hiệu cho thấy Claude đã có câu trả lời cuối cùng sẵn sàng để gửi lại cho người dùng. Và điều đầu tiên bạn cần nắm rõ ở đây là làm thế nào để biết Claude có muốn sử dụng tool hay không. Bạn có thể xem trực tiếp tin nhắn phản hồi và kiểm tra xem bên trong có tool use block nào không, nhưng có một cách tiện hơn một chút. Quay lại trong notebook, tôi sẽ chạy lại ví dụ nhỏ dùng trực tiếp client messages create, thay vì dùng hàm chat của chúng ta. Chạy xong, đây là tin nhắn phản hồi thu được. Ngay bên trong này, bạn sẽ thấy có một trường tên là Stop Reason và nó đang được gán chuỗi tool underscore use.",
@@ -1395,7 +1395,7 @@
         "b-32": "- Thêm schema vào danh sách tools trong `run_conversation`",
         "b-33": "- Thêm một nhánh xử lý cho tool đó trong `run_tool`",
         "b-34": "Cách tiếp cận theo module này giúp bạn dễ dàng mở rộng khả năng của trợ lý AI mà không cần tái cấu trúc mã nguồn hiện có. Mỗi tool mới đều tích hợp mượt mà với luồng hội thoại và logic xử lý tool sẵn có.",
-        "b-36": "- [001_tools_009.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287749) *(tải từ trang bài học)*"
+        "b-36": "- [001_tools_009.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/using-multiple-tools) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Việc cuối cùng chúng ta cần làm là thêm tool Add Duration to DateTime và tool Set Reminder. Phần này sẽ hơi nhẹ nhàng một chút vì video trước khá thử thách, còn video này sẽ rất dễ, ngắn gọn và trực diện. Thực ra tôi đã chuẩn bị sẵn phần lớn mã nguồn cần thiết cho phần này bên trong cell Tools and Schemas rồi. Bạn sẽ thấy tôi đã viết sẵn phần triển khai cho add_duration_to_datetime ở trong đây. Và nếu cuộn xuống dưới, bạn cũng sẽ thấy hàm set_reminder đã được tôi chuẩn bị sẵn. Lưu ý là hàm set_reminder không thực sự đặt lời nhắc hay làm gì tương tự đâu. Nó chỉ in ra một thông báo cho biết chúng ta đã đặt lời nhắc vào thời điểm này với một nội dung cho trước. Tôi cũng đã cung cấp sẵn cho chúng ta schema add_duration_to_datetime và schema set_reminder.",
@@ -1445,8 +1445,8 @@
         "b-36": "- Độ trễ do đệm dữ liệu ảnh hưởng tiêu cực đến trải nghiệm người dùng",
         "b-37": "- Bạn sẵn sàng tự triển khai cơ chế xử lý lỗi JSON chặt chẽ",
         "b-38": "Với hầu hết các ứng dụng, hành vi mặc định có kèm kiểm tra hợp lệ là hoàn toàn đủ dùng. Nhưng khi bạn cần độ phản hồi nhanh hơn nữa, fine-grained tool calling sẽ trao cho bạn quyền kiểm soát để nhận các chunk nhanh nhất có thể ngay khi Claude tạo ra chúng.",
-        "b-40": "- [003_tool_streaming.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/313160) *(tải từ trang bài học)*",
-        "b-41": "- [003_tool_streaming_completed.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/313160) *(tải từ trang bài học)*"
+        "b-40": "- [003_tool_streaming.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/fine-grained-tool-calling) *(tải từ trang bài học)*",
+        "b-41": "- [003_tool_streaming_completed.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/fine-grained-tool-calling) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "meta sẽ trỏ đến một object chứa thêm một số cặp key-value bên trong, nhưng nhắc lại một lần nữa, hai top-level key vẫn là abstract và meta. Bạn hãy tạm ghi nhớ điều này nhé. Bây giờ, tôi muốn giúp bạn hiểu những gì diễn ra bên dưới Anthropic API mỗi khi chúng ta tạo các tham số cho một tool call ở chế độ streaming. Cách hoạt động của nó không hoàn toàn như bạn vẫn tưởng đâu. Trong sơ đồ ở góc trên bên trái này, lệnh gọi của chúng ta đang được gửi tới Anthropic API. Khi nhận được request, Claude sẽ bắt đầu tạo dữ liệu JSON làm đầu vào cho tool call. Dữ liệu JSON này không được tạo ra cùng một lúc mà được sinh ra từng chunk một. Lúc này, một điều khá bất ngờ xảy ra: Anthropic API không lấy từng chunk đó để gửi ngay lập tức về server của chúng ta, mà sẽ giữ chúng lại một lúc.",
@@ -1502,7 +1502,7 @@
         "b-32": "- Bạn đang làm việc trong môi trường không có trình soạn thảo mã đầy đủ tính năng",
         "b-33": "- Bạn muốn tích hợp trực tiếp khả năng chỉnh sửa tệp vào các ứng dụng sử dụng Claude của mình",
         "b-34": "Về bản chất, công cụ text editor cho phép bạn tái tạo phần lớn tính năng của một trình soạn thảo mã tích hợp AI ngay bên trong ứng dụng của riêng mình, đồng thời mang lại khả năng kiểm soát chi tiết cách Claude tương tác với hệ thống tệp.",
-        "b-36": "- [005_text_editor_tool.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287760) *(tải từ trang bài học)*"
+        "b-36": "- [005_text_editor_tool.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/the-text-edit-tool) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-4": "schema dựa trên phiên bản model đang sử dụng. Đây là chỗ mọi thứ hơi rối một chút, nên để tôi cho bạn xem nhanh một sơ đồ để dễ hình dung chuyện gì đang xảy ra ở đây. Tôi đã nhắc lại vài lần rằng schema của text editor tool này đã được tích hợp sẵn trong Claude và chúng ta không cần phải đưa nó vào. Điều đó đúng phần lớn, nhưng có một lưu ý nhỏ ở đây khiến mọi thứ hơi khó hiểu một chút. Khi gửi request tới Claude và muốn sử dụng text editor tool này, chúng ta vẫn cần đính kèm một schema rất, rất nhỏ — cụ thể là gửi một phần schema trông như thế này. Chuỗi `type` chính xác mà chúng ta đặt vào đây — bạn để ý là nó có kèm ngày tháng — sẽ thay đổi tùy theo phiên bản Claude cụ thể đang dùng. Vì vậy, bên trong hàm này, tôi đang kiểm tra xem bạn có đang sử dụng Claude 3.7 Sonnet hay không.",
@@ -1551,8 +1551,8 @@
         "b-28": "- Kiểm chứng thông tin (fact-checking) và tìm kiếm các nguồn uy tín",
         "b-29": "- Các tác vụ nghiên cứu đòi hỏi thông tin cập nhật",
         "b-30": "Bạn chỉ cần thêm schema vào mảng tools khi thực hiện các lời gọi API, và Claude sẽ tự động quyết định khi nào việc tìm kiếm web giúp ích cho việc trả lời câu hỏi của người dùng.",
-        "b-32": "- [006_web_search.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287755) *(tải từ trang bài học)*",
-        "b-33": "- [006_web_search_complete.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287755) *(tải từ trang bài học)*"
+        "b-32": "- [006_web_search.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/the-web-search-tool) *(tải từ trang bài học)*",
+        "b-33": "- [006_web_search_complete.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/the-web-search-tool) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "Không biết bạn đã từng tìm kiếm lời khuyên tập luyện trực tuyến bao giờ chưa, nhưng ngoài kia có vô số blog chứa đầy nội dung có lẽ chỉ được tạo bởi AI. Và những lời khuyên bạn nhận được từ các blog đó thực sự có thể không chính xác nhất, thậm chí chẳng phải cách hay nhất để tăng cơ chân. Mặt khác, có một số trang web tổng hợp nhiều ấn phẩm khoa học như PubMed. Đây là trang web do chính phủ Hoa Kỳ duy trì, chứa rất nhiều bài báo học thuật về y học. Vì vậy, chúng ta có thể tìm kiếm trên trang này để thu thập lượng lớn lời khuyên tập luyện có cơ sở khoa học. Sẽ thật tuyệt vời nếu bằng cách nào đó chúng ta có thể yêu cầu Claude chỉ tìm kiếm trên trang web này và các nội dung bên trong nó. Điều đó giúp đảm bảo rằng chúng ta đang cung cấp cho người dùng lời khuyên tốt nhất có thể, chứ không phải những nội dung tạo ngẫu nhiên tìm thấy trên mạng. Để Claude chỉ tìm kiếm trên trang này, chúng ta sẽ xác định tên miền (domain) của nó là nih.gov. Tôi sẽ quay lại notebook của mình, tìm đến web search schema và thêm một trường bổ sung là allowed domains. Tôi sẽ đưa vào",
@@ -1650,8 +1650,8 @@
         "b-27": "- Theo kích thước: Là phương án dự phòng đáng tin cậy nhất, hoạt động với mọi loại nội dung, bao gồm cả mã nguồn",
         "b-28": "Chunking theo kích thước có overlap thường là lựa chọn ưu tiên trong môi trường production vì tính đơn giản, đáng tin cậy và hoạt động được với mọi loại tài liệu. Tuy có thể không cho kết quả hoàn hảo, nó vẫn tạo ra các chunk hợp lý một cách nhất quán và không làm gián đoạn pipeline của bạn.",
         "b-29": "Hãy nhớ rằng: không có một chiến lược chunking nào là \"tốt nhất\" cho mọi trường hợp. Cách tiếp cận phù hợp phụ thuộc vào tài liệu cụ thể, trường hợp sử dụng của bạn, và sự đánh đổi bạn sẵn sàng chấp nhận giữa độ phức tạp khi triển khai với chất lượng chunk.",
-        "b-31": "- [001_chunking.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287776) *(tải từ trang bài học)*",
-        "b-32": "- [report.md](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287776) *(tải từ trang bài học)*"
+        "b-31": "- [001_chunking.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/text-chunking-strategies) *(tải từ trang bài học)*",
+        "b-32": "- [report.md](https://academy.claude.com/courses/building-with-the-claude-api/text-chunking-strategies) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-13": "Hóa ra cụm từ đó lại nằm chính xác trong chunk ngay phía trên. Đó là một ví dụ về phần chồng lặp (overlapping) mà chúng ta nhận được. Được rồi, tiếp theo hãy thử chiến lược thứ hai của chúng ta: chia chunk theo câu (chunk by sentence). Một lần nữa, mình sẽ giữ nguyên các tham số mặc định. Cách này thực sự có vẻ khá hiệu quả. Theo mặc định, nó sẽ chia mỗi chunk gồm 5 câu với 1 câu overlap. Ở đây chúng ta đang dùng regular expression để tách từng câu, nên có thể có những trường hợp câu không được tách chính xác. Nhưng thoạt nhìn thì kết quả này trông khá ổn. Mỗi chunk dường như đều cung cấp một lượng thông tin vững chắc. Và cuối cùng, chúng ta có thể thử chiến lược chia chunk theo mục (chunk by section).",
@@ -1701,8 +1701,8 @@
         "b-23": "Sau đó thiết lập client và tạo một hàm để sinh embeddings:",
         "b-25": "Khi chạy hàm này trên một đoạn văn bản, bạn sẽ nhận lại một danh sách các số thực dấu phẩy động (floating-point) biểu diễn cho embedding đó. Quá trình này diễn ra nhanh chóng và đơn giản — thách thức thực sự nằm ở việc hiểu cách sử dụng hiệu quả các embedding này trong RAG pipeline để tìm ra nội dung liên quan nhất.",
         "b-26": "Bước tiếp theo là học cách so sánh các embedding để xác định những chunk nào tương đồng nhất với câu hỏi của người dùng — đây chính là phần cốt lõi của quy trình semantic search.",
-        "b-28": "- [002_embeddings.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287759) *(tải từ trang bài học)*",
-        "b-29": "- [VoyageAI API Key Directions.pdf](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287759) *(tải từ trang bài học)*"
+        "b-28": "- [002_embeddings.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/text-embeddings) *(tải từ trang bài học)*",
+        "b-29": "- [VoyageAI API Key Directions.pdf](https://academy.claude.com/courses/building-with-the-claude-api/text-embeddings) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Sau khi trích xuất một số lượng các đoạn văn bản (chunk) từ tài liệu nguồn, bước tiếp theo trong RAG pipeline của chúng ta là chờ người dùng gửi một câu hỏi, truy vấn hoặc nội dung tương tự. Và mỗi khi điều đó xảy ra, chúng ta cần xem xét toàn bộ các đoạn văn bản hiện có và tìm ra một vài đoạn có liên quan đến câu hỏi của người dùng để đưa chúng vào làm ngữ cảnh (context) trong prompt. Quá trình tìm kiếm một số đoạn văn bản liên quan đến câu hỏi của người dùng nghe có vẻ ẩn chứa rất nhiều sự phức tạp. Nhưng khi suy nghĩ kỹ lại, đây thực chất là một bài toán tìm kiếm. Chúng ta muốn lấy câu hỏi của người dùng, tìm kiếm qua tất cả các chunk khác nhau cho đến khi thấy một số nội dung liên quan rồi đưa chúng ra. Cách phổ biến nhất để triển khai việc này trong một RAG pipeline là xây dựng một hệ thống gọi là semantic search (tìm kiếm ngữ nghĩa). Semantic search sử dụng thứ gọi là text embeddings để hiểu rõ hơn mỗi đoạn văn bản đang nói về điều gì, từ đó tìm ra đoạn văn bản liên quan nhất đến câu hỏi của người dùng.",
@@ -1807,7 +1807,7 @@
         "b-36": "## Bước tiếp theo là gì?",
         "b-37": "Cách triển khai này hoạt động tốt cho các trường hợp cơ bản, nhưng vẫn có những tình huống nó chưa đạt kết quả như kỳ vọng. Trong các phần tiếp theo, chúng ta sẽ khám phá những cải tiến giúp hệ thống RAG trở nên vững chắc và chính xác hơn.",
         "b-38": "Điểm cốt lõi cần nhớ là bản chất của RAG xoay quanh việc chuyển đổi văn bản thành các con số (embedding), lưu trữ chúng một cách hiệu quả, rồi sử dụng độ tương đồng toán học để tìm ra nội dung phù hợp khi người dùng đặt câu hỏi.",
-        "b-40": "- [003_vectordb.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287761) *(tải từ trang bài học)*"
+        "b-40": "- [003_vectordb.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/implementing-the-rag-flow) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Bây giờ khi đã hiểu toàn bộ luồng RAG, chúng ta sẽ đi qua một ví dụ trong một notebook khác có tên là 003 VectorDB. Trong notebook này, tôi đã cung cấp sẵn một bản triển khai mẫu của vector database và đặt tên là Claude vector index ngay tại đây. Nếu muốn, bạn cứ thoải mái xem qua, nhưng tôi cũng sẽ giải thích mọi thứ bạn cần nắm về nó. Trong notebook này, chúng ta sẽ thực hành toàn bộ luồng RAG bằng cách triển khai năm bước khác nhau — chính là năm bước chúng ta vừa nói ở video trước. Bắt đầu thôi nào. Ở bước một, tôi đã mở sẵn file và đọc nội dung văn bản từ đó, cụ thể là file report.md nằm cùng thư mục với notebook.",
@@ -1850,7 +1850,7 @@
         "b-25": "- Hoạt động đặc biệt hiệu quả với thuật ngữ kỹ thuật, mã định danh (ID) và các cụm từ cụ thể",
         "b-26": "Điểm mấu chốt là cả hai phương pháp tìm kiếm đều có thế mạnh bổ trợ cho nhau. Semantic search hiểu được ngữ cảnh và ý nghĩa, trong khi lexical search đảm bảo bạn không bỏ lỡ các kết quả khớp chính xác thuật ngữ. Bằng cách kết hợp chúng, bạn tạo ra một hệ thống tìm kiếm mạnh mẽ hơn, xử lý hiệu quả cả truy vấn theo khái niệm lẫn tra cứu cụ thể.",
         "b-27": "Ở bước tiếp theo, bạn sẽ học cách hợp nhất kết quả từ cả hai hệ thống tìm kiếm để tạo ra trải nghiệm hybrid search thống nhất.",
-        "b-29": "- [004_bm25.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287767) *(tải từ trang bài học)*"
+        "b-29": "- [004_bm25.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/bm25-lexical-search) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "Vậy tổng cộng, tôi đếm lại tất cả thì có năm từ A. Sau đó, tôi sẽ xem tần suất xuất hiện của cụm incident 2023 là bao nhiêu. Có vẻ chỉ có một lần ngay tại đây, nên tần suất thu được là một. Tiếp theo, chúng ta sẽ gán mức độ quan trọng tương đối cho từng từ dựa trên tần suất sử dụng của nó. Với từ A, nó xuất hiện tới năm lần. Và vì được dùng khá thường xuyên, chúng ta sẽ xem từ này không quá quan trọng bởi nó xuất hiện tràn lan khắp các tài liệu khác nhau — hay trong trường hợp của chúng ta là các đoạn văn bản (text chunk). Ngược lại, incident 2023 lại xuất hiện rất ít, đồng nghĩa với việc nhiều khả năng nó có giá trị tìm kiếm cao hơn.",
@@ -1902,7 +1902,7 @@
         "b-29": "Điểm hay của kiến trúc này là khả năng mở rộng. Vì tất cả các chỉ mục đều triển khai cùng một giao thức SearchIndex với phương thức `add_document()` và `search()`, bạn có thể dễ dàng bổ sung thêm các phương pháp tìm kiếm mới:",
         "b-30": "Bạn muốn thêm một chỉ mục dựa trên từ khóa? Một cơ chế tìm kiếm dựa trên đồ thị? Hay một chỉ mục chuyên biệt cho một lĩnh vực riêng? Chỉ cần triển khai đúng giao diện đó, Retriever sẽ tự động đưa nó vào quá trình hợp nhất.",
         "b-31": "Cách tiếp cận dạng mô-đun này giúp mỗi phần triển khai tìm kiếm luôn tập trung và dễ kiểm thử, đồng thời mang lại một cách thức gọn gàng để kết hợp thế mạnh của chúng trong hệ thống hoàn chỉnh.",
-        "b-33": "- [005_hybrid.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287766) *(tải từ trang bài học)*"
+        "b-33": "- [005_hybrid.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/a-multi-index-rag-pipeline) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "Ở notebook này, chúng ta thấy rằng nếu tìm kiếm một câu như chuyện gì đã xảy ra với sự cố 2023, kết quả trả về hơi bất ngờ: mục 10 đứng đầu — điều này rất ổn — nhưng kết quả thứ hai lại là mục 3. Điều đó thực sự không như mong đợi. Chúng ta muốn kết quả thứ hai phải là phần kỹ thuật phần mềm. Vì vậy, khi chạy phương pháp kết hợp nhiều index khác nhau này, hy vọng là kết quả đầu tiên sẽ là mục 10, rồi tiếp theo là mục nói về kỹ thuật phần mềm — tôi nhớ hình như là mục 2. Hãy cùng kiểm tra trong notebook mới này nhé. Tôi sẽ cuộn xuống cuối và gọi hàm search trên retriever với truy vấn what happened with incident 2023 Q4011 để lưu vào biến results.",
@@ -1951,8 +1951,8 @@
         "b-29": "## Kiểm thử phản hồi bị ẩn (Redacted Responses)",
         "b-30": "Để phục vụ mục đích kiểm thử, bạn có thể ép Claude trả về một redacted thinking block bằng cách gửi một chuỗi kích hoạt đặc biệt. Điều này giúp đảm bảo ứng dụng của bạn xử lý mượt mà các phản hồi bị ẩn mà không bị lỗi hay sập.",
         "b-31": "Extended thinking là một tính năng mạnh mẽ khi bạn cần Claude giải quyết các tác vụ suy luận phức tạp, nhưng hãy sử dụng cân nhắc do những tác động về chi phí và độ trễ. Hãy bắt đầu với prompting thông thường, tối ưu thật kỹ, sau đó mới bổ sung thinking khi bạn thực sự cần thêm khả năng suy luận.",
-        "b-33": "- [001_thinking_complete.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287773) *(tải từ trang bài học)*",
-        "b-34": "- [001_thinking.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287773) *(tải từ trang bài học)*"
+        "b-33": "- [001_thinking_complete.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/extended-thinking) *(tải từ trang bài học)*",
+        "b-34": "- [001_thinking.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/extended-thinking) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-4": "1024. Hoàn toàn có thể Claude sẽ không dùng hết 1024 token cho quá trình suy luận, nhưng một lần nữa, đây là mức tối thiểu chúng ta có thể chỉ định cho budget. Có một điều rất quan trọng khác bạn cần nắm rõ về thinking budget. Đó là max tokens phải lớn hơn thinking budget của bạn. Chẳng hạn, nếu thinking budget là 1024, thì max tokens phải tối thiểu là 1025. Và như vậy sẽ chỉ còn lại đúng một token để thực sự tạo văn bản. Vì vậy, thông thường bạn sẽ muốn đặt giá trị max tokens lớn hơn đáng kể so với thinking budget. Trong trường hợp của tôi, tôi sẽ tăng max tokens ở đây lên 4.000. Giờ thì tôi đã có một khoảng dự phòng khá rộng rãi. Điều này có nghĩa là tôi có thể tạo một phản hồi phân bổ 1.000 token cho việc suy luận, và 3.000 token còn lại sẽ được dùng để tạo nội dung văn bản thực tế. Sau khi thêm hai keyword argument này, chúng ta sẽ bổ sung thêm một số tham số vào dictionary params. Hãy cuộn xuống một chút đến đoạn này. Tôi sẽ kiểm tra nếu thinking được bật, tôi muốn thêm một key mới",
@@ -2001,8 +2001,8 @@
         "b-30": "Thay vì một prompt đơn giản như \"hãy đưa ra điểm rủi ro hỏa hoạn\", một prompt có cấu trúc tốt sẽ chia nhỏ quá trình phân tích thành các bước cụ thể:",
         "b-32": "Prompt chi tiết này dẫn dắt Claude thực hiện phân tích một cách có hệ thống, mang lại kết quả đánh giá chính xác và hữu ích hơn nhiều so với một yêu cầu đơn giản.",
         "b-33": "Hãy nhớ: những kỹ thuật prompting hiệu quả với văn bản cũng áp dụng tương tự cho hình ảnh. Hãy đầu tư thời gian xây dựng các prompt chi tiết, có cấu trúc rõ ràng thay vì dựa vào những câu hỏi đơn giản nếu bạn muốn có kết quả đáng tin cậy.",
-        "b-35": "- [images.zip](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287778) *(tải từ trang bài học)*",
-        "b-36": "- [002_images.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287778) *(tải từ trang bài học)*"
+        "b-35": "- [images.zip](https://academy.claude.com/courses/building-with-the-claude-api/image-support) *(tải từ trang bài học)*",
+        "b-36": "- [002_images.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/image-support) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Khả năng nâng cao tiếp theo của Claude mà chúng ta sẽ tìm hiểu là năng lực thị giác (vision). Mỗi khi gửi một user message tới Claude, bạn có thể tùy chọn đính kèm hình ảnh ngay trong tin nhắn đó. Sau đó, bạn có thể yêu cầu Claude làm hầu như mọi thứ bạn có thể nghĩ ra với các hình ảnh này — chẳng hạn mô tả xem bên trong ảnh có gì, so sánh nhiều ảnh khác nhau, hay đếm các đối tượng. Thực sự có rất nhiều khả năng ứng dụng ở đây. Điều đầu tiên tôi muốn bạn nắm rõ về cách xử lý hình ảnh là một số giới hạn và yêu cầu kỹ thuật. Chúng ta có thể gửi tối đa 100 hình ảnh trên toàn bộ các tin nhắn trong một request duy nhất. Ngoài ra còn có các giới hạn về dung lượng của từng ảnh cũng như chiều cao và chiều rộng. Và cuối cùng, bạn cần biết rằng mỗi khi gửi một hình ảnh cho Claude, nó sẽ được quy đổi thành một lượng token nhất định và bạn sẽ bị tính phí cho số token đó. Có một công thức giúp bạn ước tính gần đúng số token sẽ bị tính dựa trên chiều cao và chiều rộng của hình ảnh theo đơn vị pixel.",
@@ -2042,7 +2042,7 @@
         "b-16": "- Cấu trúc và định dạng tài liệu",
         "b-17": "Nhờ đó, Claude về cơ bản trở thành giải pháp trọn gói để trích xuất bất kỳ loại thông tin nào từ tài liệu PDF, dù bạn cần tóm tắt, phân tích dữ liệu hay trích xuất nội dung cụ thể.",
         "b-18": "Ví dụ trên cho thấy Claude xử lý thành công một bài viết Wikipedia về Trái Đất được lưu dưới dạng PDF, minh họa cách nó có thể hiểu và tóm tắt nội dung tài liệu phức tạp chỉ trong một câu duy nhất.",
-        "b-20": "- [earth.pdf](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287768) *(tải từ trang bài học)*"
+        "b-20": "- [earth.pdf](https://academy.claude.com/courses/building-with-the-claude-api/pdf-support) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Ngoài hình ảnh, Claude còn có thể đọc trực tiếp nội dung từ một file PDF. Trong video này, mình sẽ hướng dẫn bạn cách thực hiện điều đó. Đính kèm cùng video này, bạn sẽ thấy một tài liệu tên là earth.pdf. Nếu mở ra, bạn sẽ thấy đây chỉ là vài trang trích từ bài viết Wikipedia về Trái Đất. Vì vậy, hãy đảm bảo bạn tải file PDF này về và đặt cùng thư mục với notebook của mình. Để đọc file PDF, chúng ta dùng đoạn code gần như giống hệt đoạn code dùng để đọc hình ảnh và đưa hình ảnh đó vào Claude. Vậy nên mình sẽ tìm chỗ đang mở file ảnh ngay đây và đổi thành earth.pdf. Mình sẽ đổi tên biến này từ image bytes sang file bytes chẳng hạn, vì chúng ta không còn đọc hình ảnh nữa. Mình cũng đảm bảo cập nhật biến này ở phía dưới. Ở đây, mình sẽ đổi type từ image sang document, rồi media type sẽ đổi từ image/png sang application/pdf.",
@@ -2084,8 +2084,8 @@
         "b-29": "- Tính minh bạch về nguồn thông tin đóng vai trò then chốt đối với ứng dụng của bạn",
         "b-30": "- Người dùng có thể muốn khám phá thêm ngữ cảnh rộng hơn xung quanh các dữ kiện cụ thể",
         "b-31": "Bằng cách triển khai citations, bạn sẽ biến Claude từ một \"hộp đen\" chỉ biết đưa ra câu trả lời thành một trợ lý nghiên cứu minh bạch, biết trình bày rõ cơ sở lập luận của mình. Điều này giúp xây dựng niềm tin cho người dùng và cho phép họ đào sâu hơn vào tài liệu nguồn khi cần.",
-        "b-33": "- [002_citations_complete.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287771) *(tải từ trang bài học)*",
-        "b-34": "- [earth.pdf](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287771) *(tải từ trang bài học)*"
+        "b-33": "- [002_citations_complete.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/citations) *(tải từ trang bài học)*",
+        "b-34": "- [earth.pdf](https://academy.claude.com/courses/building-with-the-claude-api/citations) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-4": "Bạn cũng có thể sử dụng tính năng này với văn bản thuần túy (plain text). Lấy một ví dụ rất nhanh: ở cell ngay phía trên, mình đã sao chép và dán thủ công một đoạn văn bản từ tài liệu PDF rồi gán vào biến article text. Giờ mình sẽ quay xuống chỗ tạo request bên dưới này và cập nhật một thay đổi lớn cho khối này. Mình vẫn giữ nguyên type là document và giữ nguyên phần source, nhưng đổi type bên trong thành text. Mình sẽ đổi media type thành text/plain, rồi đổi data thành article — tức là đoạn văn bản đó... à xin lỗi, phải là article text. Được rồi. Đó chính là văn bản mà mình đã gán cho biến ở trên. Tiếp theo, mình sẽ đổi title thành một cái tên như earth article chẳng hạn, vì nó không còn là một file PDF trực tiếp nữa. Còn phần citations với enabled là true thì mình vẫn giữ nguyên ở đó. Bây giờ nếu mình chạy lại đoạn này và xem response, chúng ta sẽ thấy thay vì citation page location, lần này chúng ta nhận được citation char location. Giá trị này sẽ cho chúng ta biết vị trí cụ thể bên trong khối văn bản lớn mà Claude đang trích dẫn. Chúng ta có thể",
@@ -2214,7 +2214,7 @@
         "b-30": "- Các system prompt ổn định",
         "b-31": "- Các ứng dụng thực hiện nhiều request với ngữ cảnh tương tự nhau",
         "b-32": "Hãy nhớ rằng cache chỉ tồn tại trong một giờ, vì vậy nó được thiết kế cho các ứng dụng có tần suất sử dụng API tương đối thường xuyên chứ không phải để lưu trữ dài hạn.",
-        "b-34": "- [003_caching.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287774) *(tải từ trang bài học)*"
+        "b-34": "- [003_caching.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/prompt-caching-in-action) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "danh sách tools, tôi sẽ thay đổi phần mô tả ở ngay tool đầu tiên. Tôi sẽ bỏ chữ S ở từ ads, để giờ chỉ còn là add a specified duration. Lúc này nếu tôi chạy lại cell, tôi đã làm thay đổi tool schema của mình. Điều đó có nghĩa là cache breakpoint mà chúng ta đã áp dụng cho toàn bộ các tool sẽ không còn hiệu lực nữa. Nếu tôi chạy lại cell dưới cùng một lần nữa, chúng ta sẽ thấy giá trị usage được cập nhật. Vậy là bây giờ chúng ta lại có một lần ghi cache (cache write) nữa, chứ không còn đọc cache nữa. Chúng ta quay lại trạng thái ghi vì đã gửi lên một danh sách tools mà đối với Claude thì hoàn toàn khác so với trước. Được rồi, giờ hãy thử thêm system prompt vào nhé. Tôi sẽ vào hàm chat và thêm vào phần mã system prompt. Khi chúng ta thực hiện request này, hãy nhớ thứ tự caching là: tools trước, rồi đến system prompt, và cuối cùng là danh sách messages.",
@@ -2278,8 +2278,8 @@
         "b-46": "- Tính toán và mô hình hóa toán học",
         "b-47": "- Tạo báo cáo với định dạng tùy chỉnh",
         "b-48": "Điểm mấu chốt là bạn có thể giao phó các tác vụ tính toán phức tạp cho Claude mà vẫn kiểm soát chặt chẽ dữ liệu đầu vào và đầu ra thông qua Files API. Điều này tạo nên một quy trình làm việc mạnh mẽ, nơi Claude trở thành trợ lý lập trình có khả năng trực tiếp thực thi và cải tiến giải pháp qua từng bước.",
-        "b-50": "- [streaming.csv](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287777) *(tải từ trang bài học)*",
-        "b-51": "- [005_code_execution.ipynb](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287777) *(tải từ trang bài học)*"
+        "b-50": "- [streaming.csv](https://academy.claude.com/courses/building-with-the-claude-api/code-execution-and-the-files-api) *(tải từ trang bài học)*",
+        "b-51": "- [005_code_execution.ipynb](https://academy.claude.com/courses/building-with-the-claude-api/code-execution-and-the-files-api) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Trong video này, chúng ta sẽ cùng tìm hiểu hai tính năng được cung cấp qua Anthropic API. Thoạt nhìn, hai tính năng này có vẻ hơi khác nhau và tách biệt, nhưng hóa ra chúng có thể kết hợp với nhau theo những cách rất thú vị. Nào, chúng ta cùng bắt đầu nhé. Trước tiên, hãy tìm hiểu xem Files API là gì. Ở phần trước của khóa học, chúng ta đã thảo luận về cách truyền hình ảnh vào Claude và yêu cầu Claude diễn giải hình ảnh đó. Tôi cũng đã chỉ cho bạn cách thêm một image block chứa dữ liệu ảnh thô được mã hóa dưới dạng base64. Chúng ta cũng thấy một quy trình tương tự được áp dụng khi tải lên tài liệu PDF. Files API mang đến một cách tiếp cận mới mẻ hơn cho toàn bộ quy trình này.",
@@ -2404,8 +2404,8 @@
         "b-19": "Để khởi động ứng dụng, hãy dùng một trong các câu lệnh sau:",
         "b-21": "Khi ứng dụng khởi động thành công, bạn sẽ thấy một chat prompt (dấu nhắc trò chuyện). Hãy thử nghiệm bằng cách hỏi một câu đơn giản như \"what's 1+1?\" — bạn sẽ nhận được phản hồi nhanh chóng từ Claude.",
         "b-22": "Khi phần thiết lập cơ bản đã hoàn tất, chúng ta đã sẵn sàng bắt đầu triển khai các tính năng MCP và khám phá cách client và server giao tiếp thông qua Model Control Protocol.",
-        "b-24": "- [cli_project.zip](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287785) *(tải từ trang bài học)*",
-        "b-25": "- [cli_project_COMPLETE.zip](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287785) *(tải từ trang bài học)*"
+        "b-24": "- [cli_project.zip](https://academy.claude.com/courses/building-with-the-claude-api/project-setup) *(tải từ trang bài học)*",
+        "b-25": "- [cli_project_COMPLETE.zip](https://academy.claude.com/courses/building-with-the-claude-api/project-setup) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Để hiểu rõ hơn một số khía cạnh của MCP, chúng ta sẽ bắt đầu tự triển khai một chatbot chạy trên CLI. Điều này sẽ giúp chúng ta hình dung rõ hơn cách Claude và các server thực sự phối hợp với nhau. Trong video này, mình muốn thực hiện một chút phần thiết lập dự án và giúp bạn nắm được chính xác chúng ta sẽ làm gì. Ở đây mình có phần mô tả chi tiết về những gì chúng ta sẽ xây dựng. Chúng ta sẽ lần lượt đi qua toàn bộ nội dung này theo tiến trình khóa học. Ngay lúc này, mình chỉ muốn bạn có cái nhìn tổng quan ở mức cao. Như mình đã đề cập, đây sẽ là một chatbot chạy trên CLI. Chúng ta sẽ cho phép người dùng làm việc với một tập hợp tài liệu. Đây sẽ là các tài liệu giả lập, chỉ được lưu trữ trong bộ nhớ. Chúng ta sẽ xây dựng một MCP client nhỏ để kết nối tới MCP server tùy chỉnh của riêng mình. Hiện tại, server sẽ được cài đặt sẵn hai tool bên trong: một tool để đọc nội dung tài liệu, và một tool để cập nhật nội dung tài liệu. Nhắc lại là các tài liệu nằm ở phía bên phải này đều là dữ liệu giả lập, nên chúng chỉ được lưu tạm trong bộ nhớ thôi. Vậy thôi.",
@@ -2832,7 +2832,7 @@
         "b-33": "- `#` - Thêm ghi chú vào tệp CLAUDE.md của bạn",
         "b-34": "Claude cũng có thể xử lý các tác vụ phát triển thường nhật như stage và commit thay đổi lên git, chạy test và quản lý các gói phụ thuộc. Thay vì phải chuyển qua lại giữa trình soạn thảo code và terminal, bạn có thể yêu cầu Claude xử lý các tác vụ này trong khi bạn tập trung vào bức tranh tổng thể.",
         "b-35": "Chìa khóa thành công với Claude Code là ghi nhớ rằng nó được thiết kế để trở thành một cộng sự phối hợp cùng bạn, chứ không chỉ là một công cụ sinh code. Bạn cung cấp càng nhiều ngữ cảnh và cấu trúc, Claude càng hỗ trợ bạn xây dựng và bảo trì dự án hiệu quả hơn.",
-        "b-37": "- [app_starter.zip](https://anthropic.skilljar.com/claude-with-the-anthropic-api/287805) *(tải từ trang bài học)*"
+        "b-37": "- [app_starter.zip](https://academy.claude.com/courses/building-with-the-claude-api/claude-code-in-action) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Để giúp bạn có trải nghiệm thực hành trực tiếp với Claude Code, tôi đã tạo một dự án nhỏ để chúng ta cùng làm việc. Bạn có thể tìm thấy mã nguồn của dự án này trong tệp zip đính kèm theo bài giảng. Tôi khuyến khích bạn tải tệp zip này về, giải nén nội dung, rồi mở trình soạn thảo code của bạn ngay bên trong thư mục dự án mới này. Tôi đã mở sẵn dự án trong trình soạn thảo của mình rồi. Sau khi mở dự án, có thể bạn sẽ muốn xem qua nội dung bên trong và thực hiện một vài bước thiết lập được mô tả trong tệp ReadMe. Nhưng trước khi làm vậy, có một điều quan trọng tôi muốn bạn hiểu về Claude Code. Claude Code không phải là một công cụ chỉ dùng để viết code cho bạn. Tất nhiên nó hoàn toàn có thể làm điều đó, nhưng đó không phải là giá trị duy nhất của Claude Code. Thay vào đó, bạn nên xem Claude Code như một kỹ sư khác đang cùng làm việc trên dự án này với mình. Mọi tác vụ mà bạn thường làm trong một dự án thông thường đều có thể giao phó hoàn toàn cho Claude. Điều này bao gồm mọi thứ từ thiết lập dự án ban đầu, thiết kế tính năng mới, cho đến triển khai và hỗ trợ vận hành.",

@@ -341,7 +341,9 @@ function main() {
       category: rawCourse.category,
       pathTitle: spec.pathTitle,
       isNewOnAcademy: spec.isNewOnAcademy,
-      sourcePlatform: rawCourse.source_platform || 'anthropic.skilljar.com',
+      sourcePlatform:
+        rawCourse.source_platform ||
+        (isPartner ? 'anthropic-partners.skilljar.com' : 'academy.claude.com'),
       isPartner,
       certifications: courseCertsBySlug.get(rawCourse.slug) || [],
       roles: courseRolesBySlug.get(rawCourse.slug) || [],

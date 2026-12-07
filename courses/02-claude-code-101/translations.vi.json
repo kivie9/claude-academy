@@ -446,12 +446,41 @@
     },
     "04-03-skills": {
       "titleVi": "Skills",
-      "academyUpdatesVi": [],
+      "academyUpdatesVi": [
+        "Video nói rằng các lệnh gạch chéo (slash commands) chỉ chạy khi bạn gõ thủ công, nhưng các custom command hiện [đã được gộp vào skills](https://code.claude.com/docs/en/skills). Bạn có thể gõ `/name` để chạy một skill hoặc custom command, và Claude cũng có thể tự chạy một trong hai khi nhận ra tình huống phù hợp. Để ngăn Claude tự ý chạy skill, hãy thêm `disable-model-invocation: true` vào phần frontmatter của skill đó."
+      ],
       "blocks": {
-        "b-0": "### Bài viết",
-        "b-1": "**Bạn muốn tìm hiểu sâu hơn?** Hãy xem khóa học chuyên sâu của chúng tôi: [Giới thiệu về agent skills](https://academy.claude.com/courses/introduction-to-agent-skills)"
+        "b-0": "### Skills",
+        "b-1": "Mỗi khi bạn giải thích tiêu chuẩn viết code của nhóm cho Claude, mô tả lại cách bạn muốn review pull request, hay nhắc lại định dạng commit message ưa thích, bạn đang phải lặp lại chính mình. **Skills** giải quyết vấn đề này bằng cách cho phép bạn dạy Claude một quy trình một lần duy nhất để nó tự động áp dụng kiến thức đó bất cứ khi nào phù hợp.",
+        "b-2": "## Skill là gì?",
+        "b-3": "Skill là một file Markdown giúp dạy Claude cách xử lý một tác vụ cụ thể. Mở rộng hơn, agent skills là các thư mục chứa hướng dẫn, script và tài nguyên mà các agent có thể tự khám phá và sử dụng để thực hiện công việc chính xác và nhất quán hơn.",
+        "b-4": "## Cách hoạt động của SKILL.md",
+        "b-5": "Trong Claude Code, một skill được định nghĩa trong file `SKILL.md` với phần YAML frontmatter và nội dung hướng dẫn bằng Markdown:",
+        "b-7": "Trường `description` là cách Claude quyết định có kích hoạt skill hay không. Khi bạn yêu cầu Claude review một pull request, nó sẽ đối chiếu yêu cầu của bạn với phần mô tả của các skill hiện có và nạp những skill phù hợp.",
+        "b-8": "## Nơi lưu trữ Skills",
+        "b-9": "Bạn có thể lưu skills ở hai nơi tùy thuộc vào đối tượng sử dụng:",
+        "b-10": "- **Personal skills (`~/.claude/skills/`):** Lưu trong thư mục home của bạn và áp dụng cho mọi dự án. Hãy dùng nơi này cho các tùy chọn cá nhân như phong cách viết commit message, định dạng tài liệu hoặc cách bạn muốn được giải thích code.",
+        "b-11": "- **Project skills (`.claude/skills/`):** Lưu trong thư mục gốc của repository để bất kỳ ai clone repo về đều tự động có sẵn. Đây là nơi đặt các tiêu chuẩn chung của nhóm như checklist review PR, hướng dẫn thương hiệu (brand guidelines) hoặc các UI token được phê duyệt.",
+        "b-12": "## Skills so với CLAUDE.md",
+        "b-13": "Claude Code cung cấp nhiều cách để tùy biến hành vi, và mỗi cách phục vụ một mục đích khác nhau:",
+        "b-14": "- **CLAUDE.md** tự động được nạp vào mọi cuộc hội thoại. Hãy đặt các quy tắc luôn áp dụng tại đây, chẳng hạn như \"luôn dùng TypeScript strict mode\" hoặc các lệnh build của dự án.",
+        "b-15": "- **Skills** chỉ được nạp theo nhu cầu khi khớp với yêu cầu của bạn. Ban đầu, Claude chỉ nạp tên và mô tả của từng skill để giữ cho context window gọn gàng — checklist review PR của bạn sẽ không chiếm dụng ngữ cảnh khi bạn đang debug, mà chỉ được nạp vào khi bạn thực sự yêu cầu review.",
+        "b-16": "## Chạy Skills và Custom Commands",
+        "b-17": "Các custom slash command hiện [đã được gộp vào skills](https://code.claude.com/docs/en/skills). Bạn có thể gõ `/name` để chạy thủ công một skill hoặc custom command, và Claude cũng có thể tự động kích hoạt một trong hai khi nhận diện đúng tình huống.",
+        "b-18": "Nếu bạn muốn một skill chỉ chạy khi bạn gõ slash command của nó, hãy thêm `disable-model-invocation: true` vào phần frontmatter.",
+        "b-19": "## Tổng kết",
+        "b-20": "Skills giúp đóng gói kiến thức chuyên biệt cho các tác vụ lặp đi lặp lại để bạn không phải giải thích lại trong mỗi phiên làm việc. Hãy giữ các quy ước chung luôn áp dụng của dự án trong `CLAUDE.md`, đặt các quy trình theo từng tác vụ vào `SKILL.md`, và bất cứ khi nào bạn thấy mình phải giải thích cùng một hướng dẫn đến lần thứ hai, hãy biến nó thành một skill.",
+        "b-21": "**Bạn muốn tìm hiểu sâu hơn?** Hãy xem khóa học chuyên sâu của chúng tôi: [Giới thiệu về agent skills](https://academy.claude.com/courses/introduction-to-agent-skills)"
       },
-      "transcript": {}
+      "transcript": {
+        "t-0": "Đính chính: Video nói rằng slash command yêu cầu bạn phải tự gõ. Các custom command hiện đã được gộp vào skills, nên Claude cũng có thể tự chạy chúng. Phần chữ trong ngoặc vuông ở phút 2:17 đính chính lại nội dung video.",
+        "t-1": "Mỗi lần bạn giải thích tiêu chuẩn viết code của nhóm cho Claude, bạn đang lặp lại chính mình. Mỗi lần review PR, bạn lại mô tả lại cách muốn cấu trúc phản hồi. Mỗi lần viết commit message, bạn lại nhắc Claude về định dạng ưa thích của mình. Và skills sinh ra để khắc phục điều đó.",
+        "t-2": "Skill là một file markdown dạy Claude cách làm một việc gì đó một lần, và Claude sẽ tự động áp dụng kiến thức ấy bất cứ khi nào phù hợp. Agent skills là các thư mục chứa hướng dẫn, script và tài nguyên mà các agent có thể khám phá và sử dụng để hoàn thành công việc chính xác và hiệu quả hơn.",
+        "t-3": "Với Claude Code, chúng ta có file SKILL.md. Phần description là cách Claude quyết định có nên dùng skill đó hay không. Khi bạn yêu cầu Claude review PR này, nó đối chiếu yêu cầu của bạn với mô tả của các skill hiện có và tìm thấy skill này. Claude đọc yêu cầu, so sánh với toàn bộ mô tả skill khả dụng, rồi kích hoạt những skill phù hợp.",
+        "t-4": "Bạn có thể lưu skills ở vài nơi tùy theo ai là người cần dùng. Personal skills nằm trong thư mục `.claude/skills` ở thư mục home và đi theo bạn qua mọi dự án — đó là sở thích cá nhân, phong cách commit message, định dạng tài liệu hay cách bạn muốn được giải thích code. Project skills nằm trong `.claude/skills` ngay tại thư mục gốc của repository; ai clone repo về cũng tự động có các skill này. Đây là nơi lưu tiêu chuẩn của nhóm như brand guidelines của công ty, font chữ và bảng màu dùng cho thiết kế web.",
+        "t-5": "Claude Code có nhiều cách tùy biến hành vi. Điểm đặc biệt của skills là tính tự động và chuyên biệt theo từng tác vụ. File CLAUDE.md được nạp vào mọi cuộc hội thoại — nếu bạn muốn Claude luôn dùng TypeScript strict mode, hãy đặt nó vào CLAUDE.md. Ngược lại, skills chỉ nạp theo nhu cầu khi khớp với yêu cầu của bạn. Ban đầu nó chỉ nạp tên và mô tả, nên không làm đầy toàn bộ context window. Checklist review PR của bạn không cần nằm trong ngữ cảnh khi bạn đang debug; nó chỉ được nạp khi bạn thực sự yêu cầu review.",
+        "t-6": "[Bạn có thể gõ `/name` để chạy một skill hoặc custom command, và Claude cũng có thể tự chạy một trong hai] khi nhận ra tình huống phù hợp. Skills phát huy hiệu quả nhất với kiến thức chuyên sâu áp dụng cho các tác vụ cụ thể: tiêu chuẩn code review của nhóm, định dạng commit message bạn ưa dùng, hay brand guidelines của tổ chức. Nếu bạn thấy mình đang phải giải thích lặp đi lặp lại cùng một điều cho Claude, đó chính là một skill đang chờ được viết ra."
+      }
     },
     "04-04-mcp": {
       "titleVi": "MCP",

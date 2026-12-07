@@ -71,7 +71,8 @@ export function rewriteContentUrls(md, maps) {
     const baseUrl = rawBase.length > 1 ? rawBase.replace(/\/+$/, '') : rawBase;
 
     if (
-      /^https?:\/\/anthropic\.skilljar\.com\/[^/]+\/\d+$/i.test(baseUrl) &&
+      (/^https?:\/\/anthropic\.skilljar\.com\/[^/]+\/\d+$/i.test(baseUrl) ||
+        /^https?:\/\/academy\.claude\.com\/courses\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/i.test(baseUrl)) &&
       (FILE_EXT_RE.test(label.trim()) || DOWNLOAD_LABEL_RE.test(label.trim()))
     ) {
       return full;

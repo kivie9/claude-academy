@@ -5,7 +5,7 @@
   "title": "Model Context Protocol: Advanced Topics",
   "title_vi": "",
   "category": "Model Context Protocol (MCP)",
-  "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics",
+  "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
   "stats": {
     "price": "FREE",
     "lectures": 15,
@@ -61,7 +61,7 @@
           "slug": "let-s-get-started",
           "title": "Let's get started!",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296349",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
           "is_quiz": false,
           "en_file": "sections/01-introduction/01-let-s-get-started.en.md",
           "bilingual_file": "sections/01-introduction/01-let-s-get-started.bilingual.md",
@@ -71,7 +71,8 @@
           "markdown_en": "Let's get started!\n\n\n\n\n\n\n\n      Open in Claude",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics"
         }
       ]
     },
@@ -91,7 +92,7 @@
           "slug": "sampling",
           "title": "Sampling",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296288",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/01-sampling.en.md",
           "bilingual_file": "sections/02-core-mcp-features/01-sampling.bilingual.md",
@@ -125,7 +126,7 @@
           "slug": "sampling-walkthrough",
           "title": "Sampling walkthrough",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295172",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/02-sampling-walkthrough.en.md",
           "bilingual_file": "sections/02-core-mcp-features/02-sampling-walkthrough.bilingual.md",
@@ -137,10 +138,11 @@
               "filename": "sampling.zip"
             }
           ],
-          "markdown_en": "← Previous Next →\n\n---\n\n#### Downloads\n\n- [sampling.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295172) *(tải từ trang bài học)*",
+          "markdown_en": "← Previous Next →\n\n---\n\n#### Downloads\n\n- [sampling.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough) *(tải từ trang bài học)*",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough"
         },
         {
           "index": 3,
@@ -148,7 +150,7 @@
           "slug": "log-and-progress-notifications",
           "title": "Log and progress notifications",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296284",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/log-and-progress-notifications",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/03-log-and-progress-notifications.en.md",
           "bilingual_file": "sections/02-core-mcp-features/03-log-and-progress-notifications.bilingual.md",
@@ -170,7 +172,7 @@
           "slug": "notifications-walkthrough",
           "title": "Notifications walkthrough",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/291036",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/04-notifications-walkthrough.en.md",
           "bilingual_file": "sections/02-core-mcp-features/04-notifications-walkthrough.bilingual.md",
@@ -182,10 +184,11 @@
               "filename": "notifications.zip"
             }
           ],
-          "markdown_en": "1. Tool function receives Context argument\n\n2. Create logs and progress with context\n\n3. Define callbacks on the client\n\n4. Pass callbacks to appropriate functions\n\n← Previous Next →\n\n### Files\n\n          📄\n          .gitignore\n\n          📄\n          client.py\n\n          📄\n          pyproject.toml\n\n          📄\n          README.md\n\n          📄\n          server.py\n\nserver.py\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n \n\nimport \n\nFastMCP\n\n, \n\nContext\n\nimport \n\nasyncio\n\nmcp = \n\nFastMCP\n\n(name=\"\n\nDemo \n\nServer\"\n\n)\n\n@mcp.\n\ntool()\n\nasync \n\ndef add\n\n(a: \n\nint, \n\nb: \n\nint, \n\nctx: \n\nContext\n\n) -> \n\nint:\n\n    awa\n\n    it \n\n    ctx\n\n    .\n\n    inf\n\n    o\n\n    (\"P\n\n    rep\n\n    ari\n\n---\n\n#### Downloads\n\n- [notifications.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/291036) *(tải từ trang bài học)*",
+          "markdown_en": "1. Tool function receives Context argument\n\n2. Create logs and progress with context\n\n3. Define callbacks on the client\n\n4. Pass callbacks to appropriate functions\n\n← Previous Next →\n\n### Files\n\n          📄\n          .gitignore\n\n          📄\n          client.py\n\n          📄\n          pyproject.toml\n\n          📄\n          README.md\n\n          📄\n          server.py\n\nserver.py\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n \n\nimport \n\nFastMCP\n\n, \n\nContext\n\nimport \n\nasyncio\n\nmcp = \n\nFastMCP\n\n(name=\"\n\nDemo \n\nServer\"\n\n)\n\n@mcp.\n\ntool()\n\nasync \n\ndef add\n\n(a: \n\nint, \n\nb: \n\nint, \n\nctx: \n\nContext\n\n) -> \n\nint:\n\n    awa\n\n    it \n\n    ctx\n\n    .\n\n    inf\n\n    o\n\n    (\"P\n\n    rep\n\n    ari\n\n---\n\n#### Downloads\n\n- [notifications.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough) *(tải từ trang bài học)*",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough"
         },
         {
           "index": 5,
@@ -193,7 +196,7 @@
           "slug": "roots",
           "title": "Roots",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296289",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/05-roots.en.md",
           "bilingual_file": "sections/02-core-mcp-features/05-roots.bilingual.md",
@@ -227,7 +230,7 @@
           "slug": "roots-walkthrough",
           "title": "Roots walkthrough",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295839",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/06-roots-walkthrough.en.md",
           "bilingual_file": "sections/02-core-mcp-features/06-roots-walkthrough.bilingual.md",
@@ -239,10 +242,11 @@
               "filename": "roots.zip"
             }
           ],
-          "markdown_en": "1. Defining rootsIdeally, a user will dictate which files/folders can be accessed by the MCP server.\n\nThis program is set up to accept a list of CLI arguments, which are interpretted as paths that the user wants to allow access to.\n\nThat list of paths is provided to the `MCPClient` down on lines 42.\n\n2. Creating root objects\n\n3. Roots callback\n\n4. Using the roots\n\n5. Accessing the roots\n\n6. Authorizing access\n\n7. Authorizing access\n\n← Previous Next →\n\n### Files\n\n          📂\n          core\n\n          📄\n          __init__.py\n\n          📄\n          chat.py\n\n          📄\n          claude.py\n\n          📄\n          cli_chat.py\n\n          📄\n          cli.py\n\n          📄\n          tools.py\n\n          📄\n          utils.py\n\n          📄\n          video_converter.py\n\n          📄\n          .env.example\n\n          📄\n          .gitignore\n\n          📄\n          main.py\n\n          📄\n          mcp_client.py\n\n          📄\n          mcp_server.py\n\n          📄\n          pyproject.toml\n\n          📄\n          README.md\n\nmain.py\n\n28\n\n29\n\n30\n\n31\n\n32\n\n(mode\n\nl=cla\n\nude_m\n\nodel)\n\n    \n\n# \n\nGet \n\nroot \n\ndirec\n\ntorie\n\ns \n\nfrom \n\ncomma\n\nnd \n\nline \n\nargum\n\nents\n\n    \n\nroot_\n\npaths\n\n = \n\nsys.\n\nargv\n\n[1:]\n\n    \n\nif \n\nnot \n\nroot_\n\npaths\n\n:\n\n     \n\n   \n\nprint\n\n(\"Usa\n\nge: \n\nuv\n\n---\n\n#### Downloads\n\n- [roots.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295839) *(tải từ trang bài học)*",
+          "markdown_en": "1. Defining rootsIdeally, a user will dictate which files/folders can be accessed by the MCP server.\n\nThis program is set up to accept a list of CLI arguments, which are interpretted as paths that the user wants to allow access to.\n\nThat list of paths is provided to the `MCPClient` down on lines 42.\n\n2. Creating root objects\n\n3. Roots callback\n\n4. Using the roots\n\n5. Accessing the roots\n\n6. Authorizing access\n\n7. Authorizing access\n\n← Previous Next →\n\n### Files\n\n          📂\n          core\n\n          📄\n          __init__.py\n\n          📄\n          chat.py\n\n          📄\n          claude.py\n\n          📄\n          cli_chat.py\n\n          📄\n          cli.py\n\n          📄\n          tools.py\n\n          📄\n          utils.py\n\n          📄\n          video_converter.py\n\n          📄\n          .env.example\n\n          📄\n          .gitignore\n\n          📄\n          main.py\n\n          📄\n          mcp_client.py\n\n          📄\n          mcp_server.py\n\n          📄\n          pyproject.toml\n\n          📄\n          README.md\n\nmain.py\n\n28\n\n29\n\n30\n\n31\n\n32\n\n(mode\n\nl=cla\n\nude_m\n\nodel)\n\n    \n\n# \n\nGet \n\nroot \n\ndirec\n\ntorie\n\ns \n\nfrom \n\ncomma\n\nnd \n\nline \n\nargum\n\nents\n\n    \n\nroot_\n\npaths\n\n = \n\nsys.\n\nargv\n\n[1:]\n\n    \n\nif \n\nnot \n\nroot_\n\npaths\n\n:\n\n     \n\n   \n\nprint\n\n(\"Usa\n\nge: \n\nuv\n\n---\n\n#### Downloads\n\n- [roots.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough) *(tải từ trang bài học)*",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough"
         },
         {
           "index": 7,
@@ -250,7 +254,7 @@
           "slug": "survey",
           "title": "Survey",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/297276",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
           "is_quiz": false,
           "en_file": "sections/02-core-mcp-features/07-survey.en.md",
           "bilingual_file": "sections/02-core-mcp-features/07-survey.bilingual.md",
@@ -260,7 +264,8 @@
           "markdown_en": "**\n\n# Course Satisfaction Survey - Advanced MCP\n\n      Mind sharing your thoughts and experiences around this course?\n\n    3 questions\n\n      Start",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics"
         }
       ]
     },
@@ -280,7 +285,7 @@
           "slug": "json-message-types",
           "title": "JSON message types",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296290",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/json-message-types",
           "is_quiz": false,
           "en_file": "sections/03-transports-and-communication/01-json-message-types.en.md",
           "bilingual_file": "sections/03-transports-and-communication/01-json-message-types.bilingual.md",
@@ -319,7 +324,7 @@
           "slug": "the-stdio-transport",
           "title": "The STDIO transport",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296291",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-stdio-transport",
           "is_quiz": false,
           "en_file": "sections/03-transports-and-communication/02-the-stdio-transport.en.md",
           "bilingual_file": "sections/03-transports-and-communication/02-the-stdio-transport.bilingual.md",
@@ -363,7 +368,7 @@
           "slug": "the-streamablehttp-transport",
           "title": "The StreamableHTTP transport",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296287",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/the-streamablehttp-transport",
           "is_quiz": false,
           "en_file": "sections/03-transports-and-communication/03-the-streamablehttp-transport.en.md",
           "bilingual_file": "sections/03-transports-and-communication/03-the-streamablehttp-transport.bilingual.md",
@@ -412,7 +417,7 @@
           "slug": "streamablehttp-in-depth",
           "title": "StreamableHTTP in depth",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296286",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/streamablehttp-in-depth",
           "is_quiz": false,
           "en_file": "sections/03-transports-and-communication/04-streamablehttp-in-depth.en.md",
           "bilingual_file": "sections/03-transports-and-communication/04-streamablehttp-in-depth.bilingual.md",
@@ -456,7 +461,7 @@
           "slug": "state-and-the-streamablehttp-transport",
           "title": "State and the StreamableHTTP transport",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296285",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport",
           "is_quiz": false,
           "en_file": "sections/03-transports-and-communication/05-state-and-the-streamablehttp-transport.en.md",
           "bilingual_file": "sections/03-transports-and-communication/05-state-and-the-streamablehttp-transport.bilingual.md",
@@ -468,7 +473,7 @@
               "filename": "transport-http.zip"
             }
           ],
-          "markdown_en": "The `stateless_http` and `json_response` flags in MCP servers control fundamental aspects of how your server behaves. Understanding when and why to use them is crucial, especially if you're planning to scale your server or deploy it in production.\n\n## When You Need Stateless HTTP\n\nImagine you build an MCP server that becomes popular. Initially, you might have just a few clients connecting to a single server instance:\n\nAs your server grows, you might have thousands of clients trying to connect. Running a single server instance won't scale to handle all that traffic:\n\nThe typical solution is horizontal scaling - running multiple server instances behind a load balancer:\n\nBut here's where things get complicated. Remember that MCP clients need two separate connections:\n\n- A GET SSE connection for receiving server-to-client requests\n\n- POST requests for calling tools and receiving responses\n\nWith a load balancer, these requests might get routed to different server instances. If your tool needs to use Claude (through sampling), the server handling the POST request would need to coordinate with the server handling the GET SSE connection. This creates a complex coordination problem between servers.\n\n## How Stateless HTTP Solves This\n\nSetting `stateless_http=True` eliminates this coordination problem, but with significant trade-offs:\n\nWhen stateless HTTP is enabled:\n\n- **Clients don't get session IDs** - the server can't track individual clients\n\n- **No server-to-client requests** - the GET SSE pathway becomes unavailable\n\n- **No sampling** - can't use Claude or other AI models\n\n- **No progress reports** - can't send progress updates during long operations\n\n- **No subscriptions** - can't notify clients about resource updates\n\nHowever, there's one benefit: **client initialization is no longer required**. Clients can make requests directly without the initial handshake process.\n\n## Understanding JSON Response\n\nThe `json_response=True` flag is simpler - it just disables streaming for POST request responses. Instead of getting multiple SSE messages as a tool executes, you get only the final result as plain JSON.\n\nWith streaming disabled:\n\n- No intermediate progress messages\n\n- No log statements during execution\n\n- Just the final tool result\n\n## When to Use These Flags\n\n**Use stateless HTTP when:**\n\n- You need horizontal scaling with load balancers\n\n- You don't need server-to-client communication\n\n- Your tools don't require AI model sampling\n\n- You want to minimize connection overhead\n\n**Use JSON response when:**\n\n- You don't need streaming responses\n\n- You prefer simpler, non-streaming HTTP responses\n\n- You're integrating with systems that expect plain JSON\n\n## Development vs Production\n\nIf you're developing locally with standard I/O transport but planning to deploy with HTTP transport, test with the same transport you'll use in production. The behavior differences between stateful and stateless modes can be significant, and it's better to catch any issues during development rather than after deployment.\n\nThese flags fundamentally change how your MCP server operates, so choose them based on your specific scaling and functionality requirements.\n\n#### Downloads\n\n- [transport-http.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296285) *(tải từ trang bài học)*",
+          "markdown_en": "The `stateless_http` and `json_response` flags in MCP servers control fundamental aspects of how your server behaves. Understanding when and why to use them is crucial, especially if you're planning to scale your server or deploy it in production.\n\n## When You Need Stateless HTTP\n\nImagine you build an MCP server that becomes popular. Initially, you might have just a few clients connecting to a single server instance:\n\nAs your server grows, you might have thousands of clients trying to connect. Running a single server instance won't scale to handle all that traffic:\n\nThe typical solution is horizontal scaling - running multiple server instances behind a load balancer:\n\nBut here's where things get complicated. Remember that MCP clients need two separate connections:\n\n- A GET SSE connection for receiving server-to-client requests\n\n- POST requests for calling tools and receiving responses\n\nWith a load balancer, these requests might get routed to different server instances. If your tool needs to use Claude (through sampling), the server handling the POST request would need to coordinate with the server handling the GET SSE connection. This creates a complex coordination problem between servers.\n\n## How Stateless HTTP Solves This\n\nSetting `stateless_http=True` eliminates this coordination problem, but with significant trade-offs:\n\nWhen stateless HTTP is enabled:\n\n- **Clients don't get session IDs** - the server can't track individual clients\n\n- **No server-to-client requests** - the GET SSE pathway becomes unavailable\n\n- **No sampling** - can't use Claude or other AI models\n\n- **No progress reports** - can't send progress updates during long operations\n\n- **No subscriptions** - can't notify clients about resource updates\n\nHowever, there's one benefit: **client initialization is no longer required**. Clients can make requests directly without the initial handshake process.\n\n## Understanding JSON Response\n\nThe `json_response=True` flag is simpler - it just disables streaming for POST request responses. Instead of getting multiple SSE messages as a tool executes, you get only the final result as plain JSON.\n\nWith streaming disabled:\n\n- No intermediate progress messages\n\n- No log statements during execution\n\n- Just the final tool result\n\n## When to Use These Flags\n\n**Use stateless HTTP when:**\n\n- You need horizontal scaling with load balancers\n\n- You don't need server-to-client communication\n\n- Your tools don't require AI model sampling\n\n- You want to minimize connection overhead\n\n**Use JSON response when:**\n\n- You don't need streaming responses\n\n- You prefer simpler, non-streaming HTTP responses\n\n- You're integrating with systems that expect plain JSON\n\n## Development vs Production\n\nIf you're developing locally with standard I/O transport but planning to deploy with HTTP transport, test with the same transport you'll use in production. The behavior differences between stateful and stateless modes can be significant, and it's better to catch any issues during development rather than after deployment.\n\nThese flags fundamentally change how your MCP server operates, so choose them based on your specific scaling and functionality requirements.\n\n#### Downloads\n\n- [transport-http.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport) *(tải từ trang bài học)*",
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
@@ -532,7 +537,7 @@
           "slug": "assessment-on-mcp-concepts",
           "title": "Assessment on MCP concepts",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296301",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics/assessment-on-mcp-concepts",
           "is_quiz": true,
           "en_file": "sections/04-assessment-and-next-steps/01-assessment-on-mcp-concepts.en.md",
           "bilingual_file": "sections/04-assessment-and-next-steps/01-assessment-on-mcp-concepts.bilingual.md",
@@ -551,7 +556,7 @@
           "slug": "wrapping-up",
           "title": "Wrapping up",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296350",
+          "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
           "is_quiz": false,
           "en_file": "sections/04-assessment-and-next-steps/02-wrapping-up.en.md",
           "bilingual_file": "sections/04-assessment-and-next-steps/02-wrapping-up.bilingual.md",
@@ -561,7 +566,8 @@
           "markdown_en": "Wrapping up\n\n\n\n\n\n\n\n      Open in Claude",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics"
         }
       ]
     }

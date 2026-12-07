@@ -182,8 +182,8 @@
         "b-25": "- Assistant message - Nội dung do model tạo ra (role: \"assistant\")",
         "b-26": "Cả hai loại message đều tuân theo cùng một cấu trúc gồm role và danh sách content. Sự nhất quán này giúp bạn dễ dàng xây dựng các cuộc hội thoại bằng cách luân phiên giữa user message và assistant message.",
         "b-27": "Assistant message bạn nhận lại từ Bedrock tuân theo chính xác cùng định dạng với user message của bạn, chỉ khác ở role. Cấu trúc chuẩn hóa này giúp việc nối tiếp nhiều request với nhau cho các cuộc hội thoại dài trở nên rất đơn giản.",
-        "b-29": "- [001_Api_Requests.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276719) *(tải từ trang bài học)*",
-        "b-30": "- [001_Api_Requests_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276719) *(tải từ trang bài học)*"
+        "b-29": "- [001_Api_Requests.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/making-a-request) *(tải từ trang bài học)*",
+        "b-30": "- [001_Api_Requests_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/making-a-request) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "một dictionary lồng bên trong chứa một đoạn văn bản. Giá trị text sẽ là bất cứ nội dung nào tôi muốn đưa vào model. Trong trường hợp này, tôi sẽ hỏi model: một cộng một bằng mấy? Tôi sẽ giải thích kỹ hơn về cấu trúc của user message ngay sau đây. Nhưng trước hết, hãy tập trung vào việc gửi request để đảm bảo chúng ta thực sự có thể tạo ra văn bản. Để thực hiện request, tôi sẽ cuộn xuống một chút và thêm lệnh gọi client.converse. Chúng ta sẽ truyền vào model ID, và lưu ý rằng keyword argument ở đây là model ID với chữ I viết hoa. Tôi cũng sẽ truyền thêm messages. Đây sẽ là danh sách các message của chúng ta. Trong trường hợp này, chúng ta chỉ có một message thôi, chính là user message mà chúng ta vừa tạo. Sau đó, tôi sẽ chạy cả hai cell này. Tiếp theo, tôi thêm một cell mới ở bên dưới và in ra response. Có rất nhiều thông tin trong response này, nhưng nếu nhìn kỹ, chúng ta có thể thấy mình thực sự đã nhận được câu trả lời cho câu hỏi vừa đặt ra là 1 cộng 1 bằng mấy. Kết quả trả về là 1 cộng 1 bằng 2. Vì vậy, nếu chỉ muốn lấy riêng phần văn bản được tạo ra, chúng ta cần viết kiểu như response rồi truy xuất tiếp output",
@@ -287,8 +287,8 @@
         "b-30": "- System prompt được xử lý trước mọi tin nhắn của người dùng trong cuộc hội thoại",
         "b-31": "- Bạn có thể cập nhật system prompt giữa các cuộc hội thoại, nhưng không thể thay đổi giữa chừng trong cùng một cuộc hội thoại",
         "b-32": "System prompt mang lại cho bạn khả năng kiểm soát mạnh mẽ hành vi của AI mà không cần đến các hệ thống quy tắc phức tạp. Bằng cách giao cho Claude một vai trò chuyên môn cụ thể, bạn sẽ nhận được những câu trả lời nhất quán, phù hợp và tuân thủ tự nhiên theo đúng phạm vi giới hạn cũng như chuyên môn của vai trò đó.",
-        "b-34": "- [002_System_Messages.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276726) *(tải từ trang bài học)*",
-        "b-35": "- [002_System_Messages_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276726) *(tải từ trang bài học)*"
+        "b-34": "- [002_System_Messages.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/system-prompts) *(tải từ trang bài học)*",
+        "b-35": "- [002_System_Messages_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/system-prompts) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-6": "Hiện tại, mình sẽ tạm thời hard-code một system message vào đây. Sau đó, mình sẽ chỉ cho bạn cách làm cho hàm chat này dễ tái sử dụng hơn một chút. Đầu tiên, bên trong hàm chat, mình sẽ thêm một system prompt ngay tại đây. Mình sẽ sao chép và dán một system prompt vào để tiết kiệm chút thời gian. Nó chính là nội dung bạn vừa thấy trên sơ đồ lúc nãy. Nội dung chỉ đơn giản nói rằng bạn là một chuyên viên hỗ trợ đám mây, và bạn chỉ cần trả lời các câu hỏi liên quan đến cloud hosting. Tiếp theo, để truyền nội dung này vào lệnh gọi converse, chúng ta sẽ thêm keyword system ngay tại đây. Giá trị của nó sẽ là một list chứa một dictionary có trường text mang nội dung của system prompt đó, như thế này.",
@@ -403,8 +403,8 @@
         "b-20": "- Lưu trữ tin nhắn hoàn chỉnh sau khi quá trình streaming kết thúc",
         "b-21": "- Xử lý mọi lỗi có thể xảy ra trong quá trình streaming",
         "b-22": "Cách tiếp cận streaming này chuyển đổi trải nghiệm người dùng từ \"gửi và chờ\" sang \"gửi và xem phản hồi xuất hiện\", giúp các ứng dụng tích hợp AI của bạn phản hồi nhanh nhạy và cuốn hút hơn nhiều.",
-        "b-24": "- [003_Streaming_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276721) *(tải từ trang bài học)*",
-        "b-25": "- [003_Streaming.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276721) *(tải từ trang bài học)*"
+        "b-24": "- [003_Streaming_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/streaming) *(tải từ trang bài học)*",
+        "b-25": "- [003_Streaming.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/streaming) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-8": "Và nếu cuộn xuống dưới, cuối cùng tôi sẽ nhận được một sự kiện message stop và một sự kiện metadata. Mỗi sự kiện khác nhau này đều mang một ý nghĩa riêng trong ngữ cảnh phản hồi của chúng ta. Hiện tại, sự kiện duy nhất mà chúng ta thực sự cần tập trung là content block delta. Mỗi sự kiện content block delta chứa một mẩu văn bản nhỏ do mô hình tạo ra. Đây chính là phần văn bản thực tế mà cuối cùng chúng ta sẽ muốn hiển thị cho người dùng hoặc sử dụng theo một cách nào đó. Vì vậy, nếu nhìn lại phần log ngay đây, tôi sẽ thấy bên trong mỗi content block delta có lồng một trường delta rồi đến trường text. Và đó chính là đoạn văn bản thực tế mà tôi quan tâm.",
@@ -449,8 +449,8 @@
         "b-22": "- Dừng tại các điểm ngắt tự nhiên trong đầu ra có cấu trúc",
         "b-23": "- Ngăn Claude viết tiếp vượt qua các ký hiệu đánh dấu hoặc dấu phân cách (delimiter) cụ thể",
         "b-24": "Cả hai kỹ thuật này đều mang lại cho bạn khả năng kiểm soát chi tiết hành vi của Claude, cho phép bạn định hình câu trả lời theo những cách mà việc viết prompt đơn thuần không thể đạt được.",
-        "b-26": "- [004_Controlling_Output_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276723) *(tải từ trang bài học)*",
-        "b-27": "- [004_Controlling_Output.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276723) *(tải từ trang bài học)*"
+        "b-26": "- [004_Controlling_Output_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/controlling-model-output) *(tải từ trang bài học)*",
+        "b-27": "- [004_Controlling_Output.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/controlling-model-output) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-7": "Chúng ta có thể dừng quá trình sinh nội dung sớm bằng cách cung cấp một **stop sequence** (chuỗi dừng) là chuỗi 5. Khi đó, ở bên trong, bất cứ khi nào Claude tạo ra chuỗi 5, nó sẽ lập tức dừng phản hồi và gửi lại cho chúng ta toàn bộ phần nội dung đã tạo được trước đó. Một lần nữa, hãy cùng xem nhanh một ví dụ về tính năng này. Các stop sequence được truyền vào dưới dạng một tham số bổ sung cho hàm `converse`. Vì vậy, tôi sẽ cuộn lên một chút, tìm vị trí định nghĩa hàm `chat` ngay tại đây, vì đó là nơi chúng ta thực sự gọi `converse`. Tôi sẽ thêm một keyword argument tùy chọn bổ sung vào chính hàm `chat`. Tôi sẽ đặt tên cho nó là `stop_sequences` và gán giá trị mặc định là một list rỗng. Sau đó, bên trong dictionary inference config, tôi sẽ truyền `stop_sequences` vào như thế này.",
@@ -634,9 +634,9 @@
         "b-22": "Bộ dữ liệu được sinh ra tạo nên các tác vụ AWS thực tế như trích xuất account ID từ ARN, viết JSON schema cho cấu hình EC2 và tạo mẫu regex cho tên S3 bucket. Dù ba test case là đủ cho giai đoạn phát triển ban đầu, việc đánh giá ở môi trường production sẽ cần số lượng ví dụ lớn hơn đáng kể với độ đa dạng cao hơn.",
         "b-23": "Nền tảng này mang lại cho bạn một quy trình có thể lặp lại để tạo các bộ dữ liệu đánh giá phù hợp với từng use case cụ thể, làm tiền đề cho các bước tiếp theo là chạy đánh giá và đo lường hiệu năng của prompt.",
         "b-24": "``",
-        "b-26": "- [dataset.json](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276733) *(tải từ trang bài học)*",
-        "b-27": "- [001_Prompt_Evals.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276733) *(tải từ trang bài học)*",
-        "b-28": "- [001_Prompt_Evals_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276733) *(tải từ trang bài học)*"
+        "b-26": "- [dataset.json](https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets) *(tải từ trang bài học)*",
+        "b-27": "- [001_Prompt_Evals.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets) *(tải từ trang bài học)*",
+        "b-28": "- [001_Prompt_Evals_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/generating-test-datasets) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-8": "Vì mình đang dùng Haiku và chỉ tạo ba bản ghi nên quá trình này sẽ chạy khá nhanh. Xong rồi đây. Có vẻ các tác vụ này thực sự khá hợp lý. Một lần nữa, xin nhắc bạn rằng chắc chắn chúng ta sẽ muốn có nhiều hơn ba bản ghi ở đây, và cũng muốn đa dạng hơn nhiều về cấu trúc của các yêu cầu này. Nhưng ở thời điểm hiện tại thì mức này hoàn toàn phù hợp. Mình có một tác vụ mẫu để tạo hàm Python, một tác vụ viết JSON schema và một tác vụ viết biểu thức chính quy (regular expression) nữa. Nhìn chung kết quả trông khá ổn. Việc tiếp theo mình sẽ làm là lưu tập dữ liệu này vào một file JSON để không phải liên tục tạo lại tập dữ liệu mỗi lần chạy. Vì vậy, mình sẽ gán biến dataset bằng kết quả của quá trình tạo đó.",
@@ -850,8 +850,8 @@
         "b-23": "Đừng nản lòng nếu điểm số ban đầu thấp — điều đó hoàn toàn bình thường! Prompt ban đầu trong ví dụ này chỉ đạt 2,3 trên 10 điểm, nhưng nó mang lại cho bạn một mốc tham chiếu rõ ràng để cải thiện.",
         "b-24": "## Bước tiếp theo",
         "b-25": "Sau khi đã có mức nền ban đầu, giờ đây bạn có thể áp dụng có hệ thống các kỹ thuật prompt engineering như: diễn đạt cụ thể hơn, bổ sung yêu cầu về định dạng đầu ra, sử dụng prompt có cấu trúc và đưa vào các ví dụ mẫu (multi-shot examples). Mỗi kỹ thuật sẽ giúp cải thiện điểm đánh giá, mang lại tiến bộ đo lường được hướng tới mục tiêu của bạn.",
-        "b-27": "- [002_prompting_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276749) *(tải từ trang bài học)*",
-        "b-28": "- [001_prompting.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276749) *(tải từ trang bài học)*"
+        "b-27": "- [002_prompting_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-engineering) *(tải từ trang bài học)*",
+        "b-28": "- [001_prompting.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/prompt-engineering) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "sẽ có một dictionary liệt kê toàn bộ các đầu vào khác nhau mà prompt của chúng ta yêu cầu. Như vừa thấy lúc nãy, prompt sẽ cần chiều cao, cân nặng, mục tiêu và một số hạn chế về chế độ ăn uống. Đây là các thuộc tính bổ sung được tạo ra như một phần của tập dữ liệu. Cuối cùng, chúng ta sẽ lấy chúng theo từng test case và nội suy vào trong prompt. Vì vậy, tôi sẽ điền đầy đủ cả bốn thuộc tính này. Trường `height` sẽ là chiều cao tính theo cm — để rõ ràng hơn, tôi sẽ ghi là chiều cao của vận động viên. Sau đó tôi sẽ nhân bản dòng đó vì cấu trúc gần như giống hệt, và đổi sang `weight` là cân nặng tính bằng kilôgam.",
@@ -1034,7 +1034,7 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [003_exercise.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276746) *(tải từ trang bài học)*"
+        "b-1": "- [003_exercise.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy cùng kiểm tra kiến thức prompt engineering của bạn qua một bài tập nhanh. Cho bài tập này, tôi đã tạo một notebook mới có tên `003_exercise`. Bạn không bắt buộc phải tải file này về — tất cả những gì tôi làm là thay phần mô tả tác vụ, đặc tả đầu vào của prompt, rồi chỉnh thêm một vài tiêu chí bổ sung ở phía dưới. Vì vậy, bạn có thể tự sửa thủ công mọi thứ trong notebook bạn đang làm, hoặc tải `003_exercise` về để bắt kịp đúng vị trí hiện tại của tôi. Mục tiêu của bạn trong bài tập này là cải thiện một prompt có sẵn bằng cách áp dụng toàn bộ các chủ đề prompt engineering mà chúng ta đã học trong học phần này. Tập dữ liệu bạn sẽ làm việc cùng sẽ tạo ra một loạt đoạn văn bản trích từ một bài báo học thuật. Mục tiêu của prompt là nhận đoạn văn bản đó và trích xuất tất cả các chủ đề trong đó thành một mảng chuỗi JSON (JSON array of strings). Khi nói đến \"chủ đề\" (topic), ý tôi chỉ đơn giản là bài viết đó nói về điều gì — ví dụ, nếu bài viết nói về tấm pin mặt trời,",
@@ -1126,8 +1126,8 @@
         "b-30": "- Viết phần mô tả dài khoảng 3 đến 4 câu",
         "b-31": "- Cung cấp mô tả chi tiết cho từng tham số",
         "b-32": "Sau khi đã viết xong tool function và định nghĩa schema, bạn đã sẵn sàng tích hợp nó với Claude để bắt đầu xây dựng những tương tác AI tinh vi hơn, có khả năng xử lý các tác vụ thực tế như đặt lời nhắc.",
-        "b-34": "- [001_tools.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276757) *(tải từ trang bài học)*",
-        "b-35": "- [002_tools_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276757) *(tải từ trang bài học)*"
+        "b-34": "- [001_tools.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/tool-functions) *(tải từ trang bài học)*",
+        "b-35": "- [002_tools_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/tool-functions) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-7": "Thứ hai, nếu có thể, hãy kiểm tra tính hợp lệ (validate) của các đầu vào truyền vào hàm và phát sinh lỗi nếu chúng không hợp lệ. Chẳng hạn với ví dụ get weather ở phía bên phải, nếu nhận được một vị trí trống — tức chỉ là một chuỗi rỗng — thì đó có lẽ là một nhầm lẫn. Chúng ta không thể thực sự lấy thông tin thời tiết cho một vị trí không xác định được. Vì vậy, chúng ta nên phát sinh lỗi ngay lập tức và thông báo rằng xin lỗi, vị trí không được để trống. Trong trường hợp cụ thể với hàm get current date time, chúng ta có thể chỉ cần kiểm tra đầu vào định dạng ngày để đảm bảo nó là một chuỗi (string). Nhưng ngoài ra, về mặt kỹ thuật, bạn có thể truyền vào bất kỳ chuỗi nào ở đây và mọi thứ vẫn sẽ hoạt động ổn thỏa. Và có những kịch bản mà bạn sẽ muốn cho phép các chuỗi như thế.",
@@ -1447,8 +1447,8 @@
         "b-27": "- Không cần sử dụng message pre-fill hay stop sequence",
         "b-28": "- Có sẵn cơ chế kiểm tra tính hợp lệ (validation) thông qua tool schema",
         "b-29": "Sự đánh đổi chính nằm ở độ phức tạp — bạn cần viết các schema chi tiết và xử lý phản hồi từ tool. Nhưng khi bạn cần structured output nhất quán và đáng tin cậy, tools chính là lựa chọn tối ưu.",
-        "b-31": "- [003_structured_data.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276765) *(tải từ trang bài học)*",
-        "b-32": "- [004_structured_data_complete.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276765) *(tải từ trang bài học)*"
+        "b-31": "- [003_structured_data.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data-with-tools) *(tải từ trang bài học)*",
+        "b-32": "- [004_structured_data_complete.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/structured-data-with-tools) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-5": "nơi chúng ta viết prompt, dùng message prefilling cùng một vài stop sequence và mô tả cấu trúc JSON mong muốn. Nhưng một cách khác để làm việc này là tận dụng việc trích xuất dữ liệu dựa trên tool. Để tôi hướng dẫn bạn cách thực hiện nhé. Bước một, chúng ta sẽ viết tool schema. Một lần nữa, để tiết kiệm thời gian, tôi đã tạo sẵn một tool schema cho bạn trong phần tool schema này rồi. Nó có tên là article details schema. Bạn có thể xem qua phần mô tả, nhưng điều quan trọng nhất chúng ta cần quan tâm ở đây là chúng ta đang yêu cầu đầu vào cho tool giả lập này gồm tiêu đề (title), tác giả (author) và danh sách các chủ đề (topics). Giờ khi đã có tool schema này, chúng ta sẽ gửi request tới Claude, yêu cầu nó lấy đoạn văn bản ngay đây, trích xuất các dữ liệu chính và gọi tool bạn vừa thấy kèm toàn bộ dữ liệu đã trích xuất. Hãy xem cách viết code cho bước này nhé. Đầu tiên, tôi sẽ tạo một danh sách messages mới. Tôi sẽ",
@@ -1544,7 +1544,7 @@
         "b-30": "- Tái cấu trúc (refactor) mã nguồn trên nhiều tệp",
         "b-31": "Ví dụ, bạn có thể yêu cầu Claude \"viết một hàm tính số pi đến chữ số thứ 5 trong main.py, sau đó tạo tệp test.py để kiểm thử hàm đó.\" Claude sẽ đọc tệp hiện có, thêm hàm mới, tạo tệp kiểm thử và viết các test toàn diện — tất cả đều tự động thông qua các lệnh của text editor.",
         "b-32": "Điều này cho phép bạn xây dựng các công cụ phát triển phần mềm ứng dụng AI tương tự như những trình soạn thảo mã hiện đại tích hợp AI, nơi bạn có thể yêu cầu thay đổi mã nguồn và để chúng được áp dụng trực tiếp vào hệ thống tệp của mình.",
-        "b-34": "- [005_text_editor_tool.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276767) *(tải từ trang bài học)*"
+        "b-34": "- [005_text_editor_tool.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/the-text-editor-tool) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-6": "Ở cell tiếp theo bên dưới, có một class tên là text editor tool. Class này bao gồm tất cả các phương thức cần thiết để sử dụng công cụ text editor. Nói cách khác, class này chính là mảnh ghép còn thiếu ở đây. Hãy nhớ rằng như tôi vừa nói với bạn, thông thường chúng ta phải viết code để xử lý toàn bộ các yêu cầu từ Claude khi nó thực sự muốn dùng công cụ text editor. Tôi đã viết sẵn phần code đó cho bạn ngay bên trong notebook này. Nếu cuộn xuống một chút, bạn sẽ thấy bên trong class này có các phương thức để thực hiện những việc như xem nội dung của một file hoặc một thư mục. Ngoài ra còn có các phương thức để thay thế chuỗi trong file, tạo file mới, v.v. Mọi thứ đều đã được tổng hợp sẵn cho bạn trong cell này. Giờ thì không chần chừ nữa, tôi muốn minh họa cho bạn cách công cụ này hoạt động. Tôi sẽ mở trình duyệt thư mục ở phía bên trái, tìm thư mục chứa notebook hiện tại. Sau đó, ngay trong cùng thư mục đó, tôi sẽ tạo một file mới tên là main.py. Và bên trong file đó, tôi sẽ",
@@ -1648,8 +1648,8 @@
         "b-32": "- Theo mục: Cho kết quả xuất sắc khi bạn có các tài liệu được cấu trúc rõ ràng",
         "b-33": "Đối với tài liệu do người dùng tải lên và không có đảm bảo về định dạng, chunking theo ký tự thường là lựa chọn an toàn nhất. Với tài liệu nội bộ có cấu trúc tốt, chunking theo mục có thể mang lại kết quả vượt trội. Chunking theo câu hoạt động tốt với hầu hết các văn bản văn xuôi nhưng có thể gặp khó khăn với mã nguồn hoặc tài liệu kỹ thuật sử dụng dấu chấm theo những cách không thông thường.",
         "b-34": "Hãy nhớ rằng chunking thường là một quá trình lặp đi lặp lại để cải thiện. Hãy bắt đầu với một cách tiếp cận đơn giản, kiểm thử trên các tài liệu và trường hợp sử dụng cụ thể của bạn, rồi tinh chỉnh dần dựa trên chất lượng kết quả thu được từ hệ thống RAG.",
-        "b-36": "- [001_chunking.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276782) *(tải từ trang bài học)*",
-        "b-37": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276782) *(tải từ trang bài học)*"
+        "b-36": "- [001_chunking.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/text-chunking-strategies) *(tải từ trang bài học)*",
+        "b-37": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/text-chunking-strategies) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Trong video này và một vài video tiếp theo, chúng ta sẽ bắt đầu triển khai quy trình RAG tùy chỉnh của riêng mình thông qua một loạt notebook khác nhau. Trước tiên, chúng ta sẽ tập trung xây dựng thiết lập RAG cơ bản và đơn giản nhất có thể, sau đó mới bổ sung thêm các bước xử lý theo thời gian. Để nhắc lại, nếu nói một cách thật đơn giản, một pipeline RAG điển hình sẽ trông như thế này: chúng ta lấy một tài liệu nguồn, chia nó thành các chunk văn bản; sau đó mỗi khi người dùng đặt câu hỏi, chúng ta tìm các chunk văn bản liên quan, đưa vào prompt, và về cơ bản toàn bộ quy trình là như vậy. Như vậy, bước đầu tiên của toàn bộ luồng này là lấy tài liệu nguồn và chia nhỏ thành các chunk văn bản. Tin hay không thì tùy, quá trình lấy một tài liệu rồi chia thành các chunk riêng biệt lại là một trong những bước phức tạp nhất của cả pipeline RAG, đơn giản vì cách chúng ta chunk tài liệu có tác động rất lớn đến chất lượng của pipeline RAG.",
@@ -1692,8 +1692,8 @@
         "b-19": "## Tại sao Embedding lại quan trọng với RAG",
         "b-20": "Sức mạnh của embedding thể hiện rõ khi bạn nhận ra rằng những văn bản có nội dung tương đồng sẽ có các giá trị embedding gần giống nhau. Điều này có nghĩa là bạn có thể so sánh về mặt toán học giữa câu hỏi của người dùng và các chunk tài liệu để tìm ra những đoạn tương đồng nhất về mặt ngữ nghĩa — ngay cả khi chúng không dùng chung các từ giống hệt nhau.",
         "b-21": "Chính cách biểu diễn bằng số này giúp semantic search trở nên khả thi và hiệu quả hơn nhiều so với việc khớp từ khóa đơn thuần khi tìm kiếm ngữ cảnh liên quan trong các hệ thống RAG.",
-        "b-23": "- [002_embeddings.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276777) *(tải từ trang bài học)*",
-        "b-24": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276777) *(tải từ trang bài học)*"
+        "b-23": "- [002_embeddings.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/text-embeddings) *(tải từ trang bài học)*",
+        "b-24": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/text-embeddings) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Sau khi trích xuất một số chunk văn bản từ tài liệu nguồn, bước tiếp theo trong pipeline RAG của chúng ta là chờ người dùng gửi một câu hỏi hay một truy vấn nào đó. Và mỗi khi điều đó xảy ra, chúng ta cần xem xét tất cả các chunk văn bản khác nhau của mình để tìm ra một vài chunk có vẻ liên quan đến câu hỏi của người dùng, nhằm đưa chúng làm ngữ cảnh vào prompt. Quá trình tìm kiếm một số chunk văn bản liên quan đến câu hỏi của người dùng thoạt nghe có vẻ ẩn chứa rất nhiều sự phức tạp. Nhưng khi ngẫm kỹ lại, đây thực sự là một bài toán tìm kiếm. Chúng ta muốn lấy câu hỏi của người dùng, tìm kiếm qua tất cả các chunk khác nhau cho đến khi thấy những nội dung liên quan rồi đưa chúng ra theo một cách nào đó.",
@@ -1801,9 +1801,9 @@
         "b-27": "## Tại sao cần lưu văn bản cùng với Embedding",
         "b-28": "Một quyết định thiết kế quan trọng là lưu trữ văn bản gốc đi kèm với mỗi embedding. Nếu không làm vậy, bạn sẽ chỉ nhận lại các mảng số, vốn không dùng được để tạo câu trả lời. Bằng cách lưu kèm văn bản nguồn, bạn có thể sử dụng ngay các chunk truy xuất được để cung cấp ngữ cảnh cho mô hình ngôn ngữ (language model).",
         "b-29": "Như vậy là hoàn tất quy trình RAG cốt lõi, dù vẫn còn những tối ưu hóa và cải tiến bổ sung để nâng cao hiệu năng trong các kịch bản thực tế.",
-        "b-31": "- [003_vectordb_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276781) *(tải từ trang bài học)*",
-        "b-32": "- [003_vectordb.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276781) *(tải từ trang bài học)*",
-        "b-33": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276781) *(tải từ trang bài học)*"
+        "b-31": "- [003_vectordb_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow) *(tải từ trang bài học)*",
+        "b-32": "- [003_vectordb.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow) *(tải từ trang bài học)*",
+        "b-33": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/implementing-the-rag-flow) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Giờ khi đã hiểu toàn bộ quy trình RAG, chúng ta sẽ đi qua một ví dụ trong một notebook khác có tên là `003_vectordb`. Trong notebook này, tôi đã cung cấp sẵn một bản triển khai mẫu của vector database, gọi là class `VectorIndex` ngay tại đây. Nếu muốn, bạn cứ tự nhiên xem qua, nhưng tôi sẽ giải thích mọi thứ bạn cần nắm về nó. Trong notebook này, chúng ta sẽ đi qua toàn bộ quy trình RAG bằng cách triển khai năm bước khác nhau — đúng năm bước chúng ta vừa trao đổi ở video trước. Nào, hãy bắt đầu. Ở bước một, tôi đã mở sẵn file và đọc nội dung văn bản từ đó, cụ thể là file `report.md` vốn nằm cùng thư mục với notebook này.",
@@ -1847,9 +1847,9 @@
         "b-22": "Khi bạn chạy cùng một truy vấn qua BM25 — truy vấn từng thất bại nếu chỉ dùng semantic search — bạn sẽ nhận được kết quả tốt hơn nhiều. Thuật toán ưu tiên chính xác các phần chứa đúng mã sự cố, xếp hạng chúng cao hơn những phần có thể liên quan về ngữ nghĩa nhưng không chứa từ khóa cụ thể mà bạn đang tìm.",
         "b-23": "Kết quả tìm kiếm giờ đây hiển thị đúng phần Software Engineering và phần Cybersecurity thực sự bàn về sự cố này, thay vì trả về nội dung không liên quan như Financial Analysis.",
         "b-25": "Giờ đây khi bạn đã có cả hệ thống semantic search và lexical search hoạt động độc lập, bước tiếp theo là hợp nhất kết quả của chúng. Cách tiếp cận kết hợp (hybrid) này sẽ mang lại cho bạn khả năng hiểu ngữ nghĩa của embeddings kết hợp với độ chính xác của việc khớp từ khóa, tạo nên trải nghiệm tìm kiếm mạnh mẽ hơn cho RAG pipeline của bạn.",
-        "b-27": "- [004_bm25.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276776) *(tải từ trang bài học)*",
-        "b-28": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276776) *(tải từ trang bài học)*",
-        "b-29": "- [004_bm25_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276776) *(tải từ trang bài học)*"
+        "b-27": "- [004_bm25.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search) *(tải từ trang bài học)*",
+        "b-28": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search) *(tải từ trang bài học)*",
+        "b-29": "- [004_bm25_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/bm25-lexical-search) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Chúng ta đã hoàn thành phiên bản đầu tiên của RAG pipeline. Mọi thứ hiện tại trông có vẻ ổn, nhưng ta sẽ rất nhanh nhận ra rằng có lẽ mình vẫn chưa thu được kết quả tìm kiếm tốt nhất. Để tôi chỉ cho bạn một ví dụ. Nếu bạn mở file report.md và cuộn xuống một chút tới phần Software Engineering — ngay tại đây — bạn sẽ thấy có nhắc đến INC, viết tắt của incident 2023 Q4 011, và cụm từ tìm kiếm này xuất hiện ba lần trong đoạn văn này. Một lần ở đây, hai lần ở kia, ba lần ở đây. Và nếu tiếp tục tìm xuyên suốt tài liệu, tôi sẽ thấy nó cũng được nhắc tới bên dưới trong mục 10, Cyber Security and Analysis. Nó xuất hiện trong tiêu đề và thêm một lần nữa ngay trong chính đoạn văn đó. Bây giờ tôi muốn thử tìm kiếm cụm từ này, incident 2023 Q4 011, để xem điều gì sẽ xảy ra. Nói cách khác, semantic search sẽ thực sự trả về những kết quả tìm kiếm nào? Quay lại notebook của tôi, tôi sẽ cập nhật truy vấn người dùng ngay đây thành \"what happened with incident 2023\". Sau đó tôi sẽ",
@@ -1895,9 +1895,9 @@
         "b-25": "Khi thử nghiệm với một truy vấn như \"what happened with INC-2023-Q4-011?\", cách tiếp cận kết hợp mang lại kết quả tốt hơn hẳn so với từng phương pháp riêng lẻ. Thay vì nhận về các kết quả không như mong đợi từ tìm kiếm vector thuần túy, giờ đây bạn sẽ nhận được báo cáo sự cố an ninh mạng phù hợp nhất ở vị trí đầu tiên, tiếp theo là các nội dung kỹ thuật phần mềm liên quan.",
         "b-27": "Điểm hay của thiết kế này nằm ở tính mô-đun. Vì mỗi chỉ mục tìm kiếm đều triển khai cùng một interface (`add_document()` và `search()`), bạn có thể dễ dàng bổ sung các phương pháp tìm kiếm mới vào hệ thống. Dù đó là một mô hình embedding khác, một công cụ tìm kiếm chuyên biệt theo lĩnh vực hay bất kỳ kỹ thuật truy xuất nào khác, miễn là tuân thủ API đã quy định, nó đều có thể tích hợp mượt mà vào pipeline kết hợp này.",
         "b-28": "Cách tiếp cận tìm kiếm kết hợp này đánh dấu một bước cải thiện đáng kể về độ chính xác khi truy xuất nhờ kết hợp khả năng hiểu ngữ nghĩa của tìm kiếm vector với khả năng khớp từ khóa chính xác của tìm kiếm từ vựng, tất cả được hợp nhất thông qua thuật toán xếp hạng RRF có cơ sở toán học vững chắc.",
-        "b-30": "- [005_hybrid_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276779) *(tải từ trang bài học)*",
-        "b-31": "- [005_hybrid.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276779) *(tải từ trang bài học)*",
-        "b-32": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276779) *(tải từ trang bài học)*"
+        "b-30": "- [005_hybrid_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline) *(tải từ trang bài học)*",
+        "b-31": "- [005_hybrid.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline) *(tải từ trang bài học)*",
+        "b-32": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/a-multi-search-rag-pipeline) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-7": "Và sau đó phần ba lại là kết quả thứ hai. Điều đó thực sự nằm ngoài dự đoán. Chúng ta muốn kết quả thứ hai phải là phần kỹ thuật phần mềm (software engineering). Vì vậy, khi chạy phương pháp kết hợp (hybrid) gom nhiều index khác nhau lại với nhau này, tôi hy vọng trước tiên chúng ta sẽ nhận được phần 10, rồi sau đó là phần về kỹ thuật phần mềm. Tôi nghĩ đó là phần hai. Hãy thử nghiệm điều này ngay trong notebook mới của chúng ta. Tôi sẽ kéo xuống dưới cùng, gán biến results bằng cách gọi hàm search trên retriever với truy vấn \"what happened with incident 2023, Q4011\", và lấy ba kết quả tìm kiếm đầu tiên. Sau đó một lần nữa, tôi sẽ in tất cả chúng ra như thế này.",
@@ -1938,8 +1938,8 @@
         "b-19": "## Kết quả",
         "b-20": "Khi bạn kiểm thử re-ranker với các câu truy vấn như \"What did the eng team do with INC-2023-Q4-011?\", bạn sẽ thấy những kết quả liên quan hơn được đưa lên đầu. Claude hiểu được ngữ cảnh và nhận biết rằng một câu hỏi về nhóm kỹ thuật (engineering team) nên ưu tiên phần kỹ thuật phần mềm hơn so với các phần khác vốn chỉ nhắc thoáng qua sự cố đó.",
         "b-21": "Sự đánh đổi ở đây rất rõ ràng: re-ranking làm tăng độ trễ vì bạn phải chờ phản hồi từ Claude, nhưng lại cải thiện đáng kể độ chính xác khi tìm kiếm nhờ tận dụng khả năng hiểu ngữ cảnh và mức độ liên quan của Claude.",
-        "b-23": "- [006_reranking.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276775) *(tải từ trang bài học)*",
-        "b-24": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276775) *(tải từ trang bài học)*"
+        "b-23": "- [006_reranking.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/reranking-results) *(tải từ trang bài học)*",
+        "b-24": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/reranking-results) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-8": "Vậy là tôi nhận được phần 10 rồi đến phần 2, kết quả cũng không tệ. Nhưng bây giờ tôi sẽ cập nhật truy vấn thành câu từng gây cho chúng ta một chút rắc rối lúc nãy khi dùng phương pháp kết hợp (hybrid). Cụ thể là: đội ngũ kỹ thuật đã làm gì với sự cố 2023? Và một lần nữa, kỳ vọng của tôi ở đây, điều tôi thực sự mong đợi là thấy phần 2 được đẩy lên đầu. Không có gì đảm bảo điều đó sẽ xảy ra. Bạn có thể nhận được kết quả khác với tôi, nhưng cá nhân tôi vẫn kỳ vọng như vậy. Giờ tôi sẽ chạy truy vấn này, và quả nhiên phần kỹ thuật phần mềm đã thực sự được đẩy lên vị trí đầu tiên. Đây chắc chắn là một kết quả tốt. Claude đã nhận ra rằng truy vấn của người dùng ở đây thực sự quan tâm cụ thể đến đội ngũ kỹ thuật phần mềm và mối liên hệ của họ với sự cố này.",
@@ -1977,8 +1977,8 @@
         "b-18": "## Kết quả kỳ vọng",
         "b-19": "Phần ngữ cảnh được tạo ra cung cấp thông tin giá trị về cấu trúc và mối liên hệ trong tài liệu. Ví dụ, Claude có thể mô tả một chunk là \"Mục 2 của Báo cáo Đánh giá Nghiên cứu Liên ngành Thường niên, trình bày chi tiết các nỗ lực kỹ thuật phần mềm nhằm khắc phục sự cố ổn định trong Dự án Phoenix. Phần này nằm sau mục Methodology và đứng trước mục Financial Analysis, thuộc một báo cáo toàn diện bao quát mười lĩnh vực nghiên cứu trong toàn tổ chức.\"",
         "b-20": "Ngữ cảnh bổ sung này giúp hệ thống truy xuất hiểu rõ hơn không chỉ nội dung bên trong từng chunk, mà còn cách chunk đó khớp vào cấu trúc tài liệu lớn hơn và liên hệ với các phần khác ra sao. Dù với những tài liệu đơn giản bạn có thể chưa thấy sự cải thiện rõ rệt, nhưng contextual retrieval sẽ ngày càng phát huy giá trị khi tài liệu của bạn trở nên phức tạp hơn với nhiều tham chiếu chéo và phụ thuộc đan xen giữa các phần.",
-        "b-22": "- [007_contextual.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276778) *(tải từ trang bài học)*",
-        "b-23": "- [report.md](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276778) *(tải từ trang bài học)*"
+        "b-22": "- [007_contextual.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/contextual-retrieval) *(tải từ trang bài học)*",
+        "b-23": "- [report.md](https://academy.claude.com/courses/claude-with-amazon-bedrock/contextual-retrieval) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-7": "Có thể nói đây là một phần ngữ cảnh khá hiệu quả. Nó thực sự giúp chúng ta hiểu rõ hơn phần riêng lẻ này thuộc về đâu, cũng như bản chất của báo cáo hay tài liệu bao quanh nó. Được rồi, tiếp theo ở cell bên dưới, tôi vẫn sẽ tạo hai index và retriever của mình. Và từ đây mọi thứ bắt đầu trở nên thú vị. Một lần nữa, nếu chúng ta có một tài liệu nguồn rất lớn không thể đưa toàn bộ vào trong một prompt duy nhất, chúng ta có thể dùng thêm chiến lược nhỏ này: chỉ đưa vào một vài chunk mở đầu và các chunk nằm ngay trước chunk mà chúng ta đang cần định vị ngữ cảnh. Đó chính là những gì đoạn mã này thực hiện.",
@@ -2033,8 +2033,8 @@
         "b-22": "Dưới đây là hàm chat sau khi được cập nhật:",
         "b-25": "Khi xây dựng các ứng dụng xử lý extended thinking, bạn nên kiểm thử cả kịch bản có nội dung suy luận bình thường lẫn kịch bản có nội dung bị ẩn. Thực tế có một chuỗi kiểm thử đặc biệt giúp buộc Claude trả về nội dung bị ẩn — rất hữu ích để đảm bảo mã của bạn xử lý đúng cả hai trường hợp.",
         "b-26": "Điểm quan trọng nhất cần nhớ về extended thinking là quyết định sử dụng nó phải luôn dựa trên dữ liệu thực tế. Hãy chạy các bài eval trước, tối ưu prompt của bạn, và chỉ khi đó mới cân nhắc đến extended thinking nếu bạn cần tăng thêm độ chính xác cho các tác vụ phức tạp.",
-        "b-28": "- [001_thinking_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276788) *(tải từ trang bài học)*",
-        "b-29": "- [001_thinking.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276788) *(tải từ trang bài học)*"
+        "b-28": "- [001_thinking_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/extended-thinking) *(tải từ trang bài học)*",
+        "b-29": "- [001_thinking.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/extended-thinking) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-7": "Để bật thinking, chúng ta cần đặt thêm một tham số vào dictionary này. Vì vậy, mình sẽ refactor lại một chút ở đây để việc dùng text editor và thinking tách biệt nhau dễ dàng hơn. Chúng ta sẽ làm như sau. Ngay phía trên câu lệnh if, mình sẽ tạo một dictionary mới tên là additional model fields và khởi tạo nó dưới dạng rỗng. Sau đó, bên trong câu lệnh if, mình sẽ xóa toàn bộ phần từ dấu hai chấm ngay chỗ tools trở về đầu dòng. Rồi mình gõ là additional model request — à không, không có request, chỉ fields thôi. Được rồi. Tiếp theo, mình sẽ truy cập vào khóa tools bên trong dictionary này và gán cho nó danh sách đó như thế này, vậy là chúng ta sẽ có additional model fields.",
@@ -2080,9 +2080,9 @@
         "b-23": "Dưới đây là cách bạn có thể xây dựng cấu trúc cho một yêu cầu phân tích như vậy:",
         "b-25": "Chìa khóa thành công cho loại hình phân tích thị giác phức tạp này là cung cấp các prompt chi tiết, có cấu trúc rõ ràng nhằm dẫn dắt Claude đi qua từng bước phân tích cụ thể thay vì chỉ yêu cầu một đánh giá chung chung.",
         "b-26": "Hãy ghi nhớ: khi làm việc với hình ảnh, đừng mắc bẫy sử dụng các prompt quá đơn giản. Hãy áp dụng chính những kỹ thuật prompt engineering bạn đã học cho tương tác văn bản để cải thiện vượt bậc độ chính xác khi phân tích hình ảnh của Claude.",
-        "b-28": "- [002_images.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276789) *(tải từ trang bài học)*",
-        "b-29": "- [002_images_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276789) *(tải từ trang bài học)*",
-        "b-30": "- [images.zip](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276789) *(tải từ trang bài học)*"
+        "b-28": "- [002_images.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support) *(tải từ trang bài học)*",
+        "b-29": "- [002_images_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support) *(tải từ trang bài học)*",
+        "b-30": "- [images.zip](https://academy.claude.com/courses/claude-with-amazon-bedrock/image-support) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-6": "Nhưng để xác minh điều đó, họ có thể phải cử người đến kiểm tra từng bất động sản, có lẽ mỗi năm hoặc hai năm một lần. Chi phí cho việc này sẽ tăng lên rất nhanh. Vì vậy, một cách để chúng ta tự động hóa quy trình này là thu thập ảnh vệ tinh độ phân giải cao, được cập nhật mới nhất, rồi đưa vào Claude và yêu cầu Claude đánh giá rủi ro hỏa hoạn. Cụ thể, chúng ta có thể yêu cầu Claude thử nhận diện ngôi nhà chính trên khu đất đó. Nói cách khác, trong ảnh vệ tinh của một bất động sản, hãy tìm ngôi nhà chính được cho là nằm trong hợp đồng bảo hiểm. Sau đó kiểm tra xem có cành cây nào vươn ra che phủ trên ngôi nhà không — đây là một nguy cơ gây cháy rất phổ biến. Ngoài ra, có thể ước lượng mức độ khó khăn để lực lượng cứu hỏa tiếp cận ngôi nhà, tức là đảm bảo có một lối đi thông thoáng dẫn vào nhà.",
@@ -2122,8 +2122,8 @@
         "b-19": "- Xử lý hiệu quả tài liệu nhiều trang",
         "b-20": "- Làm việc với các tệp PDF chứa cả văn bản lẫn hình ảnh",
         "b-21": "Khả năng xử lý PDF càng trở nên mạnh mẽ hơn khi kết hợp với các tính năng khác như citations (trích dẫn), cho phép Claude tham chiếu đến các phần cụ thể của tài liệu trong câu trả lời. Điều này đặc biệt hữu ích cho các quy trình nghiên cứu, phân tích tài liệu và trích xuất nội dung.",
-        "b-23": "- [003_pdf.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/308839) *(tải từ trang bài học)*",
-        "b-24": "- [earth.pdf](https://anthropic.skilljar.com/claude-in-amazon-bedrock/308839) *(tải từ trang bài học)*"
+        "b-23": "- [003_pdf.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock/pdf-support) *(tải từ trang bài học)*",
+        "b-24": "- [earth.pdf](https://academy.claude.com/courses/claude-with-amazon-bedrock/pdf-support) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Bên cạnh việc đọc hình ảnh, Claude cũng có thể đọc nội dung của tài liệu PDF rất dễ dàng. Hãy cùng xem một ví dụ nhanh về tính năng này. Trước tiên, ở phần đính kèm của bài học này, bạn sẽ thấy một tệp PDF tên là earth.pdf. Đây là bản in ba trang đầu của bài viết Wikipedia về Trái Đất, chứa một số thông tin về Trái Đất và hành tinh của chúng ta. Hãy đảm bảo bạn tải tệp đính kèm này về và đặt vào cùng thư mục với notebook của bạn. Vì vậy, nếu notebook của tôi nằm trong thư mục này, bạn sẽ thấy earth.pdf nằm ngay bên cạnh nó. Sau đó, để đọc nội dung của tệp PDF đó và trò chuyện dựa trên nó, chúng ta chỉ cần thay đổi một vài thuộc tính ngay trong chính đoạn mã hiện có này. Đầu tiên, thay vì mở hình ảnh kia, tôi sẽ mở tệp ./earth.pdf.",
@@ -2239,8 +2239,8 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [003_caching.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276787) *(tải từ trang bài học)*",
-        "b-2": "- [003_caching_completed.ipynb](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276787) *(tải từ trang bài học)*"
+        "b-1": "- [003_caching.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock) *(tải từ trang bài học)*",
+        "b-2": "- [003_caching_completed.ipynb](https://academy.claude.com/courses/claude-with-amazon-bedrock) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy cùng bắt tay vào thực hành với prompt caching và viết một ít code để thử nghiệm cũng như hiểu cách hoạt động của nó. Hiện mình đang ở trong một notebook mới tên là 003_caching. Mình giữ lại phần lớn đoạn code thiết lập quen thuộc mà chúng ta đã dùng nhiều lần trước đây, nhưng có thêm vào hai phần mới. Đầu tiên, mình thêm một cell chứa một prompt khá dài, khoảng 6.000 token. Mình cũng có một bộ tool schema — chính là những schema mà chúng ta đã làm việc cùng trước đó trong khóa học, gồm có schema add duration to date time, set reminder schema và get current date time schema. Tổng cộng, tất cả các schema này gộp lại vào khoảng 1.200 token.",
@@ -2361,8 +2361,8 @@
         "b-19": "- Xây dựng một MCP server để cung cấp dịch vụ cho các lập trình viên khác",
         "b-20": "- Xây dựng một MCP client kết nối tới các MCP server bên thứ ba có sẵn",
         "b-21": "Dự án này triển khai cả hai thành phần trong cùng một codebase chỉ nhằm mục đích học tập, giúp bạn quan sát trực tiếp cách client và server tương tác với nhau.",
-        "b-23": "- [cli_starter.zip](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276792) *(tải từ trang bài học)*",
-        "b-24": "- [cli_project_complete.zip](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276792) *(tải từ trang bài học)*"
+        "b-23": "- [cli_starter.zip](https://academy.claude.com/courses/claude-with-amazon-bedrock/project-setup) *(tải từ trang bài học)*",
+        "b-24": "- [cli_project_complete.zip](https://academy.claude.com/courses/claude-with-amazon-bedrock/project-setup) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Để hiểu rõ hơn một số khía cạnh của MCP, chúng ta sẽ bắt đầu tự triển khai một chatbot chạy trên CLI. Việc này sẽ giúp bạn hình dung rõ hơn cách MCP client và server thực sự phối hợp với nhau. Trong video này, mình sẽ hướng dẫn thiết lập dự án cơ bản và giúp bạn nắm được chính xác những gì chúng ta sắp xây dựng. Ở đây có phần mô tả chi tiết về sản phẩm mà chúng ta sẽ làm, và chúng ta sẽ lần lượt đi qua tất cả các phần này theo tiến độ bài học. Hiện tại, mình chỉ muốn bạn có cái nhìn tổng quan trước. Như đã đề cập, đây sẽ là một chatbot chạy trên CLI, cho phép người dùng làm việc với một tập hợp tài liệu. Đây đều là các tài liệu giả lập, chỉ được lưu trong bộ nhớ. Chúng ta sẽ xây dựng một MCP client nhỏ kết nối tới MCP server tùy chỉnh của riêng mình. Trước mắt, server sẽ được cài đặt sẵn hai tool: một tool để đọc nội dung tài liệu và một tool để cập nhật nội dung tài liệu. Một lần nữa, các tài liệu này nằm ở phía bên phải.",
@@ -2770,7 +2770,7 @@
         "b-27": "- Chạy bộ kiểm thử (test suite) và giải thích kết quả",
         "b-28": "- Xóa lịch sử hội thoại bằng `/clear` để đặt lại ngữ cảnh",
         "b-29": "Hãy nhớ rằng Claude Code tự động đọc tệp CLAUDE.md của bạn, vì vậy bất kỳ tiêu chuẩn viết mã, ghi chú riêng cho dự án hoặc quyết định kiến trúc nào bạn ghi lại ở đó đều sẽ ảnh hưởng đến mọi tương tác về sau. Điều này giúp Claude ngày càng làm việc hiệu quả hơn khi nắm rõ hơn các mẫu thiết kế và yêu cầu của dự án.",
-        "b-31": "- [app_starter.zip](https://anthropic.skilljar.com/claude-in-amazon-bedrock/276811) *(tải từ trang bài học)*"
+        "b-31": "- [app_starter.zip](https://academy.claude.com/courses/claude-with-amazon-bedrock/claude-code-in-action) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-7": "Chúng ta hoàn toàn có thể làm tất cả những việc đó thủ công, nhưng sẽ nhanh hơn nhiều nếu nhờ Claude thực hiện giúp. Vì vậy, tôi sẽ yêu cầu Claude stage và commit toàn bộ các thay đổi. Sau đó, Claude sẽ xem xét tất cả những thay đổi chúng ta đã thực hiện trong codebase, viết một commit message mô tả rõ ràng rồi commit các file đó. Tiếp theo, tôi muốn giới thiệu cho bạn một số kỹ thuật giúp tăng hiệu quả của Claude khi viết code. Chúng ta sẽ thêm một tính năng mới vào dự án này. Nhắc lại một chút, dự án này là một MCP server rất nhỏ và đơn giản. Chúng ta sẽ yêu cầu Claude bổ sung một tool mới vào server để đọc tài liệu Word hoặc file PDF và chuyển đổi nội dung sang Markdown. Tất nhiên, chúng ta hoàn toàn có thể chỉ gõ thẳng yêu cầu cho Claude, đại loại như: tạo một tool chuyển đổi tài liệu Word và file PDF sang Markdown.",

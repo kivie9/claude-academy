@@ -95,7 +95,7 @@
       "blocks": {
         "b-0": "← Trước Tiếp →",
         "b-2": "#### Tải xuống",
-        "b-3": "- [sampling.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295172) *(tải từ trang bài học)*"
+        "b-3": "- [sampling.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/sampling-walkthrough) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },
@@ -183,7 +183,7 @@
         "b-51": "rep",
         "b-52": "ari",
         "b-54": "#### Tải xuống",
-        "b-55": "- [notifications.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/291036) *(tải từ trang bài học)*"
+        "b-55": "- [notifications.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/notifications-walkthrough) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },
@@ -294,7 +294,7 @@
         "b-62": "ge:",
         "b-63": "uv",
         "b-65": "#### Tải xuống",
-        "b-66": "- [roots.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/295839) *(tải từ trang bài học)*"
+        "b-66": "- [roots.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/roots-walkthrough) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },
@@ -503,7 +503,7 @@
         "b-35": "Nếu bạn phát triển ở local bằng standard I/O transport nhưng dự định triển khai bằng HTTP transport, hãy kiểm thử với đúng loại transport bạn sẽ dùng trên production. Sự khác biệt về hành vi giữa chế độ stateful và stateless có thể rất lớn, và tốt hơn hết là phát hiện sớm các vấn đề trong quá trình phát triển thay vì sau khi đã triển khai.",
         "b-36": "Những cờ này làm thay đổi căn bản cách MCP server của bạn vận hành, vì vậy hãy lựa chọn chúng dựa trên nhu cầu cụ thể về khả năng mở rộng và tính năng của hệ thống.",
         "b-37": "#### Tải xuống",
-        "b-38": "- [transport-http.zip](https://anthropic.skilljar.com/model-context-protocol-advanced-topics/296285) *(tải từ trang bài học)*"
+        "b-38": "- [transport-http.zip](https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },

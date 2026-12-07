@@ -631,7 +631,7 @@
         "b-29": "- Xây dựng một biểu thức chính quy (regular expression) để kiểm tra tính hợp lệ của tên AWS S3 bucket",
         "b-30": "Lưu bộ dữ liệu vừa tạo vào file để dễ dàng tái sử dụng:",
         "b-32": "Thao tác này tạo ra file `dataset.json` trong thư mục notebook của bạn, chứa toàn bộ các test case và sẵn sàng cho việc đánh giá prompt ở các bước tiếp theo trong quy trình làm việc.",
-        "b-34": "- [001_prompt_evals.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289163) *(tải từ trang bài học)*"
+        "b-34": "- [001_prompt_evals.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/generating-test-datasets) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy bắt đầu xây dựng quy trình eval prompt tùy chỉnh của riêng chúng ta. Chúng ta sẽ viết một prompt, rồi viết thêm mã nguồn để đánh giá xem nó hoạt động tốt đến đâu. Trước tiên, hãy tập trung vào việc tạo prompt. Mục tiêu của prompt là giúp người dùng viết mã chuyên biệt cho các trường hợp sử dụng AWS. Chúng ta sẽ cho phép người dùng nhập vào một tác vụ nào đó mà họ cần hỗ trợ. Sau đó, chúng ta sẽ phản hồi bằng một trong ba loại đầu ra: mã Python, cấu hình JSON, hoặc một biểu thức chính quy (regular expression) thuần túy. Đó là ba đầu ra khả dĩ của chúng ta. Vì vậy, chúng ta cần đảm bảo rằng bất cứ khi nào người dùng yêu cầu hoàn thành một tác vụ, chúng ta đều trả về kết quả theo đúng một trong ba định dạng cụ thể này mà không kèm theo bất kỳ giải thích, tiêu đề, phần chân hay thứ gì tương tự. Đó là mục tiêu tổng thể. Bước đầu tiên tất nhiên là viết ra một bản nháp prompt. Tôi đã chuẩn bị sẵn phần đó ở phía bên phải đây. Tôi có phiên bản V1 của prompt, trong đó chỉ đơn giản yêu cầu cung cấp giải pháp cho tác vụ sau, rồi chúng ta sẽ chèn tác vụ của người dùng vào đó. Bước thứ hai",
@@ -729,7 +729,7 @@
         "b-37": "Khi đã có hàm chấm điểm, bạn hãy tích hợp nó vào trình chạy test case:",
         "b-39": "Sau khi chạy xong toàn bộ các test case, hãy tính điểm trung bình để có được một chỉ số khách quan đánh giá hiệu quả của prompt:",
         "b-41": "Điều này mang lại cho bạn một con số cụ thể để tập trung cải thiện. Dù model grader đôi khi có thể hơi thất thường và sẽ hiệu quả hơn nếu được hướng dẫn rõ ràng hơn, chúng vẫn cung cấp một điểm khởi đầu để đánh giá khách quan, giúp bạn liên tục lặp lại và nâng cấp.",
-        "b-43": "- [001_prompt_evals_grader.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289168) *(tải từ trang bài học)*"
+        "b-43": "- [001_prompt_evals_grader.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/model-based-grading) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Phần tiếp theo mà chúng ta sẽ triển khai trong quy trình đánh giá (eval) prompt là một hệ thống chấm điểm. Nhắc lại một chút, grader sẽ nhận đầu ra từ mô hình của chúng ta, và kỳ vọng là grader sẽ trả về một loại tín hiệu khách quan nào đó. Đó có thể là một con số hoặc giá trị đúng/sai — thực ra là bất cứ thứ gì, nhưng rất phổ biến và thường gặp nhất là một con số đầu ra từ 1 đến 10, trong đó 10 nghĩa là đầu ra có chất lượng rất cao và 1 nghĩa là chất lượng rất thấp. Một lần nữa, đây không phải là quy định bắt buộc. Chúng ta không nhất thiết phải lấy ra con số từ các grader này, nhưng đó là cách làm rất phổ biến mà bạn sẽ thấy thường xuyên. Có ba loại grader khác nhau mà chúng ta sẽ thảo luận trong video này: code, model và human. Trước tiên hãy cùng tìm hiểu xem grader dựa trên code là gì.",
@@ -773,7 +773,7 @@
         "b-5": "- Tuân thủ yêu cầu - Phản hồi phải giải quyết trực tiếp đúng yêu cầu được đặt ra và đảm bảo chính xác",
         "b-20": "Điều này báo cho Claude biết cần bắt đầu tạo nội dung mã nguồn mà không cần phải chỉ định trước đó là Python, JSON hay Regex.",
         "b-22": "Bước cuối cùng là gộp điểm từ bộ chấm điểm bằng mô hình (model grader) với điểm từ bộ chấm điểm bằng mã nguồn (code grader). Một cách tiếp cận đơn giản là tính trung bình cộng của hai điểm này:",
-        "b-28": "- [001_prompt_evals_fns.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289167) *(tải từ trang bài học)*"
+        "b-28": "- [001_prompt_evals_fns.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/code-based-grading) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Tiếp theo, chúng ta cần triển khai bộ chấm điểm bằng code (code grader). Code grader sẽ nhận đầu ra từ mô hình và đảm bảo kết quả trả về chỉ là Python thuần, JSON hoặc biểu thức chính quy (regex) mà không kèm bất kỳ lời giải thích nào. Ngoài ra, chúng ta cũng phải chắc chắn rằng phần code nhận được có cú pháp hợp lệ theo đúng loại tương ứng. Có thể bạn đang tò mò làm thế nào để kiểm tra cú pháp của, chẳng hạn như Python? Chúng ta sẽ dùng một mẹo nhỏ cho việc này. Chúng ta sẽ định nghĩa ba hàm hỗ trợ: một hàm tên là Validate JSON, một hàm là Validate Python và một hàm nữa là Validate Reg X. Bên trong mỗi hàm, chúng ta lấy đầu ra từ mô hình rồi thử phân tích nó dưới dạng JSON, phân tích thành cây cú pháp trừu tượng (AST) của Python, hoặc thử biên dịch thành một biểu thức chính quy. Với từng hàm, nếu quá trình phân tích hoặc nạp dữ liệu thành công, chúng ta sẽ trả về điểm tối đa là 10.",
@@ -792,7 +792,7 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [001_prompt_evals_complete.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289164) *(tải từ trang bài học)*"
+        "b-1": "- [001_prompt_evals_complete.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy cùng thử làm một bài tập để cải thiện quy trình đánh giá prompt (prompt evaluation) của chúng ta. Nhiệm vụ mình giao cho bạn như sau: mình muốn cải thiện model grader (bộ chấm điểm bằng mô hình) một chút bằng cách cung cấp cho nó thêm ngữ cảnh về việc một giải pháp tốt thực sự trông như thế nào. Thoạt nhìn, điều này có vẻ hơi thử thách, nhưng thực tế bạn chỉ cần thực hiện hai bước để bổ sung phần ngữ cảnh này. Ở bước một, mình khuyến khích bạn quay lại prompt dùng để tạo dataset của chúng ta. Bên trong prompt đó, hãy thử yêu cầu mô hình đưa thêm một số tiêu chí giải pháp (solution criteria) vào trong mọi test case. Lý tưởng nhất là các test case được xuất ra giờ đây sẽ có thêm một key cho tiêu chí giải pháp, trông giống như những gì bạn thấy ở đây. Nó có thể mô tả một giải pháp tốt trông sẽ như thế nào — chẳng hạn như một giải pháp tốt cần bao gồm đặc điểm này, đặc điểm kia và đặc điểm nọ. Khi đã có phần tiêu chí giải pháp bổ sung này, chúng ta có thể chèn nó vào prompt chấm điểm bằng mô hình (grade by model). Bạn hãy tìm vị trí hiện tại trong prompt nơi chúng ta đưa vào giải pháp cần đánh giá, rồi thêm ngay sau đó phần",
@@ -856,8 +856,8 @@
         "b-35": "Hãy sử dụng các phản hồi chi tiết này để xác định những điểm cụ thể cần cải thiện trong prompt của bạn. Tìm kiếm các quy luật lặp lại trên nhiều test case để nắm bắt các vấn đề mang tính hệ thống thay vì những lỗi đơn lẻ.",
         "b-37": "Khi đã có mức cơ sở và khung đánh giá sẵn sàng, bạn có thể bắt đầu áp dụng các kỹ thuật prompt engineering cụ thể. Mỗi kỹ thuật được áp dụng đều nên mang lại sự cải thiện đo lường được trong điểm số đánh giá, đưa bạn tiến gần hơn đến chất lượng đầu ra lý tưởng.",
         "b-38": "Chìa khóa ở đây là mỗi lần chỉ thực hiện một thay đổi, đánh giá tác động của nó, rồi quyết định giữ lại thay đổi đó hay thử một hướng tiếp cận khác. Quy trình có hệ thống này đảm bảo bạn hiểu rõ kỹ thuật nào hiệu quả nhất cho bài toán cụ thể của mình.",
-        "b-40": "- [001_prompting.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289169) *(tải từ trang bài học)*",
-        "b-41": "- [002_prompting_completed.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289169) *(tải từ trang bài học)*"
+        "b-40": "- [001_prompting.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/prompt-engineering) *(tải từ trang bài học)*",
+        "b-41": "- [002_prompting_completed.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/prompt-engineering) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Bây giờ khi đã nắm vững cách đánh giá prompt, chúng ta sẽ bước sang thế giới của prompt engineering. Hãy nhớ rằng, prompt engineering xoay quanh việc lấy một prompt chúng ta đã viết và cải thiện nó theo một cách nào đó để nhận được kết quả đầu ra ổn định và chất lượng cao hơn. Để hiểu về prompt engineering, chúng ta sẽ đi qua một loạt video trong học phần này, và tôi muốn giới thiệu nhanh để bạn hiểu cách học phần được thiết kế. Trong video này và video tiếp theo, chúng ta sẽ viết ra một prompt ban đầu. Sau đó trong các video kế tiếp, chúng ta sẽ tìm cách cải thiện nó từng bước bằng cách áp dụng các kỹ thuật prompt engineering mới lên chính prompt gốc đó. Nói ngắn gọn, trong video này, chúng ta sẽ đặt ra một mục tiêu — tức là điều chúng ta muốn prompt thực hiện — rồi viết phiên bản đầu tiên cho prompt đó, một bản thử nghiệm đầu tiên còn rất sơ khai.",
@@ -1031,7 +1031,7 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [003_exercise.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289173) *(tải từ trang bài học)*"
+        "b-1": "- [003_exercise.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },
@@ -1128,7 +1128,7 @@
         "b-17": "Câu lệnh kiểm tra `if not date_format:` đảm bảo chúng ta không cố định dạng ngày giờ bằng một chuỗi rỗng. Dù Claude hiếm khi mắc lỗi này, việc cung cấp thông báo lỗi rõ ràng giúp AI hiểu điều gì đã xảy ra và cách khắc phục.",
         "b-18": "Khi gặp lỗi, Claude sẽ nhìn thấy chính xác nội dung thông báo lỗi đó. Vòng phản hồi (feedback loop) này cho phép Claude điều chỉnh cách tiếp cận và thử lại với các tham số đúng hơn.",
         "b-20": "Tool function này mới chỉ là bước đầu tiên. Tiếp theo, bạn sẽ cần tạo một JSON schema để mô tả hàm này cho Claude, sau đó tích hợp nó vào hệ thống chat của bạn. Bản thân hàm này chỉ là mã Python đơn giản — phần phức tạp nằm ở việc kết nối đúng cách với hệ thống tool call của Claude.",
-        "b-22": "- [001_tools.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289176) *(tải từ trang bài học)*"
+        "b-22": "- [001_tools.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/tool-functions) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy bắt đầu xây dựng công cụ đầu tiên của chúng ta — công cụ cho phép Claude lấy ngày giờ hiện tại. Trước khi đi sâu hơn, tôi muốn bạn biết rằng tôi đã tạo sẵn một notebook mới để bạn sử dụng. Notebook này có tiêu đề 001 Tools và được đính kèm trong bài giảng này. Bên trong notebook, bạn sẽ thấy rất nhiều đoạn mã quen thuộc mà chúng ta đã viết trong khóa học. Tuy nhiên, tôi cũng đã thêm một cell mới ở bên dưới có tiêu đề Tools and Schemas. Trong cell này, tôi đã đặt sẵn khá nhiều mã khung (boilerplate code) để giúp chúng ta tiết kiệm thời gian ở các bước sau. Cụ thể, bạn sẽ thấy hàm add duration to date time mà chúng ta sẽ dùng đến lát nữa. Vì vậy, một lần nữa, tôi khuyến khích bạn tải về notebook đính kèm trong bài giảng này và dùng nó làm điểm khởi đầu. Được rồi. Bây giờ, chúng ta sẽ tập trung triển khai công cụ đầu tiên là lấy ngày giờ hiện tại. Tôi sẽ hướng dẫn bạn từng bước trong toàn bộ quy trình này. Chúng ta sẽ viết khá nhiều mã trong notebook và tạm thời chưa sử dụng bất kỳ hàm trợ giúp nào đã thiết lập sẵn trong đó, chẳng hạn như add user message hay add assistant message. Lý do là lát nữa bạn sẽ thấy chúng ta cần tái cấu trúc nhẹ các hàm đó để phù hợp với tool. Vì vậy, thay vì cố gắng vừa cập nhật",
@@ -1291,7 +1291,7 @@
         "b-30": "- Bảo toàn toàn bộ message - Bạn giữ lại được mọi thông tin mà Claude cung cấp, chứ không chỉ phần văn bản",
         "b-31": "- Hỗ trợ danh sách tool - Hàm chat của bạn giờ có thể nhận và sử dụng nhiều tool cùng lúc",
         "b-32": "Khi đã có sẵn những nền tảng này, bạn đã sẵn sàng triển khai vòng lặp hội thoại đầy đủ để tự động xử lý nhiều tool call, tạo ra trải nghiệm liền mạch nơi Claude có thể dùng bất kỳ tool nào cần thiết để trả lời trọn vẹn câu hỏi của người dùng.",
-        "b-34": "- [001_tools_007.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289178) *(tải từ trang bài học)*"
+        "b-34": "- [001_tools_007.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/multi-turn-conversations-with-tools) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Chúng ta vừa đi qua một ví dụ về việc kết nối một tool đơn lẻ với Claude. Nhưng xin nhắc lại, mục tiêu của dự án này là kết nối nhiều tool khác nhau với Claude. Cụ thể, chúng ta muốn có tổng cộng ba tool khác nhau. Tôi muốn cùng xem xét điều gì sẽ xảy ra bên trong mã nguồn khi chúng ta kết nối ba tool khác nhau với Claude. Hãy cùng đi qua một ví dụ nhanh nhé. Giả sử chúng ta gửi một user message cho Claude hỏi xem 103 ngày nữa tính từ hôm nay là ngày nào. Để trả lời câu hỏi này, Claude cần sử dụng hai tool riêng biệt. Trước tiên, nó cần dùng Get Current Date Time để biết ngày hiện tại là ngày nào, sau đó cần dùng Add duration to date time để cộng thêm 103 ngày vào đó. Vậy đây là những gì sẽ diễn ra ở phía sau. Ban đầu, Claude sẽ phản hồi ngay lại cho chúng ta bằng một tool use block yêu cầu gọi Get Current Date Time. Chúng ta sẽ gọi hàm đó, rồi phản hồi lại cho Claude biết ngày hiện tại. Sau đó, Claude sẽ nhận ra mình vẫn chưa có đủ thông tin để trả lời câu hỏi ban đầu của người dùng. Lúc này, nó cần lấy ngày hiện tại và cộng thêm 103 ngày vào đó.",
@@ -1336,7 +1336,7 @@
         "b-28": "- Gửi lại kết quả tool cho Claude dưới dạng một user message",
         "b-29": "- Lặp lại cho đến khi Claude đưa ra phản hồi cuối cùng không kèm yêu cầu gọi tool nào",
         "b-30": "Cách làm này tạo ra trải nghiệm liền mạch, cho phép Claude thực hiện nhiều tool call qua nhiều lượt hội thoại để thu thập đầy đủ thông tin cần thiết trước khi đưa ra câu trả lời cuối cùng toàn diện cho người dùng.",
-        "b-32": "- [001_tools_008.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289182) *(tải từ trang bài học)*"
+        "b-32": "- [001_tools_008.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/implementing-multiple-turns) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Sau khi đã hoàn tất phần tái cấu trúc đó, chúng ta sẽ bắt đầu triển khai một hàm tương tự như hàm run conversation này. Thực tế, phần triển khai thật của chúng ta sẽ trông gần như giống hệt những gì bạn thấy ở phía bên phải đây. Hãy nhớ rằng mục tiêu cốt lõi của hàm này là liên tục gọi Claude cho đến khi Claude không còn yêu cầu sử dụng tool nữa. Khi Claude không còn yêu cầu dùng tool, đó là dấu hiệu cho thấy Claude đã có câu trả lời cuối cùng sẵn sàng để gửi lại cho người dùng. Và điều đầu tiên bạn cần nắm rõ ở đây là làm thế nào để biết Claude có muốn sử dụng tool hay không. Bạn có thể xem trực tiếp tin nhắn phản hồi và kiểm tra xem bên trong có tool use block nào không, nhưng có một cách tiện hơn một chút. Quay lại trong notebook, tôi sẽ chạy lại ví dụ nhỏ dùng trực tiếp client messages create, thay vì dùng hàm chat của chúng ta. Chạy xong, đây là tin nhắn phản hồi thu được. Ngay bên trong này, bạn sẽ thấy có một trường tên là Stop Reason và nó đang được gán chuỗi tool underscore use.",
@@ -1395,7 +1395,7 @@
         "b-30": "- Thêm một nhánh xử lý cho tool mới trong hàm `run_tool`",
         "b-31": "- Cài đặt hàm xử lý thực tế cho tool",
         "b-32": "Framework sẽ tự động xử lý toàn bộ việc truyền tin nhắn, định dạng kết quả tool và luồng hội thoại. Nhờ vậy, bạn có thể dễ dàng xây dựng những trợ lý AI tinh vi có khả năng thực hiện tuần tự nhiều tác vụ liên quan đến nhau.",
-        "b-34": "- [001_tools_009.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289185) *(tải từ trang bài học)*"
+        "b-34": "- [001_tools_009.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/using-multiple-tools) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-4": "Chúng ta cũng có thể kéo xuống xem lịch sử tin nhắn của cuộc hội thoại. Một lần nữa, chúng ta có tin nhắn của người dùng, tin nhắn của assistant ngay đây với một khối văn bản. Và bên cạnh khối văn bản đó, lại có thêm một khối tool use. Vậy là thêm một lần nữa, chúng ta thấy ví dụ về một tin nhắn chứa nhiều khối khác nhau bên trong. Sau đó chúng ta phản hồi lại bằng kết quả từ tool. Tiếp theo chúng ta nhận được phản hồi nối tiếp. Và đến đây, tôi nghĩ bạn đã nắm được quy trình rồi. Được rồi, vậy là xong. Chúng ta đã kết nối thành công nhiều tool khác nhau vào trong notebook của mình. Tiến bộ rất tuyệt vời.",
@@ -1470,8 +1470,8 @@
         "b-18": "Sau đó, bạn gọi Claude kèm theo tool đó và bắt buộc model sử dụng nó:",
         "b-20": "Phản hồi sẽ chứa một block tool use với dữ liệu có cấu trúc nằm trong trường `input`. Bạn có thể truy cập trực tiếp dữ liệu này:",
         "b-23": "Hãy chọn cách xuất dữ liệu có cấu trúc dựa trên prompt khi bạn cần sự nhanh gọn và đơn giản. Dùng tool khi bạn cần độ tin cậy được đảm bảo và có thể xử lý phần thiết lập phức tạp hơn. Cả hai kỹ thuật đều hữu ích tùy thuộc vào bài toán và yêu cầu cụ thể của bạn.",
-        "b-25": "- [002_structured_data_completed.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289181) *(tải từ trang bài học)*",
-        "b-26": "- [002_structured_data.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289181) *(tải từ trang bài học)*"
+        "b-25": "- [002_structured_data_completed.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/tools-for-structured-data) *(tải từ trang bài học)*",
+        "b-26": "- [002_structured_data.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/tools-for-structured-data) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-6": "Tôi sẽ yêu cầu Claude viết một tool schema cho hàm có tên Article Summary. Hàm này sẽ được gọi với một `title` (kiểu string), một `author` (kiểu string) và một danh sách các `key insights` (điểm chính). Tôi sẽ dán tài liệu hướng dẫn vào và chạy lệnh này. Phản hồi trả về sẽ là định nghĩa tool cho article summary. Bây giờ tôi sẽ sao chép đoạn này và đưa trở lại notebook của mình. Tôi cuộn lên cell chứa tất cả các tool và schema khác, dán nó vào đây và đặt tên là article summary schema. Xong rồi. Tôi cũng sẽ chạy cell đó luôn nhé. Việc tiếp theo tôi muốn làm là cập nhật phần triển khai hàm `chat` của chúng ta.",
@@ -1525,7 +1525,7 @@
         "b-17": "Claude sẽ tự động mở rộng đoạn schema nhỏ này thành một bản đặc tả lớn và chi tiết hơn nhiều, bao gồm đầy đủ tất cả các tham số và thao tác khả dụng.",
         "b-24": "Bạn có thể tiến xa hơn nữa và yêu cầu Claude chỉnh sửa trực tiếp các file. Ví dụ: \"Hãy mở file ./main.py và viết một hàm tính số pi đến chữ số thứ 5. Sau đó tạo file ./test.py để kiểm thử phần cài đặt của bạn.\"",
         "b-34": "Về bản chất, công cụ text editor cho phép bạn tái hiện phần lớn tính năng của một trình soạn thảo mã nguồn tích hợp AI hiện đại ngay trong ứng dụng của mình, giúp Claude trở thành một trợ lý lập trình thực thụ có khả năng đọc, ghi và chỉnh sửa các file trên hệ thống tệp của bạn.",
-        "b-36": "- [005_text_editor_tool.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289180) *(tải từ trang bài học)*"
+        "b-36": "- [005_text_editor_tool.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/the-text-edit-tool) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Như chúng ta đã thấy ở phần trước của học phần này, thông thường với tư cách là lập trình viên, bạn sẽ tự định nghĩa tất cả các công cụ khác nhau để truyền cho Claude. Tuy nhiên, có một công cụ mà Claude được cấp quyền truy cập mặc định. Công cụ đó gọi là Text Editor tool và được tích hợp trực tiếp vào Claude. Công cụ này cung cấp cho Claude rất nhiều khả năng, bao phủ hầu hết mọi thao tác bạn có thể làm trong một trình chỉnh sửa văn bản thông thường. Chẳng hạn, công cụ này cho phép Claude mở tệp hoặc thư mục và đọc nội dung, xem những đoạn văn bản cụ thể trong tệp, thêm hoặc thay thế văn bản trong tệp, tạo tệp mới, hay thực hiện hoàn tác (undo). Về cơ bản là mọi thứ bạn thường làm trong một trình chỉnh sửa văn bản bình thường.",
@@ -1567,8 +1567,8 @@
         "b-21": "- Hiển thị các trích dẫn ngay trong dòng kèm liên kết trỏ về tài liệu nguồn",
         "b-22": "- Làm nổi bật đoạn văn bản được trích dẫn để cho thấy cách Claude chứng minh cho phát biểu của mình",
         "b-23": "Cách làm này tạo ra trải nghiệm minh bạch, giúp người dùng kiểm chứng nguồn thông tin của Claude và hiểu cách mô hình đi đến kết luận. Hệ thống trích dẫn giúp xây dựng niềm tin bằng cách trình bày bằng chứng đằng sau các phản hồi của Claude.",
-        "b-25": "- [006_web_search_complete.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289183) *(tải từ trang bài học)*",
-        "b-26": "- [006_web_search.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289183) *(tải từ trang bài học)*"
+        "b-25": "- [006_web_search_complete.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/the-web-search-tool) *(tải từ trang bài học)*",
+        "b-26": "- [006_web_search.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/the-web-search-tool) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-2": "Sau khi chạy cell đó, mình sẽ xuống phía dưới và hỏi Claude bài tập nào tốt nhất để tăng cơ chân. Mình cũng sẽ truyền vào schema vừa tạo, tức là web search schema như thế này. Bây giờ mình sẽ chạy đoạn code này, và sẽ mất một chút thời gian để nhận lại phản hồi. Phản hồi trả về sẽ khá lớn; khi cuộn qua đây, bạn có thể thấy có rất nhiều thông tin bên trong. Vì vậy, để giúp bạn dễ hiểu phản hồi vừa nhận được, mình sẽ cho bạn xem một phiên bản rút gọn của phản hồi này, trong đó mình đã lấy danh sách content của message và lược bỏ bớt rất nhiều nội dung để chúng ta nắm bắt rõ hơn những gì đang diễn ra. Đây là phiên bản đã được lược bớt một phần. Xin nhắc lại, đây chính là danh sách content nằm bên trong message phản hồi.",
@@ -1674,8 +1674,8 @@
         "b-32": "- Mã nguồn hoặc nội dung kỹ thuật: Chunking theo ký tự là lựa chọn đáng tin cậy nhất",
         "b-33": "- Định dạng tài liệu chưa xác định: Chunking theo ký tự là phương án an toàn nhất cho bạn",
         "b-34": "Hãy nhớ rằng chunking thường là một quá trình tinh chỉnh lặp đi lặp lại. Hãy bắt đầu với một phương pháp đơn giản, thử nghiệm trên chính bộ tài liệu và trường hợp sử dụng cụ thể của bạn, sau đó điều chỉnh dựa trên kết quả thu được. Chiến lược chunking \"tốt nhất\" chính là chiến lược hoạt động ổn định với dữ liệu và yêu cầu riêng của bạn.",
-        "b-36": "- [001_chunking.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289208) *(tải từ trang bài học)*",
-        "b-37": "- [report.md](https://anthropic.skilljar.com/claude-with-google-vertex/289208) *(tải từ trang bài học)*"
+        "b-36": "- [001_chunking.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/text-chunking-strategies) *(tải từ trang bài học)*",
+        "b-37": "- [report.md](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/text-chunking-strategies) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-1": "qua thật nhanh, chúng ta có thể thấy nhìn chung có ba phần chính. Chúng ta có một tiêu đề, một phần về nghiên cứu y khoa, và sau đó là một phần về kỹ thuật phần mềm. Hiện có nhiều cách để chúng ta chia tài liệu này thành các chunk riêng biệt, nhưng tôi sẽ gợi ý một cách. Giả sử cứ mỗi dòng riêng biệt trong tài liệu này, chúng ta tạo thành một chunk riêng. Như vậy chúng ta sẽ có khoảng năm chunk tách biệt giống như những gì bạn thấy ngay tại đây. Bây giờ nếu bạn xem xét từng chunk khác nhau này, bạn sẽ nhận ra một điều rất thú vị. Chunk văn bản thứ ba ngay tại đây hoàn toàn nói về nghiên cứu y khoa. Đó là chủ đề của đoạn văn bản này. Nó nằm bên trong phần nghiên cứu y khoa. Nhưng nó lại chứa từ \"bug\". Vậy nên ở góc độ tổng quan, nếu bạn chỉ liếc qua riêng đoạn này, trông nó gần như đang nói về kỹ thuật phần mềm, chỉ vì nó có chứa từ \"bug\". Và tương tự, ở dưới đây, chúng ta có phần kỹ thuật phần mềm, và bên trong nó lại có cụm từ \"infection vectors\" (tác nhân lây nhiễm). \"Infection vectors\" nghe giống một thuật ngữ y khoa hơn một chút. Vậy một lần nữa, chúng ta có một phần nói về kỹ thuật phần mềm, nhưng ngôn từ bên trong nó lại hơi giống về nghiên cứu y khoa.",
@@ -1722,7 +1722,7 @@
         "b-19": "Dưới đây là cấu hình cơ bản để tạo embedding:",
         "b-21": "Khi chạy hàm này với một đoạn văn bản, bạn sẽ nhận lại một danh sách các số thực dấu phẩy động (floating-point) đại diện cho ý nghĩa ngữ nghĩa của văn bản đó. Những embedding này chính là nền tảng để triển khai semantic search trong hệ thống RAG của bạn.",
         "b-22": "Bước tiếp theo là hiểu cách sử dụng các embedding này để thực sự tìm ra những chunk liên quan nhất cho câu hỏi của người dùng — việc này liên quan đến so sánh các embedding về mặt toán học nhằm xác định mức độ tương đồng.",
-        "b-24": "- [002_embeddings.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289188) *(tải từ trang bài học)*"
+        "b-24": "- [002_embeddings.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/text-embeddings) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Sau khi trích xuất một số đoạn văn bản từ tài liệu nguồn, bước tiếp theo trong RAG pipeline của chúng ta là chờ người dùng gửi một câu hỏi, truy vấn hoặc nội dung tương tự. Và bất cứ khi nào điều đó xảy ra, chúng ta cần xem xét toàn bộ các đoạn văn bản khác nhau của mình và tìm ra một số đoạn có vẻ liên quan đến câu hỏi của người dùng để đưa vào prompt làm ngữ cảnh. Quá trình tìm kiếm những đoạn văn bản liên quan đến câu hỏi của người dùng ẩn chứa rất nhiều sự phức tạp. Nhưng khi thực sự suy xét kỹ, đây hoàn toàn là một bài toán tìm kiếm. Chúng ta muốn lấy câu hỏi của người dùng và tìm kiếm qua tất cả các chunk khác nhau cho đến khi thấy nội dung liên quan rồi đưa chúng lên bằng một cách nào đó. Cách phổ biến nhất để triển khai bước này trong một RAG pipeline là xây dựng hệ thống được gọi là semantic search. Semantic search sử dụng thứ gọi là text embedding để hiểu rõ hơn mỗi đoạn văn bản đang nói về điều gì, và bằng cách nào đó tìm ra đoạn văn bản liên quan nhất đến câu hỏi của người dùng. Bây giờ chúng ta sẽ dành khá nhiều thời gian để tập trung vào text embedding và thực sự hiểu chúng đang",
@@ -1822,8 +1822,8 @@
         "b-31": "Bạn có thể thắc mắc vì sao chúng ta lại lưu văn bản gốc bên cạnh mỗi embedding. Lý do rất thực tế: embedding chỉ là các mảng số không mang ý nghĩa trực tiếp đối với con người. Khi quá trình tìm kiếm trả về các embedding tương đồng nhất, chúng ta cần nội dung văn bản thực tế để hiểu được nội dung tìm thấy và dùng nó để tạo câu trả lời.",
         "b-32": "Một số cách triển khai chỉ lưu một ID trỏ ngược về văn bản gốc, nhưng để đơn giản, ở đây chúng ta lưu trực tiếp nội dung cùng với mỗi vector.",
         "b-34": "Phần triển khai này đã bao quát luồng công việc RAG cốt lõi, nhưng vẫn còn những điểm chúng ta có thể cải thiện. Trong các ứng dụng thực tế, bạn có thể gặp những tình huống mà cách tiếp cận cơ bản này không hoạt động như mong đợi, và chúng ta sẽ tìm hiểu các cải tiến đó trong các phần tiếp theo.",
-        "b-36": "- [003_vectordb.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289186) *(tải từ trang bài học)*",
-        "b-37": "- [report.md](https://anthropic.skilljar.com/claude-with-google-vertex/289186) *(tải từ trang bài học)*"
+        "b-36": "- [003_vectordb.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/implementing-the-rag-flow) *(tải từ trang bài học)*",
+        "b-37": "- [report.md](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/implementing-the-rag-flow) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Giờ khi đã hiểu toàn bộ luồng RAG, chúng ta sẽ cùng đi qua một ví dụ bên trong một notebook khác có tên là 003 VectorDB. Trong notebook này, tôi đã cung cấp sẵn một bản triển khai mẫu của vector database và đặt tên cho nó là Claude vector index ngay tại đây. Nếu muốn, bạn cứ xem qua một lượt, nhưng tôi sẽ giải thích mọi thứ bạn cần hiểu về nó. Trong notebook này, chúng ta sẽ đi qua toàn bộ luồng RAG bằng cách triển khai năm bước khác nhau — chính là năm bước mà chúng ta vừa nói đến ở video trước. Hãy bắt đầu nhé. Ở bước một, tôi đã mở sẵn file và đọc nội dung văn bản từ đó, cụ thể là file report.md, nằm trong cùng thư mục với notebook.",
@@ -1865,8 +1865,8 @@
         "b-23": "Thuật toán xác định chính xác rằng \"INC-2023-Q4-011\" là một thuật ngữ hiếm và quan trọng, đồng thời xếp hạng các tài liệu chứa nó cao hơn hẳn so với những tài liệu chỉ có các từ phổ biến từ truy vấn.",
         "b-25": "Bây giờ khi bạn đã có cả hệ thống semantic search và lexical search hoạt động độc lập, bước tiếp theo là gộp kết quả của chúng lại. Cách tiếp cận kết hợp (hybrid) này mang lại ưu điểm của cả hai phương pháp — khả năng hiểu ngữ cảnh của semantic search kết hợp với độ chính xác khi khớp từng thuật ngữ của lexical search.",
         "b-26": "Cả hai hệ thống tìm kiếm đều sử dụng API tương đồng, giúp bạn dễ dàng truy vấn song song cả hai và kết hợp kết quả thành một tập kết quả duy nhất, toàn diện hơn.",
-        "b-28": "- [004_bm25.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289195) *(tải từ trang bài học)*",
-        "b-29": "- [report.md](https://anthropic.skilljar.com/claude-with-google-vertex/289195) *(tải từ trang bài học)*"
+        "b-28": "- [004_bm25.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/bm25-lexical-search) *(tải từ trang bài học)*",
+        "b-29": "- [report.md](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/bm25-lexical-search) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Chúng ta đã ghép nối xong phiên bản đầu tiên của pipeline RAG. Hiện tại mọi thứ trông khá ổn, nhưng bạn sẽ rất nhanh nhận ra rằng có lẽ chúng ta chưa có được kết quả tìm kiếm tốt nhất. Để tôi cho bạn xem một ví dụ. Nếu bạn mở file report.md và cuộn xuống một chút tới phần kỹ thuật phần mềm (software engineering), nó nằm ngay đây. Bạn sẽ thấy có đoạn đề cập đến INC — viết tắt của Incident (sự cố) — 2023 Q4-011. Và có vẻ cụm từ tìm kiếm đó xuất hiện ba lần trong đoạn văn này: một lần ở đây, hai lần ở kia, và ba lần ngay chỗ này. Và nếu tôi tiếp tục tìm trong toàn bộ tài liệu, tôi sẽ thấy nó cũng được nhắc tới ở phía dưới trong Mục 10, Phân tích An ninh mạng (Cybersecurity Analysis).",
@@ -1924,8 +1924,8 @@
         "b-35": "- Hợp nhất linh hoạt : Thuật toán RRF hoạt động bất kể bạn kết hợp bao nhiêu chỉ mục tìm kiếm",
         "b-36": "API nhất quán đồng nghĩa với việc bạn có thể dễ dàng thêm một chỉ mục tìm kiếm thứ ba - chẳng hạn như một chỉ mục chuyên về nhận diện thực thể có tên (named entity recognition) hoặc xử lý các loại tài liệu cụ thể - và Retriever sẽ tự động kết hợp kết quả của nó vào bảng xếp hạng cuối cùng.",
         "b-37": "Nền tảng tìm kiếm kết hợp này cung cấp khả năng truy xuất mạnh mẽ hơn đáng kể so với từng phương pháp riêng lẻ, giúp RAG pipeline của bạn đạt hiệu suất cao hơn trên nhiều loại truy vấn đa dạng.",
-        "b-39": "- [report.md](https://anthropic.skilljar.com/claude-with-google-vertex/289193) *(tải từ trang bài học)*",
-        "b-40": "- [005_hybrid.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289193) *(tải từ trang bài học)*"
+        "b-39": "- [report.md](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/a-multi-index-rag-pipeline) *(tải từ trang bài học)*",
+        "b-40": "- [005_hybrid.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/a-multi-index-rag-pipeline) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hiện tại chúng ta đã có phần triển khai cho tìm kiếm ngữ nghĩa và phần triển khai cho tìm kiếm từ vựng. Giờ là lúc kết nối chúng lại với nhau. Hãy để tôi chỉ cho bạn cách thực hiện điều đó. Điều đầu tiên cần chú ý là phần triển khai của cả hai chức năng tìm kiếm này có public API gần như giống hệt nhau. Ở bên trái, chúng ta có lớp vector index với các phương thức như add document và search, và trong BM25 index cũng có các phương thức gần như tương tự. Vì vậy, để nối hai thành phần này thành một search pipeline duy nhất, chúng ta sẽ bọc chúng bên trong một lớp mới gọi là retriever. Lớp retriever này sẽ nhận câu hỏi của người dùng rồi chuyển tiếp đến phương thức search của vector index và BM25 index. Sau đó, retriever sẽ nhận kết quả từ cả hai và tìm cách hợp nhất các kết quả đó lại. Thực tế thì thao tác hợp nhất này hơi phức tạp một chút. Vì thế, tôi muốn đi sâu vào chi tiết cách bạn có thể hợp nhất kết quả từ các phương pháp tìm kiếm khác nhau này. Để kết hợp các kết quả lại với nhau, chúng ta sẽ dùng một kỹ thuật gọi là reciprocal rank fusion. Cách dễ nhất để hiểu kỹ thuật này",
@@ -1969,8 +1969,8 @@
         "b-27": "- Độ chính xác được cải thiện: LLM hiểu ngữ cảnh và ý định tốt hơn so với điểm tương đồng thuần túy",
         "b-28": "- Chi phí: Mỗi lần tìm kiếm giờ đây đòi hỏi thêm một lệnh gọi LLM API",
         "b-29": "Với nhiều ứng dụng, mức độ cải thiện về độ chính xác hoàn toàn xứng đáng với độ trễ và chi phí tăng thêm, đặc biệt khi khả năng truy xuất chính xác đóng vai trò then chốt cho use case của bạn.",
-        "b-31": "- [006_reranking.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289192) *(tải từ trang bài học)*",
-        "b-32": "- [report.md](https://anthropic.skilljar.com/claude-with-google-vertex/289192) *(tải từ trang bài học)*"
+        "b-31": "- [006_reranking.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/reranking-results) *(tải từ trang bài học)*",
+        "b-32": "- [report.md](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/reranking-results) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Phương pháp hybrid-based retrieval (truy xuất kết hợp) mà chúng ta đã triển khai hoạt động khá tốt. Như bạn đã thấy ở cuối video trước, nếu tìm kiếm xem chuyện gì đã xảy ra với sự cố này, kết quả đầu tiên chúng ta nhận được là mục an ninh mạng (cybersecurity), rồi mới đến kỹ thuật phần mềm (software engineering). Tuy nhiên, quy trình truy xuất của chúng ta vẫn còn một số điểm yếu. Để tôi cho bạn xem một ví dụ. Tôi sẽ cập nhật truy vấn ở đây thành: \"what do the engineering team\" — và lưu ý là tôi không viết đầy đủ \"engineering\" mà chỉ viết tắt là \"ENG\" — \"What do the engineering team do with incident 2023?\". Khi tôi hỏi cụ thể về nhóm engineering và sự cố này, lẽ ra tôi kỳ vọng mục số hai sẽ được đẩy lên cao hơn một chút. Bởi vì hãy nhớ rằng, mục số hai nói về software engineering và nhóm software engineering, và bên trong nội dung của mục đó có đề cập đến sự cố này.",
@@ -2015,8 +2015,8 @@
         "b-26": "- Việc nắm bắt cấu trúc tài liệu đóng vai trò quan trọng để truy xuất chính xác",
         "b-27": "- Bạn đang xử lý các tài liệu kỹ thuật, báo cáo hoặc bài báo học thuật",
         "b-28": "Mặc dù contextual retrieval làm tăng thời gian xử lý và chi phí (do bạn phải thực hiện thêm các lệnh gọi API), kỹ thuật này có thể cải thiện đáng kể độ chính xác khi truy xuất đối với những tài liệu phức tạp mà ngữ cảnh đóng vai trò then chốt.",
-        "b-30": "- [007_contextual.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289187) *(tải từ trang bài học)*",
-        "b-31": "- [report.md](https://anthropic.skilljar.com/claude-with-google-vertex/289187) *(tải từ trang bài học)*"
+        "b-30": "- [007_contextual.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/contextual-retrieval) *(tải từ trang bài học)*",
+        "b-31": "- [report.md](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/contextual-retrieval) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-6": "những gì đoạn code ngay đây thực hiện. Tôi có một vài biến cấu hình ở đây, vì vậy chúng ta sẽ lấy hai chunk (đoạn văn bản) ngay từ đầu báo cáo, rồi lấy thêm hai chunk ngay trước chunk mà chúng ta đang cần bổ sung ngữ cảnh. Tiếp theo, tôi có một đoạn code để đảm bảo không bị trùng lặp hay phát sinh vấn đề tương tự. Tôi sẽ lấy toàn bộ phần ngữ cảnh đó từ báo cáo, ghép chúng lại với nhau, rồi truyền vào hàm add_context cùng với chunk hiện tại đang xử lý. Khi nhận lại được chunk đã bổ sung ngữ cảnh, chúng ta sẽ thêm nó vào retriever của mình. Giờ tôi sẽ chạy đoạn này. Quá trình này sẽ mất một lúc để hoàn tất vì chúng ta đang tạo ngữ cảnh cho mọi phần bên trong báo cáo. Khi chạy xong, chúng ta có thể kéo xuống dưới và kiểm thử.",
@@ -2073,8 +2073,8 @@
         "b-24": "Thêm cấu hình `thinking` vào các tham số API của bạn khi tính năng này được bật:",
         "b-27": "Trong quá trình phát triển, bạn có thể muốn kiểm thử cách ứng dụng xử lý các khối suy nghĩ bị ẩn (redacted thinking block). Bạn có thể buộc Claude trả về phản hồi bị ẩn bằng cách đưa chuỗi kích hoạt đặc biệt này vào tin nhắn của mình:",
         "b-29": "Điều này đảm bảo phần xử lý lỗi của bạn hoạt động chính xác khi gặp nội dung bị ẩn trong môi trường production.",
-        "b-31": "- [001_thinking_complete.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289197) *(tải từ trang bài học)*",
-        "b-32": "- [001_thinking.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289197) *(tải từ trang bài học)*"
+        "b-31": "- [001_thinking_complete.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/extended-thinking) *(tải từ trang bài học)*",
+        "b-32": "- [001_thinking.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/extended-thinking) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Hãy cùng tìm hiểu một trong những tính năng nâng cao của Claude được gọi là extended thinking. Extended thinking cho Claude thời gian để suy luận về truy vấn của người dùng trước khi tạo phản hồi cuối cùng. Trong nhiều giao diện chat, phần này sẽ được hiển thị như một quá trình suy nghĩ riêng biệt để người dùng có thể tùy chọn xem qua, từ đó hiểu rõ hơn cách Claude tiếp cận vấn đề. Nhìn chung, việc bật extended thinking giúp Claude xử lý các tác vụ phức tạp hơn với độ chính xác cao hơn, nhưng đi kèm với đó là những đánh đổi đáng kể. Bạn sẽ bị tính phí cho các token mà Claude tạo ra trong giai đoạn suy luận, và bản thân giai đoạn này cũng mất một khoảng thời gian nhất định để hoàn thành. Vì vậy, khả năng suy luận thông minh hơn đồng nghĩa với chi phí cao hơn và độ trễ cũng tăng lên. Một câu hỏi thường gặp xoay quanh extended thinking là khi nào nên bật nó. Và câu trả lời thực ra rất đơn giản.",
@@ -2125,8 +2125,8 @@
         "b-33": "Thay vì một prompt đơn giản như \"cung cấp điểm rủi ro cháy nổ\", bạn hãy xây dựng một khung phân tích chi tiết:",
         "b-35": "Prompt toàn diện này dẫn dắt Claude phân tích một cách có hệ thống, mang lại kết quả đánh giá rủi ro cháy nổ chính xác và có tính ứng dụng cao. Khi thử nghiệm với một ngôi nhà bị cây cối che phủ dày đặc, Claude đã xác định chính xác mức \"3 (High Risk)\" (Rủi ro cao) do có nhiều tán cây vươn sát mái nhà và nối liền nhau xung quanh công trình.",
         "b-36": "Điểm cốt lõi cần ghi nhớ là khả năng xử lý hình ảnh của Claude rất mạnh mẽ, nhưng vẫn đòi hỏi kỹ thuật prompt engineering cẩn thận tương tự như bất kỳ tác vụ phức tạp nào khác. Hãy đầu tư thời gian xây dựng các prompt chi tiết, có cấu trúc thay vì chỉ dựa vào những câu hỏi đơn giản.",
-        "b-38": "- [002_images.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289203) *(tải từ trang bài học)*",
-        "b-39": "- [images.zip](https://anthropic.skilljar.com/claude-with-google-vertex/289203) *(tải từ trang bài học)*"
+        "b-38": "- [002_images.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/image-support) *(tải từ trang bài học)*",
+        "b-39": "- [images.zip](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/image-support) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },
@@ -2135,7 +2135,7 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [earth.pdf](https://anthropic.skilljar.com/claude-with-google-vertex/289198) *(tải từ trang bài học)*"
+        "b-1": "- [earth.pdf](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Ngoài hình ảnh, Claude còn có thể đọc trực tiếp nội dung từ một file PDF. Trong video này, mình sẽ hướng dẫn bạn cách thực hiện điều đó. Đính kèm cùng video này, bạn sẽ thấy một tài liệu tên là earth.pdf. Nếu mở ra, bạn sẽ thấy đây chỉ là vài trang trích từ bài viết Wikipedia về Trái Đất. Vì vậy, hãy đảm bảo bạn tải file PDF này về và đặt cùng thư mục với notebook của mình. Để đọc file PDF, chúng ta dùng đoạn code gần như giống hệt đoạn code dùng để đọc hình ảnh và đưa hình ảnh đó vào Claude. Vậy nên mình sẽ tìm chỗ đang mở file ảnh ngay đây và đổi thành earth.pdf. Mình sẽ đổi tên biến này từ image bytes sang file bytes chẳng hạn, vì chúng ta không còn đọc hình ảnh nữa. Mình cũng đảm bảo cập nhật biến này ở phía dưới. Ở đây, mình sẽ đổi type từ image sang document, rồi media type sẽ đổi từ image/png sang application/pdf.",
@@ -2174,8 +2174,8 @@
         "b-26": "- Tính minh bạch về nguồn trích dẫn giúp xây dựng niềm tin cho ứng dụng của bạn",
         "b-27": "- Người dùng có thể muốn đọc lại tài liệu nguồn gốc",
         "b-28": "Bằng cách triển khai citations, bạn biến Claude từ một \"hộp đen\" chỉ đưa ra câu trả lời thành một hệ thống minh bạch biết trình bày cơ sở lập luận của mình, giúp các ứng dụng AI của bạn trở nên đáng tin cậy và dễ kiểm chứng hơn.",
-        "b-30": "- [earth.pdf](https://anthropic.skilljar.com/claude-with-google-vertex/289202) *(tải từ trang bài học)*",
-        "b-31": "- [002_citations_complete.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289202) *(tải từ trang bài học)*"
+        "b-30": "- [earth.pdf](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/citations) *(tải từ trang bài học)*",
+        "b-31": "- [002_citations_complete.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/citations) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Trong file PDF mà chúng ta vừa làm việc cùng, tôi sẽ cuộn xuống trang cuối cùng. Ở dưới cùng này, bạn sẽ thấy tài liệu đề cập rằng bầu khí quyển và các đại dương của Trái Đất được hình thành từ hoạt động núi lửa và sự thoát khí (outgassing). Bây giờ, như một bài tập nhỏ, tôi muốn thử hỏi Claude một câu rất đơn giản: bầu khí quyển và các đại dương của Trái Đất đã hình thành như thế nào. Và tôi kỳ vọng sẽ nhận được câu trả lời có nội dung đại loại như hoạt động núi lửa và sự thoát khí. Vì vậy, tôi sẽ sao chép phần này vào prompt và hỏi Claude: bầu khí quyển và đại dương của Trái Đất hình thành như thế nào. Giờ tôi sẽ chạy nhanh đoạn này. Ít nhất với kết quả của tôi, bạn có thể thấy ngay ở câu đầu tiên, Claude đã đưa ra câu trả lời rất chính xác: chúng được hình thành bởi hoạt động núi lửa và sự thoát khí. Điều này hoàn toàn khớp với những gì tôi mong đợi. Nhưng tôi muốn bạn thử hình dung việc nhận được câu trả lời này dưới góc nhìn của người dùng. Khi thấy đoạn văn bản được sinh ra này, người dùng có thể nghĩ rằng Claude chỉ đang trả lời trực tiếp từ trí nhớ của nó, và họ có thể không thực sự hiểu rằng chúng ta đang trích dẫn từ một nguồn tài liệu cụ thể. Trong trường hợp này, nguồn tuy chưa phải hoàn hảo — nó lấy từ Wikipedia — nhưng ít nhất vẫn có một nguồn rõ ràng.",
@@ -2286,7 +2286,7 @@
         "b-19": "Độ nhạy này có nghĩa là bạn nên cân nhắc kỹ lưỡng những gì cần cache. Các tool schema và system prompt giữ nguyên ổn định qua nhiều request là những ứng cử viên lý tưởng. Nội dung động thay đổi thường xuyên sẽ không nhận được lợi ích từ việc caching.",
         "b-21": "Trong thực tế, bạn nên tích hợp sẵn caching vào các hàm chat của mình theo mặc định. Hầu hết các ứng dụng đều sử dụng cùng một bộ tool schema và system prompt qua nhiều request, khiến chúng trở nên hoàn hảo cho việc caching. Lợi ích về hiệu năng và chi phí là rất đáng kể khi bạn thực hiện nhiều request có nội dung tương tự nhau.",
         "b-22": "Hãy nhớ rằng caching có giá trị nhất khi bạn gửi lặp đi lặp lại cùng một nội dung. Vì điều này xảy ra rất thường xuyên trong các ứng dụng thực tế — đặc biệt là với tool schema và system prompt — việc triển khai caching sớm trong quá trình phát triển sẽ mang lại lợi ích lớn khi ứng dụng của bạn mở rộng quy mô.",
-        "b-24": "- [003_caching.ipynb](https://anthropic.skilljar.com/claude-with-google-vertex/289200) *(tải từ trang bài học)*"
+        "b-24": "- [003_caching.ipynb](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/prompt-caching-in-action) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Đã đến lúc bắt tay vào thực hành với prompt caching. Tôi đã tạo một notebook mới tên là 003 caching. Tất nhiên bạn sẽ thấy tệp này được đính kèm trong bài giảng. Bên trong đây, bạn sẽ thấy một phần có tên là prompt dài 6K token. Phần này dùng để làm system prompt. Chúng ta sẽ sử dụng nó ngay sau đây. Ngoài ra còn có một phần tool schema với nhiều tool schema khác nhau được định nghĩa bên trong. Tất cả các tool schema này cộng lại tổng cộng khoảng 1.7K token. Chúng ta sẽ cập nhật hàm `chat` nằm trong cell phía trên có tên là helper functions. Chúng ta sẽ đảm bảo rằng hàm `chat` luôn bật mặc định prompt caching cho cả tool schema và system prompt. Hãy để tôi chỉ cho bạn cách thực hiện. Trong cell helper functions, tôi sẽ cuộn xuống hàm `chat` của chúng ta. Nó nằm ngay đây. Cuộn xuống thêm một chút, bạn sẽ thấy tôi đã thêm hai mục việc cần làm (to-do). Thứ nhất, nếu danh sách `tools` được truyền vào, tôi muốn luôn cache danh sách tools đó. Thứ hai, nếu chúng ta truyền vào một system prompt, tôi cũng muốn cache nó luôn. Hãy nhớ rằng chúng ta có thể có nhiều cache breakpoint khác nhau trong cùng một request. Vì vậy, nếu chúng ta truyền cả",
@@ -2414,8 +2414,8 @@
         "b-23": "Sau khi cài đặt hoàn tất, hãy di chuyển vào thư mục dự án trong terminal và chạy:",
         "b-25": "Bạn sẽ thấy dấu nhắc chat xuất hiện. Hãy thử kiểm tra bằng một câu hỏi đơn giản như \"1+1 bằng mấy?\" để chắc chắn mọi thứ đang hoạt động đúng.",
         "b-26": "Dự án khởi tạo đã bao gồm sẵn chức năng chat cơ bản với Claude. Trong các video tiếp theo, chúng ta sẽ bổ sung khả năng MCP server và tính năng quản lý tài liệu để tạo nên một chatbot hoàn chỉnh có thể làm việc với tài liệu.",
-        "b-28": "- [cli_project.zip](https://anthropic.skilljar.com/claude-with-google-vertex/289199) *(tải từ trang bài học)*",
-        "b-29": "- [cli_project_COMPLETE.zip](https://anthropic.skilljar.com/claude-with-google-vertex/289199) *(tải từ trang bài học)*"
+        "b-28": "- [cli_project.zip](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/project-setup) *(tải từ trang bài học)*",
+        "b-29": "- [cli_project_COMPLETE.zip](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai/project-setup) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-3": "Mình đặt tên dự án của mình là MCP, và bên trong đó mình có toàn bộ các file và thư mục của dự án. Để chạy dự án, chúng ta sẽ chạy uv run main.py nếu bạn dùng uv. Nếu bạn không dùng uv thì chỉ cần chạy python main.py. Hiện tại mình đang dùng uv, nên mình sẽ chạy lệnh uv run main.py. Khi chạy lệnh đó, bạn sẽ thấy một chat prompt hiện ra. Và nếu mình hỏi \"what's one plus one\", mình sẽ nhận được phản hồi khá nhanh. Phần thiết lập của chúng ta đến đây là xong. Giờ chúng ta có thể bắt đầu tập trung vào việc bổ sung thêm các tính năng mới cho ứng dụng này.",
@@ -2752,7 +2752,7 @@
       "academyUpdatesVi": [],
       "blocks": {
         "b-0": "#### Tải xuống",
-        "b-1": "- [app_starter.zip](https://anthropic.skilljar.com/claude-with-google-vertex/289246) *(tải từ trang bài học)*"
+        "b-1": "- [app_starter.zip](https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai) *(tải từ trang bài học)*"
       },
       "transcript": {}
     },

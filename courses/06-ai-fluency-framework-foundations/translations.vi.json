@@ -99,7 +99,7 @@
         "b-35": "*Bản quyền 2025 thuộc về Rick Dakan, Joseph Feller và Anthropic. Phát hành theo giấy phép CC BY-NC-SA 4.0.* *Khóa học này được xây dựng dựa trên The AI Fluency Framework của Dakan và Feller.* *Được tài trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland), thông qua Diễn đàn Quốc gia về Nâng cao Dạy và Học (National Forum for the Enhancement of Teaching and Learning).*",
         "b-37": "### Bảng thuật ngữ AI Fluency",
         "b-38": "Tài liệu tra cứu các thuật ngữ chính bạn sẽ bắt gặp, được diễn giải bằng ngôn ngữ dễ hiểu. Bạn không cần học thuộc lòng; chỉ cần mở ra xem khi cần.",
-        "b-39": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291863) *(tải từ trang bài học)*"
+        "b-39": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/introduction-to-ai-fluency) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Tôi là Joe Feller, giáo sư tại Trường Kinh doanh Đại học Cork (Cork University Business School). Tôi là Drew Bent, một giáo viên, lập trình viên và thành viên đội ngũ kỹ thuật tại Anthropic. Tôi là Rick Dakan đến từ Trường Nghệ thuật và Thiết kế Ringling (Ringling College of Art and Design). Còn tôi là Maggie Vo, công tác tại nhóm nghiên cứu giáo dục của Anthropic.",
@@ -230,10 +230,10 @@
         "b-79": "*Được hỗ trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland), thông qua Diễn đàn Quốc gia về Nâng cao Dạy và Học (National Forum for the Enhancement of Teaching and Learning).*",
         "b-81": "### Tóm tắt Khung năng lực AI Fluency (khổ 8.5x11)",
         "b-82": "Tài liệu tham khảo trực quan nhanh cho bốn năng lực cốt lõi (bộ \"4D\") và các khái niệm chính. Có thể in thành áp phích tra cứu.",
-        "b-83": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291876) *(tải từ trang bài học)*",
+        "b-83": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework) *(tải từ trang bài học)*",
         "b-84": "### Tóm tắt Khung năng lực AI Fluency (khổ 16x9)",
         "b-85": "Tài liệu tham khảo trực quan nhanh cho bốn năng lực cốt lõi (bộ \"4D\") và các khái niệm chính. Có thể dùng để trình chiếu trong các buổi thuyết trình.",
-        "b-86": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291876) *(tải từ trang bài học)*"
+        "b-86": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-2": "Tiếp theo là description (mô tả), tập trung vào việc giao tiếp rõ ràng với AI. Hãy xem xét sự khác biệt giữa việc nói một cách mơ hồ: \"tạo cho tôi một logo\" so với việc mô tả giá trị của công ty, đối tượng mục tiêu, màu sắc ưa thích, phong cách tham khảo, v.v. Hoặc nếu bạn đang dùng AI làm gia sư, bạn có thể chủ động chỉ rõ thêm: \"đừng nói cho tôi đáp án, chỉ cần giúp tôi giải quyết vấn đề này từng bước để tôi hiểu khái niệm tốt hơn.\" Mô tả không chỉ dừng lại ở việc viết prompt. Đó là việc thực hiện những cuộc hội thoại chi tiết, giàu ngữ cảnh để xác lập những gì bạn mong muốn đạt được và định dạng đầu ra, cách bạn muốn AI tiếp cận nhiệm vụ, bối cảnh và thông tin mà AI có thể cần để cộng tác tốt nhất với bạn trong nhiệm vụ này, cũng như giọng điệu và phong cách tương tác. Mô tả hiệu quả nghĩa là truyền đạt rõ ràng nhu cầu và tầm nhìn của bạn theo cách tạo tiền đề cho cả bạn và AI cùng cộng tác thành công nhất.",
@@ -263,7 +263,7 @@
         "b-11": "*Bản quyền 2025 thuộc về Rick Dakan, Joseph Feller và Anthropic. Phát hành theo giấy phép CC BY-NC-SA 4.0.* *Khóa học này dựa trên khung năng lực The AI Fluency Framework của Dakan và Feller.* *Được hỗ trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland), thông qua Diễn đàn Quốc gia về Nâng cao Chất lượng Giảng dạy và Học tập (National Forum for the Enhancement of Teaching and Learning).*",
         "b-13": "### Tổng quan về AI tạo sinh",
         "b-14": "Tài liệu tham khảo nhanh giúp bạn nắm bắt về AI tạo sinh.",
-        "b-15": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291879) *(tải từ trang bài học)*"
+        "b-15": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/generative-ai-fundamentals) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Xin chào, tôi là Drew Bent, giáo viên, lập trình viên và thành viên đội ngũ kỹ thuật tại Anthropic. Chào mừng bạn đến với hành trình khám phá AI tạo sinh. Trong video này, chúng ta sẽ đi sâu tìm hiểu AI tạo sinh thực chất là gì, cơ chế hoạt động bên dưới của nó ra sao, và những đột phá công nghệ nào đã giúp các hệ thống này trở thành hiện thực. Có thể bạn tương tác với AI tạo sinh hằng ngày nhưng chưa thực sự hiểu điều gì đang diễn ra phía sau hậu trường. Hãy cùng thay đổi điều đó.",
@@ -369,10 +369,10 @@
         "b-42": "*Bản quyền 2025 Rick Dakan, Joseph Feller và Anthropic. Phát hành theo giấy phép CC BY-NC-SA 4.0.* *Khóa học này được xây dựng dựa trên Khung năng lực AI Fluency (The AI Fluency Framework) của Dakan và Feller.* *Được tài trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland), thông qua Diễn đàn Quốc gia về Nâng cao Dạy và Học (National Forum for the Enhancement of Teaching and Learning).*",
         "b-44": "### Slide tóm tắt về Ủy quyền (khổ 8.5x11)",
         "b-45": "Bản tóm tắt ngắn gọn về năng lực Ủy quyền để bạn có thể in ra làm tài liệu tham khảo nhanh.",
-        "b-46": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291883) *(tải từ trang bài học)*",
+        "b-46": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation) *(tải từ trang bài học)*",
         "b-47": "### Slide tóm tắt về Ủy quyền (khổ 16x9)",
         "b-48": "Bản tóm tắt ngắn gọn về năng lực Ủy quyền để bạn sử dụng trong các bài thuyết trình.",
-        "b-49": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291883) *(tải từ trang bài học)*"
+        "b-49": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-4": "Khi bạn đã hiểu rõ cả vấn đề của mình lẫn các trợ lý AI hiện có, nghệ thuật ủy thác thực sự sẽ xuất hiện: phân bổ công việc một cách có cân nhắc giữa trí tuệ con người và trí tuệ nhân tạo để tận dụng thế mạnh riêng của mỗi bên. Hãy tự hỏi: những phần cụ thể nào trong quy trình làm việc của bạn sẽ hưởng lợi từ tự động hóa (automation)? Hay ở đâu thì hướng tiếp cận tăng cường (augmentation) sẽ tạo ra nhiều giá trị hơn so với việc tự làm một mình hoặc tự động hóa hoàn toàn? Có những mảng đánh giá quan trọng nào cần giữ hoàn toàn cho con người và không nên ủy thác chút nào không? Những tương tác thường nhật nào mà các AI agent có thể thay bạn xử lý? Khi hiểu rõ cả vấn đề của mình lẫn các hệ thống AI sẵn có, bạn có thể đưa ra những quyết định sáng suốt về việc khía cạnh công việc nào nên để AI tự động hóa, khía cạnh nào cần hoàn thành thông qua sự cộng tác giữa con người và AI, khía cạnh nào dành riêng cho con người thực hiện, hay khía cạnh nào do các AI agent thay mặt bạn xử lý. Chúng tôi gọi khái niệm thứ ba này là phân giao tác vụ (task delegation) — quá trình phân chia công việc mang tính chiến lược giữa con người và AI.",
@@ -494,10 +494,10 @@
         "b-40": "*Bản quyền 2025 thuộc về Rick Dakan, Joseph Feller và Anthropic. Phát hành theo giấy phép CC BY-NC-SA 4.0.**Khóa học này dựa trên Khung năng lực AI Fluency Framework của Dakan và Feller.**Được hỗ trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland), thông qua Diễn đàn Quốc gia về Nâng cao Giảng dạy và Học tập.*",
         "b-43": "### Slide tóm tắt về Description (8.5x11)",
         "b-44": "Bản tóm tắt ngắn gọn về năng lực Delegation mà bạn có thể in ra để tra cứu nhanh.",
-        "b-45": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291891) *(tải từ trang bài học)*",
+        "b-45": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description) *(tải từ trang bài học)*",
         "b-46": "### Slide tóm tắt về Description (16x9)",
         "b-47": "Bản tóm tắt ngắn gọn về năng lực Delegation mà bạn có thể sử dụng trong các bài thuyết trình.",
-        "b-48": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291891) *(tải từ trang bài học)*"
+        "b-48": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-0": "Trong video này, chúng ta sẽ đi sâu hơn vào năng lực **Description** (Mô tả) trong **AI Fluency** (năng lực sử dụng AI thành thạo). AI Fluency nghĩa là làm việc với AI một cách hiệu quả, tối ưu, có đạo đức và an toàn. Description là về việc giao tiếp với AI — cốt lõi của phần lớn các tương tác giữa con người và AI.",
@@ -554,7 +554,7 @@
         "b-33": "*Bản quyền 2025 thuộc về Rick Dakan, Joseph Feller và Anthropic. Phát hành theo giấy phép CC BY-NC-SA 4.0.**Khóa học này dựa trên The AI Fluency Framework của Dakan và Feller.**Được hỗ trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland) thông qua Diễn đàn Quốc gia về Nâng cao Dạy và Học (National Forum for the Enhancement of Teaching and Learning).*",
         "b-36": "### 6 kỹ thuật viết prompt engineering hiệu quả",
         "b-37": "Xem cách những prompt mơ hồ có thể được biến đổi thành prompt hiệu quả qua các ví dụ thực tế này.",
-        "b-38": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291895) *(tải từ trang bài học)*"
+        "b-38": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-12": "Tóm lại, giao tiếp hiệu quả với các hệ thống AI như Claude là sự kết hợp giữa những nguyên tắc giao tiếp bền vững của con người và các kỹ thuật chuyên biệt dành cho AI. Những phương pháp mà chúng ta đã tìm hiểu sẽ phục vụ tốt cho bạn trên nhiều hệ thống AI khác nhau. Sáu nguyên tắc này, cùng với vũ khí bí mật là nhờ Claude hỗ trợ, tạo thành một bộ công cụ vững chắc giúp bạn áp dụng năng lực mô tả vào các tương tác với AI của mình. Ở đây, việc lặp lại tinh chỉnh và thực hành chính là chìa khóa giúp bạn tiến bộ nhanh chóng và làm chủ kỹ năng. Hãy nhớ rằng prompt engineering là một lĩnh vực thực hành không ngừng phát triển. Khi các mô hình ngày càng cải thiện, một số kỹ thuật cụ thể sẽ trở nên ít cần thiết hơn. Tuy nhiên, những nguyên tắc giao tiếp tốt này vẫn giữ nguyên giá trị, ngay cả khi cách chúng ta áp dụng chúng có sự thay đổi. Hãy duy trì tinh thần thử nghiệm và điều chỉnh cách tiếp cận dựa trên kết quả bạn thu được.",
@@ -648,10 +648,10 @@
         "b-68": "*Khóa học này dựa trên The AI Fluency Framework của Dakan và Feller.**Được hỗ trợ một phần bởi Higher Education Authority, Ireland, thông qua National Forum for the Enhancement of Teaching and Learning.*",
         "b-71": "### Slide tóm tắt về Discernment (16x9)",
         "b-72": "Bản tóm tắt ngắn gọn về năng lực Discernment để bạn sử dụng trong các bài thuyết trình.",
-        "b-73": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291898) *(tải từ trang bài học)*",
+        "b-73": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment) *(tải từ trang bài học)*",
         "b-74": "### Slide tóm tắt về Discernment (8.5x11)",
         "b-75": "Bản tóm tắt ngắn gọn về năng lực Discernment để bạn có thể in làm áp phích tra cứu nhanh.",
-        "b-76": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291898) *(tải từ trang bài học)*"
+        "b-76": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-3": "Khi tương tác với AI, bạn không chỉ cần đánh giá kết quả mà AI tạo ra, mà còn phải xem xét cách nó đi đến kết quả đó. Một số dấu hiệu cần lưu ý bao gồm lỗi logic, những lúc AI mất tập trung, thực hiện các bước không phù hợp, bị mắc kẹt vào một chi tiết nhỏ hoặc một cách hiểu cố định mà không thể cân nhắc phương án thay thế, hay rơi vào lối lập luận vòng vo. Chẳng hạn, hãy hình dung bạn đang cùng AI phát triển tiếp một trong năm phương án dàn ý tài liệu mà nó đề xuất. Sau nhiều lượt trao đổi qua lại để lên ý tưởng, bạn nhận thấy AI lại đưa trở vào những yếu tố từ các ý tưởng đã bị loại bỏ trước đó. Chúng ta gọi khả năng nhận diện này là process discernment (đánh giá quy trình) — năng lực đánh giá chất lượng và hiệu quả của quy trình làm việc ở AI. Kỹ năng này giúp đảm bảo bạn và AI luôn đồng bộ tư duy xuyên suốt quá trình, dẫn dắt AI đi đúng hướng theo mục tiêu thành công mà bạn đặt ra. Điều này đặc biệt quan trọng đối với các tác vụ phức tạp, nơi câu trả lời đúng không thể hiện rõ ngay lập tức. Trong những tình huống như vậy, sự tin tưởng vào quy trình là yếu tố quyết định.",
@@ -796,10 +796,10 @@
         "b-69": "*Khóa học này dựa trên Khung năng lực AI Fluency (The AI Fluency Framework) của Dakan và Feller.**Được hỗ trợ một phần bởi Cơ quan Giáo dục Đại học Ireland (Higher Education Authority, Ireland), thông qua Diễn đàn Quốc gia về Nâng cao Dạy và Học (National Forum for the Enhancement of Teaching and Learning).*",
         "b-72": "### Slide tóm tắt về Diligence (khổ 8.5x11)",
         "b-73": "Bản tóm tắt ngắn gọn về năng lực Diligence mà bạn có thể in ra để tra cứu nhanh.",
-        "b-74": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291904) *(tải từ trang bài học)*",
+        "b-74": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence) *(tải từ trang bài học)*",
         "b-75": "### Slide tóm tắt về Diligence (khổ 16x9)",
         "b-76": "Bản tóm tắt ngắn gọn về năng lực Diligence mà bạn có thể sử dụng trong các bài thuyết trình.",
-        "b-77": "[Tải xuống](https://anthropic.skilljar.com/ai-fluency-framework-foundations/291904) *(tải từ trang bài học)*"
+        "b-77": "[Tải xuống](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence) *(tải từ trang bài học)*"
       },
       "transcript": {
         "t-3": "Sự cẩn trọng bắt đầu từ việc suy xét thấu đáo và có tư duy phản biện hơn về hệ thống AI mà chúng ta lựa chọn làm việc cùng, cách chúng ta tương tác với chúng, cũng như những tác động phát sinh từ sự hợp tác đó. Chúng ta nên tìm câu trả lời cho những câu hỏi như: Hệ thống này được huấn luyện và xây dựng ra sao? Dữ liệu nào đã được sử dụng? Ai sở hữu dữ liệu mà tôi đang nhập vào lúc này? Ai có thể truy cập vào dữ liệu đó sau khi được chia sẻ? Tôi đang bảo vệ quyền riêng tư và bảo mật cho bản thân và những người khác như thế nào? Hệ thống này còn tạo ra những tác động nào khác? Và tương tác này có phù hợp với các giá trị cá nhân, giá trị nghề nghiệp của tôi hay chính sách của tổ chức không? Ví dụ, trước khi chia sẻ thông tin nhạy cảm của công ty với một trợ lý AI, bạn cần kiểm tra trước xem dịch vụ đó có các chính sách bảo vệ dữ liệu phù hợp hay không, hoặc tổ chức của bạn có cho phép chia sẻ những thông tin như vậy không. Chúng tôi gọi khía cạnh này là sự cẩn trọng khi khởi tạo (creation diligence). Đây là khả năng cân nhắc kỹ lưỡng và có chủ đích về việc bạn chọn làm việc với hệ thống AI nào và làm việc với nó ra sao.",

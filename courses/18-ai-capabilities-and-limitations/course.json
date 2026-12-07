@@ -5,7 +5,7 @@
   "title": "AI Capabilities and Limitations",
   "title_vi": "",
   "category": "AI Fluency Series",
-  "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations",
+  "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
   "stats": {
     "price": "FREE",
     "lectures": 13,
@@ -53,7 +53,7 @@
           "slug": "intro-to-ai-capabilities-and-limitations",
           "title": "Intro to AI Capabilities and Limitations",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456128",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations",
           "is_quiz": false,
           "en_file": "sections/01-getting-started/01-intro-to-ai-capabilities-and-limitations.en.md",
           "bilingual_file": "sections/01-getting-started/01-intro-to-ai-capabilities-and-limitations.bilingual.md",
@@ -65,7 +65,7 @@
               "filename": "AI_Capabilities_%26_Limitations_Framework_Overview.pdf"
             }
           ],
-          "markdown_en": "## What you'll learn\n\n*Estimated time: 15 minutes*\n\nBy the end of this lesson you'll be able to:\n\n- Understand what this course covers and how it's structured\n\n- Explain why this material is durable even as models and products keep changing\n\n- See how the Capabilities & Limitations framework and the 4D Framework work together\n\n## Welcome to the AI Capabilities & Limitations Course\n\n*(4 minutes)*\n\n[Embedded: iframe](https://www.youtube.com/embed/Sj1yynxA9hw)\n\nThe 4D Framework teaches YOU how to collaborate with AI. This course teaches you how AI is able to work with you. Together they're one system: human competencies on one side and machine properties on the other.\n\n## A mental model of the machine\n\nCourseroadmap\n\nWhat we mean by AI\n\nWhat is generative AI and how does it differ from other types of AI?\n\nHow AI is trained\n\nHow do pretraining and fine tuning give AI its character?\n\nProperties of AI\n\nWhat are next token prediction, knowledge, working memory, and steerability?\n\nPutting it all together\n\nWhat happens when properties collide in real life situations?\n\nNext steps\n\nHow do you use this knowledge to use AI safely, effectively, and ethically?\n\n#### Key takeaways\n\n- **The AI Fluency Framework (4Ds)** describes human competencies. This course describes the machine properties those competencies respond to.\n\n- **Generative AI has four core properties:** Next Token Prediction, knowledge, working memory, and steerability.\n\n- **This material is durable** because the properties stay stable even as models improve. Boundaries shift but the properties remain the same.\n\n## Exercises\n\n**Exercise: Mapping Your Current AI Use**\n\n*Why? This is the foundation for every exercise that follows in this course.*\n\n- **List 4–6 tasks you've actually used AI for in the last two weeks.** If you haven't used AI much yet, list tasks you'd like to use it for. Be specific: \"drafted a client email explaining a project delay\" tells you something. \"Writing\" doesn't.\n\n- **For each task, note one line:** did the output land on the first try, or did you need to rework it before it was usable? Don't overthink this. A quick gut check is fine.\n\n- **Now share your list with Claude (or any AI assistant) and ask:** \"For each of these tasks, what's one way this could go wrong if I'm not paying attention?\" See if the failure modes it names feel relatable. If they don't, push back: \"That doesn't match my experience. Here's what actually went wrong...\"\n\nHold onto this list. You'll return to it in every lesson, and it'll look different each time you do.\n\n## Lesson reflection\n\n- Which of your listed tasks felt \"safe\" to hand to AI, and which felt risky? Can you articulate why yet?\n\n- What's one AI behavior you've noticed (good or bad) that you couldn't explain at the time?\n\n## What's next\n\nBefore the four properties, we need to draw a line around what \"AI\" means in this course. We're talking specifically about generative AI and how it's different from other forms of AI.\n\n#### Feedback\n\nAs you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback [here](https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform).\n\n#### Acknowledgments and license\n\n*Copyright 2026 Anthropic. Original work building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.*\n\n---\n\n#### Downloads\n\n- [AI Capabilities & Limitations Framework Overview.pdf](https://anthropic.skilljar.com/ai-capabilities-and-limitations/456128) *(tải từ trang bài học)*",
+          "markdown_en": "## What you'll learn\n\n*Estimated time: 15 minutes*\n\nBy the end of this lesson you'll be able to:\n\n- Understand what this course covers and how it's structured\n\n- Explain why this material is durable even as models and products keep changing\n\n- See how the Capabilities & Limitations framework and the 4D Framework work together\n\n## Welcome to the AI Capabilities & Limitations Course\n\n*(4 minutes)*\n\n[Embedded: iframe](https://www.youtube.com/embed/Sj1yynxA9hw)\n\nThe 4D Framework teaches YOU how to collaborate with AI. This course teaches you how AI is able to work with you. Together they're one system: human competencies on one side and machine properties on the other.\n\n## A mental model of the machine\n\nCourseroadmap\n\nWhat we mean by AI\n\nWhat is generative AI and how does it differ from other types of AI?\n\nHow AI is trained\n\nHow do pretraining and fine tuning give AI its character?\n\nProperties of AI\n\nWhat are next token prediction, knowledge, working memory, and steerability?\n\nPutting it all together\n\nWhat happens when properties collide in real life situations?\n\nNext steps\n\nHow do you use this knowledge to use AI safely, effectively, and ethically?\n\n#### Key takeaways\n\n- **The AI Fluency Framework (4Ds)** describes human competencies. This course describes the machine properties those competencies respond to.\n\n- **Generative AI has four core properties:** Next Token Prediction, knowledge, working memory, and steerability.\n\n- **This material is durable** because the properties stay stable even as models improve. Boundaries shift but the properties remain the same.\n\n## Exercises\n\n**Exercise: Mapping Your Current AI Use**\n\n*Why? This is the foundation for every exercise that follows in this course.*\n\n- **List 4–6 tasks you've actually used AI for in the last two weeks.** If you haven't used AI much yet, list tasks you'd like to use it for. Be specific: \"drafted a client email explaining a project delay\" tells you something. \"Writing\" doesn't.\n\n- **For each task, note one line:** did the output land on the first try, or did you need to rework it before it was usable? Don't overthink this. A quick gut check is fine.\n\n- **Now share your list with Claude (or any AI assistant) and ask:** \"For each of these tasks, what's one way this could go wrong if I'm not paying attention?\" See if the failure modes it names feel relatable. If they don't, push back: \"That doesn't match my experience. Here's what actually went wrong...\"\n\nHold onto this list. You'll return to it in every lesson, and it'll look different each time you do.\n\n## Lesson reflection\n\n- Which of your listed tasks felt \"safe\" to hand to AI, and which felt risky? Can you articulate why yet?\n\n- What's one AI behavior you've noticed (good or bad) that you couldn't explain at the time?\n\n## What's next\n\nBefore the four properties, we need to draw a line around what \"AI\" means in this course. We're talking specifically about generative AI and how it's different from other forms of AI.\n\n#### Feedback\n\nAs you progress through the course, we'd love to hear from you about how you are using concepts from the course in your work, plus any feedback you may have. Share your feedback [here](https://docs.google.com/forms/d/e/1FAIpQLScUKtBMYFxnHE30yCMAuJ55ntOmfWckEFpHLYuLVBwgtBnmcw/viewform).\n\n#### Acknowledgments and license\n\n*Copyright 2026 Anthropic. Original work building on the AI Fluency Framework developed by Prof. Rick Dakan (Ringling College of Art and Design) and Prof. Joseph Feller (University College Cork). Released under the CC BY-NC-SA 4.0 license.*\n\n---\n\n#### Downloads\n\n- [AI Capabilities & Limitations Framework Overview.pdf](https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations) *(tải từ trang bài học)*",
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
@@ -89,7 +89,7 @@
           "slug": "what-we-mean-by-ai",
           "title": "What We Mean by AI",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456427",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai",
           "is_quiz": false,
           "en_file": "sections/01-getting-started/02-what-we-mean-by-ai.en.md",
           "bilingual_file": "sections/01-getting-started/02-what-we-mean-by-ai.bilingual.md",
@@ -119,7 +119,7 @@
           "slug": "how-ai-gets-its-character",
           "title": "How AI Gets Its Character",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456439",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
           "is_quiz": false,
           "en_file": "sections/01-getting-started/03-how-ai-gets-its-character.en.md",
           "bilingual_file": "sections/01-getting-started/03-how-ai-gets-its-character.bilingual.md",
@@ -169,7 +169,7 @@
           "slug": "next-token-prediction",
           "title": "Next Token Prediction",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456447",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
           "is_quiz": false,
           "en_file": "sections/02-next-token-prediction/01-next-token-prediction.en.md",
           "bilingual_file": "sections/02-next-token-prediction/01-next-token-prediction.bilingual.md",
@@ -200,7 +200,7 @@
           "slug": "try-it-out",
           "title": "Try it out",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456450",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out",
           "is_quiz": false,
           "en_file": "sections/02-next-token-prediction/02-try-it-out.en.md",
           "bilingual_file": "sections/02-next-token-prediction/02-try-it-out.bilingual.md",
@@ -210,7 +210,8 @@
           "markdown_en": "# Text Your Friend Markov\n\n    The 100% interpretable next-token generator\n\n## Send a Text\n\n    Long ago, my friends and I would play this game where you'd grab your phone and craft a message to a friend using only the recommended next words. Maybe you did this too.\n\n    Here's a simulator that was \"trained\" on a bit of content. Have a play!\n\n          hey does anyone know how to fix the build\n\n          i think |\n\n      wethethat\n\n    We talked about this as if it were a \"Me-bot\". We knew it was recommending words based on our individual usage patterns, and we could see our voices in our personalized recommendations.\n\n    At the time, we were happy to dismiss it as tech magic. I don't think we realized how simple the algorithm might be.\n\n    Keep reading if you want to build one with me :)\n\n## \"Training\" Your Model\n\n    Let's train on a handful of messages. All we need to do is tally the connections between words. Let's do this one message at a time.\n\n      1. \"i think we should probably ship it\"\n\n2. \"i think that sounds good\"\n\n3. \"i think we should probably wait\"\n\n4. \"we should check with the team\"\n\n5. \"that sounds good to me\"\n\n      + Add message 1\n\n### The Transition Matrix\n\n      Add messages above to start building the matrix.\n\n    This finished map of connections between words is called a **frequency table**. Normalize each row and you get a probability distribution of what comes next.\n\n    The act of picking a next word based on what you have so far is called **sampling**. We use that same term for this process with modern language models like Claude.\n\n## Do Some Sampling\n\n    Using the same matrix based on 5 texts, go ahead and have a more informed play at our game. We'll show you the probabilities.\n\n      i _\n\n          think\n          100%\n\n    The highlighted row is your current context. Pick a word from the available choices to continue.\n\n## Scale it up\n\n    Five messages gave us a tiny matrix and a handful of predictions. What happens with more data?\n\n        + 1 message\n        + 10\n        + 50\n        All 222\n\n        5messages\n\n        17unique words\n\n        13contexts\n\n        24transitions\n\n        2max options\n\n        After \"probably\"\"should\"\"think\":\n\n        ship *50%*\n\n        wait *50%*\n\n## The knobs\n\n    When you were sampling, you could see probabilities, but you also used your instincts about which words \"felt right.\"\n\n    If you had to write *code* to make those choices instead of using your gut, **what encoded rule do you think would create the best result?**\n\n         Always pick the highest-probability word\n         Pick semi-randomly, according to probabilities\n         Pick according to probabilities, but also boost the most likely choices\n         Ignore anything below a certain probability threshold\n         Only consider the top N options\n         Goblin mode — ignore the probabilities and pick something random\n\n      Show me the knobs\n\n## The bridge\n\n    The sampling strategies you just used are more or less the same sampling constraints that developers pass to Claude. For LLMs, a few things differ.\n\n      Markov chain\n\n      LLM\n\n        1 Read context\n\n        last word: **\"think\"**\n\n        1 Read context\n\n        entire conversation so far\n\n        2 Compute distribution\n\n        look up one row in a table\n\n        2 Compute distribution\n\n        forward pass through billions of parameters — attention, embeddings, feedforward layers, residual connections, layer norms...\n\n        3 Sample next token\n\n            we *32%*\n            the *16%*\n            i *11%*\n\n        3 Sample next token same process\n\n            we *32%*\n            the *16%*\n            i *11%*\n\n    The Markov table lookup is a really simple and explainable operation. A forward pass through a neural network is quite a bit more complex. But in either case, the output is the same: a probability distribution of likely next words or tokens.\n\n    While sampling is the same, training is radically different. The exponential wall from before (vocabularyN rows) doesn't apply. LLMs trade the explainability of simply tallying words for far more context and far greater capabilities.\n\n## 100-year-old Tech\n\n    *\"Is this real tech?\" Great question, reader.*\n\n    Markov published this idea in 1906. A century later in 2010, n-gram models like this were powering next-word prediction on your phone (SwiftKey, then Apple's QuickType). Around 2015, neural networks — first RNNs, then transformers in 2017 — began to replace the table lookup approach with a learned function, and the rest is... well, it's what we're working on now.",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out"
         }
       ]
     },
@@ -230,7 +231,7 @@
           "slug": "knowledge",
           "title": "Knowledge",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456452",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
           "is_quiz": false,
           "en_file": "sections/03-knowledge/01-knowledge.en.md",
           "bilingual_file": "sections/03-knowledge/01-knowledge.bilingual.md",
@@ -266,7 +267,7 @@
           "slug": "try-it-out",
           "title": "Try it out",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456454",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out",
           "is_quiz": false,
           "en_file": "sections/03-knowledge/02-try-it-out.en.md",
           "bilingual_file": "sections/03-knowledge/02-try-it-out.bilingual.md",
@@ -276,7 +277,8 @@
           "markdown_en": "# Visualizing 1024D Space\n\n    How multidimensional \"nearness\" works\n\n## The Problem with Strings\n\n    Search \"car\" and you'll find every document containing the word \"car.\" You won't find \"automobile.\" Or \"vehicle.\" Or \"my Civic needs new brakes.\"\n\n    For decades, that was search, returning results based on string similarity rather than meaning. Google continuously made incremental improvements with engineering: Synonym dictionaries mapped \"car\" to \"automobile,\" Stemming rules connected \"running\" to \"run,\" and click-pattern mining surfaced that people who search \"NYC apartments\" want the same results as \"Manhattan rentals.\" The connections between non-matching strings had to be mapped more or less by hand.\n\n    **Embeddings** challenged all of this with the idea that **meaning** could be a *place*. By converting text into coordinates, similar concepts end up near each other. This mapping of semantic space isn't manual, but rather **emergent** from training data.\n\n## Encoding\n\n    Let's start with a simplified example.\n\n    Imagine you were to score every document in a corpus of knowledge on two dimensions: how much it relates to dinosaurs, and how much it relates to roller coasters. Documents about similar topics would end up near each other.\n\n    Let's start with just three sources. Place each of these where you think they belong.\n\n        How much does this relate to **roller coasters**? →\n\n          not at all\n          very\n          very\n          click to place selected item\n\n        How much does this relate to **dinosaurs**? →\n\n        Sources\n\n          🦕\n          A children's book about dinosaursclick to select\n\n          🎢\n          The Velocicoaster web pageclick to select\n\n          📚\n          An entire encyclopediaclick to select\n\n    You've just mapped meaning in 2D space, plotting our collection of items based on what they're about.\n\n## Retrieval\n\n    Now let's search this space.\n\n    Plot a question on the same graph with the same axes. By mapping your question with the same logic you used to map sources, you can be sure that the nearest items will be the most relevant. Bonus feature: Use the slider to control how many get retrieved.\n\n      Sources to retrieve (k):\n\n      2\n\n        How much does this relate to **roller coasters**? →\n\n          not at all\n          very\n          very\n          click to place the question\n\n        🦕🎢📚\n\n        How much does this relate to **dinosaurs**? →\n\n          Question\n\n          ❓ \"What's the best dinosaur-themed roller coaster?\"\n\n          click graph to place\n\n    That's **similarity search** in a nutshell. We plot the question and find the nearest k items. Instead of keyword matching or synonym tables, we use multi-dimensional proximity.\n\n    Two axes is a start. But two dimensions can only capture two concepts. The real world has more than two topics, so we need more **dimensions**.\n\n## Mor## More Dimensions\n\n    What if we added a third axis? Let's use **biology**.\n\n    The children's book scores high (species, habitats, diets). The encyclopedia covers some. The Velocicoaster page barely mentions it.\n\n    Drag to rotate.\n\n    Three dimensions, three coordinates per document. The Velocicoaster page is now (0.50, 0.90, 0.05) instead of (0.50, 0.90).\n\n    Now try to picture a fourth axis.\n\n    Since I only exist in 3 dimensions, I personally can't 😔 but that actually doesn't matter! Each new dimension just adds another coordinate to each point and another squared term to the distance formula. The spatial representation stops working at 4D, but the math keeps working.\n\n    We're going to have to push well past 4D, because real **embedding models** use around a thousand dimensions. Each document and each query becomes a point in that thousand-dimensional space. \"Find the nearest documents\" still means the same thing it meant on the 2D graph. It's just a longer distance calculation.\n\n## Unlabeled Axes\n\n    We chose the axes: dinosaurs, roller coasters, biology. But who determines which 1,024 topics make it into a real embedding model?\n\n    In point of fact, no one decides. The meaning of each axis is emergent (meaning it just shows up in training), and more of a black box. You can't look at dimension 847 and say \"that's the dinosaur axis.\" The dimensions don't correspond to anything a human could name.\n\n    This makes the space harder to reason about. We can't interrogate dimension 847 to understand why two texts landed near each other, or why something we expected to be close ended up far away.\n\n## Text as Coordinates\n\n    So who assigns the coordinates? An **embedding model**. Any string in, a fixed-length list of numbers out.\n\n          Text\n          \"work from home\"\n\n        →\n\n          Embedding\n          [0.23, -0.87, 0.41, ...]\n\n        1,024 values\n\n          Text\n          \"Employees may work remotely up to two days per week with manager approval.\"\n\n        →\n\n          Embedding\n          [0.71, 0.09, -0.33, ...]\n\n        1,024 values\n\n    The output is always the same length (1,024 values in our specific case, since we're using VoyageAI's embeddings model) and this is true whether the input is three words or three paragraphs. One chunk of text corresponds to one point in space. The embedding model reads the text and outputs a single **vector**.\n\n    The math-eyed among you will recognize that \"vector\" and \"coordinate set\" aren't actually interchangeable, but for our purposes, it's appropriate to think of the vector as the address where this text lives relative to everything else.\n\n## Similarity\n\n    \"Nearest\" on our 2D graph meant straight-line distance. In practice, similarity search uses **cosine similarity** instead. Cosine similarity is just another measure of how similar two pieces of text are, based on the direction their vectors point rather than how far apart they sit.\n\n    Try it yourself! Pick two sources to see their cosine similarity.\n\n          Source A\n\n            ❓\n            🦕\n            🎢\n            📚\n\n          ❓ Best dinosaur roller coaster?\n\n          0.420.81-0.120.330.67-0.050.28...0.59\n\n          Source B\n\n            ❓\n            🦕\n            🎢\n            📚\n\n          🦕 Children's dinosaur book\n\n          0.850.110.63-0.220.140.71-0.08...0.33\n\n          Cosine similarity\n          0.2894\n\n            -1 *opposite*\n            0 *unrelated*\n            1 *identical*\n\n    Try comparing the Velocicoaster page to the dinosaur book — their vectors point in very different directions. The encyclopedia lands somewhere in between everything, which fits, since it's a jack of all trades but a master of none.",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out"
         }
       ]
     },
@@ -296,7 +298,7 @@
           "slug": "working-memory",
           "title": "Working Memory",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456455",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
           "is_quiz": false,
           "en_file": "sections/04-working-memory/01-working-memory.en.md",
           "bilingual_file": "sections/04-working-memory/01-working-memory.bilingual.md",
@@ -329,7 +331,7 @@
           "slug": "try-it-out",
           "title": "Try it out",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/457834",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out",
           "is_quiz": false,
           "en_file": "sections/04-working-memory/02-try-it-out.en.md",
           "bilingual_file": "sections/04-working-memory/02-try-it-out.bilingual.md",
@@ -339,7 +341,8 @@
           "markdown_en": "# Context Degradation\n\n    When more context makes things worse\n\n    A natural instinct when using AI is to give it **everything**. Paste in the whole document. Include every message. Add all the context you can find. More information means better answers, right?\n\n    Not always. There's a phenomenon that anyone who has crammed for an exam knows intuitively: **there's a limit to how much you can hold in mind at once**. And the things in the middle tend to disappear first.\n\n    Before we talk about how this affects AI models, let's see how it affects **you**.\n\n## The Memory Test\n\n            Memory Test\n\n            You'll see 15 words, one at a time. Each appears for about 1.5 seconds. Try to remember as many as you can.\n\n            Show the Words\n\n## The U-Shaped Curve\n\n    What you just experienced has a name: the **serial position effect**. Psychologists have studied it for over a century. Items at the beginning of a list benefit from **primacy** (they get rehearsed more), and items at the end benefit from **recency** (they're still fresh). The middle gets neither advantage.\n\n    The fascinating part: **large language models exhibit the same pattern**. In 2023, researchers at Stanford tested what happens when you place a key fact at different positions within a long context window. Accuracy was highest when the fact appeared at the very beginning or very end — and dropped by more than 30% when it was buried in the middle.\n\n    This isn't a quirk. It's structural. Transformer attention patterns naturally weight the edges of the context window more heavily.\n\n## What This Means for Prompting\n\n    If you paste a 20-page document into a prompt and ask a question about something on page 11, the model is more likely to miss it than something on page 1 or page 20. This has real implications for how you structure context.\n\n        ❌ Dangerous pattern\n\n          System prompt\n\n          Chat message 1\n\n          Chat message 2\n\n          ...\n\n          ⚠ Key instruction buried here\n\n          ...\n\n          Chat message 18\n\n          Latest user message\n\n        ✓ Safer pattern\n\n          System prompt\n\n          ★ Key instruction (up front)\n\n          Chat message 1\n\n          Chat message 2\n\n          ...\n\n          Chat message 18\n\n          Latest user message\n\n          ★ Key instruction (repeated)\n\n    The practical advice is straightforward: **put your most important instructions at the beginning and end of the context**. If a constraint absolutely must be followed, state it early in the system prompt and restate it near the end. Don't rely on the model to give equal weight to everything in between.\n\n    This is the starting point, not the ceiling. As you get more fluent you'll discover increasingly sophisticated ways to structure context so the model reliably understands what matters — leveraging where in the window information sits, what to include versus cut, and how to keep critical instructions from sliding into the dead zone. The goal is always the same: make it obvious to Claude what you actually need.\n\n## The Bigger Picture\n\n    Context degradation is the reason that \"just give it more context\" is not always the answer. Every piece of context you add pushes other pieces further into the middle — the attention dead zone. This is the core tension of **context engineering**: not just what to include, but where to put it and what to leave out.\n\n      Key takeaway\n\n      More context ≠ better results. The model's attention is finite. Curate ruthlessly, place strategically, and repeat what matters.\n\n    Your own memory test told you this already. The words in the middle vanished. The same thing happens inside every long conversation, every pasted document, every context window that's been filled to the brim. The fix isn't more — it's smarter.",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out"
         }
       ]
     },
@@ -359,7 +362,7 @@
           "slug": "steerability",
           "title": "Steerability",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456457",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
           "is_quiz": false,
           "en_file": "sections/05-steerability/01-steerability.en.md",
           "bilingual_file": "sections/05-steerability/01-steerability.bilingual.md",
@@ -392,7 +395,7 @@
           "slug": "try-it-out",
           "title": "Try it out",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456460",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out",
           "is_quiz": false,
           "en_file": "sections/05-steerability/02-try-it-out.en.md",
           "bilingual_file": "sections/05-steerability/02-try-it-out.bilingual.md",
@@ -402,7 +405,8 @@
           "markdown_en": "# Letter vs. Spirit\n\n    Instructions are honored via pattern-matching, not understanding. There's always room between your words and your intent.\n\n         Make it shorter\n\n         Make it more professional\n\n         Add more detail\n\n      Summary\n\nYour colleague forwards you this email and asks you to \"make it shorter.\"\n\n        **From:** Jordan Reyes\n\n        **To:** Marcus Chen\n\n        **Subject:** Following up on Q2 roadmap\n\n      Hope your week is going well! I wanted to circle back on the Q2 roadmap discussion from last Tuesday. The team has been digging into the three proposed directions and we've landed on a recommendation, though there are some tradeoffs worth flagging. We think the platform consolidation path makes the most sense given the resourcing constraints, but it does mean pushing the mobile redesign to Q3. Would love to get your sign-off before we finalize with the broader team on Friday. Happy to hop on a call if that's easier.\n\n        See the literal result →",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out"
         }
       ]
     },
@@ -422,7 +426,7 @@
           "slug": "when-properties-collide",
           "title": "When Properties Collide",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456459",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
           "is_quiz": false,
           "en_file": "sections/06-putting-it-all-together-and-next-steps/01-when-properties-collide.en.md",
           "bilingual_file": "sections/06-putting-it-all-together-and-next-steps/01-when-properties-collide.bilingual.md",
@@ -450,7 +454,7 @@
           "slug": "next-steps",
           "title": "Next Steps",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456461",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-steps",
           "is_quiz": false,
           "en_file": "sections/06-putting-it-all-together-and-next-steps/02-next-steps.en.md",
           "bilingual_file": "sections/06-putting-it-all-together-and-next-steps/02-next-steps.bilingual.md",
@@ -484,7 +488,7 @@
           "slug": "course-quiz",
           "title": "Course Quiz",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/ai-capabilities-and-limitations/456462",
+          "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations/course-quiz",
           "is_quiz": true,
           "en_file": "sections/06-putting-it-all-together-and-next-steps/03-course-quiz.en.md",
           "bilingual_file": "sections/06-putting-it-all-together-and-next-steps/03-course-quiz.bilingual.md",

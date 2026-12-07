@@ -85,6 +85,12 @@
           "lessonSlug": "04-02-subagents"
         },
         {
+          "term": "Skills",
+          "termVi": "",
+          "summaryVi": "File SKILL.md lưu quy trình chuyên biệt trong ~/.claude/skills/ hoặc .claude/skills/, tự động kích hoạt theo ngữ cảnh hoặc gọi qua /name.",
+          "lessonSlug": "04-03-skills"
+        },
+        {
           "term": "MCP",
           "termVi": "",
           "summaryVi": "Giao thức chuẩn mở kết nối Claude Code với server HTTP/Stdio bên ngoài như database hay repo công cụ.",

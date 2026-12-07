@@ -87,7 +87,7 @@ export const LessonMediaCallouts: React.FC<LessonMediaCalloutsProps> = React.mem
             {lesson.attachments.map((att, i) => (
               <a
                 key={i}
-                href={lesson.skilljarUrl || lesson.url}
+                href={lesson.url || lesson.skilljarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono-tabular rounded border px-2 py-0.5 no-underline hover:underline"

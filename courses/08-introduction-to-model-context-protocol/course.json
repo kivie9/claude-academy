@@ -5,7 +5,7 @@
   "title": "Introduction to Model Context Protocol",
   "title_vi": "",
   "category": "Model Context Protocol (MCP)",
-  "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+  "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
   "stats": {
     "price": "FREE",
     "lectures": 16,
@@ -61,7 +61,7 @@
           "slug": "welcome-to-the-course",
           "title": "Welcome to the course",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/303756",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
           "is_quiz": false,
           "en_file": "sections/01-introduction/01-welcome-to-the-course.en.md",
           "bilingual_file": "sections/01-introduction/01-welcome-to-the-course.bilingual.md",
@@ -71,7 +71,8 @@
           "markdown_en": "- Direct link to the UV install guide: [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/)\n\n- Model Context Protocol introduction: [https://modelcontextprotocol.io/introduction](https://modelcontextprotocol.io/introduction)",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol"
         },
         {
           "index": 2,
@@ -79,7 +80,7 @@
           "slug": "introducing-mcp",
           "title": "Introducing MCP",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296689",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp",
           "is_quiz": false,
           "en_file": "sections/01-introduction/02-introducing-mcp.en.md",
           "bilingual_file": "sections/01-introduction/02-introducing-mcp.bilingual.md",
@@ -116,7 +117,8 @@
               "url": "https://academy.claude.com/assets/media/6007c0bb43df548f5718d979f8f3edf520d95cd5d9cd10924de5c1d115d0a274.png",
               "alt": "Our server talks both ways with Claude and a GitHub MCP server whose get_repos tool, a schema and a function, calls GitHub."
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp"
         },
         {
           "index": 3,
@@ -124,7 +126,7 @@
           "slug": "mcp-clients",
           "title": "MCP clients",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296690",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-clients",
           "is_quiz": false,
           "en_file": "sections/01-introduction/03-mcp-clients.en.md",
           "bilingual_file": "sections/01-introduction/03-mcp-clients.bilingual.md",
@@ -161,7 +163,8 @@
               "url": "https://academy.claude.com/assets/media/92b5f03a879df7c7bc870a7b08fe1f93aa1cc9398f4de4128089c213c19df24f.png",
               "alt": "Sequence diagram of the whole flow between the user, our server, MCP client, MCP server, Claude and GitHub, described above."
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-clients"
         }
       ]
     },
@@ -181,7 +184,7 @@
           "slug": "project-setup",
           "title": "Project setup",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296694",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
           "is_quiz": false,
           "en_file": "sections/02-hands-on-with-mcp-servers/01-project-setup.en.md",
           "bilingual_file": "sections/02-hands-on-with-mcp-servers/01-project-setup.bilingual.md",
@@ -197,10 +200,11 @@
               "filename": "cli_project_COMPLETE.zip"
             }
           ],
-          "markdown_en": "#### Downloads\n\n- [cli_project.zip](https://anthropic.skilljar.com/introduction-to-model-context-protocol/296694) *(tải từ trang bài học)*\n\n- [cli_project_COMPLETE.zip](https://anthropic.skilljar.com/introduction-to-model-context-protocol/296694) *(tải từ trang bài học)*",
+          "markdown_en": "#### Downloads\n\n- [cli_project.zip](https://academy.claude.com/courses/introduction-to-model-context-protocol) *(tải từ trang bài học)*\n\n- [cli_project_COMPLETE.zip](https://academy.claude.com/courses/introduction-to-model-context-protocol) *(tải từ trang bài học)*",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol"
         },
         {
           "index": 2,
@@ -208,7 +212,7 @@
           "slug": "defining-tools-with-mcp",
           "title": "Defining tools with MCP",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296697",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-tools-with-mcp",
           "is_quiz": false,
           "en_file": "sections/02-hands-on-with-mcp-servers/02-defining-tools-with-mcp.en.md",
           "bilingual_file": "sections/02-hands-on-with-mcp-servers/02-defining-tools-with-mcp.bilingual.md",
@@ -225,7 +229,8 @@
               "url": "https://academy.claude.com/assets/media/19aefa6bde860d04e6b71bd38de13b4ef638c4bd9aa2bcd4d385cd8281fe0c20.png",
               "alt": "Our MCP server's read and update tools connected to four files: document.pdf, spreadsheet.xlsx, report.txt and spec.md."
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-tools-with-mcp"
         },
         {
           "index": 3,
@@ -233,7 +238,7 @@
           "slug": "the-server-inspector",
           "title": "The server inspector",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296693",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/the-server-inspector",
           "is_quiz": false,
           "en_file": "sections/02-hands-on-with-mcp-servers/03-the-server-inspector.en.md",
           "bilingual_file": "sections/02-hands-on-with-mcp-servers/03-the-server-inspector.bilingual.md",
@@ -250,7 +255,8 @@
               "url": "https://academy.claude.com/assets/media/cb9b3c821130bee229aefb94456017fd04d46e53b1d24a91aef58a83d49b31a4.png",
               "alt": "MCP Inspector with the Tools tab open, showing the read_doc_contents and edit_document tools listed and the read_doc_contents panel with a doc_id input field and Run Tool button"
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/the-server-inspector"
         },
         {
           "index": 4,
@@ -258,7 +264,7 @@
           "slug": "course-satisfaction-survey",
           "title": "Course satisfaction survey",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/297281",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
           "is_quiz": false,
           "en_file": "sections/02-hands-on-with-mcp-servers/04-course-satisfaction-survey.en.md",
           "bilingual_file": "sections/02-hands-on-with-mcp-servers/04-course-satisfaction-survey.bilingual.md",
@@ -268,7 +274,8 @@
           "markdown_en": "**\n\n## Loading...",
           "markdown_vi": "",
           "transcript_en": [],
-          "transcript_vi": []
+          "transcript_vi": [],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol"
         }
       ]
     },
@@ -288,7 +295,7 @@
           "slug": "implementing-a-client",
           "title": "Implementing a client",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296696",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/implementing-a-client",
           "is_quiz": false,
           "en_file": "sections/03-connecting-with-mcp-clients/01-implementing-a-client.en.md",
           "bilingual_file": "sections/03-connecting-with-mcp-clients/01-implementing-a-client.bilingual.md",
@@ -315,7 +322,8 @@
               "url": "https://academy.claude.com/assets/media/abd2d482edcac888b5dc91716804e873e2f93caeaef3524cd24c0098bb8221e1.png",
               "alt": "Sequence diagram of the application flow with callouts highlighting where our CLI code uses the client to get a list of tools to pass to Claude and where it uses the client to call a tool"
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/implementing-a-client"
         },
         {
           "index": 2,
@@ -323,7 +331,7 @@
           "slug": "defining-resources",
           "title": "Defining resources",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296699",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources",
           "is_quiz": false,
           "en_file": "sections/03-connecting-with-mcp-clients/02-defining-resources.en.md",
           "bilingual_file": "sections/03-connecting-with-mcp-clients/02-defining-resources.bilingual.md",
@@ -365,7 +373,8 @@
               "url": "https://academy.claude.com/assets/media/aaba6fbd4b955f7b77e8a806c6ac6bc7c7b6a7406c9094b4bdddc93f146e8dcb.png",
               "alt": "MCP Inspector with the Resources tab open, showing the docs://documents direct resource under Resources, the fetch_doc template under Resource Templates, and the JSON response for docs://documents with its URI, mimeType, and serialized list of document names"
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources"
         },
         {
           "index": 3,
@@ -373,7 +382,7 @@
           "slug": "accessing-resources",
           "title": "Accessing resources",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296695",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/accessing-resources",
           "is_quiz": false,
           "en_file": "sections/03-connecting-with-mcp-clients/03-accessing-resources.en.md",
           "bilingual_file": "sections/03-connecting-with-mcp-clients/03-accessing-resources.bilingual.md",
@@ -390,7 +399,8 @@
               "url": "https://academy.claude.com/assets/media/f2baa6225bba4675d0624954dbe38fc669f17916147b137fb01c305f825c0e83.png",
               "alt": "Sequence diagram of resource access: a user types \"What's in the @...\" in the CLI, our code sends a ReadResourceRequest to the MCP server, and the server returns a ReadResourceResult containing the resource content"
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/accessing-resources"
         },
         {
           "index": 4,
@@ -398,7 +408,7 @@
           "slug": "defining-prompts",
           "title": "Defining prompts",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296698",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-prompts",
           "is_quiz": false,
           "en_file": "sections/03-connecting-with-mcp-clients/04-defining-prompts.en.md",
           "bilingual_file": "sections/03-connecting-with-mcp-clients/04-defining-prompts.bilingual.md",
@@ -425,7 +435,8 @@
               "url": "https://academy.claude.com/assets/media/fd582104701b532c711ad7cf51c3272fba51b68bf4999e36ea28c2823d4d4576.png",
               "alt": "The MCP Inspector with the format prompt selected, showing the doc_id argument and the interpolated message that will be sent to Claude"
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-prompts"
         },
         {
           "index": 5,
@@ -433,7 +444,7 @@
           "slug": "prompts-in-the-client",
           "title": "Prompts in the client",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296692",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/prompts-in-the-client",
           "is_quiz": false,
           "en_file": "sections/03-connecting-with-mcp-clients/05-prompts-in-the-client.en.md",
           "bilingual_file": "sections/03-connecting-with-mcp-clients/05-prompts-in-the-client.bilingual.md",
@@ -455,7 +466,8 @@
               "url": "https://academy.claude.com/assets/media/746dff951e80556b72b3de46baca7a2ebc4171e5921b610ccc0bea3343f653c3.png",
               "alt": "Slide explaining prompts: they define a set of user and assistant messages clients can use and should be high quality, well-tested, and relevant to the MCP's purpose — alongside an MCP server code snippet defining a \"format\" prompt with the @mcp.prompt decorator"
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/prompts-in-the-client"
         }
       ]
     },
@@ -475,7 +487,7 @@
           "slug": "final-assessment-on-mcp",
           "title": "Final assessment on MCP",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/297196",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/final-assessment-on-mcp",
           "is_quiz": true,
           "en_file": "sections/04-assessment-and-wrap-up/01-final-assessment-on-mcp.en.md",
           "bilingual_file": "sections/04-assessment-and-wrap-up/01-final-assessment-on-mcp.bilingual.md",
@@ -494,7 +506,7 @@
           "slug": "mcp-review",
           "title": "MCP review",
           "title_vi": "",
-          "url": "https://anthropic.skilljar.com/introduction-to-model-context-protocol/296691",
+          "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-review",
           "is_quiz": false,
           "en_file": "sections/04-assessment-and-wrap-up/02-mcp-review.en.md",
           "bilingual_file": "sections/04-assessment-and-wrap-up/02-mcp-review.bilingual.md",
@@ -511,7 +523,8 @@
               "url": "https://academy.claude.com/assets/media/bc7ee5fac91b20fa74fcc27bb9255bc41c9fb9c50a15ae60e3bfccc7a1cfad3e.png",
               "alt": "Tools, resources and prompts compared: Claude controls tools, our app controls resources, the user controls prompts."
             }
-          ]
+          ],
+          "academy_url": "https://academy.claude.com/courses/introduction-to-model-context-protocol/mcp-review"
         }
       ]
     }
