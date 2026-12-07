@@ -2,7 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { reloadOnceForChunkError } from './lib/lazyWithRetry';
+import { initPwaRegistration } from './lib/pwa';
 import './index.css';
+
+initPwaRegistration();
 
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault();

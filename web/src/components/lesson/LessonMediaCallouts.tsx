@@ -1,6 +1,7 @@
 import React from 'react';
-import { AlertTriangle, FileDown, Video } from 'lucide-react';
+import { AlertTriangle, FileDown, Video, WifiOff } from 'lucide-react';
 import { YOUTUBE_EMBED_BASE_URL } from '../../constants/academy';
+import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import type { LessonData } from '../../types/academy';
 import { MarkdownView } from '../MarkdownView';
 
@@ -11,6 +12,7 @@ interface LessonMediaCalloutsProps {
 
 export const LessonMediaCallouts: React.FC<LessonMediaCalloutsProps> = React.memo(
   ({ lesson, preferVi }) => {
+    const isOnline = useOnlineStatus();
     return (
       <>
         {lesson.academyUpdates.length > 0 && (
@@ -36,7 +38,7 @@ export const LessonMediaCallouts: React.FC<LessonMediaCalloutsProps> = React.mem
           </div>
         )}
 
-        {lesson.youtubeId && (
+        {lesson.youtubeId && isOnline && (
           <div className="card-elevated mt-6 overflow-hidden">
             <div className="relative aspect-video w-full bg-black">
               <iframe
@@ -46,6 +48,21 @@ export const LessonMediaCallouts: React.FC<LessonMediaCalloutsProps> = React.mem
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
+            </div>
+          </div>
+        )}
+
+        {lesson.youtubeId && !isOnline && (
+          <div
+            className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3.5 text-xs"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
+          >
+            <div className="flex items-center gap-2.5" style={{ color: 'var(--ink-secondary)' }}>
+              <WifiOff className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+              <span>
+                Video YouTube cần kết nối mạng. Toàn bộ nội dung bài giảng và phụ đề song ngữ bên
+                dưới vẫn đọc được bình thường khi offline.
+              </span>
             </div>
           </div>
         )}

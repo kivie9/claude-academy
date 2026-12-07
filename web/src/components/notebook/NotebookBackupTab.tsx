@@ -1,13 +1,17 @@
 import React, { useRef } from 'react';
 import { Download, Upload } from 'lucide-react';
+import type { CatalogData } from '../../types/academy';
+import { OfflineManagerCard } from '../OfflineManagerCard';
 
 interface NotebookBackupTabProps {
+  catalog: CatalogData | null;
   statusMsg: string;
   onExportJson: () => void;
   onImport: (e: React.ChangeEvent<HTMLInputElement>) => Promise<void>;
 }
 
 export const NotebookBackupTab: React.FC<NotebookBackupTabProps> = ({
+  catalog,
   statusMsg,
   onExportJson,
   onImport,
@@ -15,7 +19,10 @@ export const NotebookBackupTab: React.FC<NotebookBackupTabProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <section className="card-elevated p-6">
+    <div className="space-y-6">
+      <OfflineManagerCard catalog={catalog} />
+
+      <section className="card-elevated p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h2 className="font-serif-editorial text-xl font-medium">
@@ -70,6 +77,7 @@ export const NotebookBackupTab: React.FC<NotebookBackupTabProps> = ({
           {statusMsg}
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 };

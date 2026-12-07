@@ -26,6 +26,7 @@ export function isChunkLoadError(error: unknown): boolean {
 
 export function reloadOnceForChunkError(): boolean {
   if (typeof window === 'undefined') return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
   const now = Date.now();
   try {
     const raw = window.sessionStorage.getItem(CHUNK_RELOAD_STORAGE_KEY);

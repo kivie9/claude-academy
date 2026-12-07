@@ -31,7 +31,11 @@
       "!/og-image.png",
       "!/apple-touch-icon.png",
       "!/favicon.svg",
-      "!/robots.txt"
+      "!/robots.txt",
+      "!/sw.js",
+      "!/workbox-*.js",
+      "!/manifest.webmanifest",
+      "!/pwa-*.png"
     ]
   }
   // Nếu muốn quản lý Custom Domain bằng code thay vì Cloudflare Dashboard, bỏ comment khối dưới:

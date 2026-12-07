@@ -6,11 +6,11 @@ import type {
   UpdatesIndexItem,
 } from '../types/academy';
 
-const DATA_VERSION = typeof __DATA_VERSION__ !== 'undefined' ? __DATA_VERSION__ : 'dev';
+export const DATA_VERSION = typeof __DATA_VERSION__ !== 'undefined' ? __DATA_VERSION__ : 'dev';
 const FETCH_TIMEOUT_MS = 15_000;
 const FETCH_RETRY_DELAY_MS = 350;
 
-const DATA_PATHS = {
+export const DATA_PATHS = {
   CATALOG: `/data/catalog.json?v=${DATA_VERSION}`,
   SEARCH_INDEX: `/data/search-index.json?v=${DATA_VERSION}`,
   UPDATES_INDEX: `/data/updates-index.json?v=${DATA_VERSION}`,
@@ -62,15 +62,29 @@ function isRetryableFetchError(err: unknown): boolean {
   return err instanceof TypeError || (err instanceof Error && err.message.includes('hết thời gian chờ'));
 }
 
+const OFFLINE_NOT_CACHED_MSG =
+  'Bạn đang ngoại tuyến và nội dung này chưa được tải về máy. Hãy kết nối mạng hoặc tải gói học offline trong mục Sổ tay → Offline & Sao lưu.';
+
 async function fetchJson<T>(url: string, errorMessage: string): Promise<T> {
   try {
     return await fetchJsonOnce<T>(url, errorMessage);
   } catch (err) {
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (isOffline && isRetryableFetchError(err)) {
+      throw new Error(OFFLINE_NOT_CACHED_MSG);
+    }
     if (!isRetryableFetchError(err)) {
       throw err;
     }
     await new Promise((resolve) => window.setTimeout(resolve, FETCH_RETRY_DELAY_MS));
-    return fetchJsonOnce<T>(url, errorMessage);
+    try {
+      return await fetchJsonOnce<T>(url, errorMessage);
+    } catch (retryErr) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false && isRetryableFetchError(retryErr)) {
+        throw new Error(OFFLINE_NOT_CACHED_MSG);
+      }
+      throw retryErr;
+    }
   }
 }
 

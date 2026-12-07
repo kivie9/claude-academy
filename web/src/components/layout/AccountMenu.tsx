@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, ChevronDown, LogOut, RefreshCw, User as UserIcon } from 'lucide-react';
+import { BarChart3, ChevronDown, Download, LogOut, RefreshCw, User as UserIcon } from 'lucide-react';
 import { ROUTES } from '../../constants/academy';
 import type { SyncStatus } from '../../types/academy';
 import { getUserInitials, SYNC_DOT_COLORS, SYNC_STATUS_LABELS } from './navConfig';
@@ -181,6 +181,16 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
               <span className="font-mono-tabular text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                 {completedTotal}/{totalLessonsCount} bài
               </span>
+            </Link>
+            <Link
+              to={`${ROUTES.DASHBOARD}?tab=offline`}
+              onClick={onCloseMenu}
+              role="menuitem"
+              className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium no-underline transition-colors header-hover"
+              style={{ color: 'var(--ink)' }}
+            >
+              <Download className="h-4 w-4 shrink-0" style={{ color: 'var(--ink-secondary)' }} />
+              <span>Học Offline & Cài app</span>
             </Link>
           </div>
 

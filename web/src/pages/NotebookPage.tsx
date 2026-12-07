@@ -1,5 +1,5 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Cloud, RefreshCw } from 'lucide-react';
 import { InProgressTab, ReviewTab } from '../components/notebook/NotebookLessonLists';
 import { NotebookBackupTab } from '../components/notebook/NotebookBackupTab';
@@ -45,8 +45,17 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
   const allStates = useAllLessonStates();
   const dailyLogs = useDailyLogs();
   const prefs = useStudyPreferences();
+  const [searchParams] = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState<DashboardTab>(defaultTab);
+  const urlTabParam = searchParams.get('tab');
+  const resolvedInitialTab: DashboardTab =
+    urlTabParam === 'offline' || urlTabParam === 'backup'
+      ? 'backup'
+      : urlTabParam === 'notes' || urlTabParam === 'review' || urlTabParam === 'inprogress'
+        ? urlTabParam
+        : defaultTab;
+
+  const [activeTab, setActiveTab] = useState<DashboardTab>(resolvedInitialTab);
   const [noteQuery, setNoteQuery] = useState('');
   const deferredNoteQuery = useDeferredValue(noteQuery);
   const [noteCourseFilter, setNoteCourseFilter] = useState<string>(FILTER_ALL);
@@ -60,8 +69,14 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
   );
 
   useEffect(() => {
-    setActiveTab(defaultTab);
-  }, [defaultTab]);
+    if (urlTabParam === 'offline' || urlTabParam === 'backup') {
+      setActiveTab('backup');
+    } else if (urlTabParam === 'notes' || urlTabParam === 'review' || urlTabParam === 'inprogress') {
+      setActiveTab(urlTabParam);
+    } else {
+      setActiveTab(defaultTab);
+    }
+  }, [defaultTab, urlTabParam]);
 
   const courseMap = useMemo(() => {
     const byId = new Map<string, CourseSummary>();
@@ -310,6 +325,7 @@ export const NotebookPage: React.FC<NotebookPageProps> = ({ defaultTab = 'inprog
       )}
       {activeTab === 'backup' && (
         <NotebookBackupTab
+          catalog={catalog}
           statusMsg={statusMsg}
           onExportJson={handleExportJson}
           onImport={handleImport}

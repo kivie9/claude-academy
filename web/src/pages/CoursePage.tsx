@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Circle,
   Clock,
+  Download,
   ExternalLink,
   FileQuestion,
   ListChecks,
@@ -27,11 +28,17 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import { PageSkeleton } from '../components/PageSkeleton';
 import { COURSE_REVIEW_QUIZ_SLUG, ROUTES } from '../constants/academy';
 import { useCourse } from '../hooks/useCourse';
+import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useAllLessonStates, useStudyPreferences } from '../hooks/useStudyStore';
 import { useAuthSync } from '../lib/AuthSyncProvider';
 import { getCourseVisualMeta } from '../lib/courseSections';
 import { decodeHtmlAmp } from '../lib/markdown';
+import {
+  downloadCourseForOffline,
+  isCourseCachedOffline,
+  OFFLINE_CACHE_EVENT,
+} from '../lib/offline';
 import {
   deriveLessonStatus,
   getCourseProgressCounts,
@@ -78,6 +85,7 @@ export const CoursePage: React.FC = () => {
   const allStates = useAllLessonStates();
   const prefs = useStudyPreferences();
   const { user } = useAuthSync();
+  const isOnline = useOnlineStatus();
 
   const [lang, setLang] = useState<CourseLang>(() => readInitialCourseLang(prefs.readingMode));
   const [mobileTab, setMobileTab] = useState<'outline' | 'overview'>('outline');
@@ -85,8 +93,36 @@ export const CoursePage: React.FC = () => {
   const [collapsedSections, setCollapsedSections] = useState<Set<number>>(() => new Set());
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [cheatSheetExpandSignal, setCheatSheetExpandSignal] = useState(0);
+  const [isCachedOffline, setIsCachedOffline] = useState(false);
+  const [savingOffline, setSavingOffline] = useState(false);
 
   const isEn = lang === 'en';
+
+  useEffect(() => {
+    let active = true;
+    const check = (): void => {
+      void isCourseCachedOffline(courseId).then((cached) => {
+        if (active) setIsCachedOffline(cached);
+      });
+    };
+    check();
+    window.addEventListener(OFFLINE_CACHE_EVENT, check);
+    return () => {
+      active = false;
+      window.removeEventListener(OFFLINE_CACHE_EVENT, check);
+    };
+  }, [courseId]);
+
+  const handleSaveCourseOffline = async (): Promise<void> => {
+    if (!course || isCachedOffline || savingOffline || !isOnline) return;
+    setSavingOffline(true);
+    try {
+      await downloadCourseForOffline(course.id);
+      setIsCachedOffline(true);
+    } finally {
+      setSavingOffline(false);
+    }
+  };
 
   const setCourseLang = (next: CourseLang): void => {
     setLang(next);
@@ -772,6 +808,42 @@ export const CoursePage: React.FC = () => {
                   </span>
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={() => void handleSaveCourseOffline()}
+                disabled={isCachedOffline || savingOffline || !isOnline}
+                className="hero-ghost-btn inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] px-3.5 text-[13.5px] font-medium transition-colors disabled:opacity-75"
+                title={
+                  isCachedOffline
+                    ? isEn
+                      ? 'Saved for offline reading'
+                      : 'Khóa học này đã sẵn sàng đọc offline'
+                    : isEn
+                      ? 'Save this course for offline reading'
+                      : 'Tải khóa học này để đọc khi ngoại tuyến'
+                }
+              >
+                {isCachedOffline ? (
+                  <>
+                    <CheckCircle2 className="h-4 w-4 shrink-0" style={{ color: 'var(--success)' }} />
+                    <span>{isEn ? 'Saved offline' : 'Đã lưu offline'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="h-4 w-4 shrink-0" />
+                    <span>
+                      {savingOffline
+                        ? isEn
+                          ? 'Saving...'
+                          : 'Đang lưu...'
+                        : isEn
+                          ? 'Save offline'
+                          : 'Lưu offline'}
+                    </span>
+                  </>
+                )}
+              </button>
 
               <a
                 href={course.url}

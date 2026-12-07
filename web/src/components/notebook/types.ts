@@ -14,5 +14,5 @@ export const DASHBOARD_TABS = [
   { id: 'inprogress', label: 'Đang học dở' },
   { id: 'review', label: 'Cần ôn lại' },
   { id: 'notes', label: 'Ghi chú' },
-  { id: 'backup', label: 'Sao lưu & Khôi phục' },
+  { id: 'backup', label: 'Offline & Sao lưu' },
 ] as const;

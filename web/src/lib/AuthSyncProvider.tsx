@@ -32,7 +32,7 @@ const AuthSyncContext = createContext<AuthSyncContextValue>({
 });
 
 export const AuthSyncProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending, refetch } = authClient.useSession();
   const syncState = useSyncState();
 
   const sessionUserId = session?.user?.id;
@@ -51,6 +51,8 @@ export const AuthSyncProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (isPending) return;
     if (user?.id) {
       void syncEngine.onAuthenticated(user.id);
+    } else if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      syncEngine.onOfflineWithoutSession();
     } else {
       syncEngine.onSignedOut(false);
     }
@@ -63,7 +65,11 @@ export const AuthSyncProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
     };
     const onOnline = (): void => {
-      void syncEngine.syncNow();
+      if (!user?.id) {
+        void refetch();
+      } else {
+        void syncEngine.syncNow();
+      }
     };
     const onPageHide = (): void => {
       syncEngine.flushOnPageHide();
@@ -80,7 +86,7 @@ export const AuthSyncProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       window.removeEventListener('online', onOnline);
       window.removeEventListener('pagehide', onPageHide);
     };
-  }, []);
+  }, [user?.id, refetch]);
 
   const handleSyncNow = useCallback(() => syncEngine.syncNow(), []);
 

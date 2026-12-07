@@ -60,6 +60,15 @@ export const SiteFooter: React.FC<SiteFooterProps> = React.memo(
                     Tài khoản & Đồng bộ
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to={`${ROUTES.DASHBOARD}?tab=offline`}
+                    className="no-underline hover:underline"
+                    style={{ color: 'var(--footer-muted)' }}
+                  >
+                    Học Offline & Cài app
+                  </Link>
+                </li>
               </ul>
             </div>
 

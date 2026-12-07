@@ -1,8 +1,9 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Menu, Moon, Search, Sun, WifiOff, X } from 'lucide-react';
 import { DEFAULT_STATS, ROUTES, SITE_META } from '../constants/academy';
 import { useCatalog } from '../hooks/useCatalog';
+import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { useCompletedLessonsCount, useStudyPreferences } from '../hooks/useStudyStore';
 import { useAuthSync } from '../lib/AuthSyncProvider';
 import { updatePreferences } from '../lib/storage';
@@ -25,6 +26,7 @@ const SearchModal = React.lazy(() =>
 
 export const Layout: React.FC = () => {
   const { catalog } = useCatalog();
+  const isOnline = useOnlineStatus();
   const prefs = useStudyPreferences();
   const completedTotal = useCompletedLessonsCount();
   const { user, isPending, syncStatus, syncNow, signOut } = useAuthSync();
@@ -406,6 +408,35 @@ export const Layout: React.FC = () => {
           />
         )}
       </header>
+
+      {!isOnline && (
+        <div
+          role="status"
+          className="border-b px-4 py-2 text-xs"
+          style={{
+            backgroundColor: 'var(--callout-bg)',
+            borderColor: 'var(--callout-border)',
+            color: 'var(--callout-ink)',
+          }}
+        >
+          <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-2 sm:px-2">
+            <span className="inline-flex items-center gap-2 font-medium">
+              <WifiOff className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                Đang ở chế độ ngoại tuyến (Offline) · Các khóa đã lưu vẫn đọc bình thường, ghi chú
+                được lưu cục bộ.
+              </span>
+            </span>
+            <Link
+              to={`${ROUTES.DASHBOARD}?tab=offline`}
+              className="font-semibold underline shrink-0"
+              style={{ color: 'var(--callout-ink)' }}
+            >
+              Quản lý Offline
+            </Link>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1">
         <ErrorBoundary key={pathname} compact>

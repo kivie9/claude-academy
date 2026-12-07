@@ -116,6 +116,15 @@ class CloudSyncEngine {
     await this.performFullMergeSync();
   }
 
+  onOfflineWithoutSession(): void {
+    const prevMeta = readSyncMeta();
+    if (prevMeta?.userId) {
+      this.status = 'offline';
+      this.lastSyncedAt = prevMeta.lastSyncedAt || this.lastSyncedAt;
+      this.emit();
+    }
+  }
+
   onSignedOut(clearLocal = false): void {
     if (this.pushTimer !== null) {
       window.clearTimeout(this.pushTimer);
