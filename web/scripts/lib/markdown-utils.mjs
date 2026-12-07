@@ -132,6 +132,7 @@ export function stripMarkdownForExcerpt(md) {
   if (!md) return '';
   return md
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\[Widget:\s*[^|\]]+(?:\s*\|\s*([^\]]+))?\]/g, (_, t) => (t ? ` ${t} ` : ' '))
     .replace(/!\[[^\]]*\]\([^\)]*\)/g, ' ')
     .replace(/\[([^\]]+)\]\([^\)]*\)/g, '$1')
     .replace(/[#>*`_|-]/g, ' ')

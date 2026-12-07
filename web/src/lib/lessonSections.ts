@@ -21,6 +21,9 @@ const ESTIMATED_EN_RE = /^\*?Estimated time:\s*([^*]+?)\*?$/i;
 const ESTIMATED_VI_RE = /^\*?Thời lượng ước tính:\s*([^*]+?)\*?$/i;
 const EMBED_LINK_RE = /^\[(?:Embedded|Nhúng):\s*([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i;
 const YOUTUBE_EMBED_RE = /youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/i;
+const WIDGET_MARKER_RE = /^\[Widget:\s*([A-Za-z0-9_-]+)(?:\s*\|\s*([^\]]+))?\]$/;
+const NATIVE_EMBED_WIDGET_RE =
+  /\/embed\/courses\/[^/]+\/(ThinkingPartnerSorter|ConnectorReachBuilder|ResearchOrNot)(?:[?#]|$)/;
 const OPEN_CLAUDE_RE = /^\[([^\]]+)\]\((https:\/\/claude\.ai\/new[^)]*)\)$/i;
 const PRO_TIP_RE = /^Pro[- ]?tip$/i;
 const ARROW_RE = /^[↓→]$/;
@@ -100,6 +103,16 @@ function groupInlineBlocks(blocks: LessonBlock[]): ParsedBlockItem[] {
     const enTrim = b.en.trim();
     const viTrim = (b.vi || '').trim();
 
+    const widgetMatch = WIDGET_MARKER_RE.exec(enTrim);
+    if (widgetMatch) {
+      const widgetId = widgetMatch[1].trim();
+      const titleEn = (widgetMatch[2] || widgetId).trim();
+      const viWidgetMatch = WIDGET_MARKER_RE.exec(viTrim);
+      const titleVi = (viWidgetMatch?.[2] || titleEn).trim();
+      items.push({ kind: 'native-widget', id: b.id, widgetId, titleEn, titleVi, block: b });
+      continue;
+    }
+
     const embedMatch = EMBED_LINK_RE.exec(enTrim);
     if (embedMatch) {
       const url = embedMatch[2];
@@ -108,14 +121,28 @@ function groupInlineBlocks(blocks: LessonBlock[]): ParsedBlockItem[] {
         items.push({ kind: 'embed-youtube', id: b.id, youtubeId: ytMatch[1], block: b });
       } else {
         const viMatch = EMBED_LINK_RE.exec(viTrim);
-        items.push({
-          kind: 'embed-interactive',
-          id: b.id,
-          titleEn: cleanEmbedTitle(embedMatch[1]),
-          titleVi: cleanEmbedTitle(viMatch ? viMatch[1] : embedMatch[1]),
-          url,
-          block: b,
-        });
+        const titleEn = cleanEmbedTitle(embedMatch[1]);
+        const titleVi = cleanEmbedTitle(viMatch ? viMatch[1] : embedMatch[1]);
+        const nativeEmbedMatch = NATIVE_EMBED_WIDGET_RE.exec(url);
+        if (nativeEmbedMatch) {
+          items.push({
+            kind: 'native-widget',
+            id: b.id,
+            widgetId: nativeEmbedMatch[1],
+            titleEn,
+            titleVi,
+            block: b,
+          });
+        } else {
+          items.push({
+            kind: 'embed-interactive',
+            id: b.id,
+            titleEn,
+            titleVi,
+            url,
+            block: b,
+          });
+        }
       }
       continue;
     }

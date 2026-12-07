@@ -70,6 +70,10 @@ export function rewriteContentUrls(md, maps) {
     const hash = hashIdx >= 0 ? rawUrl.slice(hashIdx) : '';
     const baseUrl = rawBase.length > 1 ? rawBase.replace(/\/+$/, '') : rawBase;
 
+    if (/^(?:Embedded|Nhúng):/i.test(label.trim())) {
+      return full;
+    }
+
     if (
       (/^https?:\/\/anthropic\.skilljar\.com\/[^/]+\/\d+$/i.test(baseUrl) ||
         /^https?:\/\/academy\.claude\.com\/courses\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/i.test(baseUrl)) &&

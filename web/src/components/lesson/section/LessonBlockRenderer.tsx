@@ -7,6 +7,8 @@ import type { LessonBlock, ReadingMode } from '../../../types/academy';
 import { MarkdownView } from '../../MarkdownView';
 import { BilingualPeekBlock } from '../BilingualPeekBlock';
 
+const InteractiveWidgetHost = React.lazy(() => import('../interactive/InteractiveWidgetHost'));
+
 interface ViReadOnlyProps {
   text: string;
   fontSize: number;
@@ -174,6 +176,26 @@ export const LessonParsedItem: React.FC<LessonParsedItemProps> = React.memo(
       );
     }
 
+    if (item.kind === 'native-widget') {
+      return (
+        <React.Suspense
+          fallback={
+            <div
+              className="my-5 h-40 animate-pulse rounded-2xl border"
+              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+            />
+          }
+        >
+          <InteractiveWidgetHost
+            widgetId={item.widgetId}
+            readingMode={readingMode}
+            titleEn={item.titleEn}
+            titleVi={item.titleVi}
+          />
+        </React.Suspense>
+      );
+    }
+
     if (item.kind === 'embed-interactive') {
       const displayTitle = preferVi ? item.titleVi : item.titleEn;
       return (
@@ -205,7 +227,7 @@ export const LessonParsedItem: React.FC<LessonParsedItemProps> = React.memo(
               </h4>
               <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 {preferVi
-                  ? 'Bài tập kéo-thả tương tác gốc trên academy.claude.com — mở trong tab mới để thực hành trực tiếp.'
+                  ? 'Bài tập tương tác gốc trên academy.claude.com — mở trong tab mới để thực hành trực tiếp.'
                   : 'Interactive exercise hosted on academy.claude.com — open in a new tab to try it directly.'}
               </p>
             </div>

@@ -20,6 +20,14 @@ export type ParsedBlockItem =
       url: string;
       block: LessonBlock;
     }
+  | {
+      kind: 'native-widget';
+      id: string;
+      widgetId: string;
+      titleEn: string;
+      titleVi: string;
+      block: LessonBlock;
+    }
   | { kind: 'pro-tip'; id: string; titleBlock: LessonBlock; bodyBlock: LessonBlock }
   | {
       kind: 'open-in-claude';
