@@ -2656,5 +2656,27 @@
     "summary.shorter": "You meant: surface the ask for a skimmer.",
     "summary.professional": "You meant: reframe for a different audience and channel.",
     "summary.detail": "You meant: expand only what drives a decision."
+  },
+  "SdlcEvalCheckerScript": {
+    "kicker": "Read more",
+    "title": "The checker script",
+    "show": "Expand script",
+    "hide": "Collapse",
+    "desc1": "This script, evals/check.sh, runs each check on the files Claude left behind. It fails any run that changed something outside the folders and files the eval allows, except files Git ignores, such as test caches. That catches a plain edit to the Makefile or the repo's own check scripts. The workflow also runs the script from a copy made before any run. Neither step locks the checks: the Edit rule in --allowedTools names no path, so it reaches /tmp/evals, and so can any test that make test runs."
+  },
+  "SdlcEvalLogCheck": {
+    "kicker": "Read more",
+    "title": "The log check",
+    "show": "Expand script",
+    "hide": "Collapse",
+    "desc1": "This script, evals/log_bodies.py, calls the endpoint with a made-up claim, keeps every log line, and fails if a line holds the whole response. It tests what the code does and not how it is written, so it does not matter what Claude names the variable. It catches the whole response only, so a line that logged next_step alone would pass."
+  },
+  "SdlcMetricsDetectionScript": {
+    "kicker": "Read more",
+    "title": "The detection script",
+    "show": "Expand script",
+    "hide": "Collapse",
+    "desc1": "This script is 33 lines of Python that use only the standard library. It works out the mean and σ and prints the worst tier the newest reading lands in.",
+    "desc2": "Leave past outages out of the script's input. Otherwise, one very bad hour can widen the bands enough to hide the next incident."
   }
 }

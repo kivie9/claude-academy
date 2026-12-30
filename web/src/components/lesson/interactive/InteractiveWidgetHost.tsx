@@ -68,6 +68,11 @@ import {
   LetterVsSpiritScenarios,
   SerialPositionCurve,
 } from './capabilities/ContextAndSteerabilityWidgets';
+import {
+  SdlcEvalCheckerScript,
+  SdlcEvalLogCheck,
+  SdlcMetricsDetectionScript,
+} from './sdlc/SdlcReadMoreWidgets';
 import { ReviewOutput, SummaryOrDiff, TriageFindings } from './code101/CodeReviewWidgets';
 import {
   BetterResultsFourWays,
@@ -184,6 +189,10 @@ const REGISTRY: Record<string, React.FC<{ readingMode: ReadingMode }>> = {
   SerialPositionCurve,
   ContextPlacementPatterns,
   LetterVsSpiritScenarios,
+  // 25-ai-native-sdlc-playbook (3)
+  SdlcEvalCheckerScript,
+  SdlcEvalLogCheck,
+  SdlcMetricsDetectionScript,
 };
 
 const InteractiveWidgetHost: React.FC<InteractiveWidgetHostProps> = ({

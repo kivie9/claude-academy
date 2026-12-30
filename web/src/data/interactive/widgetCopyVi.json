@@ -2656,5 +2656,27 @@
     "summary.shorter": "Ý bạn là: đưa yêu cầu ra quyết định lên đầu cho người đọc lướt.",
     "summary.professional": "Ý bạn là: chuyển ngữ cảnh sang đúng đối tượng và kênh gửi.",
     "summary.detail": "Ý bạn là: chỉ mở rộng phần giúp đưa ra quyết định."
+  },
+  "SdlcEvalCheckerScript": {
+    "kicker": "Đọc thêm",
+    "title": "Script kiểm tra (evals/check.sh)",
+    "show": "Mở xem script",
+    "hide": "Thu gọn",
+    "desc1": "Script evals/check.sh chạy từng kiểm tra trên các tệp Claude để lại. Nó đánh trượt mọi lượt chạy có chỉnh sửa ngoài các thư mục và tệp mà eval cho phép (trừ tệp Git bỏ qua như bộ nhớ đệm test). Nhờ vậy bắt được cả trường hợp sửa Makefile hoặc các script kiểm tra của repo. Workflow cũng chạy từ bản sao tạo trước lượt chạy, nhưng cả hai bước không khóa hoàn toàn kiểm tra vì quy tắc Edit trong --allowedTools không giới hạn đường dẫn nên vẫn có thể chạm tới /tmp/evals hoặc qua test do make test chạy."
+  },
+  "SdlcEvalLogCheck": {
+    "kicker": "Đọc thêm",
+    "title": "Script kiểm tra log (evals/log_bodies.py)",
+    "show": "Mở xem script",
+    "hide": "Thu gọn",
+    "desc1": "Script evals/log_bodies.py gọi endpoint với một yêu cầu bồi thường giả định, lưu lại mọi dòng log và đánh trượt nếu có dòng chứa toàn bộ nội dung phản hồi. Cách này kiểm thử hành vi thực tế của code chứ không phụ thuộc cách viết hay tên biến Claude đặt. Nó chỉ bắt trường hợp ghi nguyên cả response body, nên một dòng chỉ log riêng next_step vẫn đạt."
+  },
+  "SdlcMetricsDetectionScript": {
+    "kicker": "Đọc thêm",
+    "title": "Script phát hiện bất thường (33 dòng Python)",
+    "show": "Mở xem script",
+    "hide": "Thu gọn",
+    "desc1": "Script này dài 33 dòng Python chỉ dùng thư viện chuẩn. Nó tính giá trị trung bình cùng độ lệch chuẩn σ và in ra ngưỡng cao nhất mà chỉ số mới nhất chạm phải.",
+    "desc2": "Hãy loại bỏ các sự cố gián đoạn cũ khỏi dữ liệu đầu vào của script. Nếu không, chỉ một giờ lỗi nặng có thể nới rộng dải kiểm soát đến mức che khuất sự cố tiếp theo."
   }
 }
