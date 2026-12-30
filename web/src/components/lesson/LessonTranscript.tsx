@@ -12,7 +12,7 @@ interface LessonTranscriptProps {
 
 export const LessonTranscript: React.FC<LessonTranscriptProps> = React.memo(
   ({ transcript, readingMode, fontSize }) => {
-    const [transcriptOpen, setTranscriptOpen] = useState(true);
+    const [transcriptOpen, setTranscriptOpen] = useState(false);
 
     if (transcript.length === 0) return null;
 

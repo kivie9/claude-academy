@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { Check, Copy, X } from 'lucide-react';
 import { UI_TIMING } from '../constants/academy';
+import { normalizeLanguage, SyntaxHighlightedCode } from '../lib/syntaxHighlight';
 
 const REMARK_PLUGINS = [remarkGfm];
 const CODE_LANGUAGE_RE = /language-([\w-]+)/;
@@ -16,6 +17,7 @@ interface CodeBlockProps {
 export const EditorialCodeBlock: React.FC<CodeBlockProps> = React.memo(({ code, language }) => {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const detectedLang = normalizeLanguage(language, code);
 
   useEffect(() => {
     return () => {
@@ -43,7 +45,7 @@ export const EditorialCodeBlock: React.FC<CodeBlockProps> = React.memo(({ code, 
 
   return (
     <div
-      className="my-2 overflow-hidden rounded-lg border"
+      className="my-2.5 overflow-hidden rounded-xl border"
       style={{
         backgroundColor: 'var(--code-bg)',
         borderColor: 'var(--code-border)',
@@ -51,33 +53,40 @@ export const EditorialCodeBlock: React.FC<CodeBlockProps> = React.memo(({ code, 
       }}
     >
       <div
-        className="flex items-center justify-between border-b px-3.5 py-2 text-xs"
-        style={{ borderColor: 'var(--code-border)' }}
+        className="flex items-center justify-between border-b px-3.5 py-1.5 text-xs"
+        style={{
+          borderColor: 'var(--code-border)',
+          backgroundColor: 'var(--code-header-bg)',
+        }}
       >
-        <span className="font-mono-tabular uppercase tracking-wider opacity-70">
-          {language || 'code / terminal'}
+        <span
+          className="font-mono-tabular text-[11px] lowercase tracking-wide"
+          style={{ color: 'var(--ink-muted)' }}
+        >
+          {detectedLang && detectedLang !== 'text' ? detectedLang : ''}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-[28px] items-center gap-1.5 rounded px-2 py-0.5 text-xs transition-colors hover:bg-white/10"
+          className="header-hover inline-flex min-h-[26px] items-center gap-1.5 rounded px-2 py-0.5 text-[11.5px] font-medium transition-colors"
+          style={{ color: copied ? 'var(--success)' : 'var(--ink-secondary)' }}
           aria-label="Sao chép đoạn code"
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.8} />
-              <span className="text-emerald-400">Đã chép</span>
+              <Check className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <span>Đã chép</span>
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5 opacity-75" strokeWidth={1.6} />
-              <span className="opacity-85">Sao chép</span>
+              <Copy className="h-3.5 w-3.5 opacity-80" strokeWidth={1.6} />
+              <span>Sao chép</span>
             </>
           )}
         </button>
       </div>
       <pre className="overflow-x-auto p-4 text-[13.5px] leading-[1.6] font-mono-tabular">
-        <code>{code}</code>
+        <SyntaxHighlightedCode code={code} language={language} />
       </pre>
     </div>
   );

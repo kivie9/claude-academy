@@ -115,15 +115,12 @@ export const LessonRawBlock: React.FC<LessonRawBlockProps> = React.memo(
 
     if (readingMode === 'interleaved') {
       return (
-        <div
-          className="space-y-2.5 border-b pb-4 last:border-b-0 last:pb-0"
-          style={{ borderColor: 'var(--border)' }}
-        >
+        <div className="space-y-2 pb-2">
           <div>
             {badge}
             <MarkdownView content={block.en} fontSize={fontSize} />
           </div>
-          <div className="pl-3 border-l-2" style={{ borderColor: 'var(--accent)' }}>
+          <div className="pl-3 border-l-2 opacity-90" style={{ borderColor: 'var(--accent)' }}>
             <ViReadOnlyText text={viText} fontSize={fontSize} />
           </div>
         </div>
@@ -131,10 +128,7 @@ export const LessonRawBlock: React.FC<LessonRawBlockProps> = React.memo(
     }
 
     return (
-      <div
-        className="grid gap-4 lg:grid-cols-2 lg:gap-8 items-start border-b pb-4 last:border-b-0 last:pb-0"
-        style={{ borderColor: 'var(--border)' }}
-      >
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-8 items-start pb-2">
         <div className="min-w-0">
           {badge}
           <MarkdownView content={block.en} fontSize={fontSize} />

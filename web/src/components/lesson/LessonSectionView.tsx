@@ -22,6 +22,15 @@ function getItemKey(item: ParsedBlockItem): string {
   return item.kind === 'block' ? item.block.id : item.id;
 }
 
+const SINGLE_BULLET_RE = /^(?:[-*]\s|\d+\.\s)/;
+const TAKEAWAY_TITLE_RE = /^(?:key takeaways?|điểm cốt lõi|điểm chính|recap|summary|tóm tắt)$/i;
+
+function isBulletItem(item: ParsedBlockItem): boolean {
+  if (item.kind !== 'block' || item.block.type !== 'prose') return false;
+  const trimmed = item.block.en.trim();
+  return SINGLE_BULLET_RE.test(trimmed) && !trimmed.includes('\n\n');
+}
+
 export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
   ({ sections, readingMode, fontSize, lessonTitle, hasBlocks, isQuiz, lessonUrl }) => {
     const preferVi = readingMode === 'vi' || readingMode === 'peek';
@@ -103,49 +112,63 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
         );
       }
 
-      const itemsNode = sec.items.map((item) => (
-        <LessonParsedItem
-          key={getItemKey(item)}
-          item={item}
-          readingMode={readingMode}
-          fontSize={fontSize}
-          lessonTitle={lessonTitle}
-          hasAnyVi={hasAnyVi}
-        />
-      ));
+      const renderItems = (items: ParsedBlockItem[], baseGapClass: string) =>
+        items.map((item, idx) => {
+          const prev = idx > 0 ? items[idx - 1] : null;
+          const compactBulletGap = prev !== null && isBulletItem(prev) && isBulletItem(item);
+          return (
+            <div
+              key={getItemKey(item)}
+              className={idx === 0 ? undefined : compactBulletGap ? 'mt-1.5' : baseGapClass}
+            >
+              <LessonParsedItem
+                item={item}
+                readingMode={readingMode}
+                fontSize={fontSize}
+                lessonTitle={lessonTitle}
+                hasAnyVi={hasAnyVi}
+              />
+            </div>
+          );
+        });
 
       if (sec.kind === 'lead') {
         return (
-          <section key={sec.id} className="mt-7 space-y-4">
-            {itemsNode}
+          <section key={sec.id} className="mt-7">
+            {renderItems(sec.items, 'mt-4')}
           </section>
         );
       }
 
       if (sec.kind === 'takeaways') {
+        const hasSelfTitle =
+          TAKEAWAY_TITLE_RE.test((sec.titleEn || '').trim()) ||
+          TAKEAWAY_TITLE_RE.test((sec.titleVi || '').trim());
         return (
           <section
             key={sec.id}
             id={sec.id}
             data-section-anchor
-            className="mt-9 rounded-2xl p-5 sm:p-7"
+            className="mt-10 rounded-2xl p-5 sm:p-6"
             style={{
               backgroundColor: 'var(--surface-tint)',
               boxShadow: 'var(--shadow-card)',
             }}
           >
-            <div
-              className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]"
-              style={{ color: 'var(--accent)' }}
-            >
-              {preferVi ? 'Điểm chính cần nhớ' : 'Key Takeaways'}
-            </div>
+            {!hasSelfTitle && (
+              <div
+                className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]"
+                style={{ color: 'var(--accent)' }}
+              >
+                {preferVi ? 'Điểm chính cần nhớ' : 'Key Takeaways'}
+              </div>
+            )}
             <LessonSectionHeading
               section={sec}
               readingMode={readingMode}
-              sizeClass="text-xl sm:text-[1.4rem]"
+              sizeClass="text-[1.28rem] sm:text-[1.38rem]"
             />
-            <div className="space-y-3.5">{itemsNode}</div>
+            <div>{renderItems(sec.items, 'mt-3')}</div>
           </section>
         );
       }
@@ -156,7 +179,7 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
             key={sec.id}
             id={sec.id}
             data-section-anchor
-            className="mt-10 rounded-2xl p-5 sm:p-7"
+            className="mt-10 rounded-2xl p-5 sm:p-6"
             style={{
               background: 'var(--reflection-bg)',
               border: '1px solid var(--reflection-border)',
@@ -172,9 +195,9 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
             <LessonSectionHeading
               section={sec}
               readingMode={readingMode}
-              sizeClass="text-xl sm:text-[1.4rem]"
+              sizeClass="text-[1.28rem] sm:text-[1.38rem]"
             />
-            <div className="space-y-4">{itemsNode}</div>
+            <div>{renderItems(sec.items, 'mt-3.5')}</div>
           </section>
         );
       }
@@ -186,13 +209,13 @@ export const LessonSectionView: React.FC<LessonSectionViewProps> = React.memo(
           data-section-anchor
           className={
             sec.kind === 'whats-next'
-              ? 'mt-10 border-t pt-8'
-              : 'mt-10 border-t pt-8 first:mt-6 first:border-t-0 first:pt-0'
+              ? 'mt-11 border-t pt-8'
+              : 'mt-11 first:mt-6'
           }
-          style={{ borderColor: 'var(--border)' }}
+          style={sec.kind === 'whats-next' ? { borderColor: 'var(--border)' } : undefined}
         >
           <LessonSectionHeading section={sec} readingMode={readingMode} />
-          <div className="space-y-4">{itemsNode}</div>
+          <div>{renderItems(sec.items, 'mt-4')}</div>
         </section>
       );
     };

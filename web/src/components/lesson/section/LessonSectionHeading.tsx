@@ -15,7 +15,7 @@ interface LessonSectionHeadingProps {
 }
 
 export const LessonSectionHeading: React.FC<LessonSectionHeadingProps> = React.memo(
-  ({ section, readingMode, sizeClass = 'text-[1.42rem] sm:text-[1.58rem]' }) => {
+  ({ section, readingMode, sizeClass = 'text-[1.3rem] sm:text-[1.42rem]' }) => {
     if (!section.headingBlock) return null;
     const preferVi = readingMode === 'vi' || readingMode === 'peek';
 
@@ -67,7 +67,7 @@ export const LessonSectionHeading: React.FC<LessonSectionHeadingProps> = React.m
         mode={peekMode}
         peekLabel={preferVi ? 'EN' : 'VI'}
         hasPeek={hasHeadingPeek}
-        className="mb-4"
+        className="mb-3.5"
         primary={
           <h2
             className={`font-serif-editorial font-medium leading-tight ${sizeClass}`}

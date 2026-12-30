@@ -154,7 +154,7 @@ export const LessonPage: React.FC = () => {
     <div className="flex min-h-[calc(100vh-56px)]">
       {prefs.sidebarOpen && (
         <aside
-          className="hidden lg:block w-[276px] shrink-0 border-r sticky top-14 h-[calc(100vh-56px)]"
+          className="hidden lg:block w-[248px] shrink-0 border-r sticky top-14 h-[calc(100vh-56px)]"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-subtle)' }}
         >
           <LessonSidebar
@@ -217,11 +217,11 @@ export const LessonPage: React.FC = () => {
         <div
           className={
             isSideBySide
-              ? 'mx-auto max-w-[1220px] px-4 py-8 sm:px-8 sm:py-10'
-              : 'mx-auto flex max-w-[1140px] justify-center gap-10 px-4 py-8 sm:px-8 sm:py-10'
+              ? 'mx-auto max-w-[1260px] px-4 py-8 sm:px-8 sm:py-10'
+              : 'mx-auto flex max-w-[1220px] justify-center gap-8 xl:gap-10 px-4 py-8 sm:px-8 sm:py-10'
           }
         >
-          <article className={isSideBySide ? 'min-w-0' : 'min-w-0 flex-1 max-w-[760px]'}>
+          <article className={isSideBySide ? 'min-w-0' : 'min-w-0 flex-1 max-w-[768px]'}>
             <LessonHeader
               course={course}
               lesson={lesson}

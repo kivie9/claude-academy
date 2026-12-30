@@ -125,12 +125,12 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
             ? `Bấm để thu gọn ${peekLabel}`
             : `Rê chuột để xem nhanh · Bấm để ghim ${peekLabel}`
         }
-        className={`float-right ml-2 mb-1 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold font-mono-tabular tracking-wide transition-opacity ${
+        className={`absolute right-0 top-0.5 z-10 inline-flex items-center rounded-full border px-1.5 py-0.5 text-[10px] font-semibold font-mono-tabular tracking-wide transition-opacity ${
           pinned
             ? 'opacity-100'
             : isPeekMode
-              ? 'opacity-75 group-hover:opacity-100'
-              : 'opacity-0 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-75'
+              ? 'opacity-45 group-hover:opacity-100'
+              : 'opacity-0 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-55'
         }`}
         style={{
           borderColor: pinned ? 'var(--accent)' : 'var(--border-strong)',
@@ -142,7 +142,7 @@ export const BilingualPeekBlock: React.FC<BilingualPeekBlockProps> = ({
       </button>
 
       {/* Primary content */}
-      <div className="min-w-0">{primary}</div>
+      <div className={`min-w-0 ${isPeekMode || pinned ? 'pr-9' : ''}`}>{primary}</div>
 
       {/* Mouse-only floating hover popover */}
       {popoverOpen && !pinned && (
