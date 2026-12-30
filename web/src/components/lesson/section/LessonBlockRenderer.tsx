@@ -172,6 +172,24 @@ export const LessonParsedItem: React.FC<LessonParsedItemProps> = React.memo(
               allowFullScreen
             />
           </div>
+          <div
+            className="flex items-center justify-end border-t px-4 py-2 text-xs"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface-tint)',
+            }}
+          >
+            <a
+              href={`https://www.youtube.com/watch?v=${item.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium no-underline hover:underline"
+              style={{ color: 'var(--ink-secondary)' }}
+            >
+              <span>{preferVi ? 'Xem trên YouTube' : 'Watch on YouTube'}</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       );
     }

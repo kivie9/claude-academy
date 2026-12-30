@@ -36,6 +36,38 @@ import {
   TagOwnershipSpan,
   TagRedirectRunning,
 } from './claudetag/ClaudeTagOwnershipWidgets';
+import {
+  CapabilitiesLimitationsFramework,
+  CharacterTrainingStages,
+  PropertyCollisionArena,
+} from './capabilities/CapabilitiesFrameworkWidgets';
+import {
+  QuickCheckKnowledge,
+  QuickCheckNextToken,
+  QuickCheckSteerability,
+  QuickCheckWorkingMemory,
+} from './capabilities/CapabilitiesQuickCheckWidgets';
+import {
+  MarkovBridgeCompare,
+  MarkovKnobsLab,
+  MarkovPhoneSim,
+  MarkovSamplingLab,
+  MarkovScaleUp,
+  MarkovTrainMatrix,
+} from './capabilities/MarkovTryItOutWidgets';
+import {
+  EmbeddingCosineSim,
+  EmbeddingEncoding2D,
+  EmbeddingRetrieval2D,
+  EmbeddingSpace3D,
+  EmbeddingTextVectors,
+} from './capabilities/EmbeddingSpaceWidgets';
+import {
+  ContextMemoryTest,
+  ContextPlacementPatterns,
+  LetterVsSpiritScenarios,
+  SerialPositionCurve,
+} from './capabilities/ContextAndSteerabilityWidgets';
 import { ReviewOutput, SummaryOrDiff, TriageFindings } from './code101/CodeReviewWidgets';
 import {
   BetterResultsFourWays,
@@ -129,6 +161,29 @@ const REGISTRY: Record<string, React.FC<{ readingMode: ReadingMode }>> = {
   TagOwnershipFleet,
   TagOwnershipSpan,
   TagHabitChecklist,
+  // 18-ai-capabilities-and-limitations (22)
+  CapabilitiesLimitationsFramework,
+  CharacterTrainingStages,
+  PropertyCollisionArena,
+  QuickCheckNextToken,
+  QuickCheckKnowledge,
+  QuickCheckWorkingMemory,
+  QuickCheckSteerability,
+  MarkovPhoneSim,
+  MarkovTrainMatrix,
+  MarkovSamplingLab,
+  MarkovScaleUp,
+  MarkovKnobsLab,
+  MarkovBridgeCompare,
+  EmbeddingEncoding2D,
+  EmbeddingRetrieval2D,
+  EmbeddingSpace3D,
+  EmbeddingTextVectors,
+  EmbeddingCosineSim,
+  ContextMemoryTest,
+  SerialPositionCurve,
+  ContextPlacementPatterns,
+  LetterVsSpiritScenarios,
 };
 
 const InteractiveWidgetHost: React.FC<InteractiveWidgetHostProps> = ({
