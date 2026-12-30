@@ -69,6 +69,7 @@ import {
   SerialPositionCurve,
 } from './capabilities/ContextAndSteerabilityWidgets';
 import {
+  SdlcDesignPromptCard,
   SdlcEvalCheckerScript,
   SdlcEvalLogCheck,
   SdlcMetricsDetectionScript,
@@ -189,7 +190,8 @@ const REGISTRY: Record<string, React.FC<{ readingMode: ReadingMode }>> = {
   SerialPositionCurve,
   ContextPlacementPatterns,
   LetterVsSpiritScenarios,
-  // 25-ai-native-sdlc-playbook (3)
+  // 25-ai-native-sdlc-playbook (4)
+  SdlcDesignPromptCard,
   SdlcEvalCheckerScript,
   SdlcEvalLogCheck,
   SdlcMetricsDetectionScript,

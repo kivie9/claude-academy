@@ -9,7 +9,9 @@
   "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
   "stats": {
     "price": "FREE",
-    "lectures": 14
+    "lectures": 14,
+    "video_hours": 1.5,
+    "certificate": false
   },
   "tagline": "Bring Claude into each stage of software development, so reviews and approvals can keep up with AI-written code.",
   "tagline_vi": "",
@@ -65,7 +67,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction",
+          "thumbnail": "https://academy.claude.com/assets/v1/introduction-mlgpm6bf.png",
+          "duration_minutes": 3,
+          "lesson_type": "read"
         }
       ]
     },
@@ -95,7 +100,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent",
+          "thumbnail": "https://academy.claude.com/assets/v1/capture-intent-dv5dc2uv.png",
+          "duration_minutes": 4,
+          "lesson_type": "read"
         }
       ]
     },
@@ -121,11 +129,14 @@
           "bilingual_file": "sections/03-stage-2-design/01-requirements-and-design.bilingual.md",
           "srt_file": null,
           "video_url": "",
-          "markdown_en": "*Estimated time: 5 minutes*\n\nOnce the product owner approves the `intent.md`, Claude takes it and produces a requirements and design spec. This is guided by the organization's [skills](https://claude.com/blog/complete-guide-to-building-skills-for-claude) for brand, security, compliance, and UX.\n\nThe product owner reviews that spec, but doesn't write it. The goal of this process is to create a spec the engineering team can plan against, with flagged areas of concern.\n\nFront-end work is the clearest example. Once the `intent.md` is accepted, the product owner mocks the design up in [Claude Design](https://claude.com/product/design) from the `intent.md`, iterates on the mock, and then exports it to Claude Code to build.\n\n## What changes\n\n| Traditional | AI-native |\n| --- | --- |\n| Requirements and design are separate phases run by separate teams. Analysts formalize the idea into requirements, and designers then parse those back into a design. The separation exists for accountability, but it is slow and lossy. | Both phases happen in a single prompted session. Claude takes `intent.md` and produces a requirements and design spec, constrained by the organization's skills, with areas of concern flagged. |\n\n## Getting started\n\n- Prerequisites: Write an `intent.md` file, with brand, security, compliance, and UX policies written as skills.\n\n- Infrastructure: A product owner with Claude access. No engineering skill is required.\n\n## How to execute it\n\n- The product owner opens a session with the organization's skills available and attaches the `intent.md`.\n\n- The product owner's prompt points at the intent, names the constraints, and demands flagged concerns. Run it by hand at first, then codify it as an organization-level slash command. From there make the acceptance of `intent.md` in the intent home the trigger, with a non-interactive job that fires on the merge, runs the pass with the organization's skills loaded, and commits `spec.md` as a pull request (the CI/CD play in Stage 5: Deploy covers the plumbing). From that point the product owner's first involvement is the review.\n\n- The same product owner reviews the spec against the idea. Does the spec solve the stated problem, and are the open questions from `intent.md` answered or carried forward?\n\n- Work through the flagged concerns first as they are the points an analyst would have escalated. The product owner resolves each one with its policy owner before engineering sees the spec.\n\n- Commit `spec.md` alongside `intent.md`. The file pair records what was asked for and what was decided.\n\n- The product owner decides whether the spec and intent progress to build, consulting a technical lead for anything the organization classes as higher risk. A human teammate always makes this call, and accepting the spec is what starts the plan mode play in Stage 3: Build.\n\n## What it looks like\n\nThe prompt:\n\nRead the attached intent.md and produce a requirements and design spec for integrating it into our existing codebase. Apply the skills available to you so the plan conforms to our brand guidelines, security policies and UX standards. Document the spec fully as spec.md, ready to hand to the engineering team. Describe clearly any areas of concern, especially where you cannot satisfy contradicting policies.\n\nThe `intent.md` behind this example comes from an insurer that wants customers to see the status of a claim in its portal. In it, `claims-api` is the portal's backend and `claims-core` is the older internal system that holds the claims. The prompt above turns it into this `spec.md`:\n\n```markdown\n# Spec: claims status self-service\nFrom: intent.md (J. Ortiz, claims operations). Status: ready for product owner review.\nSkills applied: secure-api-review, brand-voice, portal-ux.\n\n## Requirements\n- R1. A signed-in customer sees status, next step and expected date for each open claim.\n- R2. Status is one of four states: received, in review, approved, paid.\n- R3. The response carries those three fields and nothing else.\n- R4. What the customer sees is at most 60 seconds old.\n\n## Design\n- New endpoint GET /claims/{id}/status in claims-api, behind the gateway JWT.\n- claims-api reads the claim from claims-core. The portal never calls claims-core.\n- New StatusPanel on the portal claims page. It caches each answer for 60 seconds.\n\n## How each constraint in the intent is met\n| Constraint | Met by |\n| :---- | :---- |\n| No new PII in the portal session | R3. None of the three fields is tagged pii in the schema. |\n| Existing authentication only | The gateway JWT. No new login, token or role. |\n\n## Open questions from the intent\n- Do third-party loss adjusters need access too? Not answered. Carried forward as concern 1.\n\n## Areas of concern\n1. Loss adjusters have no portal account. Giving them access breaks \"existing\n   authentication only\", so they are left out of this spec. Owner: security.\n2. The portal-ux skill says every status shows a date. The brand-voice skill says\n   never to state a payment date as a commitment. I cannot satisfy both as written.\n   Proposed label: \"Estimated date\". Owner: compliance.\n3. claims-core allows 50 requests a second. The 60-second cache should keep the\n   portal under that, but nobody has load tested it. Owner: claims-core team.\n```\n\nThe requirements are numbered so the plan and the review can cite them. Concern 2 sets two skills against each other, the kind of clash the prompt tells Claude to flag.\n\n## Governance considerations\n\nInstead of policy conflicts being discovered in a review weeks later, the live policy is read and applied while the spec is written. The organization's skills are applied as constraints on the spec. The spec, the prompt that produced it, and the skill versions in force are all logged in version control. The product owner signs off on the spec, and routes flagged concerns to the named policy owners.\n\n## How to measure it\n\n- Leading indicator: Elapsed time between the `intent.md` commit and the `spec.md` commit for the same change (two Git timestamps), compared with the old requirements-plus-design cycle.\n\n- Lagging indicator: Requirements rework after build starts. Count `spec.md` commits dated after the first `plan.md` commit for the same change. Git log will give this directly.",
+          "markdown_en": "*Estimated time: 5 minutes*\n\nOnce the product owner approves the `intent.md`, Claude takes it and produces a requirements and design spec. This is guided by the organization's [skills](https://claude.com/blog/complete-guide-to-building-skills-for-claude) for brand, security, compliance, and UX.\n\nThe product owner reviews that spec, but doesn't write it. The goal of this process is to create a spec the engineering team can plan against, with flagged areas of concern.\n\nFront-end work is the clearest example. Once the `intent.md` is accepted, the product owner mocks the design up in [Claude Design](https://claude.com/product/design) from the `intent.md`, iterates on the mock, and then exports it to Claude Code to build.\n\n## What changes\n\n| Traditional | AI-native |\n| --- | --- |\n| Requirements and design are separate phases run by separate teams. Analysts formalize the idea into requirements, and designers then parse those back into a design. The separation exists for accountability, but it is slow and lossy. | Both phases happen in a single prompted session. Claude takes `intent.md` and produces a requirements and design spec, constrained by the organization's skills, with areas of concern flagged. |\n\n## Getting started\n\n- Prerequisites: Write an `intent.md` file, with brand, security, compliance, and UX policies written as skills.\n\n- Infrastructure: A product owner with Claude access. No engineering skill is required.\n\n## How to execute it\n\n- The product owner opens a session with the organization's skills available and attaches the `intent.md`.\n\n- The product owner's prompt points at the intent, names the constraints, and demands flagged concerns. Run it by hand at first, then codify it as an organization-level slash command. From there make the acceptance of `intent.md` in the intent home the trigger, with a non-interactive job that fires on the merge, runs the pass with the organization's skills loaded, and commits `spec.md` as a pull request (the CI/CD play in Stage 5: Deploy covers the plumbing). From that point the product owner's first involvement is the review.\n\n- The same product owner reviews the spec against the idea. Does the spec solve the stated problem, and are the open questions from `intent.md` answered or carried forward?\n\n- Work through the flagged concerns first as they are the points an analyst would have escalated. The product owner resolves each one with its policy owner before engineering sees the spec.\n\n- Commit `spec.md` alongside `intent.md`. The file pair records what was asked for and what was decided.\n\n- The product owner decides whether the spec and intent progress to build, consulting a technical lead for anything the organization classes as higher risk. A human teammate always makes this call, and accepting the spec is what starts the plan mode play in Stage 3: Build.\n\n## What it looks like\n\nThe prompt:\n\n[Widget: SdlcDesignPromptCard | Requirements and design prompt]\n\nThe `intent.md` behind this example comes from an insurer that wants customers to see the status of a claim in its portal. In it, `claims-api` is the portal's backend and `claims-core` is the older internal system that holds the claims. The prompt above turns it into this `spec.md`:\n\n```markdown\n# Spec: claims status self-service\nFrom: intent.md (J. Ortiz, claims operations). Status: ready for product owner review.\nSkills applied: secure-api-review, brand-voice, portal-ux.\n\n## Requirements\n- R1. A signed-in customer sees status, next step and expected date for each open claim.\n- R2. Status is one of four states: received, in review, approved, paid.\n- R3. The response carries those three fields and nothing else.\n- R4. What the customer sees is at most 60 seconds old.\n\n## Design\n- New endpoint GET /claims/{id}/status in claims-api, behind the gateway JWT.\n- claims-api reads the claim from claims-core. The portal never calls claims-core.\n- New StatusPanel on the portal claims page. It caches each answer for 60 seconds.\n\n## How each constraint in the intent is met\n| Constraint | Met by |\n| :---- | :---- |\n| No new PII in the portal session | R3. None of the three fields is tagged pii in the schema. |\n| Existing authentication only | The gateway JWT. No new login, token or role. |\n\n## Open questions from the intent\n- Do third-party loss adjusters need access too? Not answered. Carried forward as concern 1.\n\n## Areas of concern\n1. Loss adjusters have no portal account. Giving them access breaks \"existing\n   authentication only\", so they are left out of this spec. Owner: security.\n2. The portal-ux skill says every status shows a date. The brand-voice skill says\n   never to state a payment date as a commitment. I cannot satisfy both as written.\n   Proposed label: \"Estimated date\". Owner: compliance.\n3. claims-core allows 50 requests a second. The 60-second cache should keep the\n   portal under that, but nobody has load tested it. Owner: claims-core team.\n```\n\nThe requirements are numbered so the plan and the review can cite them. Concern 2 sets two skills against each other, the kind of clash the prompt tells Claude to flag.\n\n## Governance considerations\n\nInstead of policy conflicts being discovered in a review weeks later, the live policy is read and applied while the spec is written. The organization's skills are applied as constraints on the spec. The spec, the prompt that produced it, and the skill versions in force are all logged in version control. The product owner signs off on the spec, and routes flagged concerns to the named policy owners.\n\n## How to measure it\n\n- Leading indicator: Elapsed time between the `intent.md` commit and the `spec.md` commit for the same change (two Git timestamps), compared with the old requirements-plus-design cycle.\n\n- Lagging indicator: Requirements rework after build starts. Count `spec.md` commits dated after the first `plan.md` commit for the same change. Git log will give this directly.",
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design",
+          "thumbnail": "https://academy.claude.com/assets/v1/requirements-and-design-m12bxz6c.png",
+          "duration_minutes": 5,
+          "lesson_type": "read"
         }
       ]
     },
@@ -155,7 +166,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode",
+          "thumbnail": "https://academy.claude.com/assets/v1/plan-mode-ipv7367k.png",
+          "duration_minutes": 6,
+          "lesson_type": "read"
         },
         {
           "index": 2,
@@ -173,7 +187,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/claude-md",
+          "thumbnail": "https://academy.claude.com/assets/v1/claude-md-d4e8o7zy.png",
+          "duration_minutes": 3,
+          "lesson_type": "read"
         },
         {
           "index": 3,
@@ -191,7 +208,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/skills-as-institutional-knowledge",
+          "thumbnail": "https://academy.claude.com/assets/v1/skills-as-institutional-knowledge-kgwvr3ci.png",
+          "duration_minutes": 5,
+          "lesson_type": "read"
         },
         {
           "index": 4,
@@ -209,7 +229,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents",
+          "thumbnail": "https://academy.claude.com/assets/v1/parallel-sessions-and-subagents-gpq8eayv.png",
+          "duration_minutes": 4,
+          "lesson_type": "read"
         }
       ]
     },
@@ -239,7 +262,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop",
+          "thumbnail": "https://academy.claude.com/assets/v1/t2-csmr28lb.png",
+          "duration_minutes": 4,
+          "lesson_type": "read"
         },
         {
           "index": 2,
@@ -257,7 +283,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci",
+          "thumbnail": "https://academy.claude.com/assets/v1/continuous-evals-in-ci-pbpnkuf5.png",
+          "duration_minutes": 5,
+          "lesson_type": "read"
         }
       ]
     },
@@ -287,7 +316,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop",
+          "thumbnail": "https://academy.claude.com/assets/v1/ai-in-the-pr-review-loop-nm66nx1s.png",
+          "duration_minutes": 5,
+          "lesson_type": "read"
         },
         {
           "index": 2,
@@ -305,7 +337,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates",
+          "thumbnail": "https://academy.claude.com/assets/v1/hooks-as-approval-gates-bi400dmg.png",
+          "duration_minutes": 15,
+          "lesson_type": "read"
         },
         {
           "index": 3,
@@ -323,7 +358,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment",
+          "thumbnail": "https://academy.claude.com/assets/v1/ci-cd-integration-and-deployment-gjyhh0me.png",
+          "duration_minutes": 6,
+          "lesson_type": "read"
         }
       ]
     },
@@ -353,7 +391,10 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics",
+          "thumbnail": "https://academy.claude.com/assets/v1/closing-the-loop-on-metrics-mjlt9gul.png",
+          "duration_minutes": 9,
+          "lesson_type": "read"
         }
       ]
     },
@@ -383,14 +424,50 @@
           "markdown_vi": "",
           "transcript_en": [],
           "transcript_vi": [],
-          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-thoughts-and-resources"
+          "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-thoughts-and-resources",
+          "thumbnail": "https://academy.claude.com/assets/v1/l13-lai4z0zb.png",
+          "duration_minutes": 2,
+          "lesson_type": "read"
         }
       ]
     }
   ],
   "academy_url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
-  "thumbnail": {
-    "light": "https://academy.claude.com/assets/v1/thumbnail.light-nhb0ms08.png",
-    "dark": "https://academy.claude.com/assets/v1/thumbnail.dark-h7rjkd88.png"
-  }
+  "thumbnail": null,
+  "who_this_is_for_short": "Engineering, platform, and security leads who can change how their organization ships software. Written for large enterprises that already use Claude Code, especially regulated ones.",
+  "before_you_start_short": "You should already use Claude Code day to day. To try the steps, you need a Git repository and a CI pipeline you're allowed to change. Some lessons need more, such as an API key or an admin's help.",
+  "outcomes": [
+    {
+      "number": "01",
+      "title": "Turn an idea into a spec",
+      "description": "See how AI changes each stage of development, then have Claude draft requirements and a design.",
+      "lesson_range": "Lessons 1–3",
+      "start_lesson_slug": "01-01-what-changes-and-where-to-start",
+      "start_label": "Start at lesson 1"
+    },
+    {
+      "number": "02",
+      "title": "Build to your team's standards",
+      "description": "Start from a plan, guide Claude with CLAUDE.md and skills, and run tasks in parallel.",
+      "lesson_range": "Lessons 4–7",
+      "start_lesson_slug": "04-01-claude-code-plan-mode-as-the-default-starting-point",
+      "start_label": "Start at lesson 4"
+    },
+    {
+      "number": "03",
+      "title": "Test Claude's work automatically",
+      "description": "Have Claude check and fix its own code. Use evals to test changes to CLAUDE.md, skills, and hooks.",
+      "lesson_range": "Lessons 8–9",
+      "start_lesson_slug": "05-01-give-claude-a-feedback-loop",
+      "start_label": "Start at lesson 8"
+    },
+    {
+      "number": "04",
+      "title": "Deploy and maintain software safely",
+      "description": "Have Claude review pull requests and investigate alerts, while people approve production releases.",
+      "lesson_range": "Lessons 10–13",
+      "start_lesson_slug": "06-01-ai-in-the-pr-review-loop",
+      "start_label": "Start at lesson 10"
+    }
+  ]
 }

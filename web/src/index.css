@@ -410,7 +410,7 @@ body {
 .prose-editorial th,
 .prose-editorial td {
   border-bottom: 1px solid var(--border);
-  padding: 0.55em 0.75em;
+  padding: 0.72em 0.85em;
   text-align: left;
   vertical-align: top;
 }

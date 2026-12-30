@@ -32,7 +32,7 @@ export const EXPLICIT_VISUAL_META: Record<string, CourseVisualMeta> = {
   '05-claude-code-in-action': { tone: 'terracotta', icon: 'git' },
   '16-introduction-to-agent-skills': { tone: 'terracotta', icon: 'git' },
   '17-introduction-to-subagents': { tone: 'terracotta', icon: 'git' },
-  '25-ai-native-sdlc-playbook': { tone: 'terracotta', icon: 'git' },
+  '25-ai-native-sdlc-playbook': { tone: 'sage', icon: 'git' },
   '28-introduction-to-evals': { tone: 'lavender', icon: 'flask' },
   '08-introduction-to-model-context-protocol': { tone: 'lavender', icon: 'plug' },
   '11-model-context-protocol-advanced-topics': { tone: 'lavender', icon: 'plug' },

@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { CourseCheatSheet } from '../components/CourseCheatSheet';
+import { CourseAcademyOverview } from '../components/course/CourseAcademyOverview';
 import { renderCourseIcon } from '../components/CourseIcon';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { PageSkeleton } from '../components/PageSkeleton';
@@ -206,8 +207,24 @@ export const CoursePage: React.FC = () => {
   }, [course, allStates]);
 
   const nextLesson = useMemo(() => {
-    if (!course) return { slug: '', shortTitle: '', resume: false };
-    let latestInProgress: { slug: string; shortTitle: string; visitedAt: string } | null = null;
+    if (!course) {
+      return {
+        slug: '',
+        shortTitle: '',
+        resume: false,
+        thumbnail: undefined as string | undefined,
+        durationMinutes: undefined as number | undefined,
+        globalNumber: 1,
+      };
+    }
+    let latestInProgress: {
+      slug: string;
+      shortTitle: string;
+      visitedAt: string;
+      thumbnail?: string;
+      durationMinutes?: number;
+      globalNumber: number;
+    } | null = null;
     for (const sec of course.sections) {
       for (const les of sec.lessons) {
         const st = allStates[lessonStorageKey(course.id, les.slug)];
@@ -218,6 +235,9 @@ export const CoursePage: React.FC = () => {
               slug: les.slug,
               shortTitle: isEn ? les.title || les.titleVi : les.titleVi || les.title,
               visitedAt,
+              thumbnail: les.thumbnail,
+              durationMinutes: les.durationMinutes,
+              globalNumber: les.globalIndex,
             };
           }
         }
@@ -228,6 +248,9 @@ export const CoursePage: React.FC = () => {
         slug: latestInProgress.slug,
         shortTitle: latestInProgress.shortTitle,
         resume: true,
+        thumbnail: latestInProgress.thumbnail,
+        durationMinutes: latestInProgress.durationMinutes,
+        globalNumber: latestInProgress.globalNumber,
       };
     }
     for (const sec of course.sections) {
@@ -238,6 +261,9 @@ export const CoursePage: React.FC = () => {
             slug: les.slug,
             shortTitle: isEn ? les.title || les.titleVi : les.titleVi || les.title,
             resume: false,
+            thumbnail: les.thumbnail,
+            durationMinutes: les.durationMinutes,
+            globalNumber: les.globalIndex,
           };
         }
       }
@@ -247,6 +273,9 @@ export const CoursePage: React.FC = () => {
       slug: course.firstLessonSlug,
       shortTitle: firstLes ? (isEn ? firstLes.title || firstLes.titleVi : firstLes.titleVi || firstLes.title) : '',
       resume: false,
+      thumbnail: firstLes?.thumbnail,
+      durationMinutes: firstLes?.durationMinutes,
+      globalNumber: firstLes?.globalIndex || 1,
     };
   }, [course, allStates, isEn]);
 
@@ -362,9 +391,11 @@ export const CoursePage: React.FC = () => {
   const finalQuizKey = course.finalQuizLessonSlug || COURSE_REVIEW_QUIZ_SLUG;
   const finalQuizAttempt = allStates[lessonStorageKey(course.id, finalQuizKey)]?.quizResult;
 
-  const quizCount = course.stats?.quizzes || course.quizCount || (course.courseQuiz ? 1 : 0);
+  const quizCount =
+    course.stats?.quizzes || (course.finalQuizLessonSlug ? course.quizCount || 1 : 0);
   const hasCertificate =
     Boolean(course.stats?.certificate) || (course.certifications?.length ?? 0) > 0;
+  const hasAcademyCardsLayout = Boolean(course.outcomes && course.outcomes.length > 0);
 
   const thumbUrl = course.thumbnail
     ? prefs.theme === 'dark'
@@ -858,13 +889,45 @@ export const CoursePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Decorative Illustration / Medallion */}
-          <div className="hidden lg:flex w-[300px] xl:w-[320px] shrink-0 items-center justify-center relative">
+          {/* Right Decorative Illustration / Next-Lesson Preview Card */}
+          <div className="hidden lg:flex w-[320px] xl:w-[390px] shrink-0 items-center justify-center relative">
             <div
               className="hero-dot-halo pointer-events-none absolute -inset-x-8 -top-10 -bottom-14"
               aria-hidden="true"
             />
-            {thumbUrl ? (
+            {nextLesson.thumbnail && nextLesson.slug ? (
+              <Link
+                to={`${ROUTES.lessonPath(course.id, nextLesson.slug)}${nextLesson.resume ? '?resume=1' : ''}`}
+                className="group relative z-10 block w-full aspect-video overflow-hidden rounded-2xl border shadow-md no-underline"
+                style={{
+                  borderColor: 'var(--hero-chip-border)',
+                  backgroundColor: 'var(--surface)',
+                }}
+              >
+                <img
+                  src={nextLesson.thumbnail}
+                  alt={nextLesson.shortTitle || course.title}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-3.5 text-white">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-white/85">
+                    <span>
+                      {isEn
+                        ? `Lesson ${nextLesson.globalNumber}`
+                        : `Bài ${nextLesson.globalNumber}`}
+                    </span>
+                    {nextLesson.durationMinutes && (
+                      <span className="font-mono-tabular">
+                        {nextLesson.durationMinutes} {isEn ? 'min' : 'phút'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 truncate text-sm font-semibold">
+                    {nextLesson.shortTitle}
+                  </div>
+                </div>
+              </Link>
+            ) : thumbUrl ? (
               <img
                 src={thumbUrl}
                 alt={course.title}
@@ -890,6 +953,21 @@ export const CoursePage: React.FC = () => {
         </div>
       </section>
 
+      {hasAcademyCardsLayout ? (
+        <CourseAcademyOverview
+          course={course}
+          isEn={isEn}
+          allStates={allStates}
+          nextLessonSlug={nextLesson.slug}
+          aboutParagraphs={aboutParagraphs}
+          prerequisitesList={prerequisitesList}
+          audienceList={audienceList}
+          explicitObjectives={explicitObjectives}
+          cheatSheetExpandSignal={cheatSheetExpandSignal}
+          initialTab={hash === '#cheatsheet' ? 'about' : 'lessons'}
+        />
+      ) : (
+      <>
       {/* Mobile-Only Sticky Tab Switcher */}
       <div
         className="sticky top-14 z-20 border-b px-4 py-2 backdrop-blur-md lg:hidden"
@@ -1637,6 +1715,8 @@ export const CoursePage: React.FC = () => {
           </div>
         </aside>
       </div>
+      </>
+      )}
 
       {/* Lightbox Modal for Course Preview Images */}
       {lightboxIdx !== null && galleryImages[lightboxIdx] && (

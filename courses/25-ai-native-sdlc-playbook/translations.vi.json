@@ -16,6 +16,34 @@
     "prerequisitesVi": [],
     "audienceVi": [
       "Khóa học này dành cho các trưởng nhóm kỹ thuật, platform và bảo mật tại những tổ chức đã triển khai Claude Code, nhưng các bước phê duyệt, review và bàn giao vẫn vận hành theo tốc độ thủ công của con người. Nội dung được thiết kế cho các doanh nghiệp lớn — đặc biệt là những đơn vị hoạt động trong lĩnh vực chịu sự quản lý chặt chẽ — nơi không thể để hàng đợi review bị ùn tắc hay phát hành code khi chưa được kiểm duyệt kỹ lưỡng. Các phương án thực thi (play) trong khóa học giả định rằng bạn có thể thay đổi cách tổ chức lập kế hoạch, review, kiểm thử và triển khai, chứ không chỉ dừng lại ở cách viết code."
+    ],
+    "whoThisIsForShortVi": "Dành cho trưởng nhóm kỹ thuật, nền tảng và bảo mật có quyền thay đổi cách tổ chức phát hành phần mềm. Viết cho các doanh nghiệp lớn đã sử dụng Claude Code, đặc biệt trong ngành chịu quản lý chặt chẽ.",
+    "beforeYouStartShortVi": "Bạn nên đã sử dụng Claude Code hằng ngày. Để thực hành các bước, bạn cần một kho Git và một pipeline CI có quyền chỉnh sửa. Một số bài cần thêm API key hoặc hỗ trợ từ quản trị viên.",
+    "outcomesVi": [
+      {
+        "titleVi": "Biến ý tưởng thành bản đặc tả",
+        "descriptionVi": "Hiểu cách AI thay đổi từng giai đoạn phát triển, rồi để Claude soạn yêu cầu và thiết kế.",
+        "lessonRangeVi": "Bài 1–3",
+        "startLabelVi": "Bắt đầu từ bài 1"
+      },
+      {
+        "titleVi": "Xây dựng theo chuẩn của đội ngũ",
+        "descriptionVi": "Bắt đầu từ bản kế hoạch, dẫn dắt Claude bằng CLAUDE.md và skills, và chạy song song nhiều tác vụ.",
+        "lessonRangeVi": "Bài 4–7",
+        "startLabelVi": "Bắt đầu từ bài 4"
+      },
+      {
+        "titleVi": "Tự động kiểm thử code của Claude",
+        "descriptionVi": "Để Claude tự kiểm tra và sửa code. Dùng evals để kiểm thử mỗi khi thay đổi CLAUDE.md, skills và hooks.",
+        "lessonRangeVi": "Bài 8–9",
+        "startLabelVi": "Bắt đầu từ bài 8"
+      },
+      {
+        "titleVi": "Triển khai và bảo trì an toàn",
+        "descriptionVi": "Để Claude rà soát pull request và điều tra cảnh báo, trong khi con người phê duyệt phát hành production.",
+        "lessonRangeVi": "Bài 10–13",
+        "startLabelVi": "Bắt đầu từ bài 10"
+      }
     ]
   },
   "sections": {
@@ -143,7 +171,7 @@
         "b-15": "- Product owner quyết định liệu bản đặc tả và intent có đi tiếp sang giai đoạn xây dựng hay không, đồng thời tham vấn trưởng nhóm kỹ thuật (technical lead) đối với bất kỳ hạng mục nào tổ chức phân loại là rủi ro cao. Quyết định này luôn do con người đưa ra, và việc chấp thuận bản đặc tả chính là bước khởi động phương án Plan mode trong Giai đoạn 3: Build.",
         "b-16": "## Minh họa thực tế",
         "b-17": "Prompt mẫu:",
-        "b-18": "Hãy đọc tệp intent.md đính kèm và tạo bản đặc tả yêu cầu và thiết kế để tích hợp vào codebase hiện có của chúng ta. Áp dụng các skill sẵn có để kế hoạch tuân thủ hướng dẫn thương hiệu, chính sách bảo mật và tiêu chuẩn UX. Ghi chép đầy đủ bản đặc tả thành tệp spec.md, sẵn sàng bàn giao cho đội ngũ kỹ thuật. Mô tả rõ mọi điểm đáng lo ngại, đặc biệt là những chỗ bạn không thể đáp ứng đồng thời các chính sách mâu thuẫn nhau.",
+        "b-18": "[Widget: SdlcDesignPromptCard | Prompt tạo đặc tả yêu cầu và thiết kế]",
         "b-19": "Tệp `intent.md` trong ví dụ này đến từ một công ty bảo hiểm muốn khách hàng xem được trạng thái hồ sơ bồi thường trên cổng thông tin của mình. Trong đó, `claims-api` là backend của cổng thông tin, còn `claims-core` là hệ thống nội bộ cũ đang lưu trữ các hồ sơ bồi thường. Prompt trên chuyển hóa tệp đó thành `spec.md` sau đây:",
         "b-21": "Các yêu cầu được đánh số để bản kế hoạch và quá trình rà soát có thể trích dẫn chính xác. Điểm đáng lo ngại số 2 (Concern 2) đặt hai skill vào thế đối nghịch nhau — đúng kiểu xung đột mà prompt đã yêu cầu Claude gắn cờ.",
         "b-22": "## Lưu ý về quản trị",

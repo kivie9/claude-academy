@@ -214,6 +214,9 @@ function main() {
           academyUpdatesVi,
           blocks: finalBlocks,
           transcript,
+          ...(les.thumbnail ? { thumbnail: les.thumbnail } : {}),
+          ...(les.duration_minutes ? { durationMinutes: les.duration_minutes } : {}),
+          ...(les.lesson_type ? { lessonType: les.lesson_type } : {}),
           ...(hasQuizData
             ? {
                 quiz: {
@@ -382,6 +385,43 @@ function main() {
       insideCourse,
       sections: normalizedSections,
       cheatSheet: normalizedCheatSheet,
+      ...(Array.isArray(rawCourse.outcomes) && rawCourse.outcomes.length > 0
+        ? {
+            outcomes: rawCourse.outcomes.map((o, idx) => {
+              const trO = Array.isArray(trCourse.outcomesVi) ? trCourse.outcomesVi[idx] : null;
+              return {
+                number: o.number || String(idx + 1).padStart(2, '0'),
+                title: o.title || '',
+                titleVi: trO?.titleVi || o.title_vi || o.title || '',
+                description: o.description || '',
+                descriptionVi: trO?.descriptionVi || o.description_vi || o.description || '',
+                lessonRange: o.lesson_range || '',
+                lessonRangeVi: trO?.lessonRangeVi || o.lesson_range_vi || o.lesson_range || '',
+                startLessonSlug: o.start_lesson_slug || '',
+                startLabel: o.start_label || '',
+                startLabelVi: trO?.startLabelVi || o.start_label_vi || o.start_label || '',
+              };
+            }),
+          }
+        : {}),
+      ...(rawCourse.who_this_is_for_short
+        ? {
+            whoThisIsForShort: rawCourse.who_this_is_for_short,
+            whoThisIsForShortVi:
+              trCourse.whoThisIsForShortVi ||
+              rawCourse.who_this_is_for_short_vi ||
+              rawCourse.who_this_is_for_short,
+          }
+        : {}),
+      ...(rawCourse.before_you_start_short
+        ? {
+            beforeYouStartShort: rawCourse.before_you_start_short,
+            beforeYouStartShortVi:
+              trCourse.beforeYouStartShortVi ||
+              rawCourse.before_you_start_short_vi ||
+              rawCourse.before_you_start_short,
+          }
+        : {}),
     };
 
     fs.writeFileSync(
@@ -390,7 +430,18 @@ function main() {
       'utf8'
     );
 
-    const { sections: _omit, insideCourse: _omitInside, courseQuiz: _omitCourseQuiz, cheatSheet: _omitCs, ...courseSummary } = normalizedCourse;
+    const {
+      sections: _omit,
+      insideCourse: _omitInside,
+      courseQuiz: _omitCourseQuiz,
+      cheatSheet: _omitCs,
+      outcomes: _omitOutcomes,
+      whoThisIsForShort: _omitWho,
+      whoThisIsForShortVi: _omitWhoVi,
+      beforeYouStartShort: _omitBefore,
+      beforeYouStartShortVi: _omitBeforeVi,
+      ...courseSummary
+    } = normalizedCourse;
     courseSummary.sectionTitles = normalizedSections.map((s) => ({
       index: s.index,
       title: s.title,

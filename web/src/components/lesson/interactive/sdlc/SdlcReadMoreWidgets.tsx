@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronRight, FileCode2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Copy, FileCode2 } from 'lucide-react';
 import type { ReadingMode } from '../../../../types/academy';
 import { EditorialCodeBlock } from '../../../MarkdownView';
 import { useWidgetCopy, WidgetFrame } from '../widgetShared';
@@ -229,3 +229,96 @@ export const SdlcMetricsDetectionScript: React.FC<{ readingMode: ReadingMode }> 
     code={DETECTION_SCRIPT_CODE}
   />
 );
+
+export const SdlcDesignPromptCard: React.FC<{ readingMode: ReadingMode }> = ({ readingMode }) => {
+  const { lang, toggleLang, t } = useWidgetCopy('SdlcDesignPromptCard', readingMode);
+  const [copied, setCopied] = useState(false);
+
+  const promptText = t('prompt');
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(promptText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  return (
+    <WidgetFrame kicker={t('kicker')} lang={lang} onToggleLang={toggleLang}>
+      <div
+        className="rounded-2xl border overflow-hidden"
+        style={{
+          borderColor: 'var(--border)',
+          backgroundColor: 'var(--surface)',
+          boxShadow: 'var(--shadow-card)',
+        }}
+      >
+        {/* macOS-style window header */}
+        <div
+          className="flex items-center justify-between border-b px-4 py-2.5"
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface-tint)',
+          }}
+        >
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
+          </div>
+          <span
+            className="text-[11px] font-medium uppercase tracking-wider"
+            style={{ color: 'var(--ink-muted)' }}
+          >
+            {t('windowLabel')}
+          </span>
+        </div>
+
+        {/* Prompt body */}
+        <div className="p-4 sm:p-5">
+          <p
+            className="text-sm sm:text-[15px] leading-[1.68]"
+            style={{ color: 'var(--ink-prose)' }}
+          >
+            {promptText}
+          </p>
+        </div>
+
+        {/* Footer bar with Copy prompt button */}
+        <div
+          className="flex items-center justify-end border-t px-4 py-2.5"
+          style={{
+            borderColor: 'var(--border)',
+            backgroundColor: 'var(--surface-tint)',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => void handleCopy()}
+            className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:opacity-85"
+            style={{
+              borderColor: copied ? 'var(--success)' : 'var(--border-strong)',
+              backgroundColor: copied ? 'var(--success-soft)' : 'var(--surface)',
+              color: copied ? 'var(--success)' : 'var(--ink)',
+            }}
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5" />
+                <span>{t('copied')}</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                <span>{t('copy')}</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+    </WidgetFrame>
+  );
+};

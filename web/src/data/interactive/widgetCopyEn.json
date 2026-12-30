@@ -2678,5 +2678,12 @@
     "hide": "Collapse",
     "desc1": "This script is 33 lines of Python that use only the standard library. It works out the mean and σ and prints the worst tier the newest reading lands in.",
     "desc2": "Leave past outages out of the script's input. Otherwise, one very bad hour can widen the bands enough to hide the next incident."
+  },
+  "SdlcDesignPromptCard": {
+    "kicker": "Prompt template",
+    "windowLabel": "Prompt",
+    "copy": "Copy prompt",
+    "copied": "Copied",
+    "prompt": "Read the attached intent.md and produce a requirements and design spec for integrating it into our existing codebase. Apply the skills available to you so the plan conforms to our brand guidelines, security policies and UX standards. Document the spec fully as spec.md, ready to hand to the engineering team. Describe clearly any areas of concern, especially where you cannot satisfy contradicting policies."
   }
 }

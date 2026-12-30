@@ -146,6 +146,13 @@ const SPECS = [
         vi: '',
       },
       {
+        start: 'Read the attached intent.md and produce a requirements and design spec',
+        end: 'especially where you cannot satisfy contradicting policies.',
+        includeEnd: true,
+        en: '[Widget: SdlcDesignPromptCard | Requirements and design prompt]',
+        vi: '[Widget: SdlcDesignPromptCard | Prompt tạo đặc tả yêu cầu và thiết kế]',
+      },
+      {
         start: '- R2. Status is one of four statein review',
         end: 'approved, paid.',
         includeEnd: true,
@@ -718,11 +725,119 @@ const SPECS = [
   },
 ];
 
+const LESSON_VISUALS = {
+  '01-01-what-changes-and-where-to-start': {
+    thumbnail: 'https://academy.claude.com/assets/v1/introduction-mlgpm6bf.png',
+    duration: 3,
+  },
+  '02-01-capture-as-intent-md': {
+    thumbnail: 'https://academy.claude.com/assets/v1/capture-intent-dv5dc2uv.png',
+    duration: 4,
+  },
+  '03-01-requirements-and-design': {
+    thumbnail: 'https://academy.claude.com/assets/v1/requirements-and-design-m12bxz6c.png',
+    duration: 5,
+  },
+  '04-01-claude-code-plan-mode-as-the-default-starting-point': {
+    thumbnail: 'https://academy.claude.com/assets/v1/plan-mode-ipv7367k.png',
+    duration: 6,
+  },
+  '04-02-the-claude-md': {
+    thumbnail: 'https://academy.claude.com/assets/v1/claude-md-d4e8o7zy.png',
+    duration: 3,
+  },
+  '04-03-skills-as-institutional-knowledge': {
+    thumbnail: 'https://academy.claude.com/assets/v1/skills-as-institutional-knowledge-kgwvr3ci.png',
+    duration: 5,
+  },
+  '04-04-parallel-sessions-and-subagents': {
+    thumbnail: 'https://academy.claude.com/assets/v1/parallel-sessions-and-subagents-gpq8eayv.png',
+    duration: 4,
+  },
+  '05-01-give-claude-a-feedback-loop': {
+    thumbnail: 'https://academy.claude.com/assets/v1/t2-csmr28lb.png',
+    duration: 4,
+  },
+  '05-02-continuous-evals-in-ci': {
+    thumbnail: 'https://academy.claude.com/assets/v1/continuous-evals-in-ci-pbpnkuf5.png',
+    duration: 5,
+  },
+  '06-01-ai-in-the-pr-review-loop': {
+    thumbnail: 'https://academy.claude.com/assets/v1/ai-in-the-pr-review-loop-nm66nx1s.png',
+    duration: 5,
+  },
+  '06-02-hooks-as-approval-gates': {
+    thumbnail: 'https://academy.claude.com/assets/v1/hooks-as-approval-gates-bi400dmg.png',
+    duration: 15,
+  },
+  '06-03-ci-cd-integration-and-deployment': {
+    thumbnail: 'https://academy.claude.com/assets/v1/ci-cd-integration-and-deployment-gjyhh0me.png',
+    duration: 6,
+  },
+  '07-01-closing-the-loop-on-metrics': {
+    thumbnail: 'https://academy.claude.com/assets/v1/closing-the-loop-on-metrics-mjlt9gul.png',
+    duration: 9,
+  },
+  '08-01-closing-thoughts-and-resources': {
+    thumbnail: 'https://academy.claude.com/assets/v1/l13-lai4z0zb.png',
+    duration: 2,
+  },
+};
+
 function main() {
   const course = JSON.parse(fs.readFileSync(COURSE_PATH, 'utf8'));
   const tr = JSON.parse(fs.readFileSync(TR_PATH, 'utf8'));
 
-  // Update course-level metadata
+  // Update course-level metadata & visuals
+  course.thumbnail = null;
+  course.stats = {
+    price: 'FREE',
+    lectures: 14,
+    video_hours: 1.5,
+    certificate: false,
+  };
+  course.who_this_is_for_short =
+    'Engineering, platform, and security leads who can change how their organization ships software. Written for large enterprises that already use Claude Code, especially regulated ones.';
+  course.before_you_start_short =
+    "You should already use Claude Code day to day. To try the steps, you need a Git repository and a CI pipeline you're allowed to change. Some lessons need more, such as an API key or an admin's help.";
+  course.outcomes = [
+    {
+      number: '01',
+      title: 'Turn an idea into a spec',
+      description:
+        'See how AI changes each stage of development, then have Claude draft requirements and a design.',
+      lesson_range: 'Lessons 1–3',
+      start_lesson_slug: '01-01-what-changes-and-where-to-start',
+      start_label: 'Start at lesson 1',
+    },
+    {
+      number: '02',
+      title: "Build to your team's standards",
+      description:
+        'Start from a plan, guide Claude with CLAUDE.md and skills, and run tasks in parallel.',
+      lesson_range: 'Lessons 4–7',
+      start_lesson_slug: '04-01-claude-code-plan-mode-as-the-default-starting-point',
+      start_label: 'Start at lesson 4',
+    },
+    {
+      number: '03',
+      title: "Test Claude's work automatically",
+      description:
+        'Have Claude check and fix its own code. Use evals to test changes to CLAUDE.md, skills, and hooks.',
+      lesson_range: 'Lessons 8–9',
+      start_lesson_slug: '05-01-give-claude-a-feedback-loop',
+      start_label: 'Start at lesson 8',
+    },
+    {
+      number: '04',
+      title: 'Deploy and maintain software safely',
+      description:
+        'Have Claude review pull requests and investigate alerts, while people approve production releases.',
+      lesson_range: 'Lessons 10–13',
+      start_lesson_slug: '06-01-ai-in-the-pr-review-loop',
+      start_label: 'Start at lesson 10',
+    },
+  ];
   course.tagline =
     'Bring Claude into each stage of software development, so reviews and approvals can keep up with AI-written code.';
   course.about = [
@@ -738,6 +853,40 @@ function main() {
   ];
 
   tr.course = tr.course || {};
+  tr.course.whoThisIsForShortVi =
+    'Dành cho trưởng nhóm kỹ thuật, nền tảng và bảo mật có quyền thay đổi cách tổ chức phát hành phần mềm. Viết cho các doanh nghiệp lớn đã sử dụng Claude Code, đặc biệt trong ngành chịu quản lý chặt chẽ.';
+  tr.course.beforeYouStartShortVi =
+    'Bạn nên đã sử dụng Claude Code hằng ngày. Để thực hành các bước, bạn cần một kho Git và một pipeline CI có quyền chỉnh sửa. Một số bài cần thêm API key hoặc hỗ trợ từ quản trị viên.';
+  tr.course.outcomesVi = [
+    {
+      titleVi: 'Biến ý tưởng thành bản đặc tả',
+      descriptionVi:
+        'Hiểu cách AI thay đổi từng giai đoạn phát triển, rồi để Claude soạn yêu cầu và thiết kế.',
+      lessonRangeVi: 'Bài 1–3',
+      startLabelVi: 'Bắt đầu từ bài 1',
+    },
+    {
+      titleVi: 'Xây dựng theo chuẩn của đội ngũ',
+      descriptionVi:
+        'Bắt đầu từ bản kế hoạch, dẫn dắt Claude bằng CLAUDE.md và skills, và chạy song song nhiều tác vụ.',
+      lessonRangeVi: 'Bài 4–7',
+      startLabelVi: 'Bắt đầu từ bài 4',
+    },
+    {
+      titleVi: 'Tự động kiểm thử code của Claude',
+      descriptionVi:
+        'Để Claude tự kiểm tra và sửa code. Dùng evals để kiểm thử mỗi khi thay đổi CLAUDE.md, skills và hooks.',
+      lessonRangeVi: 'Bài 8–9',
+      startLabelVi: 'Bắt đầu từ bài 8',
+    },
+    {
+      titleVi: 'Triển khai và bảo trì an toàn',
+      descriptionVi:
+        'Để Claude rà soát pull request và điều tra cảnh báo, trong khi con người phê duyệt phát hành production.',
+      lessonRangeVi: 'Bài 10–13',
+      startLabelVi: 'Bắt đầu từ bài 10',
+    },
+  ];
   tr.course.taglineVi =
     'Đưa Claude vào từng giai đoạn của vòng đời phát triển phần mềm, giúp quy trình rà soát và phê duyệt theo kịp tốc độ viết code của AI.';
   tr.course.aboutVi = [
@@ -776,6 +925,13 @@ function main() {
       targetLes.academy_url = spec.academyUrl;
     }
 
+    const vis = LESSON_VISUALS[spec.lessonSlug];
+    if (vis) {
+      targetLes.thumbnail = vis.thumbnail;
+      targetLes.duration_minutes = vis.duration;
+      targetLes.lesson_type = 'read';
+    }
+
     const oldMd = targetLes.markdown_en || '';
     let newMd = oldMd;
     const explicitViMap = new Map();
@@ -798,8 +954,8 @@ function main() {
         }
       }
 
+      if (op.en && newMd.includes(op.en)) continue;
       if (!newMd.includes(op.start)) {
-        if (op.en && newMd.includes(op.en)) continue;
         if (!op.en) continue;
         throw new Error(`Anchor not found in ${spec.lessonSlug}: ${op.start.slice(0, 80)}`);
       }

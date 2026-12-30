@@ -81,6 +81,9 @@ export interface LessonData {
   blocks: LessonBlock[];
   transcript: TranscriptItem[];
   quiz?: QuizData;
+  thumbnail?: string;
+  durationMinutes?: number;
+  lessonType?: string;
 }
 
 export interface SectionData {
@@ -201,11 +204,29 @@ export interface CourseSummary {
   cheatSheetCount?: number;
 }
 
+export interface CourseOutcomeCard {
+  number: string;
+  title: string;
+  titleVi: string;
+  description: string;
+  descriptionVi: string;
+  lessonRange: string;
+  lessonRangeVi: string;
+  startLessonSlug: string;
+  startLabel: string;
+  startLabelVi: string;
+}
+
 export interface CourseFull extends CourseSummary {
   insideCourse?: InsideCourseModule[];
   courseQuiz?: QuizData | null;
   sections: SectionData[];
   cheatSheet?: CourseCheatSheet | null;
+  outcomes?: CourseOutcomeCard[];
+  whoThisIsForShort?: string;
+  whoThisIsForShortVi?: string;
+  beforeYouStartShort?: string;
+  beforeYouStartShortVi?: string;
 }
 
 export interface TrackCourseRef {

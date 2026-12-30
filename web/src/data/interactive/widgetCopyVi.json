@@ -2678,5 +2678,12 @@
     "hide": "Thu gọn",
     "desc1": "Script này dài 33 dòng Python chỉ dùng thư viện chuẩn. Nó tính giá trị trung bình cùng độ lệch chuẩn σ và in ra ngưỡng cao nhất mà chỉ số mới nhất chạm phải.",
     "desc2": "Hãy loại bỏ các sự cố gián đoạn cũ khỏi dữ liệu đầu vào của script. Nếu không, chỉ một giờ lỗi nặng có thể nới rộng dải kiểm soát đến mức che khuất sự cố tiếp theo."
+  },
+  "SdlcDesignPromptCard": {
+    "kicker": "Mẫu câu lệnh (Prompt)",
+    "windowLabel": "Prompt",
+    "copy": "Sao chép prompt",
+    "copied": "Đã chép",
+    "prompt": "Đọc tệp intent.md đính kèm và tạo bản đặc tả yêu cầu cùng thiết kế để tích hợp vào codebase hiện có của chúng ta. Áp dụng các skill hiện có để kế hoạch tuân thủ hướng dẫn thương hiệu, chính sách bảo mật và tiêu chuẩn UX. Ghi đầy đủ bản đặc tả thành spec.md, sẵn sàng bàn giao cho đội kỹ thuật. Mô tả rõ mọi điểm đáng lo ngại, đặc biệt ở những chỗ không thể đáp ứng đồng thời các chính sách mâu thuẫn nhau."
   }
 }
