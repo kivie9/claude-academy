@@ -1,9 +1,9 @@
 {
   "courseSlug": "building-with-the-claude-api",
   "academyCourseUrl": "https://academy.claude.com/courses/building-with-the-claude-api",
-  "fetchedAt": "2026-12-07T01:23:58.807Z",
+  "fetchedAt": "2026-12-31T00:54:30.410Z",
   "lessons": {
-    "03-13-quiz-on-accessing-claude-with-the-api": {
+    "01-09-quiz-on-accessing-claude-with-the-api": {
       "quizId": "2964vftg9ykje",
       "source": "academy",
       "title": "Quiz on accessing Claude with the API",
@@ -262,7 +262,7 @@
         }
       ]
     },
-    "04-08-quiz-on-prompt-evaluation": {
+    "02-07-quiz-on-prompt-evaluation": {
       "quizId": "1xvj3tdmwnrnu",
       "source": "academy",
       "title": "Quiz on prompt evaluation",
@@ -459,7 +459,7 @@
         }
       ]
     },
-    "05-07-quiz-on-prompt-engineering-techniques": {
+    "03-06-quiz-on-prompt-engineering-techniques": {
       "quizId": "yv8u7ur4aewb",
       "source": "academy",
       "title": "Quiz on prompt engineering techniques",
@@ -625,7 +625,7 @@
         }
       ]
     },
-    "06-13-quiz-on-tool-use-with-claude": {
+    "04-13-quiz-on-tool-use-with-claude": {
       "quizId": "3iseqffnotyxb",
       "source": "academy",
       "title": "Quiz on tool use with Claude",
@@ -853,7 +853,7 @@
         }
       ]
     },
-    "08-09-quiz-on-features-of-claude": {
+    "06-09-quiz-on-features-of-claude": {
       "quizId": "2ndmi5y1dhqp8",
       "source": "academy",
       "title": "Quiz on features of Claude",
@@ -1081,7 +1081,7 @@
         }
       ]
     },
-    "09-12-quiz-on-model-context-protocol": {
+    "07-11-quiz-on-model-context-protocol": {
       "quizId": "3ca201zhxzju3",
       "source": "academy",
       "title": "Quiz on Model Context Protocol",
@@ -1278,7 +1278,7 @@
         }
       ]
     },
-    "11-08-quiz-on-agents-and-workflows": {
+    "09-08-quiz-on-agents-and-workflows": {
       "quizId": "vngb68lo2xzi",
       "source": "academy",
       "title": "Quiz on Agents and Workflows",
@@ -1506,7 +1506,7 @@
         }
       ]
     },
-    "12-01-final-assessment": {
+    "10-01-final-assessment": {
       "quizId": "10zqzu693lat7",
       "source": "academy",
       "title": "Final Assessment",
